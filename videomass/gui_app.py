@@ -34,7 +34,7 @@ import wx
 
 from videomass.vdms_sys import app_const as appC
 from videomass.vdms_sys.argparser import arguments
-from videomass.vdms_sys.configurator import DataSource
+from videomass.vdms_sys.configurator import DataSource, get_color_scheme
 from videomass.vdms_utils.utils import del_filecontents
 
 
@@ -85,17 +85,11 @@ class Videomass(wx.App):
 
         if self.appset.get("ERROR"):
             wx.MessageBox(
-                f"FATAL: {self.appset['ERROR']}\n\nSorry, unable "
-                f"to continue...",
+                f"FATAL: {self.appset['ERROR']}\nSorry, unable to continue...",
                 "Videomass - ERROR",
                 wx.ICON_STOP,
             )
             return False
-
-        # Global tooltips configuration
-        wx.ToolTip.Enable(True)
-        wx.ToolTip.SetDelay(500)  # Set delay before display (ms)
-        wx.ToolTip.SetAutoPop(120000)  # Duration (ms)
 
         self.appset["DISPLAY_SIZE"] = wx.GetDisplaySize()  # get monitor res
         if hasattr(wx.SystemSettings, "GetAppearance"):
@@ -104,7 +98,21 @@ class Videomass(wx.App):
                 self.SetAppearance(Videomass.Appearance.Dark)
             self.appset["IS_DARK_THEME"] = appear.IsDark()
 
-        self.iconset = self.data.icons_set(self.appset["icontheme"])
+        # set color scheme
+        icontheme = self.appset["icon_color_theme"]
+        isdark = self.appset["IS_DARK_THEME"]
+        theme = get_color_scheme(icontheme, isdark)
+        if theme.get("ERROR", None):
+            wx.MessageBox(
+                f"FATAL: {theme['ERROR']}\nSorry, unable to continue...",
+                "Videomass - Fatal Error",
+                wx.ICON_STOP,
+            )
+            return False
+        self.appset["colorscheme"] = theme
+
+        # set icon theme
+        self.iconset = self.data.icons_set(icontheme, isdark)
 
         # locale
         wx.Locale.AddCatalogLookupPathPrefix(self.appset["localepath"])

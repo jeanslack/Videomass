@@ -185,7 +185,7 @@ class Float_TL(wx.MiniFrame):
     ICONS = get.iconset
     COLORSCHEME = get.appset["colorscheme"]
     COLOR_INFO = COLORSCHEME["INFO"]
-    ICONTHEME = get.appset["icontheme"]
+    ICONTHEME = get.appset["icon_color_theme"]
     OS = get.appset["ostype"]
     LOGDIR = get.appset["logdir"]
     TMPROOT = os.path.join(get.appset["cachedir"], "tmp", "Waveforms")
@@ -193,37 +193,37 @@ class Float_TL(wx.MiniFrame):
     os.makedirs(TMPSRC, mode=0o777, exist_ok=True)
 
     # Code Colours
-    if ICONTHEME == "Videomass-Light":
-        YELLOW = "#BD9F00"  # for warnings
-        BLACK = "#060505"  # black for background status bar
-        ORANGE = "#F28924"  # orange light for errors and warnings
-        COLORWAVE = "0x4682B4@0.40"  # see ffmpeg cmd line color wave
-        RULER_BKGRD = COLORSCHEME["BACKGRD"]
-        DELIMITER_COLOR = "#00F5D4"  # Mint Green for margin selection handles
-        SELECTION = (0, 245, 212, 40)  # semi-transp Mint Green, inner area
-        DURATION_RESET = COLORSCHEME["TXT1"]  # time text (Start/End) reset
-        DURATION_START = COLORSCHEME["TXT3"]  # time text (Start/End) activated
-        TEXT_PEN_COLOR = COLORSCHEME["TXT0"]  # ruler markings
-        # --- INVALID SELECTION HIGHLIGHTED
-        SELECTION_INVALID = (255, 38, 38, 110)  # Semi-transparent red error
-        TEXT_INVALID = "#FFD700"  # Golden yellow for text containing errors
+    if ICONTHEME in ("Default", "Black and White"):
+        if get.appset["IS_DARK_THEME"]:
+            YELLOW = "#BD9F00"  # for warnings
+            BLACK = "#060505"  # black for background status bar
+            ORANGE = "#F28924"  # for errors and warnings
+            COLORWAVE = "0xFFF8F0@0.30"  # "0x9E6B8B@0.50"
+            RULER_BKGRD = "#414343"  # MidDarkBrown - ruler background
+            DELIMITER_COLOR = "#00F5D4"  # MintGreen - margin selection handles
+            SELECTION = (0, 245, 212, 55)  # semi-tr. vivid turq - inner area
+            DURATION_RESET = "#A7AEAE"  # GreyWhite - initial time text reset
+            DURATION_START = "#E6FFFC"  # CyanWhite - time text (Start/End)
+            TEXT_PEN_COLOR = "#E6FFFC"  # CyanWhite - ruler markings
+            # --- INVALID SELECTION HIGHLIGHTED
+            SELECTION_INVALID = (255, 38, 38, 110)  # Semi-transp. red error
+            TEXT_INVALID = "#FFD700"  # GoldenYellow - text containing errors
+        else:
+            YELLOW = "#BD9F00"  # for warnings
+            BLACK = "#060505"  # black for background status bar
+            ORANGE = "#F28924"  # orange light for errors and warnings
+            COLORWAVE = "0x4682B4@0.40"  # see ffmpeg cmd line color wave
+            RULER_BKGRD = COLORSCHEME["BACKGRD"]
+            DELIMITER_COLOR = "#00F5D4"  # MintGreen - margin selection handles
+            SELECTION = (0, 245, 212, 40)  # semi-transp Mint Green, inner area
+            DURATION_RESET = COLORSCHEME["TXT1"]  # initial time text reset
+            DURATION_START = COLORSCHEME["TXT3"]  # time text activated
+            TEXT_PEN_COLOR = COLORSCHEME["TXT0"]  # ruler markings
+            # --- INVALID SELECTION HIGHLIGHTED
+            SELECTION_INVALID = (255, 38, 38, 110)  # Semi-transp. red error
+            TEXT_INVALID = "#FFD700"  # GoldenYellow - text containing errors
 
-    if ICONTHEME == "Videomass-Dark":
-        YELLOW = "#BD9F00"  # for warnings
-        BLACK = "#060505"  # black for background status bar
-        ORANGE = "#F28924"  # for errors and warnings
-        COLORWAVE = "0xFFF8F0@0.30"  # "0x9E6B8B@0.50"
-        RULER_BKGRD = "#414343"  # Mid Dark brown: ruler background
-        DELIMITER_COLOR = "#00F5D4"  # Mint Green for margin selection handles
-        SELECTION = (0, 245, 212, 55)  # semi-tr. vivid turquoise, inner area
-        DURATION_RESET = "#A7AEAE"  # grey-white for the initial time text
-        DURATION_START = "#E6FFFC"  # Cyan-white for the time text (Start/End)
-        TEXT_PEN_COLOR = "#E6FFFC"  # Cyan-white for the ruler markings
-        # --- INVALID SELECTION HIGHLIGHTED
-        SELECTION_INVALID = (255, 38, 38, 110)  # Semi-transparent red error
-        TEXT_INVALID = "#FFD700"  # Golden yellow for text containing errors
-
-    if ICONTHEME == "Videomass-Colours":
+    if ICONTHEME == "Windows dark theme":
         YELLOW = "#BD9F00"  # for warnings
         BLACK = "#060505"  # black for background status bar
         ORANGE = "#F28924"  # orange light for errors and warnings
@@ -238,12 +238,12 @@ class Float_TL(wx.MiniFrame):
         SELECTION_INVALID = (255, 38, 38, 110)  # Semi-transparent red error
         TEXT_INVALID = "#FFD700"  # Golden yellow for text containing errors
 
-    if ICONTHEME in ("Ubuntu-Dark-Aubergine", "Ubuntu-Light-Aubergine"):
+    if ICONTHEME == "Ubuntu Aubergine":
         YELLOW = "#BD9F00"  # for warnings
         BLACK = "#060505"  # black for background status bar
         ORANGE = "#F28924"  # for errors and warnings
         COLORWAVE = "0xFFF8F0@0.30"  # "0x9E6B8B@0.50"
-        RULER_BKGRD = "#411934"  # Dark Aubergine 90%: ruler background
+        RULER_BKGRD = COLORSCHEME["BACKGRD"]  # Aubergine - ruler background
         DELIMITER_COLOR = "#00F5D4"  # Mint Green for margin selection handles
         SELECTION = (0, 245, 212, 55)  # semi-tr. vivid turquoise, inner area
         DURATION_RESET = "#A7AEAE"  # grey-white for the initial time text

@@ -7,6 +7,16 @@ License: GPL3
 Change Log:
 
 +------------------------------------+
+Sun, 29 November 2026 v6.1.31
+
+  * Icon themes automatically set the appropriate color scheme based on whether
+    the system theme is light or dark.
+  * Added Japanese (ja_JP) language support, thanks to @coolvitto .
+  * Updated Russian tanslation, thanks to @OlesyaGerasimenko .
+
+
+
++------------------------------------+
 Fri, 27 November 2026 v6.1.30
 
   * Requires Python version >= 3.11 (Because Python3.10 EOL).

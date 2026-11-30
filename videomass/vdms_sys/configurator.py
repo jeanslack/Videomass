@@ -197,17 +197,76 @@ def portable_paths(portdirname):
     return file_conf, dir_conf, log_dir, cache_dir, trash_dir
 
 
-def get_color_scheme(theme):
+def get_color_scheme(theme, isdark=None):
     """
     Returns the corrisponding colour scheme according to
-    chosen theme in ("Videomass-Light",
-                     "Videomass-Dark",
-                     "Videomass-Colours",
-                     "Ubuntu-Light-Aubergine",
-                     "Ubuntu-Dark-Aubergine",
-                     )
+    chosen theme.
+    Update 29-11-2026:  Icon themes automatically set the appropriate
+    color scheme based on whether the system theme is light or dark.
     """
-    if theme == "Videomass-Colours":
+    if theme in ("Default", "Black and White"):
+        if isdark:
+            c_scheme = {
+                "BACKGRD": "#232424",  # DARK Grey background color
+                "TXT0": "#FFFFFF",  # WHITE for title or URL in progress
+                "TXT1": "#959595",  # GREY for all other text messages
+                "ERR0": "#FF4A1B",  # ORANGE for error text messages
+                "WARN": "#DFB72F",  # YELLOW for warning text messages
+                "ERR1": "#EA312D",  # LIGHTRED for errors 2
+                "SUCCESS": "#30EC30",  # Light GREEN when it is successful
+                "TXT3": "#11B584",  # medium green
+                "INFO": "#118DB5",  # AZURE
+                "DEBUG": "#0CE3AC",  # light green
+                "FAILED": "#D21814",  # RED_DEEP if failed
+                "ABORT": "#A41EA4",  # VIOLET the user stops the processes
+            }
+        else:
+            c_scheme = {
+                "BACKGRD": "#CED0D1",  # WHITE background color
+                "TXT0": "#1F1F1F",  # BLACK for title or URL in progress
+                "TXT1": "#576470",  # LIGHT_SLATE for all other text msg
+                "ERR0": "#D25C07",  # ORANGE for error text messages
+                "WARN": "#988313",  # YELLOW for warning text messages
+                "ERR1": "#C8120B",  # LIGHTRED for errors 2
+                "SUCCESS": "#35A735",  # DARK_GREEN when it is successful
+                "TXT3": "#005C00",  # Light Green
+                "INFO": "#3298FB",  # AZURE
+                "DEBUG": "#005C00",  # Light Green
+                "FAILED": "#D21814",  # RED_DEEP if failed
+                "ABORT": "#A41EA4",  # VIOLET the user stops the processes
+            }
+    elif theme == "Ubuntu Aubergine":
+        if isdark:
+            c_scheme = {
+                "BACKGRD": "#2C001E",  # Dark-Aubergine background color
+                "TXT0": "#FFFFFF",  # WHITE for titles
+                "TXT1": "#F7C3B1",  # Ubuntu orange light 30%
+                "ERR0": "#E95420",  # ORANGE for error text messages
+                "WARN": "#DFB72F",  # YELLOW for warning messages
+                "ERR1": "#F90808",  # RED_DEEP
+                "SUCCESS": "#ABD533",  # Light GREEN when it is successful
+                "TXT3": "#AEA79F",  # Ubuntu warm grey (base foreground)
+                "INFO": "#8AB8E6",  # light Blue
+                "DEBUG": "#8AB8E6",  # light Blue
+                "FAILED": "#F90808",  # RED_DEEP
+                "ABORT": "#F90808",  # RED_DEEP
+            }
+        else:
+            c_scheme = {
+                "BACKGRD": "#5E2750",  # Mid-Aubergine background color
+                "TXT0": "#FFFFFF",  # WHITE for titles
+                "TXT1": "#F7C3B1",  # Ubuntu orange light 30%
+                "ERR0": "#E95420",  # ORANGE for error text messages
+                "WARN": "#DFB72F",  # YELLOW for warning messages
+                "ERR1": "#F90808",  # RED_DEEP
+                "SUCCESS": "#ABD533",  # Light GREEN when it is successful
+                "TXT3": "#AEA79F",  # Ubuntu warm grey (base foreground)
+                "INFO": "#8AB8E6",  # light Blue
+                "DEBUG": "#8AB8E6",  # light Blue
+                "FAILED": "#F90808",  # RED_DEEP
+                "ABORT": "#F90808",  # RED_DEEP
+            }
+    elif theme == "Windows dark theme":
         c_scheme = {
             "BACKGRD": "#646D6F",  # Med. GRAY: background color
             "TXT0": "#00F5D4",  # SAT.MINT GREEN: titles & end messages)
@@ -217,55 +276,10 @@ def get_color_scheme(theme):
             "ERR1": "#C40804",  # RED_DEEP: errors 2
             "SUCCESS": "#0DE40D",  # GREEN: successful
             "TXT3": "#E6FFFC",  # CYAN-WHITE: standard text
-            "INFO": "#00bfffff",  # "#194C7E",  # BLUE: other info messages
+            "INFO": "#00BFFFFF",  # "#194C7E",  # BLUE: other info messages
             "DEBUG": "#333333",  # LIGHT BLACK
             "FAILED": "#C40804",  # RED_DEEP if failed
             "ABORT": "#A41EA4",  # SAT.MAGENTA if abort
-        }
-    elif theme == "Videomass-Dark":
-        c_scheme = {
-            "BACKGRD": "#232424",  # DARK Grey background color
-            "TXT0": "#FFFFFF",  # WHITE for title or URL in progress
-            "TXT1": "#959595",  # GREY for all other text messages
-            "ERR0": "#FF4A1B",  # ORANGE for error text messages
-            "WARN": "#dfb72f",  # YELLOW for warning text messages
-            "ERR1": "#EA312D",  # LIGHTRED for errors 2
-            "SUCCESS": "#30EC30",  # Light GREEN when it is successful
-            "TXT3": "#11b584",  # medium green
-            "INFO": "#118DB5",  # AZURE
-            "DEBUG": "#0CE3AC",  # light green
-            "FAILED": "#D21814",  # RED_DEEP if failed
-            "ABORT": "#A41EA4",  # VIOLET the user stops the processes
-        }
-    elif theme == "Videomass-Light":
-        c_scheme = {
-            "BACKGRD": "#ced0d1",  # WHITE background color
-            "TXT0": "#1f1f1f",  # BLACK for title or URL in progress
-            "TXT1": "#576470",  # LIGHT_SLATE for all other text msg
-            "ERR0": "#d25c07",  # ORANGE for error text messages
-            "WARN": "#988313",  # YELLOW for warning text messages
-            "ERR1": "#c8120b",  # LIGHTRED for errors 2
-            "SUCCESS": "#35a735",  # DARK_GREEN when it is successful
-            "TXT3": "#005c00",  # Light Green
-            "INFO": "#3298FB",  # AZURE
-            "DEBUG": "#005c00",  # Light Green
-            "FAILED": "#D21814",  # RED_DEEP if failed
-            "ABORT": "#A41EA4",  # VIOLET the user stops the processes
-        }
-    elif theme in ("Ubuntu-Dark-Aubergine", "Ubuntu-Light-Aubergine"):
-        c_scheme = {
-            "BACKGRD": "#2C001E",  # Dark-Aubergine background color
-            "TXT0": "#FFFFFF",  # WHITE for titles
-            "TXT1": "#F7C3B1",  # Ubuntu orange light 30%
-            "ERR0": "#E95420",  # ORANGE for error text messages
-            "WARN": "#dfb72f",  # YELLOW for warning messages
-            "ERR1": "#F90808",  # RED_DEEP
-            "SUCCESS": "#ABD533",  # Light GREEN when it is successful
-            "TXT3": "#AEA79F",  # Ubuntu warm grey (base foreground)
-            "INFO": "#8AB8E6",  # light Blue
-            "DEBUG": "#8AB8E6",  # light Blue
-            "FAILED": "#F90808",  # RED_DEEP
-            "ABORT": "#F90808",  # RED_DEEP
         }
     else:
         c_scheme = {"ERROR": f'Unknow theme "{theme}"'}
@@ -378,12 +392,6 @@ class DataSource:
             if create.get("ERROR"):
                 return create
 
-        # set color scheme
-        theme = get_color_scheme(userconf["icontheme"])
-        userconf["colorscheme"] = theme
-        if theme.get("ERROR"):
-            return theme
-
         # Get command line for timestamp
         timestampfilter = conventional_paths()[5]
 
@@ -410,6 +418,7 @@ class DataSource:
             "logdir": _relativize(self.dataloc["logdir"]),
             "cachedir": _relativize(self.dataloc["cachedir"]),
             "trashdir_default": _relativize(self.dataloc["trashdir_default"]),
+            "colorscheme": None,
             "FFMPEG_DIR": _relativize(self.dataloc["FFMPEG_DIR"]),
             "relpath": self.relativepaths,
             "getpath": _relativize,
@@ -440,7 +449,7 @@ class DataSource:
 
     # --------------------------------------------------------------------
 
-    def icons_set(self, icontheme):
+    def icons_set(self, defaulticons, isdark):
         """
         Determines icons set assignment defined on the
         configuration file.
@@ -497,39 +506,32 @@ class DataSource:
         )  # must match with items on `iconset` tuple, see following
 
         icodir = self.dataloc["icodir"]
+
+        if defaulticons in ("Default", "Windows dark theme"):
+            icontheme = "COLORFUL"
+        else:
+            icontheme = "DARK" if isdark else "LIGHT"
+
         iconames = {
-            "Videomass-Light":  # Videomass icons for light themes
+            "LIGHT":  # Videomass icons for light themes
             {
                 "x48": f"{icodir}/Sign_Icons/48x48_light",
                 "x16": f"{icodir}/Videomass-Light/16x16",
                 "x22": f"{icodir}/Videomass-Light/24x24",
             },
-            "Videomass-Dark":  # Videomass icons for dark themes
+            "DARK":  # Videomass icons for dark themes
             {
                 "x48": f"{icodir}/Sign_Icons/48x48_dark",
                 "x16": f"{icodir}/Videomass-Dark/16x16",
                 "x22": f"{icodir}/Videomass-Dark/24x24",
             },
-            "Videomass-Colours":  # Videomass icons for all themes
+            "COLORFUL":  # Videomass colorful icons themes
             {
                 "x48": f"{icodir}/Sign_Icons/48x48",
                 "x16": f"{icodir}/Videomass-Colours/16x16",
                 "x22": f"{icodir}/Videomass-Colours/24x24",
             },
-            "Ubuntu-Dark-Aubergine":  # Videomass icons for all themes
-            {
-                "x48": f"{icodir}/Sign_Icons/48x48_dark",
-                "x16": f"{icodir}/Videomass-Dark/16x16",
-                "x22": f"{icodir}/Videomass-Dark/24x24",
-            },
-            "Ubuntu-Light-Aubergine":  # Videomass icons for all themes
-            {
-                "x48": f"{icodir}/Sign_Icons/48x48_light",
-                "x16": f"{icodir}/Videomass-Light/16x16",
-                "x22": f"{icodir}/Videomass-Light/24x24",
-            },
         }
-
         choose = iconames.get(icontheme)  # set appropriate icontheme
         ext = "svg"
         iconset = (

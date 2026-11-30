@@ -44,7 +44,7 @@ class Choose_Topic(wx.Panel):
         get = wx.GetApp()  # get data from bootstrap
         self.appdata = get.appset
         self.icons = parent.icons
-        icontheme = self.appdata["icontheme"]
+        colorscheme = self.appdata["colorscheme"]
 
         # ----------------------
         self.parent = parent
@@ -176,36 +176,10 @@ class Choose_Topic(wx.Panel):
             welcome.SetFont(wx.Font(14, wx.SWISS, wx.NORMAL, wx.NORMAL))
             version.SetFont(wx.Font(11, wx.SWISS, wx.NORMAL, wx.LIGHT))
 
-        if self.appdata["IS_DARK_THEME"] is True:
-            if icontheme in (
-                "Videomass-Colours",
-                "Videomass-Dark",
-                "Videomass-Light",
-            ):
-                self.SetBackgroundColour("#232424")  # Dark grey
-            elif icontheme in (
-                "Ubuntu-Dark-Aubergine",
-                "Ubuntu-Light-Aubergine",
-            ):
-                self.SetBackgroundColour("#2C001E")  # Dark Aubergine
-            welcome.SetForegroundColour("#E95420")  # Ubuntu orange
-            version.SetForegroundColour("#E95420")  # Ubuntu orange
-            donations.SetForegroundColour("#E95420")  # Ubuntu orange
-        elif self.appdata["IS_DARK_THEME"] is False:
-            # if icontheme in (
-            #     "Videomass-Colours",
-            #     "Videomass-Dark",
-            #     "Videomass-Light",
-            # ):
-            #     self.SetBackgroundColour("#4eada5")  # blue
-            if icontheme in (
-                "Ubuntu-Dark-Aubergine",
-                "Ubuntu-Light-Aubergine",
-            ):
-                self.SetBackgroundColour("#2C001E")  # Dark Aubergine
-                welcome.SetForegroundColour("#E95420")  # Ubuntu orange
-                version.SetForegroundColour("#E95420")  # Ubuntu orange
-                donations.SetForegroundColour("#E95420")  # Ubuntu orange
+        self.SetBackgroundColour(colorscheme["BACKGRD"])
+        welcome.SetForegroundColour(colorscheme["TXT0"])
+        version.SetForegroundColour(colorscheme["TXT0"])
+        donations.SetForegroundColour(colorscheme["TXT0"])
 
         self.Bind(wx.EVT_BUTTON, self.on_donate, btn_don)
         self.Bind(wx.EVT_BUTTON, self.on_avconversions, avconv)

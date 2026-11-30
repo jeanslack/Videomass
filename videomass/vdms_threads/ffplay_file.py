@@ -50,19 +50,22 @@ class BaseFilePlay(Thread):
 
     USAGE:
         # 1. Stop an active playback instance before starting a new one
-        if self.playback is not None and self.playback.is_alive():
-            self.playback.stop(self.playback.__class__.__name__)
-            self.playback.join(timeout=1.5)
 
-        self.playback = FilePlayWithprogress(self.GetParent(), args)
-        self.playback.start()
+            if self.playback is not None and self.playback.is_alive():
+                self.playback.stop(self.playback.__class__.__name__)
+                self.playback.join(timeout=1.5)
+
+            self.playback = FilePlayWithprogress(self.GetParent(), args)
+            self.playback.start()
 
         # 2. Check from anywhere if ffplay is currently running
-        if BaseFilePlay.is_playing():
-            ...
+
+            if BaseFilePlay.is_playing():
+                ...
 
         # 3. Stop all active ffplay processes when closing the application
-        BaseFilePlay.stop_all()
+
+            BaseFilePlay.stop_all()
     """
 
     _active_processes: ClassVar[set] = set()

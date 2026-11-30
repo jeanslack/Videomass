@@ -60,7 +60,9 @@ def show_about_dlg(parent, videomass_icon, aboutrel=about_app):
     info.AddDocWriter("Gianluca Pernigotto <jeanlucperni@gmail.com>")
     info.AddTranslator("Gianluca Pernigotto <jeanlucperni@gmail.com> (it_IT)")
     info.AddTranslator("bovirus https://github.com/bovirus (it_IT)")
+    info.AddTranslator("coolvitto https://github.com/coolvitto (ja_JP)")
     info.AddTranslator("ChourS <ChourS2008@yandex.ru> (ru_RU)")
+    info.AddTranslator("Olesya Gerasimenko <goa@altlinux.org> (ru_RU)")
     info.AddTranslator("Roelof Berkepeis <roelof@imoma.eu> (nl_NL)")
     info.AddTranslator(
         "johannesdedoper https://github.com/johannesdedoper (nl_NL)"

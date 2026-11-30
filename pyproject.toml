@@ -44,6 +44,7 @@ classifiers = [
     "Natural Language :: German",
     "Natural Language :: Hungarian",
     "Natural Language :: Italian",
+    "Natural Language :: Japanese",
     "Natural Language :: Portuguese (Brazilian)",
     "Natural Language :: Russian",
     "Natural Language :: Spanish",
