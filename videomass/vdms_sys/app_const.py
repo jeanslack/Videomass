@@ -33,6 +33,7 @@ supLang = {  # languages you want to support.
     "de_DE": (wx.LANGUAGE_GERMAN, ("German (Germany)")),
     "hu_HU": (wx.LANGUAGE_HUNGARIAN, ("Hungarian (Hungary)")),
     "it_IT": (wx.LANGUAGE_ITALIAN, ("Italian")),
+    "ja_JP": (wx.LANGUAGE_JAPANESE_JAPAN, ("Japanese")),
     "pt_BR": (wx.LANGUAGE_PORTUGUESE_BRAZILIAN, ("Portuguese (Brazilian)")),
     "ru_RU": (wx.LANGUAGE_RUSSIAN, ("Russian")),
     "es_ES": (wx.LANGUAGE_SPANISH, ("Spanish (Spain)")),

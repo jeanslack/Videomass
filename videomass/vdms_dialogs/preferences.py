@@ -207,11 +207,10 @@ class SetUp(wx.Dialog):
             tabThree,
             wx.ID_ANY,
             choices=[
-                ("Videomass-Light"),
-                ("Videomass-Dark"),
-                ("Videomass-Colours"),
-                ("Ubuntu-Light-Aubergine"),
-                ("Ubuntu-Dark-Aubergine"),
+                ("Default"),
+                ("Black and White"),
+                ("Ubuntu Aubergine"),
+                ("Windows dark theme"),
             ],
             size=(200, -1),
             style=wx.CB_DROPDOWN | wx.CB_READONLY,
@@ -547,7 +546,7 @@ class SetUp(wx.Dialog):
             lang = supLang["en_US"][1]
         self.cmbx_lang.SetValue(lang)
 
-        self.cmbx_icons.SetValue(self.appdata["icontheme"])
+        self.cmbx_icons.SetValue(self.appdata["icon_color_theme"])
         self.cmbx_iconsSize.SetValue(str(self.appdata["toolbarsize"]))
         self.rdbTBpref.SetSelection(self.appdata["toolbarpos"])
         self.ckbx_cacheclr.SetValue(self.appdata["clearcache"])
@@ -927,7 +926,9 @@ class SetUp(wx.Dialog):
         """
         Set themes of icons
         """
-        self.settings["icontheme"] = self.cmbx_icons.GetStringSelection()
+        self.settings["icon_color_theme"] = (
+            self.cmbx_icons.GetStringSelection()
+        )
 
     # --------------------------------------------------------------------#
 
@@ -1037,7 +1038,8 @@ class SetUp(wx.Dialog):
             self.settings["trashdir_loc"] = self.appdata["trashdir_default"]
         self.retcode = (
             self.settings["locale_name"] == self.appdata["locale_name"],
-            self.settings["icontheme"] == self.appdata["icontheme"],
+            self.settings["icon_color_theme"]
+            == self.appdata["icon_color_theme"],
             self.settings["toolbarsize"] == self.appdata["toolbarsize"],
             self.settings["toolbarpos"] == self.appdata["toolbarpos"],
         )

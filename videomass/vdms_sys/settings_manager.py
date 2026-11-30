@@ -103,7 +103,9 @@ class ConfigManager:
         with True displays a message dialog before exiting the app
 
     icontheme (str):
-        Icon theme Name (see art folder)
+        Icon theme Name (see art folder) Note that the default theme's
+        background/foreground colors are automatically adjusted to match
+        the system theme—for example, whether it is dark or light.
 
     toolbarsize (int):
         Set toolbar icon size, one of 16, 24, 32, 64 default is 24 px.
@@ -163,7 +165,7 @@ class ConfigManager:
 
     """
 
-    VERSION = 9.0
+    VERSION = 9.1
     DEFAULT_OPTIONS: ClassVar[dict[str, Any]] = {
         "confversion": VERSION,
         "shutdown": False,
@@ -183,7 +185,7 @@ class ConfigManager:
         "ffprobe_cmd": "",
         "ffprobe_islocal": False,
         "warnexiting": True,
-        "icontheme": "Videomass-Colours",
+        "icon_color_theme": "Default",
         "toolbarsize": 24,
         "toolbarpos": 3,
         "main_window_size": [850, 560],

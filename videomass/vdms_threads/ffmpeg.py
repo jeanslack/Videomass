@@ -483,7 +483,6 @@ class FFmpeg(BaseVideomassThread):
                                 )
                                 logfile.write(f"{out}\n{stopstr}")
 
-                                time.sleep(0.5)
                                 wx.CallAfter(
                                     pub.sendMessage,
                                     "END_EVT",
@@ -504,7 +503,6 @@ class FFmpeg(BaseVideomassThread):
                                 msg="FAILED",
                                 output=errstr,
                             )
-                            time.sleep(2)
                             continue  # go to next file
 
                         if not kwa["args"][1]:
@@ -602,7 +600,6 @@ class FFmpeg(BaseVideomassThread):
                             )
                             logfile.write(f"{out}\n{stopstr}")
 
-                            time.sleep(0.5)
                             wx.CallAfter(
                                 pub.sendMessage, "END_EVT", filetotrash=None
                             )
@@ -621,7 +618,6 @@ class FFmpeg(BaseVideomassThread):
                             msg="FAILED",
                             output=errstr,
                         )
-                        time.sleep(2)
                         continue  # go to next file
 
                     if not kwa["args"][1]:
@@ -633,5 +629,4 @@ class FFmpeg(BaseVideomassThread):
                         duration=kwa["duration"],
                         end="DONE",
                     )
-            time.sleep(0.5)
             wx.CallAfter(pub.sendMessage, "END_EVT", filetotrash=filedone)
