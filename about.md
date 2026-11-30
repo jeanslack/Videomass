@@ -50,8 +50,10 @@ sources are available at [FFmpeg.org](https://www.ffmpeg.org/)
 - German - schenklklopfer <https://github.com/schenklklopfer>
 - Italian - Gianluca Pernigotto <jeanlucperni@gmail.com>
 - Italian - bovirus <bovirus@gmail.com>
+- Japanese - coolvitto <https://github.com/coolvitto>
 - Portuguese (Brazilian) - Samuel <http://littlesvr.ca/ostd/>
 - Russian - ChourS <chours2008@yandex.ru>
+- Russian - Olesya Gerasimenko <goa@altlinux.org>
 - Spanish (Cuba) - katnatek <https://www.blogdrake.net/>
 - Spanish (Mexico) - katnatek <https://www.blogdrake.net/>
 - Spanish (Spain) - katnatek <https://www.blogdrake.net/>
@@ -65,6 +67,12 @@ sources are available at [FFmpeg.org](https://www.ffmpeg.org/)
 - [CComparon](https://github.com/CComparon)
 - [samarthshrivas](https://github.com/samarthshrivas)
 - [bovirus](https://github.com/bovirus)
+- [johannesdedoper](https://github.com/johannesdedoper)
+- [schenklklopfer](https://github.com/schenklklopfer)
+- [userwljs](https://github.com/userwljs)
+- [OlesyaGerasimenko](https://github.com/OlesyaGerasimenko)
+- [coolvitto](https://github.com/coolvitto)
+- [AbdEl-Rahman Mohammed Hassan](https://github.com/vfggf95565)
 
 ---
 
