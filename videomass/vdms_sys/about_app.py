@@ -27,7 +27,7 @@ This file is part of Videomass.
 
 PRGNAME = "videomass"
 RELNAME = "Videomass"
-VERSION = "6.1.30"
+VERSION = "6.1.31"
 RELSTATE = "released"
 COPYRIGHT = "2013-2026"
 WEBSITE = "http://jeanslack.github.io/Videomass/"

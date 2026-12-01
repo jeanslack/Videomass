@@ -6,7 +6,7 @@ Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
 Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Nov.01.2026
+Rev: Nov.30.2026
 Code checker: flake8, pylint, ruff
 
 This file is part of Videomass.
@@ -40,7 +40,7 @@ class Raw_Cmd_Line(wx.Dialog):
 
     get = wx.GetApp()
     APPDATA = get.appset
-    COLOR_INFO = get.appset["colorscheme"]["INFO"]
+    COLORSCHEME = get.appset["colorscheme"]
     PASS_1 = _("First pass command")
     PASS_2 = _("Second pass command")
     # ------------------------------------------------------------------
@@ -69,7 +69,9 @@ class Raw_Cmd_Line(wx.Dialog):
         font = btn_quicktip.GetFont()
         font.SetWeight(wx.FONTWEIGHT_BOLD)
         btn_quicktip.SetFont(font)
-        btn_quicktip.SetForegroundColour(wx.Colour(Raw_Cmd_Line.COLOR_INFO))
+        btn_quicktip.SetForegroundColour(
+            wx.Colour(Raw_Cmd_Line.COLORSCHEME["INFO"])
+        )
         boxshow.Add(
             btn_quicktip,
             0,
@@ -139,8 +141,8 @@ class Raw_Cmd_Line(wx.Dialog):
                 self.charsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL
             )
         )
-        backgrnd = "#232424"  # DARK GREY
-        foregrnd = "#cfcfc2"  # MATTE WHITE
+        backgrnd = Raw_Cmd_Line.COLORSCHEME["BACKGRD"]
+        foregrnd = Raw_Cmd_Line.COLORSCHEME["TXT0"]
 
         self.pass_1_cmd.SetBackgroundColour(backgrnd)
         self.pass_1_cmd.Clear()
@@ -165,15 +167,15 @@ class Raw_Cmd_Line(wx.Dialog):
         )
 
         colours = {
-            "green": wx.TextAttr("#49eb49", font=bold),
+            "green": wx.TextAttr("37ac37", font=bold),
             "blue": wx.TextAttr("#118db5", font=bold),
             "azure": wx.TextAttr("#8AB8E6", font=bold),
-            "grey": wx.TextAttr("#7a7c7d", font=bold),
-            "yellow": wx.TextAttr("#fdbc4b", font=bold),
+            "DEBUG": wx.TextAttr(Raw_Cmd_Line.COLORSCHEME["DEBUG"], font=bold),
+            "yellow": wx.TextAttr("#bc8b37", font=bold),
             "violet": wx.TextAttr("#8e44ad", font=bold),
             "orange": wx.TextAttr("#f67400", font=bold),
             "red": wx.TextAttr(wx.RED, font=bold),
-            "white": wx.TextAttr(wx.WHITE, font=bold),
+            "INFO": wx.TextAttr(Raw_Cmd_Line.COLORSCHEME["INFO"], font=bold),
         }
         keyflags = {
             (
@@ -191,7 +193,7 @@ class Raw_Cmd_Line(wx.Dialog):
                 " -sn",
                 " -dn",
             ): colours["orange"],
-            (" -i ",): colours["white"],
+            (" -i ",): colours["INFO"],
             (" -filter:v", " -filter:a", " -vf"): colours["violet"],
             (
                 "volume=",
@@ -235,7 +237,7 @@ class Raw_Cmd_Line(wx.Dialog):
             ): colours["yellow"],
             (" -aspect", " -r", " -movflags", " debug "): colours["blue"],
             (" -y ", " -stats ", " -hide_banner ", " -loglevel "): colours[
-                "grey"
+                "DEBUG"
             ],
             (r"\<\?\>", " error "): colours["red"],
         }
