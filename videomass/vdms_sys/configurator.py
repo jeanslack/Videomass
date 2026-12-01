@@ -503,7 +503,7 @@ class DataSource:
             "waveform",
             "paypaldon",
             "playstop",
-        )  # must match with items on `iconset` tuple, see following
+        )  # order must match with items on `iconset` tuple, see following
 
         icodir = self.dataloc["icodir"]
 
