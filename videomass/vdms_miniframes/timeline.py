@@ -25,6 +25,7 @@ This file is part of Videomass.
    along with Videomass.  If not, see <http://www.gnu.org/licenses/>.
 """
 
+import hashlib
 import os
 
 import wx
@@ -198,8 +199,8 @@ class Float_TL(wx.MiniFrame):
             YELLOW = "#BD9F00"  # for warnings
             BLACK = "#060505"  # black for background status bar
             ORANGE = "#F28924"  # for errors and warnings
-            COLORWAVE = "0xFFF8F0@0.30"  # "0x9E6B8B@0.50"
-            RULER_BKGRD = "#414343"  # MidDarkBrown - ruler background
+            COLORWAVE = "0xFB923C@0.50"  # Warm Peach
+            RULER_BKGRD = COLORSCHEME["BACKGRD"]  # ruler background
             DELIMITER_COLOR = "#00F5D4"  # MintGreen - margin selection handles
             SELECTION = (0, 245, 212, 55)  # semi-tr. vivid turq - inner area
             DURATION_RESET = "#A7AEAE"  # GreyWhite - initial time text reset
@@ -212,7 +213,7 @@ class Float_TL(wx.MiniFrame):
             YELLOW = "#BD9F00"  # for warnings
             BLACK = "#060505"  # black for background status bar
             ORANGE = "#F28924"  # orange light for errors and warnings
-            COLORWAVE = "0x4682B4@0.40"  # see ffmpeg cmd line color wave
+            COLORWAVE = "0xB45309@0.40"  # Warm Amber
             RULER_BKGRD = COLORSCHEME["BACKGRD"]
             DELIMITER_COLOR = "#00F5D4"  # MintGreen - margin selection handles
             SELECTION = (0, 245, 212, 40)  # semi-transp Mint Green, inner area
@@ -227,13 +228,13 @@ class Float_TL(wx.MiniFrame):
         YELLOW = "#BD9F00"  # for warnings
         BLACK = "#060505"  # black for background status bar
         ORANGE = "#F28924"  # orange light for errors and warnings
-        COLORWAVE = "0x0A192F@0.70"  # see ffmpeg cmd line color wave
+        COLORWAVE = "0x0A192F@0.55"  # night blue
         RULER_BKGRD = COLORSCHEME["BACKGRD"]  # medium grey ruller background
         DELIMITER_COLOR = "#00F5D4"  # Mint Green for margin selection handles
         SELECTION = (0, 245, 212, 40)  # semi-transp. Mint Green, inner area
-        DURATION_RESET = "#E6FFFC"  # Cyan-white for the initial time text
-        DURATION_START = "#FF7A00"  # Neon orange for the time text (Start/End)
-        TEXT_PEN_COLOR = "#E6FFFC"  # Cyan-white for the ruler markings
+        DURATION_RESET = COLORSCHEME["TXT3"]  # initial time text
+        DURATION_START = COLORSCHEME["SUCCESS"]  # time text (Start/End)
+        TEXT_PEN_COLOR = COLORSCHEME["TXT0"]  # ruler markings
         # --- INVALID SELECTION HIGHLIGHTED
         SELECTION_INVALID = (255, 38, 38, 110)  # Semi-transparent red error
         TEXT_INVALID = "#FFD700"  # Golden yellow for text containing errors
@@ -242,7 +243,7 @@ class Float_TL(wx.MiniFrame):
         YELLOW = "#BD9F00"  # for warnings
         BLACK = "#060505"  # black for background status bar
         ORANGE = "#F28924"  # for errors and warnings
-        COLORWAVE = "0xFFF8F0@0.30"  # "0x9E6B8B@0.50"
+        COLORWAVE = "0xFDA4AF@0.50"  # pink corall
         RULER_BKGRD = COLORSCHEME["BACKGRD"]  # Aubergine - ruler background
         DELIMITER_COLOR = "#00F5D4"  # Mint Green for margin selection handles
         SELECTION = (0, 245, 212, 55)  # semi-tr. vivid turquoise, inner area
@@ -517,13 +518,17 @@ class Float_TL(wx.MiniFrame):
         the cache is automatically regenerated if the file is overwritten
         or modified.
         """
-        name = os.path.splitext(os.path.basename(self.filename))[0][:100]
-        stat = os.stat(self.filename)  # reads size/modification date in ns.
-        fingerprint = f"{stat.st_size}_{stat.st_mtime_ns}"
-        idxid = self.wave_indx.replace(":", "-")
-        self.frame = os.path.join(
-            f"{Float_TL.TMPSRC}", f"{name}-{idxid}-{fingerprint}.png"
+        name = os.path.splitext(os.path.basename(self.filename))[0][:30]
+        stat = os.stat(self.filename)
+        raw_key = (
+            f"{self.filename}_{stat.st_size}_{stat.st_mtime_ns}_"
+            f"{self.wave_indx}_{Float_TL.COLORWAVE}"
         )
+        short_hash = hashlib.blake2b(
+            raw_key.encode(), digest_size=8
+        ).hexdigest()
+        self.frame = os.path.join(Float_TL.TMPSRC, f"{name}-{short_hash}.png")
+
         if os.path.exists(self.frame):
             return None  # reload the frame already in cache
 
@@ -533,7 +538,6 @@ class Float_TL(wx.MiniFrame):
             f"{Float_TL.RW + 10}x{Float_TL.PH}:colors={Float_TL.COLORWAVE}:"
             f"split_channels=1:draw=full:filter=peak"
         )
-
         args = [
             Float_TL.get.appset["ffmpeg_cmd"],
             *split_args(Float_TL.get.appset["ffmpeg-default-args"]),
