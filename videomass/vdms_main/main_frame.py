@@ -1322,7 +1322,6 @@ class MainFrame(wx.Frame):
         if dialdir.ShowModal() == wx.ID_OK:
             getpath = self.appdata["getpath"](dialdir.GetPath())
             self.appdata["outputdir_asinput"] = False
-            self.appdata["filesuffix"] = ""
             self.appdata["outputdir"] = getpath
             self.fileDnDTarget.on_file_save(getpath)
 
@@ -1330,7 +1329,6 @@ class MainFrame(wx.Frame):
             sett = confmanager.read_options()
             sett["outputdir"] = self.appdata["outputdir"]
             sett["outputdir_asinput"] = self.appdata["outputdir_asinput"]
-            sett["filesuffix"] = self.appdata["filesuffix"]
             confmanager.write_options(**sett)
 
             dialdir.Destroy()

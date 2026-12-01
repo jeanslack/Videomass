@@ -165,7 +165,7 @@ class ConfigManager:
 
     """
 
-    VERSION = 9.1
+    VERSION = 9.3
     DEFAULT_OPTIONS: ClassVar[dict[str, Any]] = {
         "confversion": VERSION,
         "shutdown": False,
@@ -175,6 +175,7 @@ class ConfigManager:
         "outputdir": "",
         "outputdir_asinput": False,
         "filesuffix": "",
+        "always_apply_suffix": False,
         "ffmpeg_cmd": "",
         "ffmpeg_islocal": False,
         "ffmpeg_loglev": "-loglevel info",

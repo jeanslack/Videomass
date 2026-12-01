@@ -20,6 +20,11 @@ Tue, 01 December 2026 v6.1.31
     hash digest. # 453
   * Waveform color scheme improved based on the system theme and icon theme.
     #453
+  * Added dynamic tokens (`{datetime}`, `{date}`, `{time}`, `{uuid}`,
+    `{username}`) for output filename suffixes, plus an option to always apply
+    the suffix regardless of the output directory. #454 #418
+  * Fixed, Prevented output files from overwriting source files when saving to
+    the same directory without a suffix. #454
 
 +------------------------------------+
 Fri, 27 November 2026 v6.1.30
