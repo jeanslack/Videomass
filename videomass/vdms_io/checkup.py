@@ -58,26 +58,6 @@ def resolve_suffix(raw_suffix):
     return resolved
 
 
-def check_destination_dir(file_dest):
-    """
-    Check output destination directory only.
-    return `None` if it meets the condition requirements,
-    otherwise an warning dialog will be shown and the function
-    will return the boolean value `True`.
-
-    """
-    drn = os.path.abspath(file_dest)
-    if os.path.exists(drn) and os.path.isdir(drn):
-        return None
-
-    wx.MessageBox(
-        _('Output folder does not exist:\n\n"{}"\n').format(drn),
-        "Videomass",
-        wx.ICON_WARNING,
-    )
-    return True
-
-
 # ------------------------------------------------------------------------#
 
 

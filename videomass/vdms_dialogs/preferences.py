@@ -117,11 +117,9 @@ class SetUp(wx.Dialog):
         sizeSamedest.Add(self.lab_suffix, 0, wx.LEFT | wx.ALIGN_CENTER, 5)
         self.text_suffix = wx.TextCtrl(tabOne, wx.ID_ANY, "", size=(90, -1))
         sizeSamedest.Add(self.text_suffix, 1, wx.ALL | wx.CENTER, 5)
-
         descr = _("Always apply the optional suffix to all output files")
         self.ckbx_always_suffix = wx.CheckBox(tabOne, wx.ID_ANY, (descr))
         sizerFiles.Add(self.ckbx_always_suffix, 0, wx.ALL, 5)
-
         sizerFiles.Add((0, 20))
         msg = _("File removal preferences")
         labrem = wx.StaticText(tabOne, wx.ID_ANY, msg)
@@ -658,7 +656,9 @@ class SetUp(wx.Dialog):
     # -------------------------------------------------------------------#
 
     def on_set_lang(self, event):
-        """set application language"""
+        """
+        Set up the application language
+        """
         lang = "Default"
         for key, val in supLang.items():
             if val[1] == self.cmbx_lang.GetValue():
@@ -668,7 +668,9 @@ class SetUp(wx.Dialog):
     # --------------------------------------------------------------------#
 
     def on_outputdir(self, event):
-        """set up a custom user path for file exporting"""
+        """
+        Set up a custom directory path for exporting files.
+        """
         dlg = wx.DirDialog(
             self,
             _("Choose Destination"),
@@ -685,7 +687,9 @@ class SetUp(wx.Dialog):
     # --------------------------------------------------------------------#
 
     def same_dir_dest(self, event):
-        """Save the FFmpeg output files in the same source folder"""
+        """
+        Save the output files in the same source folder
+        """
         if self.ckbx_same_dest.IsChecked():
             self.btn_fsave.Disable()
             self.txtctrl_FFpath.Disable()
@@ -727,10 +731,11 @@ class SetUp(wx.Dialog):
         """
         Validate characters and dynamic tokens in the output suffix,
         then store the result in self.settings["filesuffix"].
-        Return True if validation is ok, False otherwise.
+        Return True if validation is OK, False otherwise.
         """
-        suffix = self.text_suffix.GetValue().strip()
+        suffix = "".join(self.text_suffix.GetValue().split())
         if not suffix:
+            self.text_suffix.ChangeValue("")
             self.settings["filesuffix"] = ""
             return True
 
@@ -748,15 +753,18 @@ class SetUp(wx.Dialog):
         if not all(c.isalnum() or c in ("_", "-") for c in temp_suffix):
             self.text_suffix.SetBackgroundColour("#988313")
             self.text_suffix.SetFocus()
-            caption = _("Assign optional suffix")
+            caption = _("Incorrect assignment suffix")
             msg = _(
                 "Enter only alphanumeric characters, hyphens ('-'), "
                 "underscores ('_'), or valid tokens: "
-                "{datetime}, {date}, {time}, {uuid}, {username}."
+                "{datetime}, {date}, {time}, {uuid}, {username}.\n\n"
+                "For example: '_codec_H264-{datetime}-{uuid}_'\n\n"
+                "Note that any spaces and tabs will silently ignored."
             )
             wx.MessageBox(msg, f"Videomass - {caption}", wx.ICON_WARNING)
             return False
 
+        self.text_suffix.ChangeValue(suffix)
         self.text_suffix.SetBackgroundColour(wx.NullColour)
         self.settings["filesuffix"] = suffix
         return True
