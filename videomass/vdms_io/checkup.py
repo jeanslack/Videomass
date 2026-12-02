@@ -6,7 +6,7 @@ Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
 Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Nov.01.2026
+Rev: Dec.01.2026
 Code checker: flake8, pylint, ruff
 
 This file is part of Videomass.
@@ -25,31 +25,37 @@ This file is part of Videomass.
    along with Videomass.  If not, see <http://www.gnu.org/licenses/>.
 """
 
+import getpass
 import os
+import uuid
+from datetime import datetime
 
 import wx
 
 from videomass.vdms_dialogs.list_warning import ListWarning
 
 
-def check_destination_dir(file_dest):
+def resolve_suffix(raw_suffix):
     """
-    Check output destination directory only.
-    return `None` if it meets the condition requirements,
-    otherwise an warning dialog will be shown and the function
-    will return the boolean value `True`.
-
+    Resolve dynamic tokens inside the user-defined output suffix.
+    Supported tokens: {datetime}, {date}, {time}, {uuid}, {username}
     """
-    drn = os.path.abspath(file_dest)
-    if os.path.exists(drn) and os.path.isdir(drn):
-        return None
+    if not raw_suffix:
+        return ""
 
-    wx.MessageBox(
-        _('Output folder does not exist:\n\n"{}"\n').format(drn),
-        "Videomass",
-        wx.ICON_WARNING,
+    now = datetime.now()
+    safe_user = "".join(
+        c for c in getpass.getuser() if c.isalnum() or c in ("_", "-")
     )
-    return True
+
+    resolved = raw_suffix
+    resolved = resolved.replace("{datetime}", now.strftime("%Y%m%d_%H%M%S"))
+    resolved = resolved.replace("{date}", now.strftime("%Y-%m-%d"))
+    resolved = resolved.replace("{time}", now.strftime("%H%M%S"))
+    resolved = resolved.replace("{uuid}", uuid.uuid4().hex[:8])
+    resolved = resolved.replace("{username}", safe_user)
+
+    return resolved
 
 
 # ------------------------------------------------------------------------#
@@ -62,9 +68,58 @@ def check_inout(file_sources, file_dest):
     return None otherwise.
 
     """
-    # --------------- CHECK FOR OVERWRITING:
-    files_ow = []  # already exist file LIST
+    # --------------- CHECK FOR MSSING INPUT FILES:
     files_exist = []
+
+    for fln in file_sources:
+        if not os.path.isfile(os.path.abspath(fln)):
+            files_exist.append(f'"{fln}"')
+    if files_exist:
+        with ListWarning(
+            None,
+            dict.fromkeys(files_exist, _("Not found")),
+            caption=_("Error list"),
+            header=_("File(s) not found"),
+            buttons="OK",
+        ) as log:
+            log.ShowModal()
+        return None
+
+    # --------------- CHECK FOR EXISTING DIRECTORIES:
+    for drn in file_dest:
+        drn = os.path.abspath(os.path.dirname(drn))
+        if not os.path.isdir(drn):
+            wx.MessageBox(
+                _('Output folder does not exist:\n\n"{}"\n').format(drn),
+                "Videomass",
+                wx.ICON_WARNING,
+            )
+            return None
+
+    # --------------- CHECK FOR SAME SOURCE AND DESTINATION:
+    same_files = []
+    for src, dst in zip(file_sources, file_dest):
+        if os.path.abspath(src) == os.path.abspath(dst):
+            same_files.append(f'"{dst}"')
+
+    if same_files:
+        msg = _(
+            "The output file cannot overwrite the source file.\n"
+            "Please set a suffix in preferences or choose a different "
+            "output folder."
+        )
+        with ListWarning(
+            None,
+            dict.fromkeys(same_files, _("Same as input")),
+            caption=_("Error list"),
+            header=msg,
+            buttons="OK",
+        ) as log:
+            log.ShowModal()
+        return None
+
+    # --------------- CHECK FOR FILE OVERWRITING:
+    files_ow = []
     for files in file_dest:
         if os.path.exists(files):
             files_ow.append(f'"{files}"')
@@ -80,31 +135,6 @@ def check_inout(file_sources, file_dest):
         ) as log:
             if log.ShowModal() != wx.ID_YES:
                 return None
-
-    # --------------- CHECK FOR MSSING FILES:
-    for fln in file_sources:
-        if not os.path.isfile(os.path.abspath(fln)):
-            files_exist.append(f'"{fln}"')
-    if files_exist:
-        with ListWarning(
-            None,
-            dict.fromkeys(files_exist, _("Not found")),
-            caption=_("Error list"),
-            header=_("File(s) not found"),
-            buttons="OK",
-        ) as log:
-            log.ShowModal()
-        return None
-    # --------------- CHECK FOR EXISTING DIRECTORIES:
-    for drn in file_dest:
-        drn = os.path.abspath(os.path.dirname(drn))
-        if not os.path.isdir(drn):
-            wx.MessageBox(
-                _('Output folder does not exist:\n\n"{}"\n').format(drn),
-                "Videomass",
-                wx.ICON_WARNING,
-            )
-            return None
 
     return (file_sources, file_dest)
 
@@ -125,28 +155,24 @@ def check_files(*args, checkexists=True):
     if not file_sources:
         return None
 
+    app = wx.GetApp()
+    always_suffix = getattr(app, "appset", {}).get(
+        "always_apply_suffix", False
+    )
+    active_suffix = suffix if (always_suffix or same_destin) else ""
+
     file_dest = []  # output path names (not files)
 
     for path, fname in zip(file_sources, outputnames):
-        dirname = os.path.dirname(path)
-
-        if not extout:  # uses more extensions (copy formats)
-            basename = os.path.basename(path)
-            copyext = os.path.splitext(basename)[1]  # ext
-            if same_destin:
-                pathname = os.path.join(dirname, f"{fname}{suffix}{copyext}")
-                file_dest.append(pathname)
-            else:
-                pathname = os.path.join(dir_destin, f"{fname}{copyext}")
-                file_dest.append(pathname)
-
-        else:  # uses one extension for all output
-            if same_destin:
-                pathname = os.path.join(dirname, f"{fname}{suffix}.{extout}")
-                file_dest.append(pathname)
-            else:
-                pathname = os.path.join(dir_destin, f"{fname}.{extout}")
-                file_dest.append(pathname)
+        out_dir = os.path.dirname(path) if same_destin else dir_destin
+        out_ext = (
+            os.path.splitext(os.path.basename(path))[1]
+            if not extout
+            else f".{extout}"
+        )
+        resolved_suf = resolve_suffix(active_suffix)
+        pathname = os.path.join(out_dir, f"{fname}{resolved_suf}{out_ext}")
+        file_dest.append(pathname)
 
     if checkexists:
         return check_inout(file_sources, file_dest)

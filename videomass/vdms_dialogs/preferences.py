@@ -117,6 +117,9 @@ class SetUp(wx.Dialog):
         sizeSamedest.Add(self.lab_suffix, 0, wx.LEFT | wx.ALIGN_CENTER, 5)
         self.text_suffix = wx.TextCtrl(tabOne, wx.ID_ANY, "", size=(90, -1))
         sizeSamedest.Add(self.text_suffix, 1, wx.ALL | wx.CENTER, 5)
+        descr = _("Always apply the optional suffix to all output files")
+        self.ckbx_always_suffix = wx.CheckBox(tabOne, wx.ID_ANY, (descr))
+        sizerFiles.Add(self.ckbx_always_suffix, 0, wx.ALL, 5)
         sizerFiles.Add((0, 20))
         msg = _("File removal preferences")
         labrem = wx.StaticText(tabOne, wx.ID_ANY, msg)
@@ -484,8 +487,12 @@ class SetUp(wx.Dialog):
             labencgen.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL))
 
         tip = _(
-            "By assigning an additional suffix you could avoid "
-            "overwriting files"
+            "Supported dynamic tokens:\n"
+            "  {datetime} - YYYYMMDD_HHMMSS\n"
+            "  {date} - YYYY-MM-DD\n"
+            "  {time} - HHMMSS\n"
+            "  {uuid} - 8-char unique ID\n"
+            "  {username} - current system user"
         )
         self.text_suffix.SetToolTip(tip)
         tip = _(
@@ -510,7 +517,10 @@ class SetUp(wx.Dialog):
         self.Bind(wx.EVT_RADIOBOX, self.logging_ffmpeg, self.rdbFFmpeg)
         self.Bind(wx.EVT_BUTTON, self.on_outputdir, self.btn_fsave)
         self.Bind(wx.EVT_CHECKBOX, self.same_dir_dest, self.ckbx_same_dest)
-        self.Bind(wx.EVT_TEXT, self.set_Suffix, self.text_suffix)
+        self.Bind(wx.EVT_TEXT, self.on_set_suffix, self.text_suffix)
+        self.Bind(
+            wx.EVT_CHECKBOX, self.on_always_suffix, self.ckbx_always_suffix
+        )
         self.Bind(wx.EVT_CHECKBOX, self.on_file_to_trash, self.ckbx_trash)
         self.Bind(wx.EVT_BUTTON, self.on_browse_trash, self.btn_trash)
         self.Bind(wx.EVT_CHECKBOX, self.exeFFmpeg, self.ckbx_exeFFmpeg)
@@ -568,17 +578,18 @@ class SetUp(wx.Dialog):
             self.btn_trash.Disable()
 
         if not self.appdata["outputdir_asinput"]:
-            self.lab_suffix.Disable()
-            self.text_suffix.Disable()
             self.ckbx_same_dest.SetValue(False)
         else:
-            self.lab_suffix.Enable()
-            self.text_suffix.Enable()
             self.ckbx_same_dest.SetValue(True)
             self.btn_fsave.Disable()
             self.txtctrl_FFpath.Disable()
-            if self.appdata["filesuffix"] != "":
-                self.text_suffix.AppendText(self.appdata["filesuffix"])
+
+        self.ckbx_always_suffix.SetValue(self.appdata["always_apply_suffix"])
+        if self.appdata["filesuffix"] != "":
+            self.text_suffix.ChangeValue(self.appdata["filesuffix"])
+        else:
+            self.ckbx_always_suffix.SetValue(False)
+            self.ckbx_always_suffix.Disable()
 
     # --------------------------------------------------------------------#
 
@@ -645,7 +656,9 @@ class SetUp(wx.Dialog):
     # -------------------------------------------------------------------#
 
     def on_set_lang(self, event):
-        """set application language"""
+        """
+        Set up the application language
+        """
         lang = "Default"
         for key, val in supLang.items():
             if val[1] == self.cmbx_lang.GetValue():
@@ -655,7 +668,9 @@ class SetUp(wx.Dialog):
     # --------------------------------------------------------------------#
 
     def on_outputdir(self, event):
-        """set up a custom user path for file exporting"""
+        """
+        Set up a custom directory path for exporting files.
+        """
         dlg = wx.DirDialog(
             self,
             _("Choose Destination"),
@@ -672,49 +687,87 @@ class SetUp(wx.Dialog):
     # --------------------------------------------------------------------#
 
     def same_dir_dest(self, event):
-        """Save the FFmpeg output files in the same source folder"""
+        """
+        Save the output files in the same source folder
+        """
         if self.ckbx_same_dest.IsChecked():
-            self.lab_suffix.Enable()
-            self.text_suffix.Enable()
             self.btn_fsave.Disable()
             self.txtctrl_FFpath.Disable()
             self.settings["outputdir_asinput"] = True
         else:
-            self.text_suffix.Clear()
-            self.lab_suffix.Disable()
-            self.text_suffix.Disable()
             self.btn_fsave.Enable()
             self.txtctrl_FFpath.Enable()
             self.settings["outputdir_asinput"] = False
-            self.settings["filesuffix"] = ""
+
+    # --------------------------------------------------------------------#
+    def on_always_suffix(self, event):
+        """
+        Set whether the suffix should always be applied.
+        """
+        self.settings["always_apply_suffix"] = (
+            self.ckbx_always_suffix.GetValue()
+        )
 
     # --------------------------------------------------------------------#
 
-    def set_Suffix(self, event):
-        """Set a custom suffix to append at the output file names"""
-        msg = _(
-            "Enter only alphanumeric characters. You can also use the "
-            'hyphen ("-") and the underscore ("_"). Spaces are '
-            "not allowed."
-        )
-        suffix = self.text_suffix.GetValue()
-
+    def on_set_suffix(self, event):
+        """
+        Reset warning background color on typing and enable/disable
+        the 'always apply suffix' checkbox based on text presence.
+        """
         if self.text_suffix.GetBackgroundColour() == (152, 131, 19, 255):
-            # html: ('#988313') == rgb: (152, 131, 19, 255) =
             self.text_suffix.SetBackgroundColour(wx.NullColour)
-            self.text_suffix.Clear()
 
-        if suffix != "":
-            for c in suffix:
-                if c not in ("_", "-") and not c.isalnum():  # is not alphanum.
-                    self.text_suffix.SetBackgroundColour("#988313")
-                    wx.MessageBox(msg, "Videomass", wx.ICON_INFORMATION)
-                    self.settings["filesuffix"] = ""
-                    return
+        has_suffix = bool(self.text_suffix.GetValue().strip())
+        self.ckbx_always_suffix.Enable(has_suffix)
 
-            self.settings["filesuffix"] = suffix
-        else:
+        if not has_suffix:
+            self.ckbx_always_suffix.SetValue(False)
+            self.settings["always_apply_suffix"] = False
+
+    # --------------------------------------------------------------------#
+
+    def validate_suffix_tokens(self):
+        """
+        Validate characters and dynamic tokens in the output suffix,
+        then store the result in self.settings["filesuffix"].
+        Return True if validation is OK, False otherwise.
+        """
+        suffix = "".join(self.text_suffix.GetValue().split())
+        if not suffix:
+            self.text_suffix.ChangeValue("")
             self.settings["filesuffix"] = ""
+            return True
+
+        allowed_tokens = {
+            "{datetime}",
+            "{date}",
+            "{time}",
+            "{uuid}",
+            "{username}",
+        }
+        temp_suffix = suffix
+        for token in allowed_tokens:
+            temp_suffix = temp_suffix.replace(token, "")
+
+        if not all(c.isalnum() or c in ("_", "-") for c in temp_suffix):
+            self.text_suffix.SetBackgroundColour("#988313")
+            self.text_suffix.SetFocus()
+            caption = _("Incorrect assignment suffix")
+            msg = _(
+                "Enter only alphanumeric characters, hyphens ('-'), "
+                "underscores ('_'), or valid tokens: "
+                "{datetime}, {date}, {time}, {uuid}, {username}.\n\n"
+                "For example: '_codec_H264-{datetime}-{uuid}_'\n\n"
+                "Note that any spaces and tabs will silently ignored."
+            )
+            wx.MessageBox(msg, f"Videomass - {caption}", wx.ICON_WARNING)
+            return False
+
+        self.text_suffix.ChangeValue(suffix)
+        self.text_suffix.SetBackgroundColour(wx.NullColour)
+        self.settings["filesuffix"] = suffix
+        return True
 
     # --------------------------------------------------------------------#
 
@@ -1034,6 +1087,9 @@ class SetUp(wx.Dialog):
         Writes the new changes to configuration file
         aka `settings.json` and updates `appdata` dict.
         """
+        if not self.validate_suffix_tokens():
+            return
+
         if not self.settings["trashdir_loc"].strip():
             self.settings["trashdir_loc"] = self.appdata["trashdir_default"]
         self.retcode = (

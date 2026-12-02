@@ -26,7 +26,13 @@ ATTENZIONE chiamate a ffprobe: probe = ffprobe(
 
 - Miglioramento prioritario: aggiungere debouncing/cancellazione e memorizzare nella cache gli output di anteprima più onerosi. Ciò eliminerebbe la maggiore probabile regressione delle prestazioni: i frequenti avvii del processo FFmpeg durante la regolazione dei cursori o il cambio di media.
 
-- Waveform già in cache: Cambiato il tema icone videomass, se generata, la waveform avrà il colore adatto solo per quel tema, ma potrebbe non esserlo per gli altri dal momento che salvi le immagini con hash.
+- [DONE] Waveform già in cache: Cambiato il tema icone videomass, se generata, la waveform avrà il colore adatto solo per quel tema, ma potrebbe non esserlo per gli altri dal momento che salvi le immagini con hash.
+
+- Preset Manager: Necessità di usare tokens per fornire liste di file all'interno delle stringhe di comando, così da rendere possibile la corretta manipolazione in fase di splitting (altrimenti se hanno spazi vengono splittati durante lo splitting).
+
+- Trascinamento file ha la progress bar per il completamento visivo dei file messi in lista.
+
+- spostate i controlli di rete e le verifiche sulle funzionalità di FFmpeg in processi in background (threads)
 
 --------------
 URGENCY: high
