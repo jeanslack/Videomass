@@ -1043,7 +1043,6 @@ class MainFrame(wx.Frame):
             "https://api.github.com/repos/jeanslack/"
             "Videomass-presets/releases/latest"
         )
-
         presetsdir = os.path.join(
             self.appdata["confdir"], "presets", "version", "version.txt"
         )
@@ -1058,8 +1057,17 @@ class MainFrame(wx.Frame):
         with open(presetsdir, "r", encoding="utf-8") as vers:
             fread = vers.read().strip()
 
-        newversion = io_tools.get_github_releases(url, "tag_name")
+        msg = _("Wait....\nRetrieving the requested data")
 
+        msg = _("Please wait, retrieving information...")
+        capt = _("Videomass - Checking for updates")
+        newversion = io_tools.get_github_releases(
+            url,
+            "tag_name",
+            msg,
+            capt,
+            parent=self.GetParent(),
+        )
         if newversion[1]:
             caption = f"Videomass - {newversion[1].__class__.__name__}"
             wx.MessageBox(str(newversion[1]), caption, wx.ICON_ERROR, self)
@@ -1108,7 +1116,15 @@ class MainFrame(wx.Frame):
         else:
             return
 
-        tarball = io_tools.get_github_releases(url, "tarball_url")
+        msg = _("Please wait, retrieving information...")
+        capt = _("Videomass - Checking the latest news")
+        tarball = io_tools.get_github_releases(
+            url,
+            "tarball_url",
+            msg,
+            capt,
+            parent=self.GetParent(),
+        )
 
         if tarball[1]:
             caption = f"Videomass - {tarball[1].__class__.__name__}"
@@ -1481,8 +1497,15 @@ class MainFrame(wx.Frame):
         url = (
             "https://api.github.com/repos/jeanslack/Videomass/releases/latest"
         )
-        vers = io_tools.get_github_releases(url, "tag_name")
-
+        msg = _("Please wait, retrieving information...")
+        capt = _("Videomass - Checking for updates")
+        vers = io_tools.get_github_releases(
+            url,
+            "tag_name",
+            msg,
+            capt,
+            parent=self.GetParent(),
+        )
         if vers[1]:
             caption = f"Videomass - {vers[1].__class__.__name__}"
             wx.MessageBox(str(vers[1]), caption, wx.ICON_ERROR, self)

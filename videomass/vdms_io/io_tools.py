@@ -6,7 +6,7 @@ Compatibility: Python >= 3.11, wxPython4 Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
 Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Oct.30.2026
+Rev: Dec.03.2026
 Code checker: flake8, pylint, ruff
 
 This file is part of Videomass.
@@ -25,12 +25,10 @@ This file is part of Videomass.
    along with Videomass.  If not, see <http://www.gnu.org/licenses/>.
 """
 
-import requests
 import wx
 from pubsub import pub
 
 from videomass.vdms_io.make_filelog import make_log_template
-from videomass.vdms_threads import generic_downloads
 from videomass.vdms_threads.check_bin import (
     ff_codecs,
     ff_conf,
@@ -38,6 +36,7 @@ from videomass.vdms_threads.check_bin import (
     ff_topics,
 )
 from videomass.vdms_threads.generic_task import FFmpegGenericTask
+from videomass.vdms_threads.network_task import FetchVersion, GenericDownload
 from videomass.vdms_threads.volumedetect import VolumeDetectThread
 from videomass.vdms_utils.utils import open_default_application
 from videomass.vdms_utils.widget_utils import PopupDialog
@@ -316,23 +315,22 @@ def openpath(where):
 # -------------------------------------------------------------------------#
 
 
-def get_github_releases(url, keyname):
+def get_github_releases(url, keyname, msgbody, msgcapt, parent=None):
     """
-    Check for releases data on github page using github API:
-        https://developer.github.com/v3/repos/releases/#get-the-latest-release
+    Check for the latest release data on GitHub using the REST API:
+        https://github.com
 
-    see keyname examples here:
-    <https://api.github.com/repos/jeanslack/Videomass/releases>
+    See keyname examples at:
+        <https://github.com>
     """
-    try:
-        response = requests.get(url, timeout=15)
-        response.raise_for_status()
-        version = response.json()[f"{keyname}"]
-        return version, None
-    except requests.RequestException as err:
-        return None, err
-    except (KeyError, ValueError, TypeError) as err:
-        return None, err
+    thread = FetchVersion(url, keyname)
+    dlgload = PopupDialog(parent, msgcapt, msgbody)
+    thread.start()
+    dlgload.ShowModal()
+    status = thread.data
+    dlgload.Destroy()
+
+    return status
 
 
 # --------------------------------------------------------------------------#
@@ -342,14 +340,11 @@ def get_presets(url, dest, msg, parent=None):
     """
     get latest Videomass presets
     """
-    thread = generic_downloads.FileDownloading(url, dest)
+    thread = GenericDownload(url, dest)
     dlgload = PopupDialog(parent, _("Videomass - Downloading..."), msg)
+    thread.start()
     dlgload.ShowModal()
-    # thread.join()
     status = thread.data
     dlgload.Destroy()
 
     return status
-
-
-# --------------------------------------------------------------------------#

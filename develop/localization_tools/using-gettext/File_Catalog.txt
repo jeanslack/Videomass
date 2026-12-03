@@ -63,7 +63,7 @@
 ../../vdms_threads/ffmpeg.py
 ../../vdms_threads/ffplay_file.py
 ../../vdms_threads/ffprobe.py
-../../vdms_threads/generic_downloads.py
+../../vdms_threads/network_task.py
 ../../vdms_threads/generic_task.py
 ../../vdms_threads/image_extractor.py
 ../../vdms_threads/shutdown.py

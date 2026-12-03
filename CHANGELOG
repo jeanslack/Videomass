@@ -7,7 +7,7 @@ License: GPL3
 Change Log:
 
 +------------------------------------+
-Tue, 01 December 2026 v6.1.31
+Thu, 03 December 2026 v6.1.31
 
   * Icon themes automatically set the appropriate color scheme based on whether
     the system theme is light or dark. #451
@@ -25,6 +25,16 @@ Tue, 01 December 2026 v6.1.31
     the suffix regardless of the output directory. #454 #418
   * Fixed, Prevented output files from overwriting source files when saving to
     the same directory without a suffix. #454
+  * Renamed `generic_download.py` to `network_task.py` to centralize network
+    operations. #455
+  * Introduced `BaseNetworkThread` with cooperative cancellation (`stop()`) and
+    pubsub notification (`RESULT_EVT`). #455
+  * Updated `GenericDownload` to use `requests` streaming with partial file
+    cleanup on abort or failure. #455
+  * Added `FetchVersion` worker thread to retrieve release metadata
+    asynchronously without blocking the GUI. #455
+  * Updated `io_tools.get_github_releases` to use `FetchVersion` and refreshed
+    its docstring. #455
 
 +------------------------------------+
 Fri, 27 November 2026 v6.1.30
