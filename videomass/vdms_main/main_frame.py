@@ -27,6 +27,7 @@ This file is part of Videomass.
 
 import os
 import webbrowser
+from functools import partial
 
 import wx
 from pubsub import pub
@@ -887,6 +888,13 @@ class MainFrame(wx.Frame):
 
     # --------Menu Bar Event handler (callback)
 
+    def _toggle_menu_item(self, item_id, enable):
+        """
+        Safely enable or disable a menu bar item by ID.
+        """
+        if self and self.GetMenuBar():
+            self.GetMenuBar().Enable(item_id, enable)
+
     # --------- Menu  Files
 
     def open_media_files(self, event):
@@ -1029,7 +1037,7 @@ class MainFrame(wx.Frame):
         if self.helptopic:
             self.helptopic.Raise()
             return
-        self.helptopic = FFmpegHelp(self, self.appdata["ostype"])
+        self.helptopic = FFmpegHelp(self)
         self.helptopic.Show()
 
     # -------------------------------------------------------------------#
@@ -1180,7 +1188,19 @@ class MainFrame(wx.Frame):
             self.ffmpegconf.Raise()
             return
 
-        out = io_tools.test_conf()
+        item_id = event.GetId()
+        self._toggle_menu_item(item_id, False)
+        wx.BeginBusyCursor()
+        io_tools.test_conf(partial(self._on_ffmpeg_conf_ready, item_id))
+
+    def _on_ffmpeg_conf_ready(self, item_id, out):
+        """Callback when `io_tools.test_conf` completes."""
+        self._toggle_menu_item(item_id, True)
+        if wx.IsBusy():
+            wx.EndBusyCursor()
+        if not self or self.ffmpegconf:
+            return
+
         if "Not found" in out[0]:
             wx.MessageBox(
                 f"\n{out[1]}", "Videomass", wx.ICON_INFORMATION, self
@@ -1205,7 +1225,19 @@ class MainFrame(wx.Frame):
             self.ffmpegformats.Raise()
             return
 
-        out = io_tools.test_formats()
+        item_id = event.GetId()
+        self._toggle_menu_item(item_id, False)
+        wx.BeginBusyCursor()
+        io_tools.test_formats(partial(self._on_ffmpeg_formats_ready, item_id))
+
+    def _on_ffmpeg_formats_ready(self, item_id, out):
+        """Callback when `io_tools.test_formats` completes."""
+        self._toggle_menu_item(item_id, True)
+        if wx.IsBusy():
+            wx.EndBusyCursor()
+        if not self or self.ffmpegformats:
+            return
+
         if "Not found" in out:
             wx.MessageBox(
                 f"\n{out['Not found']}",
@@ -1228,7 +1260,21 @@ class MainFrame(wx.Frame):
             self.ffmpegcodecs.Raise()
             return
 
-        out = io_tools.test_codecs("-encoders")
+        item_id = event.GetId()
+        self._toggle_menu_item(item_id, False)
+        wx.BeginBusyCursor()
+        io_tools.test_codecs(
+            "-encoders", partial(self._on_ffmpeg_codecs_ready, item_id)
+        )
+
+    def _on_ffmpeg_codecs_ready(self, item_id, out):
+        """Callback when `io_tools.test_codecs('-encoders')` completes."""
+        self._toggle_menu_item(item_id, True)
+        if wx.IsBusy():
+            wx.EndBusyCursor()
+        if not self or self.ffmpegcodecs:
+            return
+
         if "Not found" in out:
             wx.MessageBox(
                 f"\n{out['Not found']}",
@@ -1253,7 +1299,21 @@ class MainFrame(wx.Frame):
             self.ffmpegdecoders.Raise()
             return
 
-        out = io_tools.test_codecs("-decoders")
+        item_id = event.GetId()
+        self._toggle_menu_item(item_id, False)
+        wx.BeginBusyCursor()
+        io_tools.test_codecs(
+            "-decoders", partial(self._on_ffmpeg_decoders_ready, item_id)
+        )
+
+    def _on_ffmpeg_decoders_ready(self, item_id, out):
+        """Callback when `io_tools.test_codecs('-decoders')` completes."""
+        self._toggle_menu_item(item_id, True)
+        if wx.IsBusy():
+            wx.EndBusyCursor()
+        if not self or self.ffmpegdecoders:
+            return
+
         if "Not found" in out:
             wx.MessageBox(
                 f"\n{out['Not found']}",

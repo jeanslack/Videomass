@@ -181,7 +181,7 @@ def ff_codecs(ffmpeg_url, type_opt, ostype):
     ret = subp([ffmpeg_url, "-loglevel", "error", type_opt], ostype)
 
     if "Not found" in ret[0]:
-        return {ret[0], ret[1]}
+        return {ret[0]: ret[1]}
 
     codecs = ret[1].split("\n")
 
