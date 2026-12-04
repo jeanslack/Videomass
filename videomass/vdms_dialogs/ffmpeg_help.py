@@ -6,7 +6,7 @@ Compatibility: Python >= 3.11, wxPython4
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
 Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Nov.01.2026
+Rev: Dec.03.2026
 Code checker: flake8, pylint, ruff
 
 This file is part of Videomass.
@@ -32,7 +32,7 @@ from typing import Any, ClassVar
 import wx
 from pubsub import pub
 
-from videomass.vdms_io import io_tools
+from videomass.vdms_io.io_tools import findtopic
 from videomass.vdms_utils.widget_utils import NormalTransientPopup
 
 
@@ -46,20 +46,11 @@ class FFmpegHelp(wx.Dialog):
 
     """
 
-    HELPTOPIC = _(
-        "Contextual help based on the argument entered in the "
-        "additional text field.\nEach argument consists of the "
-        "type and a type-specific name.\n\n"
-        'For the list of encoders click the "Encoders" button.\n'
-        'For the list of decoders click on the "Decoders" button.\n'
-        'For the muxers and demuxers click on the "Muxers and '
-        'Demuxers" button.\nFor the filters, select "Show '
-        'available filters" in the drop down menu.\n'
-        'For the bsf, select "Show available bitstream '
-        'filters" in the drop down menu.\nFor the protocols, '
-        'select "Show available protocols" in the drop down '
-        "menu.\n\n"
-        "Some examples:"
+    HELPTOPICTOP = _(
+        "Contextual help based on the argument entered in the additional "
+        "text field.\nEach argument consists of the type and a type-specific "
+        "name (confirm by pressing the Enter key).\n\n"
+        "Some examples selecting 'Help topic':"
     )
     EXAMPLES = (
         "\n\n\tencoder = libvpx-vp9"
@@ -69,6 +60,14 @@ class FFmpegHelp(wx.Dialog):
         "\n\tfilter = scale"
         "\n\tbsf = av1_frame_merge"
         "\n\tprotocol = bluray"
+    )
+    HELPTOPICBOTTOM = _(
+        "\n\nFor further assistance, see the lists of your FFmpeg build "
+        "configuration\navailable in the menu bar:\n\n"
+        "\tView -> FFmpeg -> Show configuration\n"
+        "\tView -> FFmpeg -> Encoders\n"
+        "\tView -> FFmpeg -> Decoders\n"
+        "\tView -> FFmpeg -> Muxers and Demuxers"
     )
     ARGS_OPT: ClassVar[dict[str, Any]] = {
         _("Help topic"): ["--help", ""],
@@ -98,7 +97,7 @@ class FFmpegHelp(wx.Dialog):
         "protocol",
     )
 
-    def __init__(self, parent, OS):
+    def __init__(self, parent):
         """
         The list of topics in the combo box is part of the
         section given by the -h option on the FFmpeg command line.
@@ -114,10 +113,13 @@ class FFmpegHelp(wx.Dialog):
         """
         self.parent = parent
         self.row = None  # output text from `io_tools.findtopic(topic)'
+        FFmpegHelp.ARGS_OPT[_("Help topic")] = ["--help", ""]
+        self._history = []
         get = wx.GetApp()  # get data from bootstrap
         colorscheme = get.appset["colorscheme"]
         COLOR_INFO = colorscheme["INFO"]
         vidicon = get.iconset["videomass"]
+        OS = get.appset["ostype"]
 
         wx.Dialog.__init__(
             self,
@@ -126,47 +128,8 @@ class FFmpegHelp(wx.Dialog):
             | wx.RESIZE_BORDER
             | wx.DIALOG_NO_PARENT,
         )
+        self._search_timer = wx.Timer(self)
         sizer = wx.BoxSizer(wx.VERTICAL)
-        boxshow = wx.BoxSizer(wx.HORIZONTAL)
-        sizer.Add(boxshow, 0, wx.ALL, 5)
-
-        btn_quicktip = wx.Button(self, wx.ID_ANY, _("?"), size=(40, -1))
-        font = btn_quicktip.GetFont()
-        font.SetWeight(wx.FONTWEIGHT_BOLD)
-        btn_quicktip.SetFont(font)
-        btn_quicktip.SetForegroundColour(wx.Colour(COLOR_INFO))
-        boxshow.Add(
-            btn_quicktip,
-            0,
-        )
-
-        btn_conf = wx.Button(
-            self,
-            wx.ID_ANY,
-            label=_("Show configuration"),
-            name="configuration",
-        )
-        btn_encoders = wx.Button(
-            self,
-            wx.ID_ANY,
-            label=_("Encoders"),
-            name="encoders",
-        )
-        btn_decoders = wx.Button(
-            self,
-            wx.ID_ANY,
-            label=_("Decoders"),
-            name="decoders",
-        )
-        btn_formats = wx.Button(
-            self,
-            wx.ID_ANY,
-            label=_("Muxers and Demuxers"),
-            name="formats",
-        )
-        for button in (btn_conf, btn_encoders, btn_decoders, btn_formats):
-            button.Bind(wx.EVT_BUTTON, self.on_show_extra)
-            boxshow.Add(button, 0, wx.LEFT, 5)
         self.textlist = wx.TextCtrl(
             self,
             wx.ID_ANY,
@@ -180,8 +143,12 @@ class FFmpegHelp(wx.Dialog):
             self.textlist.SetFont(wx.Font(12, wx.MODERN, wx.NORMAL, wx.NORMAL))
         else:
             self.textlist.SetFont(wx.Font(9, wx.MODERN, wx.NORMAL, wx.NORMAL))
-        self.textlist.AppendText(FFmpegHelp.HELPTOPIC)
-        self.textlist.AppendText(FFmpegHelp.EXAMPLES)
+
+        self.textlist.AppendText(
+            FFmpegHelp.HELPTOPICTOP
+            + FFmpegHelp.EXAMPLES
+            + FFmpegHelp.HELPTOPICBOTTOM
+        )
         self.textlist.SetInsertionPoint(0)
         sizer.Add(self.textlist, 1, wx.EXPAND | wx.ALL, 5)
         self.cmbx_main = wx.ComboBox(
@@ -205,17 +172,22 @@ class FFmpegHelp(wx.Dialog):
         )
         self.cmbx_arg.SetSelection(0)
         sizerselect.Add(self.cmbx_arg, 0, wx.ALL, 5)
-        self.text_topic = wx.TextCtrl(
-            self, wx.ID_ANY, "", size=(140, -1), style=wx.TE_PROCESS_ENTER
+
+        self.text_topic = wx.ComboBox(
+            self,
+            wx.ID_ANY,
+            value="",
+            choices=self._history,
+            size=(160, -1),
+            style=wx.CB_DROPDOWN | wx.TE_PROCESS_ENTER,
         )
-        sizerselect.Add(self.text_topic, 0, wx.ALL, 5)
-        self.text_topic.Enable()
         self.text_topic.SetToolTip(
             _(
                 "Type the argument here and confirm "
                 "with the enter key on your keyboard"
             )
         )
+        sizerselect.Add(self.text_topic, 0, wx.ALL, 5)
         boxsearch = wx.BoxSizer(wx.HORIZONTAL)
         self.search_str = wx.SearchCtrl(
             self,
@@ -239,11 +211,21 @@ class FFmpegHelp(wx.Dialog):
         )
         boxsearch.Add(self.case, 0, wx.LEFT | wx.ALIGN_CENTER_VERTICAL, 5)
         sizer.Add(boxsearch, 0, wx.ALL, 5)
+
         # bottom layout
-        grid = wx.GridSizer(1, 1, 0, 0)
+        boxbottom = wx.BoxSizer(wx.HORIZONTAL)
+        btn_quicktip = wx.Button(self, wx.ID_ANY, _("?"), size=(40, -1))
+        font = btn_quicktip.GetFont()
+        font.SetWeight(wx.FONTWEIGHT_BOLD)
+        btn_quicktip.SetFont(font)
+        btn_quicktip.SetForegroundColour(wx.Colour(COLOR_INFO))
+        boxbottom.Add(btn_quicktip, 0, wx.ALIGN_CENTER_VERTICAL)
+
+        boxbottom.AddStretchSpacer()
         btn_close = wx.Button(self, wx.ID_CLOSE, "")
-        grid.Add(btn_close, 0)
-        sizer.Add(grid, 0, wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT, border=5)
+        boxbottom.Add(btn_close, 0, wx.ALIGN_CENTER_VERTICAL)
+        sizer.Add(boxbottom, 0, wx.EXPAND | wx.ALL, border=5)
+
         self.SetTitle(_("FFmpeg help topics"))
         self.SetMinSize((750, 550))
         icon = wx.Icon()
@@ -254,29 +236,21 @@ class FFmpegHelp(wx.Dialog):
         self.Fit()
         self.Layout()
         # --------------- EVT
-        self.Bind(wx.EVT_BUTTON, self.on_help, btn_quicktip)
-        if not hasattr(wx, "EVT_SEARCH"):
-            self.Bind(
-                wx.EVT_SEARCHCTRL_SEARCH_BTN,
-                self.on_search_strings,
-                self.search_str,
-            )
-        else:  # is wxPython >= 4.1
-            self.Bind(wx.EVT_SEARCH, self.on_search_strings, self.search_str)
 
-        if not hasattr(wx, "EVT_SEARCH_CANCEL"):
-            self.Bind(
-                wx.EVT_SEARCHCTRL_CANCEL_BTN, self.on_delete, self.search_str
-            )
-        else:  # is wxPython >= 4.1
-            self.Bind(wx.EVT_SEARCH_CANCEL, self.on_delete, self.search_str)
         self.Bind(wx.EVT_COMBOBOX, self.on_selected, self.cmbx_main)
-        self.Bind(wx.EVT_TEXT, self.on_search_strings, self.search_str)
+        self.Bind(wx.EVT_COMBOBOX, self.on_type_enter_key, self.cmbx_arg)
+        self.Bind(wx.EVT_COMBOBOX, self.on_type_enter_key, self.text_topic)
         self.Bind(wx.EVT_TEXT, self.on_type_topic, self.text_topic)
         self.Bind(wx.EVT_TEXT_ENTER, self.on_type_enter_key, self.text_topic)
+        self.Bind(wx.EVT_SEARCH, self.on_search_strings, self.search_str)
+        self.Bind(wx.EVT_SEARCH_CANCEL, self.on_delete, self.search_str)
+        self.Bind(wx.EVT_TEXT, self.on_search_strings, self.search_str)
+
+        self.Bind(wx.EVT_BUTTON, self.on_help, btn_quicktip)
         self.Bind(wx.EVT_CHECKBOX, self.on_ckbx, self.case)
         self.Bind(wx.EVT_BUTTON, self.on_close, btn_close)
         self.Bind(wx.EVT_CLOSE, self.on_close)  # caption X
+        self.Bind(wx.EVT_TIMER, self._on_search_timer, self._search_timer)
 
     # ---------------------------------------------------------#
 
@@ -322,52 +296,40 @@ class FFmpegHelp(wx.Dialog):
 
     # --------------------------------------------------------------#
 
-    def on_show_extra(self, event):
-        """
-        It can display formats (muxers and demuxers) codecs
-        and decoders windows by calling them from the parent
-        (main_frame) instead of calling them from the menu bar
-        """
-        name = event.GetEventObject().GetName()
-        if name == "formats":
-            self.parent.get_ffmpeg_formats(self)
-        elif name == "decoders":
-            self.parent.get_ffmpeg_decoders(self)
-        elif name == "encoders":
-            self.parent.get_ffmpeg_codecs(self)
-        elif name == "configuration":
-            self.parent.get_ffmpeg_conf(self)
-
-    # --------------------------------------------------------------#
-
     def on_type_topic(self, event):
         """
         Event on typing any text on text box
         """
         if not self.text_topic.GetValue().strip():
             FFmpegHelp.ARGS_OPT[_("Help topic")] = ["--help", ""]
-            self.append_text(FFmpegHelp.HELPTOPIC + FFmpegHelp.EXAMPLES)
+            self.append_text(
+                FFmpegHelp.HELPTOPICTOP
+                + FFmpegHelp.EXAMPLES
+                + FFmpegHelp.HELPTOPICBOTTOM
+            )
 
     # --------------------------------------------------------------#
 
     def on_type_enter_key(self, event):
         """
-        Event when user press enter key on self.text_topic box.
+        Event when user presses Enter or selects an item in
+        `text_topic` / `cmbx_arg`.
         """
         self.search_str.Clear()
         arg = self.cmbx_arg.GetStringSelection()
         argstr = self.text_topic.GetValue().strip()
         if not argstr:
             return
-        topic = [
-            "--help",
-        ] + [f"{arg}={argstr}"]
+
+        if argstr not in self._history:
+            self._history.insert(0, argstr)
+            self.text_topic.SetItems(self._history)
+            self.text_topic.SetValue(argstr)
+            self.text_topic.SetInsertionPointEnd()
+
+        topic = ["--help", f"{arg}={argstr}"]
         FFmpegHelp.ARGS_OPT[_("Help topic")] = topic
-        self.row = io_tools.findtopic(topic)
-        if self.row:
-            self.append_text(self.row)
-        else:
-            self.append_text(_("\n  ..Nothing available"))
+        self._fetch_topic(topic)
 
     # --------------------------------------------------------------#
 
@@ -382,14 +344,18 @@ class FFmpegHelp(wx.Dialog):
             self.text_topic.Enable()
             self.cmbx_arg.Enable()
             if not self.text_topic.GetValue().strip():
-                self.append_text(FFmpegHelp.HELPTOPIC + FFmpegHelp.EXAMPLES)
+                self.append_text(
+                    FFmpegHelp.HELPTOPICTOP
+                    + FFmpegHelp.EXAMPLES
+                    + FFmpegHelp.HELPTOPICBOTTOM
+                )
             else:
                 self.on_type_enter_key(self)
             return
 
         self.text_topic.Disable()
         self.cmbx_arg.Disable()
-        self.row = io_tools.findtopic(topic)
+        self._fetch_topic(topic)
         if self.row:
             self.append_text(self.row)
         else:
@@ -398,6 +364,65 @@ class FFmpegHelp(wx.Dialog):
     # --------------------------------------------------------------#
 
     def on_search_strings(self, event, by_event=False):
+        """
+        Restart debounce timer on typing, or search immediately
+        on checkbox toggle.
+        """
+        if by_event:  # chiamato da on_ckbx
+            self._perform_search()
+            return
+        self._search_timer.StartOnce(250)  # esegue una sola volta dopo 250 ms
+
+    # --------------------------------------------------------------#
+
+    def _on_search_timer(self, event):
+        """
+        Execute search when the debounce timer expires.
+        """
+        self._perform_search()
+
+    # --------------------------------------------------------------#
+    def _fetch_topic(self, topic):
+        """
+        Run `io_tools.findtopic` asynchronously and update the text view.
+        """
+        self.cmbx_main.Disable()
+        self.cmbx_arg.Disable()
+        self.text_topic.Disable()
+        wx.BeginBusyCursor()
+        findtopic(topic, self._on_topic_ready)
+
+    # --------------------------------------------------------------#
+
+    def _on_topic_ready(self, out):
+        """
+        Callback when `io_tools.findtopic` completes.
+        """
+        if wx.IsBusy():
+            wx.EndBusyCursor()
+        if not self:
+            return
+
+        self.cmbx_main.Enable()
+        is_help_topic = (
+            FFmpegHelp.ARGS_OPT[self.cmbx_main.GetValue()][0] == "--help"
+        )
+        self.cmbx_arg.Enable(is_help_topic)
+        self.text_topic.Enable(is_help_topic)
+        if is_help_topic:
+            self.text_topic.SetFocus()
+
+        data, err = out
+        if err is not None:
+            self.row = f"\n{err}"
+            self.append_text(self.row)
+        else:
+            self.row = data
+            self.append_text(self.row)
+
+    # --------------------------------------------------------------#
+
+    def _perform_search(self):
         """
         Whenever text is entered it search the string typed
         on the search control and find on the current `self.row`
@@ -409,10 +434,7 @@ class FFmpegHelp(wx.Dialog):
 
             `ffmpeg -*some option* | grep -i somestring`
         """
-        if by_event:  # see `on_ckbx`
-            is_string = self.search_str.GetValue()
-        else:  # in all other cases
-            is_string = event.GetString()
+        is_string = self.search_str.GetValue()
 
         # ---> only cmbx_choice selection 0
         if (
@@ -430,21 +452,24 @@ class FFmpegHelp(wx.Dialog):
             self.append_text(self.row)  # load all lines
             return
 
-        if self.row and is_string:  # specified search (like grep does)
-            find = []
-            if self.case.GetValue():  # case insensitive: Hello/hello
-                for lines in self.row.split("\n"):
-                    if re.search(is_string, lines, re.IGNORECASE):
-                        find.append(f"{lines}\n")
-            else:  # is case sensitive
-                for lines in self.row.split("\n"):  # case sensitive
-                    if is_string in lines:
-                        find.append(f"{lines}\n")
+        if self.row and is_string:
+            if self.case.GetValue():
+                find = [
+                    f"{line}\n"
+                    for line in self.row.split("\n")
+                    if re.search(is_string, line, re.IGNORECASE)
+                ]
+            else:
+                find = [
+                    f"{line}\n"
+                    for line in self.row.split("\n")
+                    if is_string in line
+                ]
+
             if not find:
                 self.append_text(_("\n  ..Not found"))
             else:
                 self.append_text(" ".join(find))
-        return
 
     # --------------------------------------------------------------#
 
@@ -473,4 +498,6 @@ class FFmpegHelp(wx.Dialog):
         """
         Destroy this window
         """
+        if self._search_timer.IsRunning():
+            self._search_timer.Stop()
         pub.sendMessage("DESTROY_ORPHANED_WINDOWS", msg="HelpTopic")

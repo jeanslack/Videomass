@@ -35,6 +35,7 @@ from videomass.vdms_threads.check_bin import (
     ff_formats,
     ff_topics,
 )
+from videomass.vdms_threads.ffmpeg_query import FFmpegQueryThread
 from videomass.vdms_threads.generic_task import FFmpegGenericTask
 from videomass.vdms_threads.network_task import FetchVersion, GenericDownload
 from videomass.vdms_threads.volumedetect import VolumeDetectThread
@@ -242,62 +243,74 @@ def volume_detect_process(filelist, timeseq, audiomap, parent=None):
 # -------------------------------------------------------------------------#
 
 
-def test_conf():
+def test_conf(callback):
     """
-    Call `check_bin.ffmpeg_conf` to get data to test the building
+    Call `check_bin.ff_conf` asynchronously to get the building
     configurations of the used FFmpeg executable.
     """
     get = wx.GetApp()
-    out = ff_conf(get.appset["ffmpeg_cmd"], get.appset["ostype"])
-    return out
+    worker = FFmpegQueryThread(
+        ff_conf,
+        callback,
+        get.appset["ffmpeg_cmd"],
+        get.appset["ostype"],
+    )
+    worker.start()
 
 
 # -------------------------------------------------------------------------#
 
 
-def test_formats():
+def test_formats(callback):
     """
-    Call `check_bin.ff_formats` to get available formats by
-    FFmpeg executable.
+    Call `check_bin.ff_formats` asynchronously to get available formats
+    supported by the FFmpeg executable.
     """
     get = wx.GetApp()
-    out = ff_formats(get.appset["ffmpeg_cmd"], get.appset["ostype"])
-    return out
+    worker = FFmpegQueryThread(
+        ff_formats,
+        callback,
+        get.appset["ffmpeg_cmd"],
+        get.appset["ostype"],
+    )
+    worker.start()
 
 
 # -------------------------------------------------------------------------#
 
 
-def test_codecs(type_opt):
+def test_codecs(type_opt, callback):
     """
-    Call `check_bin.ff_codecs` to get available encoders
-    and decoders by FFmpeg executable.
+    Call `check_bin.ff_codecs` asynchronously to get available encoders
+    and decoders supported by the FFmpeg executable.
     """
     get = wx.GetApp()
-    out = ff_codecs(
+    worker = FFmpegQueryThread(
+        ff_codecs,
+        callback,
         get.appset["ffmpeg_cmd"],
         type_opt,
         get.appset["ostype"],
     )
-    return out
+    worker.start()
 
 
 # -------------------------------------------------------------------------#
 
 
-def findtopic(topic):
+def findtopic(topic, callback):
     """
-    Call * check_bin.ff_topic * to run the ffmpeg command to search
-    a certain topic..
+    Call `check_bin.ff_topics` asynchronously to search a certain topic.
     """
     get = wx.GetApp()
-    retcod = ff_topics(get.appset["ffmpeg_cmd"], topic, get.appset["ostype"])
-
-    if "Not found" in retcod[0]:
-        notf = f"\n{retcod[1]}"
-        return notf
-
-    return retcod[1]
+    worker = FFmpegQueryThread(
+        ff_topics,
+        callback,
+        get.appset["ffmpeg_cmd"],
+        topic,
+        get.appset["ostype"],
+    )
+    worker.start()
 
 
 # -------------------------------------------------------------------------#

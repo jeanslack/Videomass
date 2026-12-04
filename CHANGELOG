@@ -35,6 +35,23 @@ Thu, 03 December 2026 v6.1.31
     asynchronously without blocking the GUI. #455
   * Updated `io_tools.get_github_releases` to use `FetchVersion` and refreshed
     its docstring. #455
+  * Added `vdms_threads/ffmpeg_query.py` with `FFmpegQueryThread` to execute
+    FFmpeg subprocess queries asynchronously without freezing the GUI. #456
+  * Updated `MainFrame` FFmpeg menu handlers to temporarily disable the active
+    menu item and show a busy cursor until background execution completes. #456
+  * Refactored `FFmpegHelp` (`ffmpeg_help.py`): Made topic lookups asynchronous
+    and removed redundant top buttons (`on_show_extra`), moving the quick-tip
+    button to the bottom bar. #456
+  * Added a 250ms `wx.Timer` debounce for real-time text filtering to prevent
+    lag on large outputs (e.g., `-h full`) and safe case-insensitive matching.
+    #456
+  * Replaced `text_topic` with an editable `wx.ComboBox` featuring per-instance
+    search history and automatic refresh on argument type changes. #456
+  * Removed legacy code fallback checks. #456
+  * Open information windows are invalidated if FFmpeg executable paths change.
+    #456
+
+
 
 +------------------------------------+
 Fri, 27 November 2026 v6.1.30

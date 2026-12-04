@@ -1,12 +1,13 @@
 # -*- coding: UTF-8 -*-
 """
 Name: check_bin.py
-Purpose: Gets the output to display the features of FFmpeg
+Purpose: A set of functions that invoke FFmpeg executables
+         in order to obtain the build features.
 Compatibility: Python >= 3.11 (Unix, Windows)
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
 Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Oct.30.2026
+Rev: Dec.04.2026
 Code checker: flake8, pylint, ruff
 
 This file is part of Videomass.
@@ -30,12 +31,14 @@ import subprocess
 
 def subp(cmdargs: list, ostype: str):
     """
-    Execute commands which *do not* need to read the stdout/stderr in
-    real time.
+    Execute FFmpeg command lines for help purposes.
 
     Parameters:
         [*args* command list object]
         *ostype* result of the platform.system()
+
+    Returns:
+        tuple(stdout_str, None) on success, or tuple(None, error) on failure.
 
     """
     cmd = " ".join(cmdargs) if ostype == "Windows" else cmdargs
@@ -52,12 +55,12 @@ def subp(cmdargs: list, ostype: str):
             out = proc.communicate()
 
             if proc.returncode:  # if returncode == 1
-                return ("Not found", out[0])
+                return (None, out[0])
 
     except (OSError, FileNotFoundError) as oserr:  # no executable found
-        return ("Not found", oserr)
+        return (None, oserr)
 
-    return ("None", out[0])
+    return (out[0], None)
 
 
 # -----------------------------------------------------------#
@@ -65,27 +68,29 @@ def subp(cmdargs: list, ostype: str):
 
 def ff_conf(ffmpeg_url, ostype):
     """
-    Receive output of the passed command to parse
-    configuration messages of FFmpeg
+    Build command args to grab generic informations and build
+    configuration from FFmpeg executable.
 
-    ...Returns lists of:
+    Returns lists of:
         - info = [version number etc, release and building]
         - others = [building flags]
         - enable = [enabled features]
         - disable = [disable features]
 
-    ...If errors returns 'Not found'
+    Returns:
+        tuple((info, others, enable, disable), None) on success,
+        or tuple(None, error) on failure.
     """
 
     # ------- grab generic informations:
-    version = subp([ffmpeg_url, "-loglevel", "error", "-version"], ostype)
+    version, err = subp([ffmpeg_url, "-loglevel", "error", "-version"], ostype)
 
-    if "Not found" in version[0]:
-        return (version[0], version[1])
+    if err is not None:
+        return (None, err)
 
     enable, disable, others, conf, info = [], [], [], [], []
 
-    for vers in version[1].split("\n"):
+    for vers in version.split("\n"):
         if "ffmpeg version" in vers:
             info.append(vers.strip())
 
@@ -93,12 +98,12 @@ def ff_conf(ffmpeg_url, ostype):
             info.append(vers.strip())
 
     # ------- grab buildconf:
-    build = subp([ffmpeg_url, "-loglevel", "error", "-buildconf"], ostype)
+    build, err = subp([ffmpeg_url, "-loglevel", "error", "-buildconf"], ostype)
 
-    if "Not found" in build[0]:
-        return (build[0], build[1])
+    if err is not None:
+        return (None, err)
 
-    for bld in build[1].split("\n"):
+    for bld in build.split("\n"):
         conf.append(bld.strip())
 
     for enc in conf:
@@ -114,7 +119,7 @@ def ff_conf(ffmpeg_url, ostype):
     if "configuration:" in others:
         others.remove("configuration:")
 
-    return (info, others, enable, disable)
+    return ((info, others, enable, disable), None)
 
 
 # -------------------------------------------------------------------#
@@ -122,22 +127,24 @@ def ff_conf(ffmpeg_url, ostype):
 
 def ff_formats(ffmpeg_url, ostype):
     """
-    Receive output of *ffmpeg -formats* command and return a
-    ditionary with the follow keys and values:
+    Build command args to get *ffmpeg -formats* output
+    from FFmpeg executable.
+
+    Return a dict object with the follow keys and values:
 
         * KEYS                  * VALUES
         'Demuxing Supported' :  [list of (D)emuxing formats support]
         'Muxing Supported' :    [list of (M)uxing formats support]
         'Mux/Demux Supported' : [list of (D)emuxing(M)uxing formats support]
+
+    Returns tuple(dict, None) on success, or tuple(None, error) on failure.
     """
+    ret, err = subp([ffmpeg_url, "-loglevel", "error", "-formats"], ostype)
 
-    # ------- grab buildconf:
-    ret = subp([ffmpeg_url, "-loglevel", "error", "-formats"], ostype)
+    if err is not None:
+        return (None, err)
 
-    if "Not found" in ret[0]:
-        return {ret[0]: ret[1]}
-
-    frmt = ret[1].split("\n")
+    frmt = ret.split("\n")
 
     dic = {
         "Demuxing Supported": [],
@@ -152,7 +159,7 @@ def ff_formats(ffmpeg_url, ostype):
         elif its.strip().startswith("DE "):
             dic["Mux/Demux Supported"].append(its.replace("DE", "", 1).strip())
 
-    return dic
+    return (dic, None)
 
 
 # -------------------------------------------------------------------#
@@ -160,8 +167,10 @@ def ff_formats(ffmpeg_url, ostype):
 
 def ff_codecs(ffmpeg_url, type_opt, ostype):
     """
-    Receive output of *ffmpeg -encoders* or *ffmpeg -decoders*
-    command and return a ditionary with the follow keys and values:
+    Build command args to get *ffmpeg -encoders* or
+    *ffmpeg -decoders* output from FFmpeg executable.
+
+    Returns a dict object with the follow keys and values:
 
         * KEYS                  * VALUES
         'Video' :    [list of V.....   name    descrition]
@@ -175,15 +184,15 @@ def ff_codecs(ffmpeg_url, type_opt, ostype):
 
     -encoders
     -decoders
+
+    Returns tuple(dict, None) on success, or tuple(None, error) on failure.
     """
+    ret, err = subp([ffmpeg_url, "-loglevel", "error", type_opt], ostype)
 
-    # ------- grab encoders or decoders output:
-    ret = subp([ffmpeg_url, "-loglevel", "error", type_opt], ostype)
+    if err is not None:
+        return (None, err)
 
-    if "Not found" in ret[0]:
-        return {ret[0], ret[1]}
-
-    codecs = ret[1].split("\n")
+    codecs = ret.split("\n")
 
     dic = {"Video": [], "Audio": [], "Subtitle": []}
 
@@ -199,7 +208,7 @@ def ff_codecs(ffmpeg_url, type_opt, ostype):
         elif sup.strip().startswith("S") and "S..... = Subtitle" not in sup:
             dic["Subtitle"].append(sup.strip())
 
-    return dic
+    return (dic, None)
 
 
 # -------------------------------------------------------------------#
@@ -209,13 +218,14 @@ def ff_topics(ffmpeg_url, topic, ostype):
     """
     Get output of the options help command of FFmpeg.
     Note that the 'topic' parameter is always a list.
+
+    Returns tuple("None", data) object
+    Returns ("Not found", error) if any error occurs
     """
+    args = [ffmpeg_url, "-loglevel", "error"] + list(topic)
+    ret, err = subp(args, ostype)
 
-    # ------ get output:
-    arr = [ffmpeg_url, "-loglevel", "error"] + list(topic)
-    ret = subp(arr, ostype)
+    if err is not None:
+        return (None, err)
 
-    if "Not found" in ret[0]:
-        return (ret[0], ret[1])
-
-    return ("None", ret[1])
+    return (ret, None)

@@ -27,6 +27,7 @@ This file is part of Videomass.
 
 import os
 import webbrowser
+from functools import partial
 
 import wx
 from pubsub import pub
@@ -285,6 +286,15 @@ class MainFrame(wx.Frame):
         ]
 
         [x.Enable(y) for x, y in zip(items, enablelist)]
+
+    # ------------------------------------------------------------------#
+
+    def _toggle_menu_item(self, item_id, enable):
+        """
+        Safely enable or disable a menu bar item by ID.
+        """
+        if self and self.GetMenuBar():
+            self.GetMenuBar().Enable(item_id, enable)
 
     # ------------------------------------------------------------------#
 
@@ -1029,7 +1039,7 @@ class MainFrame(wx.Frame):
         if self.helptopic:
             self.helptopic.Raise()
             return
-        self.helptopic = FFmpegHelp(self, self.appdata["ostype"])
+        self.helptopic = FFmpegHelp(self)
         self.helptopic.Show()
 
     # -------------------------------------------------------------------#
@@ -1180,14 +1190,25 @@ class MainFrame(wx.Frame):
             self.ffmpegconf.Raise()
             return
 
-        out = io_tools.test_conf()
-        if "Not found" in out[0]:
-            wx.MessageBox(
-                f"\n{out[1]}", "Videomass", wx.ICON_INFORMATION, self
-            )
+        item_id = event.GetId()
+        self._toggle_menu_item(item_id, False)
+        wx.BeginBusyCursor()
+        io_tools.test_conf(partial(self._on_ffmpeg_conf_ready, item_id))
+
+    def _on_ffmpeg_conf_ready(self, item_id, out):
+        """Callback when `io_tools.test_conf` completes."""
+        self._toggle_menu_item(item_id, True)
+        if wx.IsBusy():
+            wx.EndBusyCursor()
+        if not self or self.ffmpegconf:
+            return
+
+        data, err = out
+        if err is not None:
+            wx.MessageBox(f"\n{err}", "Videomass", wx.ICON_INFORMATION, self)
             return
         self.ffmpegconf = FFmpegConf(
-            out,
+            data,
             self.appdata["ffmpeg_cmd"],
             self.appdata["ffprobe_cmd"],
             self.appdata["ffplay_cmd"],
@@ -1205,16 +1226,24 @@ class MainFrame(wx.Frame):
             self.ffmpegformats.Raise()
             return
 
-        out = io_tools.test_formats()
-        if "Not found" in out:
-            wx.MessageBox(
-                f"\n{out['Not found']}",
-                "Videomass",
-                wx.ICON_INFORMATION,
-                self,
-            )
+        item_id = event.GetId()
+        self._toggle_menu_item(item_id, False)
+        wx.BeginBusyCursor()
+        io_tools.test_formats(partial(self._on_ffmpeg_formats_ready, item_id))
+
+    def _on_ffmpeg_formats_ready(self, item_id, out):
+        """Callback when `io_tools.test_formats` completes."""
+        self._toggle_menu_item(item_id, True)
+        if wx.IsBusy():
+            wx.EndBusyCursor()
+        if not self or self.ffmpegformats:
             return
-        self.ffmpegformats = FFmpegFormats(out, self.appdata["ostype"])
+
+        data, err = out
+        if err is not None:
+            wx.MessageBox(f"\n{err}", "Videomass", wx.ICON_INFORMATION, self)
+            return
+        self.ffmpegformats = FFmpegFormats(data, self.appdata["ostype"])
         self.ffmpegformats.Show()
 
     # ------------------------------------------------------------------#
@@ -1228,17 +1257,27 @@ class MainFrame(wx.Frame):
             self.ffmpegcodecs.Raise()
             return
 
-        out = io_tools.test_codecs("-encoders")
-        if "Not found" in out:
-            wx.MessageBox(
-                f"\n{out['Not found']}",
-                "Videomass",
-                wx.ICON_INFORMATION,
-                self,
-            )
+        item_id = event.GetId()
+        self._toggle_menu_item(item_id, False)
+        wx.BeginBusyCursor()
+        io_tools.test_codecs(
+            "-encoders", partial(self._on_ffmpeg_codecs_ready, item_id)
+        )
+
+    def _on_ffmpeg_codecs_ready(self, item_id, out):
+        """Callback when `io_tools.test_codecs('-encoders')` completes."""
+        self._toggle_menu_item(item_id, True)
+        if wx.IsBusy():
+            wx.EndBusyCursor()
+        if not self or self.ffmpegcodecs:
+            return
+
+        data, err = out
+        if err is not None:
+            wx.MessageBox(f"\n{err}", "Videomass", wx.ICON_INFORMATION, self)
             return
         self.ffmpegcodecs = FFmpegCodecs(
-            out, self.appdata["ostype"], "-encoders"
+            data, self.appdata["ostype"], "-encoders"
         )
         self.ffmpegcodecs.Show()
 
@@ -1253,17 +1292,27 @@ class MainFrame(wx.Frame):
             self.ffmpegdecoders.Raise()
             return
 
-        out = io_tools.test_codecs("-decoders")
-        if "Not found" in out:
-            wx.MessageBox(
-                f"\n{out['Not found']}",
-                "Videomass",
-                wx.ICON_INFORMATION,
-                self,
-            )
+        item_id = event.GetId()
+        self._toggle_menu_item(item_id, False)
+        wx.BeginBusyCursor()
+        io_tools.test_codecs(
+            "-decoders", partial(self._on_ffmpeg_decoders_ready, item_id)
+        )
+
+    def _on_ffmpeg_decoders_ready(self, item_id, out):
+        """Callback when `io_tools.test_codecs('-decoders')` completes."""
+        self._toggle_menu_item(item_id, True)
+        if wx.IsBusy():
+            wx.EndBusyCursor()
+        if not self or self.ffmpegdecoders:
+            return
+
+        data, err = out
+        if err is not None:
+            wx.MessageBox(f"\n{err}", "Videomass", wx.ICON_INFORMATION, self)
             return
         self.ffmpegdecoders = FFmpegCodecs(
-            out, self.appdata["ostype"], "-decoders"
+            data, self.appdata["ostype"], "-decoders"
         )
         self.ffmpegdecoders.Show()
 
@@ -1411,23 +1460,44 @@ class MainFrame(wx.Frame):
         Calls user settings dialog. Note, this dialog is
         handle like filters dialogs on Videomass, being need
         to get the return code from getvalue interface.
+
+        update: Modifying the ffmpeg binaries will destroy
+                all displayed windows to reset data queries.
         """
-        msg = _("Some changes require restarting the application.")
+        stored = (
+            self.appdata["ffmpeg_cmd"],
+            self.appdata["ffplay_cmd"],
+            self.appdata["ffprobe_cmd"],
+        )
+        msg = _(
+            "Some changes require restarting the application.\n\n"
+            "Do you want to restart the application now?"
+        )
         with preferences.SetUp(self) as set_up:
             if set_up.ShowModal() == wx.ID_OK:
                 changes = set_up.getvalue()
                 self.fileDnDTarget.on_file_save(self.appdata["outputdir"])
 
-                if [x for x in changes if x is False] and wx.MessageBox(
-                    _(
-                        "{0}\n\nDo you want to restart the application now?"
-                    ).format(msg),
-                    _("Restart Videomass?"),
-                    wx.ICON_QUESTION | wx.CANCEL | wx.YES_NO,
-                    self,
-                ) == wx.YES:
+                if stored != (
+                    self.appdata["ffmpeg_cmd"],
+                    self.appdata["ffplay_cmd"],
+                    self.appdata["ffprobe_cmd"],
+                ):
+                    self.destroy_orphaned_window()
+
+                if (
+                    not all(changes)
+                    and wx.MessageBox(
+                        msg,
+                        _("Restart Videomass?"),
+                        wx.ICON_QUESTION | wx.CANCEL | wx.YES_NO,
+                        self,
+                    )
+                    == wx.YES
+                ):
                     self.appdata["auto-restart-app"] = True
                     self.on_Kill()
+                    return
 
     # ------------------------------------------------------------------#
     # --------- Menu Help  ###
