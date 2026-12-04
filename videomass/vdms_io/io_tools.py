@@ -303,15 +303,8 @@ def findtopic(topic, callback):
     Call `check_bin.ff_topics` asynchronously to search a certain topic.
     """
     get = wx.GetApp()
-
-    def _run_topic(ffmpeg_cmd, topic_args, ostype):
-        retcod = ff_topics(ffmpeg_cmd, topic_args, ostype)
-        if "Not found" in retcod[0]:
-            return f"\n{retcod[1]}"
-        return retcod[1]
-
     worker = FFmpegQueryThread(
-        _run_topic,
+        ff_topics,
         callback,
         get.appset["ffmpeg_cmd"],
         topic,

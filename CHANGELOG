@@ -42,13 +42,15 @@ Thu, 03 December 2026 v6.1.31
   * Refactored `FFmpegHelp` (`ffmpeg_help.py`): Made topic lookups asynchronous
     and removed redundant top buttons (`on_show_extra`), moving the quick-tip
     button to the bottom bar. #456
-  - Added a 250ms `wx.Timer` debounce for real-time text filtering to prevent
+  * Added a 250ms `wx.Timer` debounce for real-time text filtering to prevent
     lag on large outputs (e.g., `-h full`) and safe case-insensitive matching.
     #456
-  - Replaced `text_topic` with an editable `wx.ComboBox` featuring per-instance
+  * Replaced `text_topic` with an editable `wx.ComboBox` featuring per-instance
     search history and automatic refresh on argument type changes. #456
-  - Removed legacy `wxPython < 4.1` `hasattr(wx, "EVT_SEARCH*")` fallback
-    checks. #456
+  * Removed legacy code fallback checks. #456
+  * Open information windows are invalidated if FFmpeg executable paths change.
+    #456
+
 
 
 +------------------------------------+

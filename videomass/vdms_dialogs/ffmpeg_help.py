@@ -32,7 +32,7 @@ from typing import Any, ClassVar
 import wx
 from pubsub import pub
 
-from videomass.vdms_io import io_tools
+from videomass.vdms_io.io_tools import findtopic
 from videomass.vdms_utils.widget_utils import NormalTransientPopup
 
 
@@ -46,20 +46,11 @@ class FFmpegHelp(wx.Dialog):
 
     """
 
-    HELPTOPIC = _(
-        "Contextual help based on the argument entered in the "
-        "additional text field.\nEach argument consists of the "
-        "type and a type-specific name.\n\n"
-        'For the list of encoders click the "Encoders" button.\n'
-        'For the list of decoders click on the "Decoders" button.\n'
-        'For the muxers and demuxers click on the "Muxers and '
-        'Demuxers" button.\nFor the filters, select "Show '
-        'available filters" in the drop down menu.\n'
-        'For the bsf, select "Show available bitstream '
-        'filters" in the drop down menu.\nFor the protocols, '
-        'select "Show available protocols" in the drop down '
-        "menu.\n\n"
-        "Some examples:"
+    HELPTOPICTOP = _(
+        "Contextual help based on the argument entered in the additional "
+        "text field.\nEach argument consists of the type and a type-specific "
+        "name (confirm by pressing the Enter key).\n\n"
+        "Some examples selecting 'Help topic':"
     )
     EXAMPLES = (
         "\n\n\tencoder = libvpx-vp9"
@@ -69,6 +60,14 @@ class FFmpegHelp(wx.Dialog):
         "\n\tfilter = scale"
         "\n\tbsf = av1_frame_merge"
         "\n\tprotocol = bluray"
+    )
+    HELPTOPICBOTTOM = _(
+        "\n\nFor further assistance, see the lists of your FFmpeg build "
+        "configuration\navailable in the menu bar:\n\n"
+        "\tView -> FFmpeg -> Show configuration\n"
+        "\tView -> FFmpeg -> Encoders\n"
+        "\tView -> FFmpeg -> Decoders\n"
+        "\tView -> FFmpeg -> Muxers and Demuxers"
     )
     ARGS_OPT: ClassVar[dict[str, Any]] = {
         _("Help topic"): ["--help", ""],
@@ -144,8 +143,12 @@ class FFmpegHelp(wx.Dialog):
             self.textlist.SetFont(wx.Font(12, wx.MODERN, wx.NORMAL, wx.NORMAL))
         else:
             self.textlist.SetFont(wx.Font(9, wx.MODERN, wx.NORMAL, wx.NORMAL))
-        self.textlist.AppendText(FFmpegHelp.HELPTOPIC)
-        self.textlist.AppendText(FFmpegHelp.EXAMPLES)
+
+        self.textlist.AppendText(
+            FFmpegHelp.HELPTOPICTOP
+            + FFmpegHelp.EXAMPLES
+            + FFmpegHelp.HELPTOPICBOTTOM
+        )
         self.textlist.SetInsertionPoint(0)
         sizer.Add(self.textlist, 1, wx.EXPAND | wx.ALL, 5)
         self.cmbx_main = wx.ComboBox(
@@ -299,7 +302,11 @@ class FFmpegHelp(wx.Dialog):
         """
         if not self.text_topic.GetValue().strip():
             FFmpegHelp.ARGS_OPT[_("Help topic")] = ["--help", ""]
-            self.append_text(FFmpegHelp.HELPTOPIC + FFmpegHelp.EXAMPLES)
+            self.append_text(
+                FFmpegHelp.HELPTOPICTOP
+                + FFmpegHelp.EXAMPLES
+                + FFmpegHelp.HELPTOPICBOTTOM
+            )
 
     # --------------------------------------------------------------#
 
@@ -337,14 +344,17 @@ class FFmpegHelp(wx.Dialog):
             self.text_topic.Enable()
             self.cmbx_arg.Enable()
             if not self.text_topic.GetValue().strip():
-                self.append_text(FFmpegHelp.HELPTOPIC + FFmpegHelp.EXAMPLES)
+                self.append_text(
+                    FFmpegHelp.HELPTOPICTOP
+                    + FFmpegHelp.EXAMPLES
+                    + FFmpegHelp.HELPTOPICBOTTOM
+                )
             else:
                 self.on_type_enter_key(self)
             return
 
         self.text_topic.Disable()
         self.cmbx_arg.Disable()
-        # self.row = io_tools.findtopic(topic)
         self._fetch_topic(topic)
         if self.row:
             self.append_text(self.row)
@@ -380,7 +390,7 @@ class FFmpegHelp(wx.Dialog):
         self.cmbx_arg.Disable()
         self.text_topic.Disable()
         wx.BeginBusyCursor()
-        io_tools.findtopic(topic, self._on_topic_ready)
+        findtopic(topic, self._on_topic_ready)
 
     # --------------------------------------------------------------#
 
@@ -402,11 +412,13 @@ class FFmpegHelp(wx.Dialog):
         if is_help_topic:
             self.text_topic.SetFocus()
 
-        self.row = out
-        if self.row:
+        data, err = out
+        if err is not None:
+            self.row = f"\n{err}"
             self.append_text(self.row)
         else:
-            self.append_text(_("\n  ..Nothing available"))
+            self.row = data
+            self.append_text(self.row)
 
     # --------------------------------------------------------------#
 

@@ -289,6 +289,15 @@ class MainFrame(wx.Frame):
 
     # ------------------------------------------------------------------#
 
+    def _toggle_menu_item(self, item_id, enable):
+        """
+        Safely enable or disable a menu bar item by ID.
+        """
+        if self and self.GetMenuBar():
+            self.GetMenuBar().Enable(item_id, enable)
+
+    # ------------------------------------------------------------------#
+
     def check_modeless_window(self, msg=None):
         """
         Receives a message from a modeless window close event.
@@ -888,13 +897,6 @@ class MainFrame(wx.Frame):
 
     # --------Menu Bar Event handler (callback)
 
-    def _toggle_menu_item(self, item_id, enable):
-        """
-        Safely enable or disable a menu bar item by ID.
-        """
-        if self and self.GetMenuBar():
-            self.GetMenuBar().Enable(item_id, enable)
-
     # --------- Menu  Files
 
     def open_media_files(self, event):
@@ -1201,13 +1203,12 @@ class MainFrame(wx.Frame):
         if not self or self.ffmpegconf:
             return
 
-        if "Not found" in out[0]:
-            wx.MessageBox(
-                f"\n{out[1]}", "Videomass", wx.ICON_INFORMATION, self
-            )
+        data, err = out
+        if err is not None:
+            wx.MessageBox(f"\n{err}", "Videomass", wx.ICON_INFORMATION, self)
             return
         self.ffmpegconf = FFmpegConf(
-            out,
+            data,
             self.appdata["ffmpeg_cmd"],
             self.appdata["ffprobe_cmd"],
             self.appdata["ffplay_cmd"],
@@ -1238,15 +1239,11 @@ class MainFrame(wx.Frame):
         if not self or self.ffmpegformats:
             return
 
-        if "Not found" in out:
-            wx.MessageBox(
-                f"\n{out['Not found']}",
-                "Videomass",
-                wx.ICON_INFORMATION,
-                self,
-            )
+        data, err = out
+        if err is not None:
+            wx.MessageBox(f"\n{err}", "Videomass", wx.ICON_INFORMATION, self)
             return
-        self.ffmpegformats = FFmpegFormats(out, self.appdata["ostype"])
+        self.ffmpegformats = FFmpegFormats(data, self.appdata["ostype"])
         self.ffmpegformats.Show()
 
     # ------------------------------------------------------------------#
@@ -1275,16 +1272,12 @@ class MainFrame(wx.Frame):
         if not self or self.ffmpegcodecs:
             return
 
-        if "Not found" in out:
-            wx.MessageBox(
-                f"\n{out['Not found']}",
-                "Videomass",
-                wx.ICON_INFORMATION,
-                self,
-            )
+        data, err = out
+        if err is not None:
+            wx.MessageBox(f"\n{err}", "Videomass", wx.ICON_INFORMATION, self)
             return
         self.ffmpegcodecs = FFmpegCodecs(
-            out, self.appdata["ostype"], "-encoders"
+            data, self.appdata["ostype"], "-encoders"
         )
         self.ffmpegcodecs.Show()
 
@@ -1314,16 +1307,12 @@ class MainFrame(wx.Frame):
         if not self or self.ffmpegdecoders:
             return
 
-        if "Not found" in out:
-            wx.MessageBox(
-                f"\n{out['Not found']}",
-                "Videomass",
-                wx.ICON_INFORMATION,
-                self,
-            )
+        data, err = out
+        if err is not None:
+            wx.MessageBox(f"\n{err}", "Videomass", wx.ICON_INFORMATION, self)
             return
         self.ffmpegdecoders = FFmpegCodecs(
-            out, self.appdata["ostype"], "-decoders"
+            data, self.appdata["ostype"], "-decoders"
         )
         self.ffmpegdecoders.Show()
 
@@ -1471,23 +1460,44 @@ class MainFrame(wx.Frame):
         Calls user settings dialog. Note, this dialog is
         handle like filters dialogs on Videomass, being need
         to get the return code from getvalue interface.
+
+        update: Modifying the ffmpeg binaries will destroy
+                all displayed windows to reset data queries.
         """
-        msg = _("Some changes require restarting the application.")
+        stored = (
+            self.appdata["ffmpeg_cmd"],
+            self.appdata["ffplay_cmd"],
+            self.appdata["ffprobe_cmd"],
+        )
+        msg = _(
+            "Some changes require restarting the application.\n\n"
+            "Do you want to restart the application now?"
+        )
         with preferences.SetUp(self) as set_up:
             if set_up.ShowModal() == wx.ID_OK:
                 changes = set_up.getvalue()
                 self.fileDnDTarget.on_file_save(self.appdata["outputdir"])
 
-                if [x for x in changes if x is False] and wx.MessageBox(
-                    _(
-                        "{0}\n\nDo you want to restart the application now?"
-                    ).format(msg),
-                    _("Restart Videomass?"),
-                    wx.ICON_QUESTION | wx.CANCEL | wx.YES_NO,
-                    self,
-                ) == wx.YES:
+                if stored != (
+                    self.appdata["ffmpeg_cmd"],
+                    self.appdata["ffplay_cmd"],
+                    self.appdata["ffprobe_cmd"],
+                ):
+                    self.destroy_orphaned_window()
+
+                if (
+                    not all(changes)
+                    and wx.MessageBox(
+                        msg,
+                        _("Restart Videomass?"),
+                        wx.ICON_QUESTION | wx.CANCEL | wx.YES_NO,
+                        self,
+                    )
+                    == wx.YES
+                ):
                     self.appdata["auto-restart-app"] = True
                     self.on_Kill()
+                    return
 
     # ------------------------------------------------------------------#
     # --------- Menu Help  ###

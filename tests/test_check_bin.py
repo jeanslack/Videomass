@@ -8,6 +8,7 @@ import platform
 import sys
 import unittest
 
+
 PATH = os.path.realpath(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(PATH)))
 
@@ -22,35 +23,43 @@ class CheckFFmpegTestCase(unittest.TestCase):
 
     def setUp(self):
         """Method called to prepare the test fixture"""
-        if platform.system() == 'Windows':
-            ffmpeg_url = 'ffmpeg.exe'
+        self.ostype = platform.system()
+        if self.ostype == "Windows":
+            ffmpeg_url = "ffmpeg.exe"
         else:
-            ffmpeg_url = 'ffmpeg'
+            ffmpeg_url = "ffmpeg"
 
-        self.out = ff_conf(ffmpeg_url, platform.system())
+        self.data, self.err = ff_conf(ffmpeg_url, platform.system())
 
     def test_invalid_executable(self):
         """
-        test error with an invalid or not found ffmpeg executable.
+        Test error handling with an invalid or non-existent ffmpeg executable.
 
         """
-        if 'Not found' in self.out[0]:
-            self.assertRaises(AssertionError)
-            self.assertEqual(self.out[0], 'Not found')
+        data, err = ff_conf("non_existent_ffmpeg_binary_xyz", self.ostype)
+        self.assertIsNone(data)
+        self.assertIsNotNone(err)
 
     def test_available_executable(self):
         """
-        test with a valid ffmpeg executable installed on path name
-        of the environment variables.
+        Test with a valid ffmpeg executable installed on the system PATH
         """
-        if 'None' in self.out[0]:
-            self.assertEqual(self.out[0], 'None')
-            self.assertTrue(self.out)
+        if self.err is not None:
+            self.skipTest(f"FFmpeg executable not available: {self.err}")
+
+        self.assertIsNone(self.err)
+        self.assertIsInstance(self.data, tuple)
+        self.assertEqual(len(self.data), 4)
+        info, others, enable, disable = self.data
+        self.assertIsInstance(info, list)
+        self.assertIsInstance(others, list)
+        self.assertIsInstance(enable, list)
+        self.assertIsInstance(disable, list)
 
 
 def main():
     unittest.main()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
