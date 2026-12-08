@@ -7,7 +7,7 @@ License: GPL3
 Change Log:
 
 +------------------------------------+
-Thu, 03 December 2026 v6.1.31
+Tue, 08 December 2026 v6.1.31
 
   * Icon themes automatically set the appropriate color scheme based on whether
     the system theme is light or dark. #451
@@ -50,6 +50,8 @@ Thu, 03 December 2026 v6.1.31
   * Removed legacy code fallback checks. #456
   * Open information windows are invalidated if FFmpeg executable paths change.
     #456
+  * [Codebase] Updated Ruff rules and subsequent code refactoring. #457
+  * Update translation strings. #458
 
 
 
