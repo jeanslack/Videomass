@@ -1097,7 +1097,7 @@ class AudioEncoders(scrolled.ScrolledPanel):
         del self.opt["RMS"][:]
 
         gain = self.spin_target.GetValue()
-        for filename, vol in zip(self.maindata.file_src, data[0]):
+        for filename, vol in zip(self.maindata.file_src, data[0], strict=True):
             dataref = get_volume_data(
                 filename,
                 vol,

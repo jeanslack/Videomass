@@ -54,10 +54,7 @@ class Edit_Queue_Item(wx.Dialog):
         get = wx.GetApp()
         self.appdata = get.appset
         self.kwargs = kwargs
-        if self.appdata["ostype"] == "Darwin":
-            fontsize = 10
-        else:
-            fontsize = 8
+        fontsize = 10 if self.appdata["ostype"] == "Darwin" else 8
 
         wx.Dialog.__init__(
             self,

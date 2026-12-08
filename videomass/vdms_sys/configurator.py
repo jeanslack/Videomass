@@ -585,4 +585,4 @@ class DataSource:
         )
         values = (os.path.join(norm) for norm in iconset)  # normalize pathns
 
-        return dict(zip(keys, values))
+        return dict(zip(keys, values, strict=True))

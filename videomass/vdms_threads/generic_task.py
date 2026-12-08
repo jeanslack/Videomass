@@ -25,6 +25,7 @@ This file is part of Videomass.
    along with Videomass.  If not, see <http://www.gnu.org/licenses/>.
 """
 
+import contextlib
 import shlex
 import subprocess
 import sys
@@ -249,7 +250,5 @@ class FFmpegGenericTask(Thread):
         """
         self.stop_work_thread = True
         if self.proc is not None:
-            try:
+            with contextlib.suppress(OSError):
                 self.proc.terminate()
-            except OSError:
-                pass

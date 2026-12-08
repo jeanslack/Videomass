@@ -74,10 +74,7 @@ def show_msg_notify(
     get = wx.GetApp()
     applognames = get.appset["applognames"]  # list of logs files included
 
-    if addmsg:
-        msg = addmsg
-    else:
-        msg = _("Please, see «{0}» file for details.").format(logname)
+    msg = addmsg or _("Please, see «{0}» file for details.").format(logname)
 
     if warnlev in ("info", "information"):
         ico = wx.ICON_INFORMATION

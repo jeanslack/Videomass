@@ -23,21 +23,25 @@ This file is part of Videomass.
    You should have received a copy of the GNU General Public License
    along with Videomass.  If not, see <http://www.gnu.org/licenses/>.
 """
+
 import glob
 import os
 
-while True:
-    quest = input('\nDo you want to permanently remove all machine '
-                  'object files (".mo" format) in the "locale" '
-                  'directory? [y/Y-n/N] ')
 
-    if quest.strip() in ('Y', 'y', 'n', 'N'):
+while True:
+    quest = input(
+        "\nDo you want to permanently remove all machine "
+        'object files (".mo" format) in the "locale" '
+        "directory? [y/Y-n/N] "
+    )
+
+    if quest.strip() in ("Y", "y", "n", "N"):
         break
     print(f"\nInvalid option '{quest}'")
     continue
 
-ext = '.mo'
-mofiles = glob.glob(f'videomass/data/locale/**/*{ext}', recursive=True)
+ext = ".mo"
+mofiles = glob.glob(f"videomass/data/locale/**/*{ext}", recursive=True)
 
 if mofiles:
     for mf in mofiles:
@@ -45,6 +49,6 @@ if mofiles:
             print(f"...Deleting >> '{mf}'")
             os.remove(mf)
         else:
-            print(f"File not found: \"{mf}\"")
+            print(f'File not found: "{mf}"')
 else:
-    print(f"\nNo \"{ext}\" file found: No changes made.\n")
+    print(f'\nNo "{ext}" file found: No changes made.\n')

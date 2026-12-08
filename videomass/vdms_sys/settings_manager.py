@@ -231,10 +231,7 @@ class ConfigManager:
         given, writes the new changes to filename, writes the
         DEFAULT_OPTIONS otherwise.
         """
-        if options:
-            set_options = options
-        else:
-            set_options = ConfigManager.DEFAULT_OPTIONS
+        set_options = options or ConfigManager.DEFAULT_OPTIONS
 
         with open(self.filename, "w", encoding="utf-8") as settings_file:
             json.dump(

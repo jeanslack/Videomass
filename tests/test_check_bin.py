@@ -24,10 +24,7 @@ class CheckFFmpegTestCase(unittest.TestCase):
     def setUp(self):
         """Method called to prepare the test fixture"""
         self.ostype = platform.system()
-        if self.ostype == "Windows":
-            ffmpeg_url = "ffmpeg.exe"
-        else:
-            ffmpeg_url = "ffmpeg"
+        ffmpeg_url = "ffmpeg.exe" if self.ostype == "Windows" else "ffmpeg"
 
         self.data, self.err = ff_conf(ffmpeg_url, platform.system())
 

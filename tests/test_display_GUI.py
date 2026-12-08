@@ -3,13 +3,16 @@
 # Purpose: Contains test cases for the Videomass3 object.
 # Rev: Oct.04.2020 *PEP8 compatible*
 
-import sys
 import os.path
+import sys
 import unittest
 
+
 if sys.version_info[0] != 3:
-    sys.exit('\nERROR: You are using an unsupported version of Python. '
-             'Python3 is required..\n')
+    sys.exit(
+        "\nERROR: You are using an unsupported version of Python. "
+        "Python3 is required..\n"
+    )
 
 PATH = os.path.realpath(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(PATH)))
@@ -32,7 +35,7 @@ class GuiTestCase(unittest.TestCase):
 
     def setUp(self):
         """Method called to prepare the test fixture"""
-        kwargs = {'make_portable': None}
+        kwargs = {"make_portable": None}
         self.app = gui_app.Videomass(redirect=False, **kwargs)
 
     def tearDown(self):
@@ -42,6 +45,7 @@ class GuiTestCase(unittest.TestCase):
             - https://github.com/wxWidgets/Phoenix/blob/master/unittests/wtc.py
             - https://stackoverflow.com/questions/33292441/how-to-destroy-a-wxpython-frame-in-unittest
         """
+
         def _cleanup():
             for tlw in wx.GetTopLevelWindows():
                 if tlw:
@@ -65,5 +69,5 @@ def main():
     unittest.main()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

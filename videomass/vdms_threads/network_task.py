@@ -25,6 +25,7 @@ This file is part of Videomass.
    along with Videomass.  If not, see <http://www.gnu.org/licenses/>.
 """
 
+import contextlib
 import os
 import threading
 
@@ -119,10 +120,8 @@ class GenericDownload(BaseNetworkThread):
         Remove incomplete file if download fails or is aborted.
         """
         if os.path.exists(self.filename):
-            try:
+            with contextlib.suppress(OSError):
                 os.remove(self.filename)
-            except OSError:
-                pass
 
 
 # ---------------------------------------------------------------------#

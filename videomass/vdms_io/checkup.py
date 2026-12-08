@@ -98,7 +98,7 @@ def check_inout(file_sources, file_dest):
 
     # --------------- CHECK FOR SAME SOURCE AND DESTINATION:
     same_files = []
-    for src, dst in zip(file_sources, file_dest):
+    for src, dst in zip(file_sources, file_dest, strict=True):
         if os.path.abspath(src) == os.path.abspath(dst):
             same_files.append(f'"{dst}"')
 
@@ -163,7 +163,7 @@ def check_files(*args, checkexists=True):
 
     file_dest = []  # output path names (not files)
 
-    for path, fname in zip(file_sources, outputnames):
+    for path, fname in zip(file_sources, outputnames, strict=True):
         out_dir = os.path.dirname(path) if same_destin else dir_destin
         out_ext = (
             os.path.splitext(os.path.basename(path))[1]

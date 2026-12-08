@@ -41,10 +41,8 @@ def tolog(info, logfile, sep=False, wdate=False, openf=True, txtenc="utf-8"):
     newl: if True inserts newline char at the end line.
     txtenc: tipo di codifica del file
     """
-    if sep:
-        line = "\n" + "-" * 80 + "\n"
-    else:
-        line = "\n"
+
+    line = "\n" + "-" * 80 + "\n" if sep else "\n"
 
     if wdate:
         curdate = time.strftime("%c")  # date/time

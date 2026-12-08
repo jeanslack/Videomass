@@ -5,11 +5,6 @@ build-backend = "hatchling.build"
 [project]
 name = "videomass"
 dynamic = ["version"]
-dependencies = [
-    "wxpython>=4.1.1;platform_system == 'Windows' or platform_system == 'Darwin'",
-    "pypubsub>=4.0.3",
-    "requests"
-]
 requires-python = ">=3.11"
 authors = [
   {name = "Gianluca Pernigotto", email = "jeanlucperni@gmail.com"}
@@ -58,6 +53,11 @@ classifiers = [
     "Topic :: Multimedia :: Video :: Conversion",
     "Topic :: Multimedia :: Sound/Audio :: Conversion"
 ]
+dependencies = [
+    "wxpython>=4.1.1;platform_system == 'Windows' or platform_system == 'Darwin'",
+    "pypubsub>=4.0.3",
+    "requests"
+]
 
 [project.optional-dependencies]
 cli = []
@@ -68,6 +68,9 @@ build = [
     "six",
     "wheel",
     "babel",
+]
+dev = [
+    "ruff"
 ]
 pyinstaller = [
     "pyinstaller",
@@ -183,14 +186,17 @@ target-version = "py311"
 # add or remove other rules here (e.g., select, ignore, etc.)
 
 # # Select the rule groups to activate
-# select = [
-#     "E",   # Errori di pycodestyle (stile e spaziature)
-#     "W",   # Warning di pycodestyle (linee vuote, spazi a fine riga)
-#     "F",   # Pyflakes (variabili non usate, errori di sintassi)
-#     "I",   # Isort (ordinamento automatico degli import secondo PEP 8)
-#     "D",   # Pydocstyle (convenzioni sulle docstring di PEP 257)
-#     "UP",  # Pyupgrade (suggerisce la sintassi Python più moderna)
-# ]
+select = [
+    "E",   # Errori di pycodestyle (stile e spaziature)
+    "W",   # Warning di pycodestyle (linee vuote, spazi a fine riga)
+    "F",   # Pyflakes (variabili non usate, errori di sintassi)
+    "I",   # Isort (ordinamento automatico degli import secondo PEP 8)
+    "B",   # flake8-bugbear (bug comuni)
+    #"D",   # Pydocstyle (convenzioni sulle docstring di PEP 257)
+    #"UP",  # Pyupgrade (suggerisce la sintassi Python più moderna)
+    "SIM",  # flake8-simplify
+    "RUF",  # regole specifiche di Ruff (inclusa RUF013)
+]
 # # You can ignore specific rules if they are too invasive (e.g. the docstring on the first line)
 # ignore = [
 #     "D100", # Manca la docstring all'inizio del file modulo

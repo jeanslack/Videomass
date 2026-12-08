@@ -62,11 +62,11 @@ class Renamer(wx.Dialog):
         """
         Parameters:
 
-        parent (wx.Window) – Parent window. Must not be None.
-        nameprop (string) – Proposed name, default value as text.
-        caption (string) – title header on top of window.
-        message (string) – the message you want to see.
-        mode (int) – the "mode" parameter determines the type of renaming
+        parent (wx.Window) - Parent window. Must not be None.
+        nameprop (string) - Proposed name, default value as text.
+        caption (string) - title header on top of window.
+        message (string) - the message you want to see.
+        mode (int) - the "mode" parameter determines the type of renaming
                      See below for specification.
 
         mode=n (if n >= 1) rename multiple items as many as the given number.

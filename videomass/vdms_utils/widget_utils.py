@@ -60,8 +60,8 @@ class NormalTransientPopup(wx.PopupTransientWindow):
         # backgrd = colorscheme["BACKGRD"] if not backgrdcol else backgrdcol
         # foregrd = colorscheme["INFO"] if not foregrdcol else foregrdcol
 
-        backgrd = wx.NullColour if not backgrdcol else backgrdcol
-        foregrd = wx.NullColour if not foregrdcol else foregrdcol
+        backgrd = backgrdcol if backgrdcol else wx.NullColour
+        foregrd = foregrdcol if foregrdcol else wx.NullColour
 
         wx.PopupTransientWindow.__init__(self, parent, style)
         panel = wx.Panel(self, style=wx.BORDER_SIMPLE)

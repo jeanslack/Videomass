@@ -331,10 +331,7 @@ class Miscellaneous(wx.Panel):
             self.cmb_Submap.Enable()
 
         smap = self.cmb_Submap.GetValue()
-        if smap.isdigit():
-            idx = f":{(int(smap) - 1)}"
-        else:
-            idx = ""
+        idx = f":{int(smap) - 1}" if smap.isdigit() else ""
 
         if subcodec == "Auto":
             self.opt["SubtitleEnc"] = ""

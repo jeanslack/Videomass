@@ -389,7 +389,7 @@ class ColorEQ(wx.Dialog):
         ffmpeg `eq` filter.
         """
         sseg = "" if not self.mills else f"-ss {self.clock}"
-        eql = "" if not equalizer else equalizer
+        eql = equalizer if equalizer else ""
         appdata = ColorEQ.get.appset
 
         args = [
