@@ -1,4 +1,4 @@
-# Translations template for Videomass.
+# Japanese (Japan) translations for Videomass.
 # Copyright (C) 2026 ORGANIZATION
 # This file is distributed under the same license as the Videomass project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
@@ -8,17 +8,18 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Videomass 6.1.30\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-30 08:44+0900\n"
+"POT-Creation-Date: 2026-12-08 09:31+0100\n"
 "PO-Revision-Date: 2026-11-30 10:34+0100\n"
 "Last-Translator: coolvitto\n"
-"Language-Team: \n"
 "Language: ja_JP\n"
+"Language-Team: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.6\n"
+"Generated-By: Babel 2.18.0\n"
 
-#: videomass/gui_app.py:149
+#: videomass/gui_app.py:157
 #, python-brace-format
 msgid ""
 "The Videomass trash folder has reached {0:.0f} MB.\n"
@@ -27,15 +28,15 @@ msgstr ""
 "Videomass のごみ箱フォルダーが {0:.0f} MB に達しました。\n"
 "必要に応じてメニューから空にできます。"
 
-#: videomass/gui_app.py:155
+#: videomass/gui_app.py:163
 msgid "Trash Folder Warning"
 msgstr "ごみ箱フォルダーの警告"
 
-#: videomass/gui_app.py:247
+#: videomass/gui_app.py:255
 msgid "Unable to delete some cache files."
 msgstr "一部のキャッシュファイルを削除できません。"
 
-#: videomass/gui_app.py:268
+#: videomass/gui_app.py:276
 #, python-brace-format
 msgid ""
 "Could not clear some log files.\n"
@@ -46,7 +47,7 @@ msgstr ""
 "\n"
 "{0}"
 
-#: videomass/gui_app.py:281
+#: videomass/gui_app.py:289
 #, python-brace-format
 msgid ""
 "Failed to auto-restart the application:\n"
@@ -66,24 +67,16 @@ msgid "Videomass supports mono and stereo audio channels. If you are not sure se
 msgstr "Videomass はモノラルとステレオのオーディオチャンネルに対応しています。よくわからない場合は「自動」に設定すると、ソースの値がコピーされます。"
 
 #: videomass/vdms_dialogs/audioproperties.py:249
-msgid ""
-"The audio Rate (or sample-rate) is the sound sampling frequency and is measured in Hertz. The higher the frequency, the more true it will be to the sound source and the more the file will increase in "
-"size. For audio CD playback, set a sampling frequency of 44100 kHz. If you are not sure, set to \"Auto\" and source values will be copied."
-msgstr ""
-"オーディオレート(サンプルレート)は音のサンプリング周波数で、単位はヘルツです。周波数が高いほど音源に忠実になりますが、ファイルサイズも大きくなります。オーディオ CD で再生する場合は、サンプリング周波数"
-"を 44100 kHz に設定してください。よくわからない場合は「自動」に設定すると、ソースの値がコピーされます。"
+msgid "The audio Rate (or sample-rate) is the sound sampling frequency and is measured in Hertz. The higher the frequency, the more true it will be to the sound source and the more the file will increase in size. For audio CD playback, set a sampling frequency of 44100 kHz. If you are not sure, set to \"Auto\" and source values will be copied."
+msgstr "オーディオレート(サンプルレート)は音のサンプリング周波数で、単位はヘルツです。周波数が高いほど音源に忠実になりますが、ファイルサイズも大きくなります。オーディオ CD で再生する場合は、サンプリング周波数を 44100 kHz に設定してください。よくわからない場合は「自動」に設定すると、ソースの値がコピーされます。"
 
 #: videomass/vdms_dialogs/audioproperties.py:259
 msgid "The audio bitrate affects the file compression and thus the quality of listening. The higher the value, the higher the quality."
 msgstr "オーディオビットレートはファイルの圧縮率、つまり音質に影響します。値が高いほど高音質になります。"
 
 #: videomass/vdms_dialogs/audioproperties.py:264
-msgid ""
-"Bit depth is the number of bits of information in each sample, and it directly corresponds to the resolution of each sample. Bit depth is only meaningful in reference to a PCM digital signal. Non-PCM "
-"formats, such as lossy compression formats, do not have associated bit depths."
-msgstr ""
-"ビット深度は各サンプルに含まれる情報のビット数で、各サンプルの分解能に直接対応します。ビット深度は PCM デジタル信号に対してのみ意味を持ちます。非可逆圧縮形式などの非 PCM 形式には、ビット深度は関連付け"
-"られていません。"
+msgid "Bit depth is the number of bits of information in each sample, and it directly corresponds to the resolution of each sample. Bit depth is only meaningful in reference to a PCM digital signal. Non-PCM formats, such as lossy compression formats, do not have associated bit depths."
+msgstr "ビット深度は各サンプルに含まれる情報のビット数で、各サンプルの分解能に直接対応します。ビット深度は PCM デジタル信号に対してのみ意味を持ちます。非可逆圧縮形式などの非 PCM 形式には、ビット深度は関連付けられていません。"
 
 #: videomass/vdms_dialogs/avconv_cmd_line.py:44
 msgid "First pass command"
@@ -97,13 +90,12 @@ msgstr "2パス目のコマンド"
 msgid "Videomass - RAW Commands"
 msgstr "Videomass - RAW コマンド"
 
-#: videomass/vdms_dialogs/avconv_cmd_line.py:68 videomass/vdms_dialogs/ffmpeg_help.py:133 videomass/vdms_dialogs/filter_scale.py:81 videomass/vdms_dialogs/shownormlist.py:100
-#: videomass/vdms_dialogs/shownormlist.py:113 videomass/vdms_dialogs/shownormlist.py:126 videomass/vdms_miniframes/timeline.py:358 videomass/vdms_panels/audio_encoders/acodecs.py:339
-#: videomass/vdms_panels/av_conversions.py:286 videomass/vdms_panels/concatenate.py:140 videomass/vdms_panels/sequence_to_video.py:114 videomass/vdms_panels/video_to_sequence.py:73
+#: videomass/vdms_dialogs/avconv_cmd_line.py:68 videomass/vdms_dialogs/ffmpeg_help.py:217 videomass/vdms_dialogs/filter_scale.py:81 videomass/vdms_dialogs/shownormlist.py:100 videomass/vdms_dialogs/shownormlist.py:113 videomass/vdms_dialogs/shownormlist.py:126 videomass/vdms_miniframes/timeline.py:359 videomass/vdms_panels/audio_encoders/acodecs.py:339 videomass/vdms_panels/av_conversions.py:286
+#: videomass/vdms_panels/concatenate.py:140 videomass/vdms_panels/sequence_to_video.py:114 videomass/vdms_panels/video_to_sequence.py:73
 msgid "?"
 msgstr "?"
 
-#: videomass/vdms_dialogs/avconv_cmd_line.py:263
+#: videomass/vdms_dialogs/avconv_cmd_line.py:265
 msgid ""
 "The RAW commands reflect the user settings made on\n"
 "AV-Conversions interface and apply only to the individual\n"
@@ -133,7 +125,7 @@ msgstr "元のファイルをごみ箱に移動する"
 msgid "Clear the File List"
 msgstr "ファイルリストをクリアする"
 
-#: videomass/vdms_dialogs/epilogue.py:102 videomass/vdms_dialogs/queuedlg.py:154 videomass/vdms_main/main_frame.py:1604
+#: videomass/vdms_dialogs/epilogue.py:102 videomass/vdms_dialogs/queuedlg.py:154 videomass/vdms_main/main_frame.py:1695
 msgid "Run"
 msgstr "実行"
 
@@ -169,8 +161,7 @@ msgstr "オーディオ"
 msgid "Subtitle"
 msgstr "字幕"
 
-#: videomass/vdms_dialogs/ffmpeg_codecs.py:125 videomass/vdms_dialogs/ffmpeg_codecs.py:134 videomass/vdms_dialogs/ffmpeg_codecs.py:143 videomass/vdms_dialogs/ffmpeg_formats.py:118
-#: videomass/vdms_dialogs/ffmpeg_formats.py:121 videomass/vdms_dialogs/ffmpeg_formats.py:124
+#: videomass/vdms_dialogs/ffmpeg_codecs.py:125 videomass/vdms_dialogs/ffmpeg_codecs.py:134 videomass/vdms_dialogs/ffmpeg_codecs.py:143 videomass/vdms_dialogs/ffmpeg_formats.py:118 videomass/vdms_dialogs/ffmpeg_formats.py:121 videomass/vdms_dialogs/ffmpeg_formats.py:124
 msgid "description"
 msgstr "説明"
 
@@ -245,130 +236,109 @@ msgstr "対応形式"
 #: videomass/vdms_dialogs/ffmpeg_help.py:50
 msgid ""
 "Contextual help based on the argument entered in the additional text field.\n"
-"Each argument consists of the type and a type-specific name.\n"
+"Each argument consists of the type and a type-specific name (confirm by pressing the Enter key).\n"
 "\n"
-"For the list of encoders click the \"Encoders\" button.\n"
-"For the list of decoders click on the \"Decoders\" button.\n"
-"For the muxers and demuxers click on the \"Muxers and Demuxers\" button.\n"
-"For the filters, select \"Show available filters\" in the drop down menu.\n"
-"For the bsf, select \"Show available bitstream filters\" in the drop down menu.\n"
-"For the protocols, select \"Show available protocols\" in the drop down menu.\n"
-"\n"
-"Some examples:"
+"Some examples selecting 'Help topic':"
 msgstr ""
-"追加テキストフィールドに入力した引数に基づくコンテキストヘルプです。\n"
-"各引数は、種類と種類固有の名前で構成されます。\n"
-"\n"
-"エンコーダーの一覧は「エンコーダー」ボタンをクリックしてください。\n"
-"デコーダーの一覧は「デコーダー」ボタンをクリックしてください。\n"
-"マルチプレクサーとデマルチプレクサーは「マルチプレクサーとデマルチプレクサー」ボタンをクリックしてください。\n"
-"フィルターは、ドロップダウンメニューで「利用可能なフィルターを表示」を選択してください。\n"
-"bsf は、ドロップダウンメニューで「利用可能なビットストリームフィルターを表示」を選択してください。\n"
-"プロトコルは、ドロップダウンメニューで「利用可能なプロトコルを表示」を選択してください。\n"
-"\n"
-"いくつかの例:"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:74 videomass/vdms_dialogs/ffmpeg_help.py:348 videomass/vdms_dialogs/ffmpeg_help.py:365
+#: videomass/vdms_dialogs/ffmpeg_help.py:65
+msgid ""
+"\n"
+"\n"
+"For further assistance, see the lists of your FFmpeg build configuration\n"
+"available in the menu bar:\n"
+"\n"
+"\tView -> FFmpeg -> Show configuration\n"
+"\tView -> FFmpeg -> Encoders\n"
+"\tView -> FFmpeg -> Decoders\n"
+"\tView -> FFmpeg -> Muxers and Demuxers"
+msgstr ""
+
+#: videomass/vdms_dialogs/ffmpeg_help.py:73 videomass/vdms_dialogs/ffmpeg_help.py:116 videomass/vdms_dialogs/ffmpeg_help.py:304 videomass/vdms_dialogs/ffmpeg_help.py:331
 msgid "Help topic"
 msgstr "ヘルプトピック"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:75
+#: videomass/vdms_dialogs/ffmpeg_help.py:74
 msgid "List basic options"
 msgstr "基本オプションを一覧表示"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:76
+#: videomass/vdms_dialogs/ffmpeg_help.py:75
 msgid "List more options"
 msgstr "その他のオプションを一覧表示"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:77
+#: videomass/vdms_dialogs/ffmpeg_help.py:76
 msgid "List all options (very long)"
 msgstr "すべてのオプションを一覧表示 (非常に長い)"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:78
+#: videomass/vdms_dialogs/ffmpeg_help.py:77
 msgid "Show available devices"
 msgstr "利用可能なデバイスを表示"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:79
+#: videomass/vdms_dialogs/ffmpeg_help.py:78
 msgid "Show available bit stream filters"
 msgstr "利用可能なビットストリームフィルターを表示"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:80
+#: videomass/vdms_dialogs/ffmpeg_help.py:79
 msgid "Show available protocols"
 msgstr "利用可能なプロトコルを表示"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:81
+#: videomass/vdms_dialogs/ffmpeg_help.py:80
 msgid "Show available filters"
 msgstr "利用可能なフィルターを表示"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:82
+#: videomass/vdms_dialogs/ffmpeg_help.py:81
 msgid "Show available pixel formats"
 msgstr "利用可能なピクセル形式を表示"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:83
+#: videomass/vdms_dialogs/ffmpeg_help.py:82
 msgid "Show available audio sample formats"
 msgstr "利用可能なオーディオサンプル形式を表示"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:84
+#: videomass/vdms_dialogs/ffmpeg_help.py:83
 msgid "Show available color names"
 msgstr "利用可能な色名を表示"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:85
+#: videomass/vdms_dialogs/ffmpeg_help.py:84
 msgid "List sources of the input device"
 msgstr "入力デバイスのソースを一覧表示"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:86
+#: videomass/vdms_dialogs/ffmpeg_help.py:85
 msgid "List sinks of the output device"
 msgstr "出力デバイスのシンクを一覧表示"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:87
+#: videomass/vdms_dialogs/ffmpeg_help.py:86
 msgid "Show available HW acceleration methods"
 msgstr "利用可能なハードウェアアクセラレーション方式を表示"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:88
+#: videomass/vdms_dialogs/ffmpeg_help.py:87
 msgid "Show license"
 msgstr "ライセンスを表示"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:146 videomass/vdms_main/main_frame.py:605
-msgid "Show configuration"
-msgstr "構成を表示"
-
-#: videomass/vdms_dialogs/ffmpeg_help.py:152 videomass/vdms_main/main_frame.py:617
-msgid "Encoders"
-msgstr "エンコーダー"
-
-#: videomass/vdms_dialogs/ffmpeg_help.py:158 videomass/vdms_main/main_frame.py:622
-msgid "Decoders"
-msgstr "デコーダー"
-
-#: videomass/vdms_dialogs/ffmpeg_help.py:164 videomass/vdms_main/main_frame.py:611
-msgid "Muxers and Demuxers"
-msgstr "マルチプレクサーとデマルチプレクサー"
-
-#: videomass/vdms_dialogs/ffmpeg_help.py:194
+#: videomass/vdms_dialogs/ffmpeg_help.py:161
 msgid "help topic list"
 msgstr "ヘルプトピック一覧"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:215
+#: videomass/vdms_dialogs/ffmpeg_help.py:186
 msgid "Type the argument here and confirm with the enter key on your keyboard"
 msgstr "ここに引数を入力し、キーボードの Enter キーで確定します"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:228
+#: videomass/vdms_dialogs/ffmpeg_help.py:200
 msgid "The search function allows you to find entries in the current topic"
 msgstr "検索機能を使うと、現在のトピック内の項目を検索できます"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:233
+#: videomass/vdms_dialogs/ffmpeg_help.py:205
 msgid "Ignore case"
 msgstr "大文字と小文字を区別しない"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:236
+#: videomass/vdms_dialogs/ffmpeg_help.py:208
 msgid "Ignore case distinctions: characters with different case will match."
 msgstr "大文字と小文字の違いを無視します : 大文字小文字が異なる文字も一致します。"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:247
+#: videomass/vdms_dialogs/ffmpeg_help.py:229
 msgid "FFmpeg help topics"
 msgstr "FFmpeg ヘルプトピック"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:302
+#: videomass/vdms_dialogs/ffmpeg_help.py:276
 msgid ""
 "This is a multifunctional search tool useful for local help searches\n"
 "on multiple FFmpeg topics and options. The search control, to\n"
@@ -390,7 +360,7 @@ msgstr ""
 "FFmpeg のバージョンが古すぎるか、それらの機能付きで構成されて\n"
 "いない可能性があります。"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:370 videomass/vdms_dialogs/ffmpeg_help.py:396 videomass/vdms_dialogs/ffmpeg_help.py:425
+#: videomass/vdms_dialogs/ffmpeg_help.py:362 videomass/vdms_dialogs/ffmpeg_help.py:447
 msgid ""
 "\n"
 "  ..Nothing available"
@@ -398,7 +368,7 @@ msgstr ""
 "\n"
 "  ..利用できるものはありません"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:444
+#: videomass/vdms_dialogs/ffmpeg_help.py:470
 msgid ""
 "\n"
 "  ..Not found"
@@ -454,8 +424,7 @@ msgstr "ガンマ :"
 msgid "0 to 100, default value 10"
 msgstr "0 ～ 100、既定値 10"
 
-#: videomass/vdms_dialogs/filter_colorcorrection.py:255 videomass/vdms_dialogs/filter_crop.py:363 videomass/vdms_dialogs/filter_deinterlace.py:252 videomass/vdms_dialogs/filter_denoisers.py:132
-#: videomass/vdms_dialogs/filter_scale.py:242 videomass/vdms_dialogs/filter_stab.py:376 videomass/vdms_dialogs/filter_transpose.py:128
+#: videomass/vdms_dialogs/filter_colorcorrection.py:255 videomass/vdms_dialogs/filter_crop.py:363 videomass/vdms_dialogs/filter_deinterlace.py:252 videomass/vdms_dialogs/filter_denoisers.py:132 videomass/vdms_dialogs/filter_scale.py:242 videomass/vdms_dialogs/filter_stab.py:376 videomass/vdms_dialogs/filter_transpose.py:128
 msgid "Reset"
 msgstr "リセット"
 
@@ -463,8 +432,7 @@ msgstr "リセット"
 msgid "Color Correction EQ Tool"
 msgstr "カラー補正 EQ ツール"
 
-#: videomass/vdms_dialogs/filter_colorcorrection.py:363 videomass/vdms_dialogs/filter_colorcorrection.py:364 videomass/vdms_dialogs/filter_colorcorrection.py:425
-#: videomass/vdms_dialogs/filter_colorcorrection.py:443 videomass/vdms_dialogs/filter_crop.py:510 videomass/vdms_dialogs/filter_transpose.py:220
+#: videomass/vdms_dialogs/filter_colorcorrection.py:363 videomass/vdms_dialogs/filter_colorcorrection.py:364 videomass/vdms_dialogs/filter_colorcorrection.py:425 videomass/vdms_dialogs/filter_colorcorrection.py:443 videomass/vdms_dialogs/filter_crop.py:510 videomass/vdms_dialogs/filter_transpose.py:220
 msgid "Preview unavailable"
 msgstr "プレビューは利用できません"
 
@@ -822,21 +790,14 @@ msgid "Set minimum contrast. Below this value a local measurement field is disca
 msgstr "最小コントラストを設定します。この値を下回る局所測定フィールドは破棄されます。範囲は 0～1、既定値は 0.25です。"
 
 #: videomass/vdms_dialogs/filter_stab.py:417
-msgid ""
-"Set reference frame number for tripod mode. If enabled, the motion of the frames is compared to a reference frame in the filtered stream, identified by the specified number. The idea is to compensate "
-"all movements in a more-or-less static scene and keep the camera view absolutely still. The frames are counted starting from 1."
-msgstr ""
-"三脚モードの基準フレーム番号を設定します。有効にすると、フレームの動きが、指定した番号で識別されるフィルター済みストリーム内の基準フレームと比較されます。ほぼ静止したシーンのすべての動きを補正し、カメ"
-"ラビューを完全に静止させるのが狙いです。フレームは1から数えます。"
+msgid "Set reference frame number for tripod mode. If enabled, the motion of the frames is compared to a reference frame in the filtered stream, identified by the specified number. The idea is to compensate all movements in a more-or-less static scene and keep the camera view absolutely still. The frames are counted starting from 1."
+msgstr "三脚モードの基準フレーム番号を設定します。有効にすると、フレームの動きが、指定した番号で識別されるフィルター済みストリーム内の基準フレームと比較されます。ほぼ静止したシーンのすべての動きを補正し、カメラビューを完全に静止させるのが狙いです。フレームは1から数えます。"
 
 #: videomass/vdms_dialogs/filter_stab.py:428
 msgid ""
-"Set the number of frames (value*2 + 1) used for lowpass filtering the camera movements. Default value is 15. For example a number of 10 means that 21 frames are used (10 in the past and 10 in the "
-"future) to smoothen the motion in the video. A larger value leads to a smoother video, but limits the acceleration of the camera (pan/tilt movements). 0 is a special case where a static camera is "
+"Set the number of frames (value*2 + 1) used for lowpass filtering the camera movements. Default value is 15. For example a number of 10 means that 21 frames are used (10 in the past and 10 in the future) to smoothen the motion in the video. A larger value leads to a smoother video, but limits the acceleration of the camera (pan/tilt movements). 0 is a special case where a static camera is "
 "simulated."
-msgstr ""
-"カメラの動きをローパスフィルタリングするために使用するフレーム数 (値*2 + 1) を設定します。既定値は 15 です。たとえば 10 なら 21 フレーム (過去 10フレームと未来 10フレーム)を使ってビデオの動きを滑らか"
-"にします。値が大きいほど滑らかなビデオになりますが、カメラの加速 (パン/チルトの動き) が制限されます。0は静止カメラをシミュレートする特殊なケースです。"
+msgstr "カメラの動きをローパスフィルタリングするために使用するフレーム数 (値*2 + 1) を設定します。既定値は 15 です。たとえば 10 なら 21 フレーム (過去 10フレームと未来 10フレーム)を使ってビデオの動きを滑らかにします。値が大きいほど滑らかなビデオになりますが、カメラの加速 (パン/チルトの動き) が制限されます。0は静止カメラをシミュレートする特殊なケースです。"
 
 #: videomass/vdms_dialogs/filter_stab.py:438
 msgid "Set the camera path optimization algorithm. Values are: `gauss`: gaussian kernel low-pass filter on camera motion (default), and `avg`: averaging on transformations"
@@ -863,20 +824,15 @@ msgid "Set percentage to zoom. A positive value will result in a zoom-in effect,
 msgstr "ズームの割合 (パーセント) を設定します。正の値はズームイン効果、負の値はズームアウト効果になります。既定値は 0 (ズームなし) です。"
 
 #: videomass/vdms_dialogs/filter_stab.py:469
-msgid ""
-"Set optimal zooming to avoid borders. Accepted values are: `0` disabled, `1` optimal static zoom value is determined (only very strong movements will lead to visible borders) (default), `2` optimal "
-"adaptive zoom value is determined (no borders will be visible), see zoomspeed. Note that the value given at zoom is added to the one calculated here."
-msgstr ""
-"境界を避けるための最適なズームを設定します。指定できる値は次のとおりです : `0` 無効、`1` 最適な静的ズーム値を決定 (非常に強い動きの場合のみ境界が見える)(既定)、`2` 最適な適応ズーム値を決定(境界は見え"
-"ない)、zoomspeed を参照。zoom で指定した値は、ここで計算された値に加算されることに注意してください。"
+msgid "Set optimal zooming to avoid borders. Accepted values are: `0` disabled, `1` optimal static zoom value is determined (only very strong movements will lead to visible borders) (default), `2` optimal adaptive zoom value is determined (no borders will be visible), see zoomspeed. Note that the value given at zoom is added to the one calculated here."
+msgstr "境界を避けるための最適なズームを設定します。指定できる値は次のとおりです : `0` 無効、`1` 最適な静的ズーム値を決定 (非常に強い動きの場合のみ境界が見える)(既定)、`2` 最適な適応ズーム値を決定(境界は見えない)、zoomspeed を参照。zoom で指定した値は、ここで計算された値に加算されることに注意してください。"
 
 #: videomass/vdms_dialogs/filter_stab.py:478
 msgid "Set percent to zoom maximally each frame (enabled when optzoom is set to 2). Range is from 0 to 5, default value is 0.25."
 msgstr "各フレームで最大限ズームする割合 (パーセント) を設定します (optzoom が 2のときに有効)。範囲は 0～5、既定値は 0.25です。"
 
 #: videomass/vdms_dialogs/filter_stab.py:484
-msgid ""
-"Specify type of interpolation. Available values are: `no` no interpolation, `linear` linear only horizontal, `bilinear` linear in both directions (default), `bicubic` cubic in both directions (slow)"
+msgid "Specify type of interpolation. Available values are: `no` no interpolation, `linear` linear only horizontal, `bilinear` linear in both directions (default), `bicubic` cubic in both directions (slow)"
 msgstr "補間の種類を指定します。指定できる値は次のとおりです : `no` 補間なし、`linear` 水平方向のみ線形、`bilinear` 両方向で線形 (既定)、`bicubic` 両方向で 3次 (低速)"
 
 #: videomass/vdms_dialogs/filter_stab.py:491
@@ -963,7 +919,7 @@ msgstr "クリップボードにコピー"
 msgid "FILE SELECTION"
 msgstr "ファイルの選択"
 
-#: videomass/vdms_dialogs/mediainfo.py:137 videomass/vdms_dialogs/mediainfo.py:140 videomass/vdms_dialogs/mediainfo.py:143 videomass/vdms_dialogs/mediainfo.py:146 videomass/vdms_main/main_frame.py:1600
+#: videomass/vdms_dialogs/mediainfo.py:137 videomass/vdms_dialogs/mediainfo.py:140 videomass/vdms_dialogs/mediainfo.py:143 videomass/vdms_dialogs/mediainfo.py:146 videomass/vdms_main/main_frame.py:1691
 msgid "Properties"
 msgstr "プロパティ"
 
@@ -995,12 +951,11 @@ msgstr "字幕ストリームタブでクリップボードを開けません"
 msgid "Where do you prefer to save your transcodes?"
 msgstr "トランスコードしたファイルをどこに保存しますか?"
 
-#: videomass/vdms_dialogs/preferences.py:108 videomass/vdms_dialogs/preferences.py:135 videomass/vdms_dialogs/preferences.py:159 videomass/vdms_dialogs/preferences.py:171
-#: videomass/vdms_dialogs/preferences.py:183 videomass/vdms_panels/filedrop.py:461
+#: videomass/vdms_dialogs/preferences.py:108 videomass/vdms_dialogs/preferences.py:138 videomass/vdms_dialogs/preferences.py:162 videomass/vdms_dialogs/preferences.py:174 videomass/vdms_dialogs/preferences.py:186 videomass/vdms_panels/filedrop.py:461
 msgid "Change"
 msgstr "変更"
 
-#: videomass/vdms_dialogs/preferences.py:110 videomass/vdms_panels/av_conversions.py:1403 videomass/vdms_panels/filedrop.py:789 videomass/vdms_panels/presets_manager.py:1223
+#: videomass/vdms_dialogs/preferences.py:110 videomass/vdms_panels/av_conversions.py:1403 videomass/vdms_panels/filedrop.py:789 videomass/vdms_panels/presets_manager.py:1219
 msgid "Same destination paths as source files"
 msgstr "元のファイルと同じ保存先パス"
 
@@ -1008,23 +963,27 @@ msgstr "元のファイルと同じ保存先パス"
 msgid "Assign optional suffix to destination file names:"
 msgstr "保存先ファイル名に任意のサフィックスを付ける:"
 
-#: videomass/vdms_dialogs/preferences.py:121
+#: videomass/vdms_dialogs/preferences.py:120
+msgid "Always apply the optional suffix to all output files"
+msgstr ""
+
+#: videomass/vdms_dialogs/preferences.py:124
 msgid "File removal preferences"
 msgstr "ファイル削除の設定"
 
-#: videomass/vdms_dialogs/preferences.py:125
+#: videomass/vdms_dialogs/preferences.py:128
 msgid "Trash the source files after successful encoding"
 msgstr "エンコードが正常に完了したら元のファイルをごみ箱に移動する"
 
-#: videomass/vdms_dialogs/preferences.py:138
+#: videomass/vdms_dialogs/preferences.py:141
 msgid "File Preferences"
 msgstr "ファイルの設定"
 
-#: videomass/vdms_dialogs/preferences.py:145
+#: videomass/vdms_dialogs/preferences.py:148
 msgid "Location of executables"
 msgstr "実行ファイルの場所"
 
-#: videomass/vdms_dialogs/preferences.py:149
+#: videomass/vdms_dialogs/preferences.py:152
 msgid ""
 "FFmpeg can be built by enabling/disabling its options and this depends on your needs.\n"
 "For some use cases it is possible to provide a custom build of FFmpeg where you can specify\n"
@@ -1034,107 +993,107 @@ msgstr ""
 "用途によっては FFmpeg のカスタムビルドを使用でき、\n"
 "この設定タブで指定できます。"
 
-#: videomass/vdms_dialogs/preferences.py:157
+#: videomass/vdms_dialogs/preferences.py:160
 msgid "Enable a custom location to run FFmpeg"
 msgstr "FFmpeg の実行にカスタムの場所を使用する"
 
-#: videomass/vdms_dialogs/preferences.py:169
+#: videomass/vdms_dialogs/preferences.py:172
 msgid "Enable a custom location to run FFprobe"
 msgstr "FFprobe の実行にカスタムの場所を使用する"
 
-#: videomass/vdms_dialogs/preferences.py:181
+#: videomass/vdms_dialogs/preferences.py:184
 msgid "Enable a custom location to run FFplay"
 msgstr "FFplay の実行にカスタムの場所を使用する"
 
-#: videomass/vdms_dialogs/preferences.py:193
+#: videomass/vdms_dialogs/preferences.py:196
 msgid "FFmpeg"
 msgstr "FFmpeg"
 
-#: videomass/vdms_dialogs/preferences.py:199
+#: videomass/vdms_dialogs/preferences.py:202
 msgid "Look and Feel (requires application restart)"
 msgstr "外観(アプリケーションの再起動が必要)"
 
-#: videomass/vdms_dialogs/preferences.py:204
+#: videomass/vdms_dialogs/preferences.py:207
 msgid "Icon themes"
 msgstr "アイコンテーマ"
 
-#: videomass/vdms_dialogs/preferences.py:222
+#: videomass/vdms_dialogs/preferences.py:224
 msgid "At the top of window (default)"
 msgstr "ウィンドウの上(既定)"
 
-#: videomass/vdms_dialogs/preferences.py:223
+#: videomass/vdms_dialogs/preferences.py:225
 msgid "At the bottom of window"
 msgstr "ウィンドウの下"
 
-#: videomass/vdms_dialogs/preferences.py:224
+#: videomass/vdms_dialogs/preferences.py:226
 msgid "At the right of window"
 msgstr "ウィンドウの右"
 
-#: videomass/vdms_dialogs/preferences.py:225
+#: videomass/vdms_dialogs/preferences.py:227
 msgid "At the left of window"
 msgstr "ウィンドウの左"
 
-#: videomass/vdms_dialogs/preferences.py:230
+#: videomass/vdms_dialogs/preferences.py:232
 msgid "Place the toolbar"
 msgstr "ツールバーの位置"
 
-#: videomass/vdms_dialogs/preferences.py:239
+#: videomass/vdms_dialogs/preferences.py:241
 msgid "Toolbar's icons size:"
 msgstr "ツールバーのアイコンサイズ :"
 
-#: videomass/vdms_dialogs/preferences.py:255
+#: videomass/vdms_dialogs/preferences.py:257
 msgid "Application Language (requires application restart)"
 msgstr "アプリケーションの言語 (アプリケーションの再起動が必要)"
 
-#: videomass/vdms_dialogs/preferences.py:269
+#: videomass/vdms_dialogs/preferences.py:271
 msgid "Look and Language"
 msgstr "外観と言語"
 
-#: videomass/vdms_dialogs/preferences.py:275
+#: videomass/vdms_dialogs/preferences.py:277
 msgid "Upon exiting the application"
 msgstr "アプリケーションの終了時"
 
-#: videomass/vdms_dialogs/preferences.py:280
+#: videomass/vdms_dialogs/preferences.py:282
 msgid "Always ask me to confirm"
 msgstr "常に確認する"
 
-#: videomass/vdms_dialogs/preferences.py:283
+#: videomass/vdms_dialogs/preferences.py:285
 msgid "Clean the log files"
 msgstr "ログファイルを消去する"
 
-#: videomass/vdms_dialogs/preferences.py:286
+#: videomass/vdms_dialogs/preferences.py:288
 msgid "Remove cached files"
 msgstr "キャッシュファイルを削除する"
 
-#: videomass/vdms_dialogs/preferences.py:290
+#: videomass/vdms_dialogs/preferences.py:292
 msgid "On operations completion"
 msgstr "操作の完了時"
 
-#: videomass/vdms_dialogs/preferences.py:294
+#: videomass/vdms_dialogs/preferences.py:296
 msgid "These settings will remain active until the application is closed, If necessary, remember to reactivate them."
 msgstr "これらの設定は、アプリケーションを閉じるまで有効です。必要に応じて、再度有効にしてください。"
 
-#: videomass/vdms_dialogs/preferences.py:300
+#: videomass/vdms_dialogs/preferences.py:302
 msgid "Exit the application"
 msgstr "アプリケーションを終了する"
 
-#: videomass/vdms_dialogs/preferences.py:303
+#: videomass/vdms_dialogs/preferences.py:305
 msgid "Shutdown the system"
 msgstr "システムをシャットダウンする"
 
-#: videomass/vdms_dialogs/preferences.py:307
+#: videomass/vdms_dialogs/preferences.py:309
 msgid "SUDO password:"
 msgstr "SUDO パスワード :"
 
-#: videomass/vdms_dialogs/preferences.py:317
+#: videomass/vdms_dialogs/preferences.py:319
 msgid "Exit and Shutdown"
 msgstr "終了とシャットダウン"
 
-#: videomass/vdms_dialogs/preferences.py:323
+#: videomass/vdms_dialogs/preferences.py:325
 msgid "Specify the character encoding format"
 msgstr "文字エンコード形式を指定"
 
-#: videomass/vdms_dialogs/preferences.py:327
+#: videomass/vdms_dialogs/preferences.py:329
 msgid ""
 "Although UTF-8 is the default and most widely used standard encoding format, it is not the only encoding format available.\n"
 "Some file metadata may still contain non-UTF-8 character encodings resulting in the error \"'utf-8' codec can't decode bytes...\".\n"
@@ -1144,31 +1103,31 @@ msgstr ""
 "一部のファイルメタデータには、UTF-8 以外の文字エンコードが含まれている場合があり、\n"
 "「'utf-8' codec can't decode bytes...」というエラーが発生することがあります。ファイルが書かれたエンコード形式がわかっている場合は、ここで指定してみてください。例 : ISO 8859-1、ISO 8859-16 など。"
 
-#: videomass/vdms_dialogs/preferences.py:338
+#: videomass/vdms_dialogs/preferences.py:340
 msgid "Character encoding:"
 msgstr "文字エンコード :"
 
-#: videomass/vdms_dialogs/preferences.py:349
+#: videomass/vdms_dialogs/preferences.py:351
 msgid "Default application directories"
 msgstr "既定のアプリケーションディレクトリ"
 
-#: videomass/vdms_dialogs/preferences.py:353
+#: videomass/vdms_dialogs/preferences.py:355
 msgid "Configuration directory"
 msgstr "設定ディレクトリ"
 
-#: videomass/vdms_dialogs/preferences.py:371
+#: videomass/vdms_dialogs/preferences.py:373
 msgid "Cache directory"
 msgstr "キャッシュディレクトリ"
 
-#: videomass/vdms_dialogs/preferences.py:387
+#: videomass/vdms_dialogs/preferences.py:389
 msgid "Log directory"
 msgstr "ログディレクトリ"
 
-#: videomass/vdms_dialogs/preferences.py:405
+#: videomass/vdms_dialogs/preferences.py:407
 msgid "Advanced"
 msgstr "詳細"
 
-#: videomass/vdms_dialogs/preferences.py:412
+#: videomass/vdms_dialogs/preferences.py:414
 msgid ""
 "The following settings affect output messages and the log messages during transcoding processes.\n"
 "Be careful, by changing these settings some functions of the application may not work correctly,\n"
@@ -1178,40 +1137,57 @@ msgstr ""
 "設定を変更すると、アプリケーションの一部の機能が正しく動作しなくなる可能性があります。\n"
 "内容を理解している場合にのみ変更してください。\n"
 
-#: videomass/vdms_dialogs/preferences.py:420
+#: videomass/vdms_dialogs/preferences.py:422
 msgid "Set logging level flags used by FFmpeg"
 msgstr "FFmpeg が使用するログレベルフラグを設定"
 
-#: videomass/vdms_dialogs/preferences.py:430
+#: videomass/vdms_dialogs/preferences.py:432
 msgid "Set logging level flags used by FFplay"
 msgstr "FFplay が使用するログレベルフラグを設定"
 
-#: videomass/vdms_dialogs/preferences.py:441
+#: videomass/vdms_dialogs/preferences.py:443
 msgid "FFmpeg logging levels"
 msgstr "FFmpeg ログレベル"
 
-#: videomass/vdms_dialogs/preferences.py:488
-msgid "By assigning an additional suffix you could avoid overwriting files"
-msgstr "サフィックスを追加することで、ファイルの上書きを避けられます"
+#: videomass/vdms_dialogs/preferences.py:490
+#, python-brace-format
+msgid ""
+"Supported dynamic tokens:\n"
+"  {datetime} - YYYYMMDD_HHMMSS\n"
+"  {date} - YYYY-MM-DD\n"
+"  {time} - HHMMSS\n"
+"  {uuid} - 8-char unique ID\n"
+"  {username} - current system user"
+msgstr ""
 
-#: videomass/vdms_dialogs/preferences.py:493
+#: videomass/vdms_dialogs/preferences.py:499
 msgid "Type sudo password here, only for Unix-like operating systems, not for MS Windows"
 msgstr "ここに sudo パスワードを入力します。Unix 系 OS 専用で、MS Windows では使用しません"
 
-#: videomass/vdms_dialogs/preferences.py:497
+#: videomass/vdms_dialogs/preferences.py:503
 msgid "Preferences"
 msgstr "設定"
 
-#: videomass/vdms_dialogs/preferences.py:662 videomass/vdms_dialogs/preferences.py:749 videomass/vdms_main/main_frame.py:1103 videomass/vdms_main/main_frame.py:1318
+#: videomass/vdms_dialogs/preferences.py:676 videomass/vdms_dialogs/preferences.py:801 videomass/vdms_main/main_frame.py:1121 videomass/vdms_main/main_frame.py:1383
 msgid "Choose Destination"
 msgstr "保存先を選択"
 
-#: videomass/vdms_dialogs/preferences.py:697
-msgid "Enter only alphanumeric characters. You can also use the hyphen (\"-\") and the underscore (\"_\"). Spaces are not allowed."
-msgstr "半角英数字のみ入力してください。ハイフン (\"-\") とアンダースコア (\"_\") も使用できます。スペースは使用できません。"
+#: videomass/vdms_dialogs/preferences.py:756
+#, fuzzy
+msgid "Incorrect assignment suffix"
+msgstr "プロファイルの割り当てが不完全です"
 
-#: videomass/vdms_dialogs/preferences.py:811 videomass/vdms_dialogs/preferences.py:859 videomass/vdms_dialogs/preferences.py:907 videomass/vdms_dialogs/wizard_dlg.py:443
-#: videomass/vdms_dialogs/wizard_dlg.py:469 videomass/vdms_dialogs/wizard_dlg.py:495
+#: videomass/vdms_dialogs/preferences.py:758
+#, python-brace-format
+msgid ""
+"Enter only alphanumeric characters, hyphens ('-'), underscores ('_'), or valid tokens: {datetime}, {date}, {time}, {uuid}, {username}.\n"
+"\n"
+"For example: '_codec_H264-{datetime}-{uuid}_'\n"
+"\n"
+"Note that any spaces and tabs will silently ignored."
+msgstr ""
+
+#: videomass/vdms_dialogs/preferences.py:863 videomass/vdms_dialogs/preferences.py:911 videomass/vdms_dialogs/preferences.py:959 videomass/vdms_dialogs/wizard_dlg.py:443 videomass/vdms_dialogs/wizard_dlg.py:469 videomass/vdms_dialogs/wizard_dlg.py:495
 #, python-brace-format
 msgid "{} location"
 msgstr "{} の場所"
@@ -1224,35 +1200,35 @@ msgstr "1パス。`ffmpeg -i filename` で始めたり、`output-filename` で�
 msgid "Two-Pass (optional), Do not start with `ffmpeg -i filename`; do not end with `output-filename`"
 msgstr "2パス (任意)。`ffmpeg -i filename` で始めたり、`output-filename` で終えたりしないでください"
 
-#: videomass/vdms_dialogs/queue_edit.py:66
+#: videomass/vdms_dialogs/queue_edit.py:63
 msgid "Videomass - Edit the selected item in the queue"
 msgstr "Videomass - キュー内の選択項目を編集"
 
-#: videomass/vdms_dialogs/queue_edit.py:78 videomass/vdms_dialogs/setting_profiles.py:107
+#: videomass/vdms_dialogs/queue_edit.py:75 videomass/vdms_dialogs/setting_profiles.py:107
 msgid "Pre-input arguments for One-Pass (optional)"
 msgstr "1パスの入力前引数 (任意)"
 
-#: videomass/vdms_dialogs/queue_edit.py:87 videomass/vdms_dialogs/setting_profiles.py:170 videomass/vdms_panels/presets_manager.py:273
+#: videomass/vdms_dialogs/queue_edit.py:84 videomass/vdms_dialogs/setting_profiles.py:168 videomass/vdms_panels/presets_manager.py:273
 msgid "FFmpeg arguments for one-pass encoding"
 msgstr "1パスエンコード用の FFmpeg 引数"
 
-#: videomass/vdms_dialogs/queue_edit.py:92 videomass/vdms_dialogs/setting_profiles.py:183 videomass/vdms_panels/presets_manager.py:278
+#: videomass/vdms_dialogs/queue_edit.py:89 videomass/vdms_dialogs/setting_profiles.py:181 videomass/vdms_panels/presets_manager.py:278
 msgid "Any optional arguments to add before input file on the one-pass encoding, e.g required names of some hardware accelerations like -hwaccel to use with CUDA."
 msgstr "1パスエンコードで入力ファイルの前に追加する任意の引数。例 : CUDA で使用する -hwaccel など、一部のハードウェアアクセラレーションに必要な名前。"
 
-#: videomass/vdms_dialogs/queue_edit.py:107 videomass/vdms_dialogs/setting_profiles.py:113
+#: videomass/vdms_dialogs/queue_edit.py:104 videomass/vdms_dialogs/setting_profiles.py:113
 msgid "Pre-input arguments for Two-Pass (optional)"
 msgstr "2パスの入力前引数 (任意)"
 
-#: videomass/vdms_dialogs/queue_edit.py:116 videomass/vdms_dialogs/setting_profiles.py:171 videomass/vdms_panels/presets_manager.py:275
+#: videomass/vdms_dialogs/queue_edit.py:113 videomass/vdms_dialogs/setting_profiles.py:169 videomass/vdms_panels/presets_manager.py:275
 msgid "FFmpeg arguments for two-pass encoding"
 msgstr "2パスエンコード用の FFmpeg 引数"
 
-#: videomass/vdms_dialogs/queue_edit.py:122 videomass/vdms_dialogs/setting_profiles.py:189 videomass/vdms_panels/presets_manager.py:284
+#: videomass/vdms_dialogs/queue_edit.py:119 videomass/vdms_dialogs/setting_profiles.py:187 videomass/vdms_panels/presets_manager.py:284
 msgid "Any optional arguments to add before input file on the two-pass encoding, e.g required names of some hardware accelerations like -hwaccel to use with CUDA."
 msgstr "2パスエンコードで入力ファイルの前に追加する任意の引数。例 : CUDA で使用する -hwaccel など、一部のハードウェアアクセラレーションに必要な名前。"
 
-#: videomass/vdms_dialogs/queuedlg.py:68 videomass/vdms_main/main_frame.py:571 videomass/vdms_panels/presets_manager.py:193 videomass/vdms_panels/video_to_sequence.py:196
+#: videomass/vdms_dialogs/queuedlg.py:68 videomass/vdms_main/main_frame.py:581 videomass/vdms_panels/presets_manager.py:193 videomass/vdms_panels/video_to_sequence.py:196
 msgid "Edit"
 msgstr "編集"
 
@@ -1296,7 +1272,7 @@ msgstr "Videomass - キュー"
 msgid "Export queue file"
 msgstr "キューファイルをエクスポート"
 
-#: videomass/vdms_dialogs/queuedlg.py:312 videomass/vdms_panels/av_conversions.py:1398 videomass/vdms_panels/presets_manager.py:1217 videomass/vdms_panels/video_to_sequence.py:689
+#: videomass/vdms_dialogs/queuedlg.py:312 videomass/vdms_panels/av_conversions.py:1398 videomass/vdms_panels/presets_manager.py:1213 videomass/vdms_panels/video_to_sequence.py:689
 msgid "Same as source"
 msgstr "元のファイルと同じ"
 
@@ -1338,7 +1314,7 @@ msgstr "テキストボックスを表示"
 msgid "Box Color"
 msgstr "ボックスの色"
 
-#: videomass/vdms_dialogs/set_timestamp.py:144 videomass/vdms_main/main_frame.py:673
+#: videomass/vdms_dialogs/set_timestamp.py:144 videomass/vdms_main/main_frame.py:683
 msgid "Timestamp settings"
 msgstr "タイムスタンプの設定"
 
@@ -1358,31 +1334,31 @@ msgstr "プロファイル名"
 msgid "Description"
 msgstr "説明"
 
-#: videomass/vdms_dialogs/setting_profiles.py:168
+#: videomass/vdms_dialogs/setting_profiles.py:166
 msgid "A short profile name"
 msgstr "短いプロファイル名"
 
-#: videomass/vdms_dialogs/setting_profiles.py:169
+#: videomass/vdms_dialogs/setting_profiles.py:167
 msgid "A long description of the profile"
 msgstr "プロファイルの詳しい説明"
 
-#: videomass/vdms_dialogs/setting_profiles.py:174
+#: videomass/vdms_dialogs/setting_profiles.py:172
 msgid "One or more comma-separated format names compatible with this profile"
 msgstr "このプロファイルと互換性のある形式名を、カンマ区切りで 1つ以上"
 
-#: videomass/vdms_dialogs/setting_profiles.py:179
+#: videomass/vdms_dialogs/setting_profiles.py:177
 msgid "Output format extension. Leave empty to copy codec and format"
 msgstr "出力形式の拡張子。空欄にするとコーデックと形式をコピーします"
 
-#: videomass/vdms_dialogs/setting_profiles.py:292
+#: videomass/vdms_dialogs/setting_profiles.py:290
 msgid "Incomplete profile assignments"
 msgstr "プロファイルの割り当てが不完全です"
 
-#: videomass/vdms_dialogs/setting_profiles.py:303
+#: videomass/vdms_dialogs/setting_profiles.py:301
 msgid "Formats must be comma-separated"
 msgstr "形式はカンマ区切りで指定する必要があります"
 
-#: videomass/vdms_dialogs/setting_profiles.py:324 videomass/vdms_utils/queue_utils.py:100
+#: videomass/vdms_dialogs/setting_profiles.py:322 videomass/vdms_utils/queue_utils.py:100
 #, python-brace-format
 msgid ""
 "ERROR: Keys mismatched for requested data.\n"
@@ -1391,15 +1367,15 @@ msgstr ""
 "エラー : 要求されたデータに対してキーが一致しません。\n"
 "無効なファイル : «{0}»"
 
-#: videomass/vdms_dialogs/setting_profiles.py:336 videomass/vdms_dialogs/setting_profiles.py:363
+#: videomass/vdms_dialogs/setting_profiles.py:334 videomass/vdms_dialogs/setting_profiles.py:361
 msgid "Profile already stored with same name"
 msgstr "同じ名前のプロファイルがすでに保存されています"
 
-#: videomass/vdms_dialogs/setting_profiles.py:346
+#: videomass/vdms_dialogs/setting_profiles.py:344
 msgid "Profile stored successfully!"
 msgstr "プロファイルを保存しました!"
 
-#: videomass/vdms_dialogs/setting_profiles.py:369
+#: videomass/vdms_dialogs/setting_profiles.py:367
 msgid "Profile change successful!"
 msgstr "プロファイルを変更しました!"
 
@@ -1427,10 +1403,8 @@ msgstr "ログファイルを選択"
 msgid "Are you sure you want to clear the selected log file?"
 msgstr "選択したログファイルを消去してもよろしいですか?"
 
-#: videomass/vdms_dialogs/showlogs.py:177 videomass/vdms_dialogs/wizard_dlg.py:308 videomass/vdms_io/checkup.py:77 videomass/vdms_main/main_frame.py:209 videomass/vdms_main/main_frame.py:989
-#: videomass/vdms_main/main_frame.py:1989 videomass/vdms_panels/presets_manager.py:384 videomass/vdms_panels/presets_manager.py:624 videomass/vdms_panels/presets_manager.py:680
-#: videomass/vdms_panels/presets_manager.py:754 videomass/vdms_panels/presets_manager.py:797 videomass/vdms_panels/presets_manager.py:885 videomass/vdms_panels/presets_manager.py:916
-#: videomass/vdms_panels/presets_manager.py:1027 videomass/vdms_panels/presets_manager.py:1068
+#: videomass/vdms_dialogs/showlogs.py:177 videomass/vdms_dialogs/wizard_dlg.py:308 videomass/vdms_io/checkup.py:132 videomass/vdms_main/main_frame.py:210 videomass/vdms_main/main_frame.py:999 videomass/vdms_main/main_frame.py:2080 videomass/vdms_panels/presets_manager.py:384 videomass/vdms_panels/presets_manager.py:624 videomass/vdms_panels/presets_manager.py:680
+#: videomass/vdms_panels/presets_manager.py:754 videomass/vdms_panels/presets_manager.py:797 videomass/vdms_panels/presets_manager.py:885 videomass/vdms_panels/presets_manager.py:916 videomass/vdms_panels/presets_manager.py:1027 videomass/vdms_panels/presets_manager.py:1067
 msgid "Please confirm"
 msgstr "確認してください"
 
@@ -1692,7 +1666,19 @@ msgstr "Videomass ウィザード"
 msgid "Finish"
 msgstr "完了"
 
-#: videomass/vdms_io/checkup.py:48 videomass/vdms_io/checkup.py:103
+#: videomass/vdms_io/checkup.py:80
+msgid "Not found"
+msgstr "見つかりません"
+
+#: videomass/vdms_io/checkup.py:81 videomass/vdms_io/checkup.py:114 videomass/vdms_panels/filedrop.py:355
+msgid "Error list"
+msgstr "エラーリスト"
+
+#: videomass/vdms_io/checkup.py:82
+msgid "File(s) not found"
+msgstr "ファイルが見つかりません"
+
+#: videomass/vdms_io/checkup.py:93
 #, python-brace-format
 msgid ""
 "Output folder does not exist:\n"
@@ -1703,36 +1689,35 @@ msgstr ""
 "\n"
 "\"{}\"\n"
 
-#: videomass/vdms_io/checkup.py:73
+#: videomass/vdms_io/checkup.py:107
+msgid ""
+"The output file cannot overwrite the source file.\n"
+"Please set a suffix in preferences or choose a different output folder."
+msgstr ""
+
+#: videomass/vdms_io/checkup.py:113
+#, fuzzy
+msgid "Same as input"
+msgstr "元のファイルと同じ"
+
+#: videomass/vdms_io/checkup.py:128
 msgid "Files already exist, do you want to overwrite them?"
 msgstr "ファイルがすでに存在します。上書きしますか?"
 
-#: videomass/vdms_io/checkup.py:76
+#: videomass/vdms_io/checkup.py:131
 msgid "Already exist"
 msgstr "すでに存在します"
 
-#: videomass/vdms_io/checkup.py:91
-msgid "Not found"
-msgstr "見つかりません"
-
-#: videomass/vdms_io/checkup.py:92 videomass/vdms_panels/filedrop.py:355
-msgid "Error list"
-msgstr "エラーリスト"
-
-#: videomass/vdms_io/checkup.py:93
-msgid "File(s) not found"
-msgstr "ファイルが見つかりません"
-
-#: videomass/vdms_io/io_tools.py:80
+#: videomass/vdms_io/io_tools.py:77
 #, python-brace-format
 msgid "Please, see «{0}» file for details."
 msgstr "詳細は «{0}» ファイルを参照してください。"
 
-#: videomass/vdms_io/io_tools.py:149 videomass/vdms_io/io_tools.py:218
+#: videomass/vdms_io/io_tools.py:146 videomass/vdms_io/io_tools.py:215
 msgid "Videomass - Loading..."
 msgstr "Videomass - 読み込み中..."
 
-#: videomass/vdms_io/io_tools.py:219
+#: videomass/vdms_io/io_tools.py:216
 msgid ""
 "Wait....\n"
 "Audio peak analysis."
@@ -1740,15 +1725,15 @@ msgstr ""
 "お待ちください....\n"
 "オーディオピークを解析しています。"
 
-#: videomass/vdms_io/io_tools.py:346
+#: videomass/vdms_io/io_tools.py:354
 msgid "Videomass - Downloading..."
 msgstr "Videomass - ダウンロード中..."
 
-#: videomass/vdms_main/main_frame.py:184 videomass/vdms_main/main_frame.py:1692 videomass/vdms_main/main_frame.py:1725
+#: videomass/vdms_main/main_frame.py:185 videomass/vdms_main/main_frame.py:1783 videomass/vdms_main/main_frame.py:1816
 msgid "Ready"
 msgstr "準備完了"
 
-#: videomass/vdms_main/main_frame.py:206
+#: videomass/vdms_main/main_frame.py:207
 msgid ""
 "Not all items in the queue were completed.\n"
 "\n"
@@ -1758,366 +1743,382 @@ msgstr ""
 "\n"
 "キューに残しますか?"
 
-#: videomass/vdms_main/main_frame.py:233
+#: videomass/vdms_main/main_frame.py:234
 #, python-brace-format
 msgid "Queue ({0})"
 msgstr "キュー ({0})"
 
-#: videomass/vdms_main/main_frame.py:238 videomass/vdms_main/main_frame.py:1616
+#: videomass/vdms_main/main_frame.py:239 videomass/vdms_main/main_frame.py:1707
 msgid "Queue"
 msgstr "キュー"
 
-#: videomass/vdms_main/main_frame.py:424 videomass/vdms_main/main_frame.py:459
+#: videomass/vdms_main/main_frame.py:434 videomass/vdms_main/main_frame.py:469
 msgid "There are still active windows with running processes, make sure you finish your work before exit."
 msgstr "実行中のプロセスがあるウィンドウがまだ開いています。終了する前に作業を完了してください。"
 
-#: videomass/vdms_main/main_frame.py:437
+#: videomass/vdms_main/main_frame.py:447
 msgid "Are you sure you want to exit the application?"
 msgstr "アプリケーションを終了してもよろしいですか?"
 
-#: videomass/vdms_main/main_frame.py:438
+#: videomass/vdms_main/main_frame.py:448
 msgid "Exit"
 msgstr "終了"
 
-#: videomass/vdms_main/main_frame.py:516
+#: videomass/vdms_main/main_frame.py:526
 msgid "Import files\tCtrl+O"
 msgstr "ファイルをインポート\tCtrl+O"
 
-#: videomass/vdms_main/main_frame.py:519
+#: videomass/vdms_main/main_frame.py:529
 msgid "Open destination folder of encodings\tCtrl+D"
 msgstr "エンコード先フォルダーを開く\tCtrl+D"
 
-#: videomass/vdms_main/main_frame.py:523
+#: videomass/vdms_main/main_frame.py:533
 msgid "Load queue file"
 msgstr "キューファイルを読み込む"
 
-#: videomass/vdms_main/main_frame.py:524
+#: videomass/vdms_main/main_frame.py:534
 msgid "Load a previously exported queue file"
 msgstr "以前にエクスポートしたキューファイルを読み込みます"
 
-#: videomass/vdms_main/main_frame.py:528
+#: videomass/vdms_main/main_frame.py:538
 msgid "Open trash"
 msgstr "ごみ箱を開く"
 
-#: videomass/vdms_main/main_frame.py:528
+#: videomass/vdms_main/main_frame.py:538
 msgid "Open the Videomass trash folder"
 msgstr "Videomass のごみ箱フォルダーを開きます"
 
-#: videomass/vdms_main/main_frame.py:531
+#: videomass/vdms_main/main_frame.py:541
 msgid "Empty trash"
 msgstr "ごみ箱を空にする"
 
-#: videomass/vdms_main/main_frame.py:532
+#: videomass/vdms_main/main_frame.py:542
 msgid "Delete all files in the Videomass trash folder"
 msgstr "Videomass のごみ箱フォルダー内のすべてのファイルを削除します"
 
-#: videomass/vdms_main/main_frame.py:537
+#: videomass/vdms_main/main_frame.py:547
 msgid "Exit\tCtrl+Q"
 msgstr "終了\tCtrl+Q"
 
-#: videomass/vdms_main/main_frame.py:537
+#: videomass/vdms_main/main_frame.py:547
 msgid "Completely exit the application"
 msgstr "アプリケーションを完全に終了します"
 
-#: videomass/vdms_main/main_frame.py:539
+#: videomass/vdms_main/main_frame.py:549
 msgid "File"
 msgstr "ファイル"
 
-#: videomass/vdms_main/main_frame.py:544 videomass/vdms_panels/filedrop.py:519 videomass/vdms_panels/filedrop.py:558
+#: videomass/vdms_main/main_frame.py:554 videomass/vdms_panels/filedrop.py:519 videomass/vdms_panels/filedrop.py:558
 msgid "Rename selected file\tCtrl+R"
 msgstr "選択したファイルの名前を変更\tCtrl+R"
 
-#: videomass/vdms_main/main_frame.py:545
+#: videomass/vdms_main/main_frame.py:555
 msgid "Rename the destination of the selected file"
 msgstr "選択したファイルの保存先の名前を変更します"
 
-#: videomass/vdms_main/main_frame.py:550 videomass/vdms_panels/filedrop.py:520 videomass/vdms_panels/filedrop.py:561
+#: videomass/vdms_main/main_frame.py:560 videomass/vdms_panels/filedrop.py:520 videomass/vdms_panels/filedrop.py:561
 msgid "Batch rename files\tCtrl+B"
 msgstr "ファイル名を一括変更\tCtrl+B"
 
-#: videomass/vdms_main/main_frame.py:551
+#: videomass/vdms_main/main_frame.py:561
 msgid "Numerically renames the destination of all items in the list"
 msgstr "リスト内のすべての項目の保存先に連番を付けて名前を変更します"
 
-#: videomass/vdms_main/main_frame.py:557 videomass/vdms_panels/filedrop.py:522 videomass/vdms_panels/filedrop.py:565
+#: videomass/vdms_main/main_frame.py:567 videomass/vdms_panels/filedrop.py:522 videomass/vdms_panels/filedrop.py:565
 msgid "Remove selected entry\tDEL"
 msgstr "選択した項目を削除\tDEL"
 
-#: videomass/vdms_main/main_frame.py:558
+#: videomass/vdms_main/main_frame.py:568
 msgid "Remove the selected file from the list"
 msgstr "選択したファイルをリストから削除します"
 
-#: videomass/vdms_main/main_frame.py:562 videomass/vdms_panels/filedrop.py:523 videomass/vdms_panels/filedrop.py:568
+#: videomass/vdms_main/main_frame.py:572 videomass/vdms_panels/filedrop.py:523 videomass/vdms_panels/filedrop.py:568
 msgid "Clear list\tShift+DEL"
 msgstr "リストをクリア\tShift+DEL"
 
-#: videomass/vdms_main/main_frame.py:562
+#: videomass/vdms_main/main_frame.py:572
 msgid "Clear the file list"
 msgstr "ファイルリストをクリアします"
 
-#: videomass/vdms_main/main_frame.py:568
+#: videomass/vdms_main/main_frame.py:578
 msgid "Preferences\tCtrl+P"
 msgstr "設定\tCtrl+P"
 
-#: videomass/vdms_main/main_frame.py:569
+#: videomass/vdms_main/main_frame.py:579
 msgid "Application preferences"
 msgstr "アプリケーションの設定"
 
-#: videomass/vdms_main/main_frame.py:576
+#: videomass/vdms_main/main_frame.py:586
 msgid "Find FFmpeg topics"
 msgstr "FFmpeg トピックを検索"
 
-#: videomass/vdms_main/main_frame.py:577
+#: videomass/vdms_main/main_frame.py:587
 msgid "A useful tool to search for FFmpeg help topics and options"
 msgstr "FFmpeg のヘルプトピックやオプションを検索する便利なツール"
 
-#: videomass/vdms_main/main_frame.py:583
+#: videomass/vdms_main/main_frame.py:593
 msgid "Check for preset updates"
 msgstr "プリセットの更新を確認"
 
-#: videomass/vdms_main/main_frame.py:584
+#: videomass/vdms_main/main_frame.py:594
 #, python-brace-format
 msgid "Check for new presets updates from {0}"
 msgstr "{0} から新しいプリセットの更新を確認します"
 
-#: videomass/vdms_main/main_frame.py:588
+#: videomass/vdms_main/main_frame.py:598
 msgid "Get latest presets"
 msgstr "最新のプリセットを入手"
 
-#: videomass/vdms_main/main_frame.py:589
+#: videomass/vdms_main/main_frame.py:599
 #, python-brace-format
 msgid "Get the latest presets from {0}"
 msgstr "{0} から最新のプリセットを入手します"
 
-#: videomass/vdms_main/main_frame.py:594
+#: videomass/vdms_main/main_frame.py:604
 msgid "Work notes\tCtrl+N"
 msgstr "作業メモ\tCtrl+N"
 
-#: videomass/vdms_main/main_frame.py:595
+#: videomass/vdms_main/main_frame.py:605
 msgid "Read and write useful notes and reminders."
 msgstr "便利なメモやリマインダーを読み書きします。"
 
-#: videomass/vdms_main/main_frame.py:598
+#: videomass/vdms_main/main_frame.py:608
 msgid "Tools"
 msgstr "ツール"
 
-#: videomass/vdms_main/main_frame.py:606
+#: videomass/vdms_main/main_frame.py:615
+msgid "Show configuration"
+msgstr "構成を表示"
+
+#: videomass/vdms_main/main_frame.py:616
 msgid "Show FFmpeg's built-in configuration capabilities"
 msgstr "FFmpeg 組み込みの構成機能を表示します"
 
-#: videomass/vdms_main/main_frame.py:612
+#: videomass/vdms_main/main_frame.py:621
+msgid "Muxers and Demuxers"
+msgstr "マルチプレクサーとデマルチプレクサー"
+
+#: videomass/vdms_main/main_frame.py:622
 msgid "Muxers and demuxers available on your version of FFmpeg"
 msgstr "お使いの FFmpeg のバージョンで利用可能なマルチプレクサーとデマルチプレクサー"
 
-#: videomass/vdms_main/main_frame.py:618
+#: videomass/vdms_main/main_frame.py:627
+msgid "Encoders"
+msgstr "エンコーダー"
+
+#: videomass/vdms_main/main_frame.py:628
 msgid "Encoders available on your version of FFmpeg"
 msgstr "お使いの FFmpeg のバージョンで利用可能なエンコーダー"
 
-#: videomass/vdms_main/main_frame.py:623
+#: videomass/vdms_main/main_frame.py:632
+msgid "Decoders"
+msgstr "デコーダー"
+
+#: videomass/vdms_main/main_frame.py:633
 msgid "Decoders available on your version of FFmpeg"
 msgstr "お使いの FFmpeg のバージョンで利用可能なデコーダー"
 
-#: videomass/vdms_main/main_frame.py:629
+#: videomass/vdms_main/main_frame.py:639
 msgid "Enable timestamps on playback"
 msgstr "再生時にタイムスタンプを有効にする"
 
-#: videomass/vdms_main/main_frame.py:630
+#: videomass/vdms_main/main_frame.py:640
 msgid "Displays timestamp when playing media with FFplay"
 msgstr "FFplay でメディアを再生するときにタイムスタンプを表示します"
 
-#: videomass/vdms_main/main_frame.py:636
+#: videomass/vdms_main/main_frame.py:646
 msgid "Auto-exit after playback"
 msgstr "再生後に自動終了"
 
-#: videomass/vdms_main/main_frame.py:638
+#: videomass/vdms_main/main_frame.py:648
 msgid "If checked, the FFplay window will auto-close when playback is complete"
 msgstr "チェックすると、再生が完了したときに FFplay ウィンドウが自動的に閉じます"
 
-#: videomass/vdms_main/main_frame.py:647
+#: videomass/vdms_main/main_frame.py:657
 msgid "Window dimension"
 msgstr "ウィンドウサイズ"
 
-#: videomass/vdms_main/main_frame.py:650
+#: videomass/vdms_main/main_frame.py:660
 msgid "Native"
 msgstr "ネイティブ"
 
-#: videomass/vdms_main/main_frame.py:651
+#: videomass/vdms_main/main_frame.py:661
 msgid "Use native video dimensions"
 msgstr "ネイティブのビデオサイズを使用"
 
-#: videomass/vdms_main/main_frame.py:656
+#: videomass/vdms_main/main_frame.py:666
 msgid "Medium (854x480)"
 msgstr "中 (854x480)"
 
-#: videomass/vdms_main/main_frame.py:657
+#: videomass/vdms_main/main_frame.py:667
 msgid "Set preview window to 854x480"
 msgstr "プレビューウィンドウを 854x480 に設定します"
 
-#: videomass/vdms_main/main_frame.py:662
+#: videomass/vdms_main/main_frame.py:672
 msgid "Small (640x360)"
 msgstr "小 (640x360)"
 
-#: videomass/vdms_main/main_frame.py:663
+#: videomass/vdms_main/main_frame.py:673
 msgid "Set preview window to 640x360"
 msgstr "プレビューウィンドウを 640x360 に設定します"
 
-#: videomass/vdms_main/main_frame.py:673
+#: videomass/vdms_main/main_frame.py:683
 msgid "Customize the timestamp style"
 msgstr "タイムスタンプのスタイルをカスタマイズ"
 
-#: videomass/vdms_main/main_frame.py:677
+#: videomass/vdms_main/main_frame.py:687
 msgid "While playing..."
 msgstr "再生中..."
 
-#: videomass/vdms_main/main_frame.py:679
+#: videomass/vdms_main/main_frame.py:689
 msgid "Show useful shortcut keys when playing or previewing using FFplay"
 msgstr "FFplay での再生中やプレビュー中に、便利なショートカットキーを表示します"
 
-#: videomass/vdms_main/main_frame.py:686
+#: videomass/vdms_main/main_frame.py:696
 msgid "Show timeline editor\tCtrl+T"
 msgstr "タイムラインエディターを表示\tCtrl+T"
 
-#: videomass/vdms_main/main_frame.py:688
+#: videomass/vdms_main/main_frame.py:698
 msgid "Set duration or trim slices of time to remove unwanted parts from your files"
 msgstr "長さを設定したり、時間のスライスをトリムしたりして、ファイルから不要な部分を取り除きます"
 
-#: videomass/vdms_main/main_frame.py:696
+#: videomass/vdms_main/main_frame.py:706
 msgid "View"
 msgstr "表示"
 
-#: videomass/vdms_main/main_frame.py:704
+#: videomass/vdms_main/main_frame.py:714
 msgid "Home panel\tCtrl+Shift+H"
 msgstr "ホームパネル\tCtrl+Shift+H"
 
-#: videomass/vdms_main/main_frame.py:705
+#: videomass/vdms_main/main_frame.py:715
 msgid "Go to the «Home» panel"
 msgstr "«ホーム» パネルに移動します"
 
-#: videomass/vdms_main/main_frame.py:710
+#: videomass/vdms_main/main_frame.py:720
 msgid "Presets Manager\tCtrl+Shift+P"
 msgstr "プリセットマネージャー\tCtrl+Shift+P"
 
-#: videomass/vdms_main/main_frame.py:711
+#: videomass/vdms_main/main_frame.py:721
 msgid "Go to the «Presets Manager» panel"
 msgstr "«プリセットマネージャー» パネルに移動します"
 
-#: videomass/vdms_main/main_frame.py:715
+#: videomass/vdms_main/main_frame.py:725
 msgid "A/V Conversions\tCtrl+Shift+V"
 msgstr "A/V 変換\tCtrl+Shift+V"
 
-#: videomass/vdms_main/main_frame.py:716
+#: videomass/vdms_main/main_frame.py:726
 msgid "Go to the «A/V Conversions» panel"
 msgstr "«A/V 変換» パネルに移動します"
 
-#: videomass/vdms_main/main_frame.py:720
+#: videomass/vdms_main/main_frame.py:730
 msgid "Concatenate Demuxer\tCtrl+Shift+D"
 msgstr "連結デマルチプレクサー\tCtrl+Shift+D"
 
-#: videomass/vdms_main/main_frame.py:721
+#: videomass/vdms_main/main_frame.py:731
 msgid "Go to the «Concatenate Demuxer» panel"
 msgstr "«連結デマルチプレクサー» パネルに移動します"
 
-#: videomass/vdms_main/main_frame.py:725
+#: videomass/vdms_main/main_frame.py:735
 msgid "Still Image Maker\tCtrl+Shift+I"
 msgstr "静止画メーカー\tCtrl+Shift+I"
 
-#: videomass/vdms_main/main_frame.py:726
+#: videomass/vdms_main/main_frame.py:736
 msgid "Go to the «Still Image Maker» panel"
 msgstr "«静止画メーカー» パネルに移動します"
 
-#: videomass/vdms_main/main_frame.py:730
+#: videomass/vdms_main/main_frame.py:740
 msgid "From Movie to Pictures\tCtrl+Shift+S"
 msgstr "動画から画像へ\tCtrl+Shift+S"
 
-#: videomass/vdms_main/main_frame.py:731
+#: videomass/vdms_main/main_frame.py:741
 msgid "Go to the «From Movie to Pictures» panel"
 msgstr "«動画から画像へ» パネルに移動します"
 
-#: videomass/vdms_main/main_frame.py:735
+#: videomass/vdms_main/main_frame.py:745
 msgid "Output monitor\tCtrl+Shift+O"
 msgstr "出力モニター\tCtrl+Shift+O"
 
-#: videomass/vdms_main/main_frame.py:736
+#: videomass/vdms_main/main_frame.py:746
 msgid "Keeps track of the output for debugging errors"
 msgstr "エラーのデバッグ用に出力を記録します"
 
-#: videomass/vdms_main/main_frame.py:739
+#: videomass/vdms_main/main_frame.py:749
 msgid "Go"
 msgstr "移動"
 
-#: videomass/vdms_main/main_frame.py:745
+#: videomass/vdms_main/main_frame.py:755
 msgid "User guide"
 msgstr "ユーザーガイド"
 
-#: videomass/vdms_main/main_frame.py:750
+#: videomass/vdms_main/main_frame.py:760
 msgid "System version"
 msgstr "システムバージョン"
 
-#: videomass/vdms_main/main_frame.py:752
+#: videomass/vdms_main/main_frame.py:762
 msgid "Get version about your operating system, version of Python and wxPython."
 msgstr "オペレーティングシステム、Python、wxPython のバージョンを取得します。"
 
-#: videomass/vdms_main/main_frame.py:758
+#: videomass/vdms_main/main_frame.py:768
 msgid "Show log files\tCtrl+L"
 msgstr "ログファイルを表示\tCtrl+L"
 
-#: videomass/vdms_main/main_frame.py:758
+#: videomass/vdms_main/main_frame.py:768
 msgid "Viewing log messages"
 msgstr "ログメッセージを表示します"
 
-#: videomass/vdms_main/main_frame.py:763
+#: videomass/vdms_main/main_frame.py:773
 msgid "Issue tracker"
 msgstr "課題トラッカー"
 
-#: videomass/vdms_main/main_frame.py:768
+#: videomass/vdms_main/main_frame.py:778
 msgid "Contribute to the project"
 msgstr "プロジェクトに貢献する"
 
-#: videomass/vdms_main/main_frame.py:773
+#: videomass/vdms_main/main_frame.py:783
 msgid "Sponsor this project"
 msgstr "このプロジェクトを支援する"
 
-#: videomass/vdms_main/main_frame.py:774
+#: videomass/vdms_main/main_frame.py:784
 msgid "Become a developer supporter"
 msgstr "開発者のサポーターになる"
 
-#: videomass/vdms_main/main_frame.py:777
+#: videomass/vdms_main/main_frame.py:787
 msgid "Donate now ❤️"
 msgstr "今すぐ寄付 ❤️"
 
-#: videomass/vdms_main/main_frame.py:777
+#: videomass/vdms_main/main_frame.py:787
 msgid "Donate to the Videomass project."
 msgstr "Videomass プロジェクトに寄付します。"
 
-#: videomass/vdms_main/main_frame.py:782
+#: videomass/vdms_main/main_frame.py:792
 msgid "Other projects by the developer"
 msgstr "開発者のその他のプロジェクト"
 
-#: videomass/vdms_main/main_frame.py:805
+#: videomass/vdms_main/main_frame.py:815
 msgid "About Videomass"
 msgstr "Videomass について"
 
-#: videomass/vdms_main/main_frame.py:807
+#: videomass/vdms_main/main_frame.py:817
 msgid "Check for newer version"
 msgstr "新しいバージョンを確認"
 
-#: videomass/vdms_main/main_frame.py:808
+#: videomass/vdms_main/main_frame.py:818
 msgid "Check for the latest Videomass version"
 msgstr "Videomass の最新バージョンを確認します"
 
-#: videomass/vdms_main/main_frame.py:811
+#: videomass/vdms_main/main_frame.py:821
 msgid "Help"
 msgstr "ヘルプ"
 
-#: videomass/vdms_main/main_frame.py:906
+#: videomass/vdms_main/main_frame.py:916
 msgid "Import files"
 msgstr "ファイルをインポート"
 
-#: videomass/vdms_main/main_frame.py:930
+#: videomass/vdms_main/main_frame.py:940
 msgid "No default folder has been set for the destination of the encodings. The current setting is \"Same destination paths as source files\"."
 msgstr "エンコード先の既定のフォルダーが設定されていません。現在の設定は「元のファイルと同じ保存先パス」です。"
 
-#: videomass/vdms_main/main_frame.py:970 videomass/vdms_main/main_frame.py:1008
+#: videomass/vdms_main/main_frame.py:980 videomass/vdms_main/main_frame.py:1018
 #, python-brace-format
 msgid ""
 "'{}':\n"
@@ -2126,11 +2127,11 @@ msgstr ""
 "'{}':\n"
 "そのようなファイルまたはディレクトリはありません"
 
-#: videomass/vdms_main/main_frame.py:988
+#: videomass/vdms_main/main_frame.py:998
 msgid "Are you sure to empty trash folder?"
 msgstr "ごみ箱フォルダーを空にしてもよろしいですか?"
 
-#: videomass/vdms_main/main_frame.py:1001
+#: videomass/vdms_main/main_frame.py:1011
 #, python-brace-format
 msgid ""
 "'{}':\n"
@@ -2139,17 +2140,37 @@ msgstr ""
 "'{}':\n"
 "削除するファイルがありません。"
 
-#: videomass/vdms_main/main_frame.py:1073
+#: videomass/vdms_main/main_frame.py:1070
+msgid ""
+"Wait....\n"
+"Retrieving the requested data"
+msgstr ""
+
+#: videomass/vdms_main/main_frame.py:1072 videomass/vdms_main/main_frame.py:1129 videomass/vdms_main/main_frame.py:1570
+msgid "Please wait, retrieving information..."
+msgstr ""
+
+#: videomass/vdms_main/main_frame.py:1073 videomass/vdms_main/main_frame.py:1571
+#, fuzzy
+msgid "Videomass - Checking for updates"
+msgstr "Videomass - 終了中!"
+
+#: videomass/vdms_main/main_frame.py:1091
 #, python-brace-format
 msgid "Installed release v{0}. A new presets release is available {1}"
 msgstr "インストール済みのリリースは v{0} です。新しいプリセットのリリース {1} が利用可能です"
 
-#: videomass/vdms_main/main_frame.py:1082
+#: videomass/vdms_main/main_frame.py:1100
 #, python-brace-format
 msgid "Installed release v{0}. No new updates found."
 msgstr "インストール済みのリリースは v{0} です。新しい更新は見つかりませんでした。"
 
-#: videomass/vdms_main/main_frame.py:1120
+#: videomass/vdms_main/main_frame.py:1130
+#, fuzzy
+msgid "Videomass - Checking the latest news"
+msgstr "Videomass - ファイルリスト"
+
+#: videomass/vdms_main/main_frame.py:1146
 msgid ""
 "Wait....\n"
 "The archive is being downloaded"
@@ -2157,126 +2178,117 @@ msgstr ""
 "お待ちください....\n"
 "アーカイブをダウンロードしています"
 
-#: videomass/vdms_main/main_frame.py:1133
+#: videomass/vdms_main/main_frame.py:1159
 #, python-brace-format
 msgid "Successfully downloaded to \"{0}\""
 msgstr "\"{0}\" に正常にダウンロードしました"
 
-#: videomass/vdms_main/main_frame.py:1401
-msgid "Some changes require restarting the application."
-msgstr "一部の変更を反映するには、アプリケーションの再起動が必要です。"
-
-#: videomass/vdms_main/main_frame.py:1409
-#, python-brace-format
+#: videomass/vdms_main/main_frame.py:1473
+#, fuzzy
 msgid ""
-"{0}\n"
+"Some changes require restarting the application.\n"
 "\n"
 "Do you want to restart the application now?"
-msgstr ""
-"{0}\n"
-"\n"
-"アプリケーションを今すぐ再起動しますか?"
+msgstr "一部の変更を反映するには、アプリケーションの再起動が必要です。"
 
-#: videomass/vdms_main/main_frame.py:1411
+#: videomass/vdms_main/main_frame.py:1492
 msgid "Restart Videomass?"
 msgstr "Videomass を再起動しますか?"
 
-#: videomass/vdms_main/main_frame.py:1500
+#: videomass/vdms_main/main_frame.py:1591
 #, python-brace-format
 msgid "A new release is available - v.{0}\n"
 msgstr "新しいリリースが利用可能です - v.{0}\n"
 
-#: videomass/vdms_main/main_frame.py:1503
+#: videomass/vdms_main/main_frame.py:1594
 msgid "You are using a development version that has not yet been released!\n"
 msgstr "まだリリースされていない開発版を使用しています!\n"
 
-#: videomass/vdms_main/main_frame.py:1508
+#: videomass/vdms_main/main_frame.py:1599
 msgid "Congratulation! You are already using the latest version.\n"
 msgstr "おめでとうございます! すでに最新バージョンを使用しています。\n"
 
-#: videomass/vdms_main/main_frame.py:1589
+#: videomass/vdms_main/main_frame.py:1680
 msgid "Previous panel"
 msgstr "前のパネル"
 
-#: videomass/vdms_main/main_frame.py:1590
+#: videomass/vdms_main/main_frame.py:1681
 msgid "Back"
 msgstr "戻る"
 
-#: videomass/vdms_main/main_frame.py:1591
+#: videomass/vdms_main/main_frame.py:1682
 msgid "Next panel"
 msgstr "次のパネル"
 
-#: videomass/vdms_main/main_frame.py:1593
+#: videomass/vdms_main/main_frame.py:1684
 msgid "Next"
 msgstr "次へ"
 
-#: videomass/vdms_main/main_frame.py:1595
+#: videomass/vdms_main/main_frame.py:1686
 msgid "Home panel"
 msgstr "ホームパネル"
 
-#: videomass/vdms_main/main_frame.py:1596
+#: videomass/vdms_main/main_frame.py:1687
 msgid "Home"
 msgstr "ホーム"
 
-#: videomass/vdms_main/main_frame.py:1598
+#: videomass/vdms_main/main_frame.py:1689
 msgid "Get informative data about imported media streams"
 msgstr "インポートしたメディアストリームの情報データを取得します"
 
-#: videomass/vdms_main/main_frame.py:1602
+#: videomass/vdms_main/main_frame.py:1693
 msgid "Start batch processing"
 msgstr "バッチ処理を開始します"
 
-#: videomass/vdms_main/main_frame.py:1606
+#: videomass/vdms_main/main_frame.py:1697
 msgid "Stops current process"
 msgstr "現在の処理を停止します"
 
-#: videomass/vdms_main/main_frame.py:1608 videomass/vdms_utils/widget_utils.py:157
+#: videomass/vdms_main/main_frame.py:1699 videomass/vdms_utils/widget_utils.py:157
 msgid "Stop"
 msgstr "停止"
 
-#: videomass/vdms_main/main_frame.py:1610
+#: videomass/vdms_main/main_frame.py:1701
 msgid "Add an item to Queue"
 msgstr "キューに項目を追加します"
 
-#: videomass/vdms_main/main_frame.py:1612
+#: videomass/vdms_main/main_frame.py:1703
 msgid "Add to Queue"
 msgstr "キューに追加"
 
-#: videomass/vdms_main/main_frame.py:1614
+#: videomass/vdms_main/main_frame.py:1705
 msgid "Show queue"
 msgstr "キューを表示"
 
-#: videomass/vdms_main/main_frame.py:1726
+#: videomass/vdms_main/main_frame.py:1817
 msgid "Videomass - File List"
 msgstr "Videomass - ファイルリスト"
 
-#: videomass/vdms_main/main_frame.py:1744
+#: videomass/vdms_main/main_frame.py:1835
 msgid "Videomass - AV Conversions"
 msgstr "Videomass - AV 変換"
 
-#: videomass/vdms_main/main_frame.py:1774
+#: videomass/vdms_main/main_frame.py:1865
 msgid "Videomass - Presets Manager"
 msgstr "Videomass - プリセットマネージャー"
 
-#: videomass/vdms_main/main_frame.py:1805
+#: videomass/vdms_main/main_frame.py:1896
 msgid "Videomass - Concatenate Demuxer"
 msgstr "Videomass - 連結デマルチプレクサー"
 
-#: videomass/vdms_main/main_frame.py:1835
+#: videomass/vdms_main/main_frame.py:1926
 msgid "Videomass - From Movie to Pictures"
 msgstr "Videomass - 動画から画像へ"
 
-#: videomass/vdms_main/main_frame.py:1865
+#: videomass/vdms_main/main_frame.py:1956
 msgid "Videomass - Still Image Maker"
 msgstr "Videomass - 静止画メーカー"
 
-#: videomass/vdms_main/main_frame.py:1956 videomass/vdms_miniframes/timeline.py:497 videomass/vdms_panels/audio_encoders/acodecs.py:717 videomass/vdms_panels/av_conversions.py:707
-#: videomass/vdms_panels/av_conversions.py:1451 videomass/vdms_panels/filedrop.py:805 videomass/vdms_panels/sequence_to_video.py:373 videomass/vdms_panels/video_to_sequence.py:425
-#: videomass/vdms_panels/video_to_sequence.py:574
+#: videomass/vdms_main/main_frame.py:2047 videomass/vdms_miniframes/timeline.py:498 videomass/vdms_panels/audio_encoders/acodecs.py:717 videomass/vdms_panels/av_conversions.py:707 videomass/vdms_panels/av_conversions.py:1451 videomass/vdms_panels/filedrop.py:805 videomass/vdms_panels/sequence_to_video.py:373 videomass/vdms_panels/video_to_sequence.py:425 videomass/vdms_panels/video_to_sequence.py:574
 msgid "Have to select an item in the file list first"
 msgstr "先にファイルリストで項目を選択する必要があります"
 
-#: videomass/vdms_main/main_frame.py:1985
+#: videomass/vdms_main/main_frame.py:2076
 msgid ""
 "An item with the same destination file already exists.\n"
 "\n"
@@ -2286,7 +2298,7 @@ msgstr ""
 "\n"
 "新しい項目をキューに追加して置き換えますか?"
 
-#: videomass/vdms_main/main_frame.py:2002
+#: videomass/vdms_main/main_frame.py:2093
 #, python-brace-format
 msgid ""
 "Queue limit reached ({} items).\n"
@@ -2295,99 +2307,98 @@ msgstr ""
 "キューの上限に達しました ({} 項目)。\n"
 "項目を追加する前に、いくつか削除してください。"
 
-#: videomass/vdms_main/main_frame.py:2023
+#: videomass/vdms_main/main_frame.py:2114
 msgid "Videomass - FFmpeg Message Monitoring"
 msgstr "Videomass - FFmpeg メッセージ監視"
 
-#: videomass/vdms_main/main_frame.py:2089
+#: videomass/vdms_main/main_frame.py:2180
 msgid "Please wait... interruption in progress"
 msgstr "お待ちください... 中断しています"
 
-#: videomass/vdms_main/main_frame.py:2161
+#: videomass/vdms_main/main_frame.py:2252
 #, python-brace-format
 msgid "The system will turn off in {0} seconds"
 msgstr "システムは {0} 秒後にオフになります"
 
-#: videomass/vdms_main/main_frame.py:2162
+#: videomass/vdms_main/main_frame.py:2253
 msgid "Videomass - Shutdown!"
 msgstr "Videomass - シャットダウン!"
 
-#: videomass/vdms_main/main_frame.py:2176
+#: videomass/vdms_main/main_frame.py:2267
 msgid "Error while shutting down. Please see file log for details."
 msgstr "シャットダウン中にエラーが発生しました。詳細はログファイルを参照してください。"
 
-#: videomass/vdms_main/main_frame.py:2191
+#: videomass/vdms_main/main_frame.py:2282
 #, python-brace-format
 msgid "Exiting the application in {0} seconds"
 msgstr "{0} 秒後にアプリケーションを終了します"
 
-#: videomass/vdms_main/main_frame.py:2192
+#: videomass/vdms_main/main_frame.py:2283
 msgid "Videomass - Exiting!"
 msgstr "Videomass - 終了中!"
 
-#: videomass/vdms_miniframes/timeline.py:60
+#: videomass/vdms_miniframes/timeline.py:61
 msgid "Start point adjustment"
 msgstr "開始位置の調整"
 
-#: videomass/vdms_miniframes/timeline.py:62
+#: videomass/vdms_miniframes/timeline.py:63
 msgid "End point adjustment"
 msgstr "終了位置の調整"
 
-#: videomass/vdms_miniframes/timeline.py:135
+#: videomass/vdms_miniframes/timeline.py:136
 msgid "Hours"
 msgstr "時"
 
-#: videomass/vdms_miniframes/timeline.py:136
+#: videomass/vdms_miniframes/timeline.py:137
 msgid "Minutes"
 msgstr "分"
 
-#: videomass/vdms_miniframes/timeline.py:137
+#: videomass/vdms_miniframes/timeline.py:138
 msgid "Seconds"
 msgstr "秒"
 
-#: videomass/vdms_miniframes/timeline.py:138
+#: videomass/vdms_miniframes/timeline.py:139
 msgid "Milliseconds"
 msgstr "ミリ秒"
 
-#: videomass/vdms_miniframes/timeline.py:291 videomass/vdms_miniframes/timeline.py:873
+#: videomass/vdms_miniframes/timeline.py:292 videomass/vdms_miniframes/timeline.py:877
 msgid "No source duration:"
 msgstr "ソースの長さなし :"
 
-#: videomass/vdms_miniframes/timeline.py:353
+#: videomass/vdms_miniframes/timeline.py:354
 msgid "Wave"
 msgstr "波形"
 
-#: videomass/vdms_miniframes/timeline.py:384 videomass/vdms_miniframes/timeline.py:850 videomass/vdms_miniframes/timeline.py:912 videomass/vdms_miniframes/timeline.py:918
-#: videomass/vdms_miniframes/timeline.py:1034
+#: videomass/vdms_miniframes/timeline.py:385 videomass/vdms_miniframes/timeline.py:854 videomass/vdms_miniframes/timeline.py:916 videomass/vdms_miniframes/timeline.py:922 videomass/vdms_miniframes/timeline.py:1038
 #, python-brace-format
 msgid "{0} {1}  |  Segment Duration: {2}"
 msgstr "{0} {1}  |  セグメントの長さ : {2}"
 
-#: videomass/vdms_miniframes/timeline.py:413
+#: videomass/vdms_miniframes/timeline.py:414
 msgid "End adjustment"
 msgstr "終了位置の調整"
 
-#: videomass/vdms_miniframes/timeline.py:415
+#: videomass/vdms_miniframes/timeline.py:416
 msgid "Start adjustment"
 msgstr "開始位置の調整"
 
-#: videomass/vdms_miniframes/timeline.py:418
+#: videomass/vdms_miniframes/timeline.py:419
 msgid "Toggles the display of the audio waveform in the background ruler"
 msgstr "背景のルーラーにオーディオ波形を表示するかどうかを切り替えます"
 
-#: videomass/vdms_miniframes/timeline.py:421
+#: videomass/vdms_miniframes/timeline.py:422
 msgid "Reset segment on timeline"
 msgstr "タイムライン上のセグメントをリセット"
 
-#: videomass/vdms_miniframes/timeline.py:423
+#: videomass/vdms_miniframes/timeline.py:424
 msgid "Timeline Editor Usage"
 msgstr "タイムラインエディタの使い方"
 
-#: videomass/vdms_miniframes/timeline.py:425
+#: videomass/vdms_miniframes/timeline.py:426
 msgid "Play/Stop segment"
 msgstr "セグメントを再生/停止"
 
-#: videomass/vdms_miniframes/timeline.py:549
+#: videomass/vdms_miniframes/timeline.py:553
 msgid ""
 "Please wait...\n"
 "Loading waveform."
@@ -2395,7 +2406,7 @@ msgstr ""
 "お待ちください...\n"
 "波形を読み込んでいます。"
 
-#: videomass/vdms_miniframes/timeline.py:631
+#: videomass/vdms_miniframes/timeline.py:635
 msgid ""
 "Invalid segment selection!\n"
 "«End» cursor must be moved to the right side of the «Start» cursor."
@@ -2403,7 +2414,7 @@ msgstr ""
 "無効なセグメント選択です!\n"
 "«終了» カーソルは «開始» カーソルの右側に移動する必要があります。"
 
-#: videomass/vdms_miniframes/timeline.py:658
+#: videomass/vdms_miniframes/timeline.py:662
 #, python-brace-format
 msgid ""
 "Invalid or unsupported file:\n"
@@ -2412,7 +2423,7 @@ msgstr ""
 "無効またはサポートされていないファイル :\n"
 "'{}'"
 
-#: videomass/vdms_miniframes/timeline.py:784
+#: videomass/vdms_miniframes/timeline.py:788
 #, python-brace-format
 msgid ""
 "Unable to create waveform.\n"
@@ -2423,7 +2434,7 @@ msgstr ""
 "選択したソースファイルにオーディオストリームが含まれていません :\n"
 "\"{}\""
 
-#: videomass/vdms_miniframes/timeline.py:810
+#: videomass/vdms_miniframes/timeline.py:814
 msgid ""
 "The timeline editor allows you to trim slices of time on selected files.\n"
 "The time format used to report durations is expressed in hours, minutes,\n"
@@ -2457,15 +2468,15 @@ msgstr ""
 "すべてのタイムラインコントロールが無効になります。\n"
 "この動作は、ファイルの選択を解除したときにも適用されます。"
 
-#: videomass/vdms_miniframes/timeline.py:889
+#: videomass/vdms_miniframes/timeline.py:893
 msgid "Source duration:"
 msgstr "ソースの長さ :"
 
-#: videomass/vdms_miniframes/timeline.py:978
+#: videomass/vdms_miniframes/timeline.py:982
 msgid "WARNING: Invalid segment selection, out of range."
 msgstr "警告 : 無効なセグメント選択です。範囲外です。"
 
-#: videomass/vdms_miniframes/timeline.py:1093
+#: videomass/vdms_miniframes/timeline.py:1097
 msgid ""
 "Start by dragging the handles in the left corners or\n"
 "click the Start/End adjustment buttons for fine tuning."
@@ -2473,11 +2484,11 @@ msgstr ""
 "左隅のハンドルをドラッグして開始するか、\n"
 "開始/終了の調整ボタンをクリックして微調整します。"
 
-#: videomass/vdms_miniframes/timeline.py:1129
+#: videomass/vdms_miniframes/timeline.py:1133
 msgid "Start"
 msgstr "開始"
 
-#: videomass/vdms_miniframes/timeline.py:1130
+#: videomass/vdms_miniframes/timeline.py:1134
 msgid "End"
 msgstr "終了"
 
@@ -2506,10 +2517,8 @@ msgid "Displays the RAW commands for the selected file."
 msgstr "選択したファイルの RAW コマンドを表示します。"
 
 #: videomass/vdms_panels/av_conversions.py:387
-msgid ""
-"Available video encoders. \"Copy\" means that the video stream will not be re-encoded and will allow you (depending on the encoder) to change the container, audio codec and a few other parameters."
-msgstr ""
-"利用可能なビデオエンコーダー。「コピー」は、ビデオストリームを再エンコードせず、(エンコーダーによって) コンテナー、オーディオコーデック、その他いくつかのパラメーターを変更できることを意味します。"
+msgid "Available video encoders. \"Copy\" means that the video stream will not be re-encoded and will allow you (depending on the encoder) to change the container, audio codec and a few other parameters."
+msgstr "利用可能なビデオエンコーダー。「コピー」は、ビデオストリームを再エンコードせず、(エンコーダーによって) コンテナー、オーディオコーデック、その他いくつかのパラメーターを変更できることを意味します。"
 
 #: videomass/vdms_panels/av_conversions.py:394
 msgid ""
@@ -2529,8 +2538,7 @@ msgstr ""
 msgid ""
 "Set output files target: \"Video\" to save output files as video files; \"Audio\" to save files using an audio encoder and format.\n"
 "\n"
-"Note that by using \"Audio\" as the target, you will still be able to work on the video source files but you will only be able to extract the audio streams, convert them and apply audio filters such "
-"as normalization."
+"Note that by using \"Audio\" as the target, you will still be able to work on the video source files but you will only be able to extract the audio streams, convert them and apply audio filters such as normalization."
 msgstr ""
 "出力ファイルのターゲットを設定します : 「ビデオ」は出力ファイルをビデオファイルとして保存し、「オーディオ」はオーディオエンコーダーと形式を使用してファイルを保存します。\n"
 "\n"
@@ -2910,55 +2918,55 @@ msgstr "{0} 項目の名前を次に変更 :"
 msgid "New Name #"
 msgstr "新しい名前 #"
 
-#: videomass/vdms_panels/long_processing_task.py:120
+#: videomass/vdms_panels/long_processing_task.py:122
 msgid "For details, please read the log file by clicking the \"Current Log\" button at the bottom, if available, or consult the complete activity logs now (Ctrl+L)."
 msgstr "詳細については、下部にある「現在のログ」ボタンをクリックしてログファイルを読むか(利用可能な場合)、今すぐ完全なアクティビティログを参照してください (Ctrl+L)。"
 
-#: videomass/vdms_panels/long_processing_task.py:125
+#: videomass/vdms_panels/long_processing_task.py:127
 msgid "Sorry, all task failed !"
 msgstr "申し訳ありません。すべてのタスクが失敗しました!"
 
-#: videomass/vdms_panels/long_processing_task.py:126
+#: videomass/vdms_panels/long_processing_task.py:128
 msgid "The process was stopped due to a fatal error."
 msgstr "致命的なエラーのため、処理が停止されました。"
 
-#: videomass/vdms_panels/long_processing_task.py:127
+#: videomass/vdms_panels/long_processing_task.py:129
 msgid "Interrupted Process !"
 msgstr "処理が中断されました!"
 
-#: videomass/vdms_panels/long_processing_task.py:128
+#: videomass/vdms_panels/long_processing_task.py:130
 msgid "Successfully completed !"
 msgstr "正常に完了しました!"
 
-#: videomass/vdms_panels/long_processing_task.py:129
+#: videomass/vdms_panels/long_processing_task.py:131
 msgid "Not everything was successful."
 msgstr "すべてが成功したわけではありません。"
 
-#: videomass/vdms_panels/long_processing_task.py:155
+#: videomass/vdms_panels/long_processing_task.py:157
 msgid "Encoding Status"
 msgstr "エンコードの状態"
 
-#: videomass/vdms_panels/long_processing_task.py:160
+#: videomass/vdms_panels/long_processing_task.py:162
 msgid "Current Log"
 msgstr "現在のログ"
 
-#: videomass/vdms_panels/long_processing_task.py:265
+#: videomass/vdms_panels/long_processing_task.py:267
 msgid "...Interrupted"
 msgstr "...中断されました"
 
-#: videomass/vdms_panels/long_processing_task.py:381
+#: videomass/vdms_panels/long_processing_task.py:383
 msgid "Fatal Error !"
 msgstr "致命的なエラー!"
 
-#: videomass/vdms_panels/long_processing_task.py:392
+#: videomass/vdms_panels/long_processing_task.py:394
 msgid "Get your files at the destination you specified"
 msgstr "指定した保存先でファイルを入手してください"
 
-#: videomass/vdms_panels/long_processing_task.py:409
+#: videomass/vdms_panels/long_processing_task.py:411
 msgid "For more details please read the Current Log."
 msgstr "詳細は「現在のログ」をお読みください。"
 
-#: videomass/vdms_panels/long_processing_task.py:413
+#: videomass/vdms_panels/long_processing_task.py:415
 msgid "...Finished"
 msgstr "...完了しました"
 
@@ -3210,7 +3218,7 @@ msgstr "選択したプロファイルを削除してもよろしいですか? �
 msgid "First select a profile in the list"
 msgstr "先にリストでプロファイルを選択してください"
 
-#: videomass/vdms_panels/presets_manager.py:1060
+#: videomass/vdms_panels/presets_manager.py:1059
 msgid ""
 "The selected profile command has been changed manually.\n"
 "Do you want to apply it during the conversion process?"
@@ -3218,11 +3226,11 @@ msgstr ""
 "選択したプロファイルのコマンドが手動で変更されています。\n"
 "変換処理中に適用しますか?"
 
-#: videomass/vdms_panels/presets_manager.py:1071
+#: videomass/vdms_panels/presets_manager.py:1070
 msgid "Don't show this dialog again"
 msgstr "今後このダイアログを表示しない"
 
-#: videomass/vdms_panels/presets_manager.py:1228
+#: videomass/vdms_panels/presets_manager.py:1224
 msgid ""
 "Batch processing items\n"
 "Destination\n"
@@ -3279,8 +3287,7 @@ msgstr "追加の引数"
 msgid ""
 "1. Import one or more image files such as {} formats (even in mixed mode), then select one as your starting point.\n"
 "\n"
-"2. Use the Resize tool if your images have different width and height dimensions. You only need to do this once for the selected file; the remaining images will be resized automatically to match it. "
-"Otherwise, this step is optional.\n"
+"2. Use the Resize tool if your images have different width and height dimensions. You only need to do this once for the selected file; the remaining images will be resized automatically to match it. Otherwise, this step is optional.\n"
 "\n"
 "3. Set a time interval between images, or set the duration for a single image if you check the 'Enable a single still image' option.\n"
 "\n"
@@ -3290,8 +3297,7 @@ msgid ""
 msgstr ""
 "1. {} 形式などの画像ファイルを 1つ以上インポートし (混在していても構いません)、開始点にするものを 1つ選択します。\n"
 "\n"
-"2. 画像の幅と高さが異なる場合は、リサイズツールを使用します。この操作は、選択したファイルに対して一度行うだけで、残りの画像は自動的にそれに合わせてリサイズされます。それ以外の場合、この手順は任意で"
-"す。\n"
+"2. 画像の幅と高さが異なる場合は、リサイズツールを使用します。この操作は、選択したファイルに対して一度行うだけで、残りの画像は自動的にそれに合わせてリサイズされます。それ以外の場合、この手順は任意です。\n"
 "\n"
 "3. 画像の間隔を設定します。「単一の静止画を有効にする」オプションをチェックした場合は、1枚の画像の長さを設定します。\n"
 "\n"
@@ -3421,8 +3427,7 @@ msgstr "モザイクの境界の周囲の間隔。0 ～ 32 ピクセル"
 msgid ""
 "1. Select an imported video file or an animated image.\n"
 "\n"
-"2. (Optional, recommended) To extract frames from a specific slice of time, use the Timeline editor (CTRL+T) by adjusting the \"Start\" and \"End\" duration values—otherwise, all frames from the "
-"entire file will be extracted.\n"
+"2. (Optional, recommended) To extract frames from a specific slice of time, use the Timeline editor (CTRL+T) by adjusting the \"Start\" and \"End\" duration values—otherwise, all frames from the entire file will be extracted.\n"
 "\n"
 "3. Select an output format (jpg, png, bmp).\n"
 "\n"
@@ -3432,8 +3437,7 @@ msgid ""
 msgstr ""
 "1. インポートしたビデオファイルまたはアニメーション画像を選択します。\n"
 "\n"
-"2. (任意、推奨)特定の時間のスライスからフレームを抽出するには、タイムラインエディタ (CTRL+T) で「開始」と「終了」の長さの値を調整します。調整しない場合は、ファイル全体のすべてのフレームが抽出されま"
-"す。\n"
+"2. (任意、推奨)特定の時間のスライスからフレームを抽出するには、タイムラインエディタ (CTRL+T) で「開始」と「終了」の長さの値を調整します。調整しない場合は、ファイル全体のすべてのフレームが抽出されます。\n"
 "\n"
 "3. 出力形式(jpg、png、bmp)を選択します。\n"
 "\n"
@@ -3511,13 +3515,11 @@ msgstr "最大ピークレベル (RMS に切り替えた場合は平均レベル
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:487
 msgid ""
-"\"Auto\" lets FFmpeg/FFplay select the audio stream to play or process (usually the first audio stream). If the source file(s) contain only an audio track, it is recommended to always set this "
-"control to \"Auto\".\n"
+"\"Auto\" lets FFmpeg/FFplay select the audio stream to play or process (usually the first audio stream). If the source file(s) contain only an audio track, it is recommended to always set this control to \"Auto\".\n"
 "\n"
 "\"1-16\": if a video file contains more than one audio stream, you can select a specific one, e.g., \"1\" for the first available audio stream, \"2\" for the second audio stream, and so on."
 msgstr ""
-"「自動」にすると、FFmpeg/FFplay が再生または処理するオーディオストリームを選択します (通常は最初のオーディオストリーム)。ソースファイルにオーディオトラックしかない場合は、このコントロールを常に「自"
-"動」に設定することをお勧めします。\n"
+"「自動」にすると、FFmpeg/FFplay が再生または処理するオーディオストリームを選択します (通常は最初のオーディオストリーム)。ソースファイルにオーディオトラックしかない場合は、このコントロールを常に「自動」に設定することをお勧めします。\n"
 "\n"
 "「1-16」: ビデオファイルに複数のオーディオストリームが含まれている場合は、特定のストリームを選択できます。例 : 「1」は最初に利用可能なオーディオストリーム、「2」は2番目のオーディオストリームです。"
 
@@ -3531,8 +3533,7 @@ msgid ""
 msgstr ""
 "「自動」は、すべてのオーディオストリームを保持し、「インデックスの選択」コントロールで選択したものだけを処理します。\n"
 "\n"
-"「すべて」は、「インデックスの選択」コントロールで選択したストリームのプロパティで、すべてのオーディオストリームを処理します。ビデオからオーディオファイルを書き出す場合は、「すべて」を使用しないでくだ"
-"さい。\n"
+"「すべて」は、「インデックスの選択」コントロールで選択したストリームのプロパティで、すべてのオーディオストリームを処理します。ビデオからオーディオファイルを書き出す場合は、「すべて」を使用しないでください。\n"
 "\n"
 "「インデックスのみ」は、「インデックスの選択」コントロールで選択したオーディオストリームだけを処理し、他のすべてを出力ビデオから削除します。"
 
@@ -3642,24 +3643,19 @@ msgstr "チャプターマーカーをソースファイルからそのままコ
 msgid "Copy all incoming metadata from source file, such as audio/video tags, titles, unique marks, and so on."
 msgstr "オーディオ/ビデオのタグ、タイトル、固有のマークなど、ソースファイルからのすべてのメタデータをコピーします。"
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:144 videomass/vdms_panels/video_encoders/av1_svt.py:245 videomass/vdms_panels/video_encoders/avc_x264.py:171
-#: videomass/vdms_panels/video_encoders/hevc_x265.py:186 videomass/vdms_panels/video_encoders/mpeg4.py:102 videomass/vdms_panels/video_encoders/vp9_webm.py:260
+#: videomass/vdms_panels/video_encoders/av1_aom.py:144 videomass/vdms_panels/video_encoders/av1_svt.py:245 videomass/vdms_panels/video_encoders/avc_x264.py:171 videomass/vdms_panels/video_encoders/hevc_x265.py:186 videomass/vdms_panels/video_encoders/mpeg4.py:102 videomass/vdms_panels/video_encoders/vp9_webm.py:260
 msgid "Reload"
 msgstr "再読み込み"
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:158 videomass/vdms_panels/video_encoders/av1_svt.py:256 videomass/vdms_panels/video_encoders/avc_x264.py:184
-#: videomass/vdms_panels/video_encoders/hevc_x265.py:199 videomass/vdms_panels/video_encoders/mpeg4.py:118 videomass/vdms_panels/video_encoders/video_encodercopy.py:151
-#: videomass/vdms_panels/video_encoders/vp9_webm.py:272
+#: videomass/vdms_panels/video_encoders/av1_aom.py:158 videomass/vdms_panels/video_encoders/av1_svt.py:256 videomass/vdms_panels/video_encoders/avc_x264.py:184 videomass/vdms_panels/video_encoders/hevc_x265.py:199 videomass/vdms_panels/video_encoders/mpeg4.py:118 videomass/vdms_panels/video_encoders/video_encodercopy.py:151 videomass/vdms_panels/video_encoders/vp9_webm.py:272
 msgid "Optimize for Web"
 msgstr "Web 向けに最適化"
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:343 videomass/vdms_panels/video_encoders/av1_svt.py:484 videomass/vdms_panels/video_encoders/avc_x264.py:368
-#: videomass/vdms_panels/video_encoders/hevc_x265.py:383 videomass/vdms_panels/video_encoders/mpeg4.py:270 videomass/vdms_panels/video_encoders/vp9_webm.py:475
+#: videomass/vdms_panels/video_encoders/av1_aom.py:343 videomass/vdms_panels/video_encoders/av1_svt.py:484 videomass/vdms_panels/video_encoders/avc_x264.py:368 videomass/vdms_panels/video_encoders/hevc_x265.py:383 videomass/vdms_panels/video_encoders/mpeg4.py:270 videomass/vdms_panels/video_encoders/vp9_webm.py:475
 msgid "Reloads the selected video encoder settings. Changes will be discarded."
 msgstr "選択したビデオエンコーダーの設定を再読み込みします。変更は破棄されます。"
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:348 videomass/vdms_panels/video_encoders/avc_x264.py:411 videomass/vdms_panels/video_encoders/hevc_x265.py:420
-#: videomass/vdms_panels/video_encoders/vp9_webm.py:480
+#: videomass/vdms_panels/video_encoders/av1_aom.py:348 videomass/vdms_panels/video_encoders/avc_x264.py:411 videomass/vdms_panels/video_encoders/hevc_x265.py:420 videomass/vdms_panels/video_encoders/vp9_webm.py:480
 msgid "Constant rate factor. Lower values correspond to higher quality and greater file size. Set to -1 to disable this control."
 msgstr "固定レート係数。値が低いほど高品質になり、ファイルサイズも大きくなります。このコントロールを無効にするには -1 に設定します。"
 
@@ -3671,44 +3667,35 @@ msgstr "使用するタイル行数。既定値は解像度によって変わり
 msgid "Number of tile columns to use, default changes per resolution"
 msgstr "使用するタイル列数。既定値は解像度によって変わります"
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:360 videomass/vdms_panels/video_encoders/av1_svt.py:552 videomass/vdms_panels/video_encoders/avc_x264.py:381
-#: videomass/vdms_panels/video_encoders/hevc_x265.py:396 videomass/vdms_panels/video_encoders/mpeg4.py:275 videomass/vdms_panels/video_encoders/vp9_webm.py:492
+#: videomass/vdms_panels/video_encoders/av1_aom.py:360 videomass/vdms_panels/video_encoders/av1_svt.py:552 videomass/vdms_panels/video_encoders/avc_x264.py:381 videomass/vdms_panels/video_encoders/hevc_x265.py:396 videomass/vdms_panels/video_encoders/mpeg4.py:275 videomass/vdms_panels/video_encoders/vp9_webm.py:492
 msgid "Set the Group Of Picture (GOP). Set to -1 to disable this control."
 msgstr "Group Of Picture (GOP) を設定します。このコントロールを無効にするには -1 に設定します。"
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:364 videomass/vdms_panels/video_encoders/av1_svt.py:556 videomass/vdms_panels/video_encoders/avc_x264.py:385
-#: videomass/vdms_panels/video_encoders/hevc_x265.py:400 videomass/vdms_panels/video_encoders/mpeg4.py:279 videomass/vdms_panels/video_encoders/vp9_webm.py:496
+#: videomass/vdms_panels/video_encoders/av1_aom.py:364 videomass/vdms_panels/video_encoders/av1_svt.py:556 videomass/vdms_panels/video_encoders/avc_x264.py:385 videomass/vdms_panels/video_encoders/hevc_x265.py:400 videomass/vdms_panels/video_encoders/mpeg4.py:279 videomass/vdms_panels/video_encoders/vp9_webm.py:496
 msgid "It can reduce the file size, but takes longer."
 msgstr "ファイルサイズを減らせますが、時間がかかります。"
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:367 videomass/vdms_panels/video_encoders/av1_svt.py:559 videomass/vdms_panels/video_encoders/avc_x264.py:388
-#: videomass/vdms_panels/video_encoders/hevc_x265.py:403 videomass/vdms_panels/video_encoders/mpeg4.py:282 videomass/vdms_panels/video_encoders/vp9_webm.py:499
+#: videomass/vdms_panels/video_encoders/av1_aom.py:367 videomass/vdms_panels/video_encoders/av1_svt.py:559 videomass/vdms_panels/video_encoders/avc_x264.py:388 videomass/vdms_panels/video_encoders/hevc_x265.py:403 videomass/vdms_panels/video_encoders/mpeg4.py:282 videomass/vdms_panels/video_encoders/vp9_webm.py:499
 msgid "Set minimum bitrate tolerance. Most useful in setting up a CBR encode. It is of little use otherwise. Set to -1 to disable this control."
 msgstr "最小ビットレート許容値を設定します。CBR エンコードの設定で最も役立ちます。それ以外ではほとんど役に立ちません。このコントロールを無効にするには -1 に設定します。"
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:373 videomass/vdms_panels/video_encoders/av1_svt.py:565 videomass/vdms_panels/video_encoders/avc_x264.py:394
-#: videomass/vdms_panels/video_encoders/hevc_x265.py:409 videomass/vdms_panels/video_encoders/mpeg4.py:288 videomass/vdms_panels/video_encoders/vp9_webm.py:505
+#: videomass/vdms_panels/video_encoders/av1_aom.py:373 videomass/vdms_panels/video_encoders/av1_svt.py:565 videomass/vdms_panels/video_encoders/avc_x264.py:394 videomass/vdms_panels/video_encoders/hevc_x265.py:409 videomass/vdms_panels/video_encoders/mpeg4.py:288 videomass/vdms_panels/video_encoders/vp9_webm.py:505
 msgid "Specifies a maximum tolerance. Requires bufsize to be set. Set to -1 to disable this control."
 msgstr "最大許容値を指定します。bufsize の設定が必要です。このコントロールを無効にするには -1 に設定します。"
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:378 videomass/vdms_panels/video_encoders/av1_svt.py:570 videomass/vdms_panels/video_encoders/avc_x264.py:399
-#: videomass/vdms_panels/video_encoders/hevc_x265.py:414 videomass/vdms_panels/video_encoders/mpeg4.py:293 videomass/vdms_panels/video_encoders/vp9_webm.py:510
+#: videomass/vdms_panels/video_encoders/av1_aom.py:378 videomass/vdms_panels/video_encoders/av1_svt.py:570 videomass/vdms_panels/video_encoders/avc_x264.py:399 videomass/vdms_panels/video_encoders/hevc_x265.py:414 videomass/vdms_panels/video_encoders/mpeg4.py:293 videomass/vdms_panels/video_encoders/vp9_webm.py:510
 msgid "Set ratecontrol buffer size, which determines the variability of the output bitrate. Set to -1 to disable this control."
 msgstr "レート制御バッファサイズを設定します。出力ビットレートの変動の大きさを決定します。このコントロールを無効にするには -1 に設定します。"
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:384 videomass/vdms_panels/video_encoders/av1_svt.py:576 videomass/vdms_panels/video_encoders/avc_x264.py:417
-#: videomass/vdms_panels/video_encoders/hevc_x265.py:426 videomass/vdms_panels/video_encoders/mpeg4.py:319 videomass/vdms_panels/video_encoders/vp9_webm.py:516
+#: videomass/vdms_panels/video_encoders/av1_aom.py:384 videomass/vdms_panels/video_encoders/av1_svt.py:576 videomass/vdms_panels/video_encoders/avc_x264.py:417 videomass/vdms_panels/video_encoders/hevc_x265.py:426 videomass/vdms_panels/video_encoders/mpeg4.py:319 videomass/vdms_panels/video_encoders/vp9_webm.py:516
 msgid "Specifies the target (average) bit rate for the encoder to use. Higher value = higher quality. Set -1 to disable this control."
 msgstr "エンコーダーが使用する目標 (平均) ビットレートを指定します。値が高いほど高品質になります。このコントロールを無効にするには -1 に設定します。"
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:389 videomass/vdms_panels/video_encoders/av1_svt.py:581 videomass/vdms_panels/video_encoders/avc_x264.py:422
-#: videomass/vdms_panels/video_encoders/hevc_x265.py:431 videomass/vdms_panels/video_encoders/mpeg4.py:324 videomass/vdms_panels/video_encoders/video_encodercopy.py:192
-#: videomass/vdms_panels/video_encoders/vp9_webm.py:521
+#: videomass/vdms_panels/video_encoders/av1_aom.py:389 videomass/vdms_panels/video_encoders/av1_svt.py:581 videomass/vdms_panels/video_encoders/avc_x264.py:422 videomass/vdms_panels/video_encoders/hevc_x265.py:431 videomass/vdms_panels/video_encoders/mpeg4.py:324 videomass/vdms_panels/video_encoders/video_encodercopy.py:192 videomass/vdms_panels/video_encoders/vp9_webm.py:521
 msgid "Video width and video height ratio."
 msgstr "ビデオの幅と高さの比率。"
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:392 videomass/vdms_panels/video_encoders/av1_svt.py:584 videomass/vdms_panels/video_encoders/avc_x264.py:425
-#: videomass/vdms_panels/video_encoders/hevc_x265.py:434 videomass/vdms_panels/video_encoders/mpeg4.py:327 videomass/vdms_panels/video_encoders/vp9_webm.py:524
+#: videomass/vdms_panels/video_encoders/av1_aom.py:392 videomass/vdms_panels/video_encoders/av1_svt.py:584 videomass/vdms_panels/video_encoders/avc_x264.py:425 videomass/vdms_panels/video_encoders/hevc_x265.py:434 videomass/vdms_panels/video_encoders/mpeg4.py:327 videomass/vdms_panels/video_encoders/vp9_webm.py:524
 msgid "Frame rate (frames per second). Frames repeat a given number of times per second. In some countries this is 30 for NTSC, other countries (like Italy) use 25 for PAL"
 msgstr "フレームレート (1秒あたりのフレーム数)。フレームは 1秒間に指定した回数繰り返されます。国によっては NTSC で30、イタリアなどの国では PAL で 25 が使用されます"
 
@@ -3717,12 +3704,8 @@ msgid "Quality/Speed ratio modifier. CPU Used sets how efficient the compression
 msgstr "品質/速度比の調整値。CPU Used は圧縮の効率を設定します。値が低いほどエンコードは遅くなりますが高品質になり、高いほどその逆になります。有効な値は 0～8 です。"
 
 #: videomass/vdms_panels/video_encoders/av1_aom.py:405
-msgid ""
-"Quality and compression efficiency vs speed trade-off. \"good\" is the default and recommended for most applications; \"realtime\" is recommended for live/fast encoding (live streaming, video "
-"conferencing, etc); \"allintra\" for All Intra encoding."
-msgstr ""
-"品質および圧縮効率と速度のトレードオフ。\"good\" は既定値で、ほとんどの用途に推奨されます。\"realtime\" はライブ/高速エンコード(ライブストリーミング、ビデオ会議など)に推奨されます。\"allintra\" は "
-"All Intra エンコード用です。"
+msgid "Quality and compression efficiency vs speed trade-off. \"good\" is the default and recommended for most applications; \"realtime\" is recommended for live/fast encoding (live streaming, video conferencing, etc); \"allintra\" for All Intra encoding."
+msgstr "品質および圧縮効率と速度のトレードオフ。\"good\" は既定値で、ほとんどの用途に推奨されます。\"realtime\" はライブ/高速エンコード(ライブストリーミング、ビデオ会議など)に推奨されます。\"allintra\" は All Intra エンコード用です。"
 
 #: videomass/vdms_panels/video_encoders/av1_aom.py:414
 msgid ""
@@ -3746,8 +3729,7 @@ msgid ""
 "\n"
 "Presets between 7 and 12 are used for fast and real-time encoding.\n"
 "\n"
-"Preset 13 is even faster but not intended for direct human consumption--it can be used, for example, as a per-scene quality metric in VOD applications. One should use the lowest preset that is "
-"tolerable."
+"Preset 13 is even faster but not intended for direct human consumption--it can be used, for example, as a per-scene quality metric in VOD applications. One should use the lowest preset that is tolerable."
 msgstr ""
 "プリセット1～3は非常に高い効率を表し、エンコード時間が重要ではなく、結果のビデオファイルの品質/サイズが重要な場合に使用します。\n"
 "\n"
@@ -3755,8 +3737,7 @@ msgstr ""
 "\n"
 "プリセット7～12は、高速およびリアルタイムのエンコードに使用されます。\n"
 "\n"
-"プリセット 13 はさらに高速ですが、人間が直接視聴することを想定していません。たとえば、VOD アプリケーションでシーンごとの品質指標として使用できます。許容できる範囲で最も低いプリセットを使用してくださ"
-"い。"
+"プリセット 13 はさらに高速ですが、人間が直接視聴することを想定していません。たとえば、VOD アプリケーションでシーンごとの品質指標として使用できます。許容できる範囲で最も低いプリセットを使用してください。"
 
 #: videomass/vdms_panels/video_encoders/av1_svt.py:502
 msgid ""
@@ -3778,8 +3759,7 @@ msgstr ""
 
 #: videomass/vdms_panels/video_encoders/av1_svt.py:511
 msgid ""
-"The \"Film Grain\" parameter allows SVT-AV1 to detect and delete film grain from the source video, and replace it with synthetic grain of the same character, resulting in significant bitrate "
-"savings.\n"
+"The \"Film Grain\" parameter allows SVT-AV1 to detect and delete film grain from the source video, and replace it with synthetic grain of the same character, resulting in significant bitrate savings.\n"
 "\n"
 "A value of 8 is a reasonable starting point for live-action video with a normal amount of grain.\n"
 "\n"
@@ -3842,12 +3822,8 @@ msgid "Frames repeat a given number of times per second. In some countries this 
 msgstr "フレームは1秒間に指定した回数繰り返されます。国によっては NTSC で30、イタリアなどの国では PAL で 25 が使用されます"
 
 #: videomass/vdms_panels/video_encoders/mpeg4.py:312
-msgid ""
-"The default FourCC stored in an MPEG-4-coded file will be FMP4. If you want a different FourCC, set this option to xvid to force the FourCC xvid to be stored as the video FourCC rather than the "
-"default."
-msgstr ""
-"MPEG-4 コーディングされたファイルに保存される既定の FourCC は FMP4 です。別の FourCC を使用したい場合は、このオプションを xvid に設定すると、既定ではなく FourCC xvid がビデオ FourCC として保存されるよ"
-"うになります。"
+msgid "The default FourCC stored in an MPEG-4-coded file will be FMP4. If you want a different FourCC, set this option to xvid to force the FourCC xvid to be stored as the video FourCC rather than the default."
+msgstr "MPEG-4 コーディングされたファイルに保存される既定の FourCC は FMP4 です。別の FourCC を使用したい場合は、このオプションを xvid に設定すると、既定ではなく FourCC xvid がビデオ FourCC として保存されるようになります。"
 
 #: videomass/vdms_panels/video_encoders/video_encodercopy.py:228
 msgid "Copy Video Codec"
@@ -3919,12 +3895,9 @@ msgstr ""
 
 #: videomass/vdms_panels/video_encoders/vp9_webm.py:549
 msgid ""
-"If enabled, adds support for row based multithreading which greatly enhances the number of threads the encoder can utilise. This improves encoding speed significantly on systems that are otherwise "
-"underutilised when encoding VP9. Since the amount of additional threads depends on the number of \"tiles\", which itself depends on the video resolution, encoding higher resolution videos will see a "
+"If enabled, adds support for row based multithreading which greatly enhances the number of threads the encoder can utilise. This improves encoding speed significantly on systems that are otherwise underutilised when encoding VP9. Since the amount of additional threads depends on the number of \"tiles\", which itself depends on the video resolution, encoding higher resolution videos will see a "
 "larger performance improvement."
-msgstr ""
-"有効にすると、行ベースのマルチスレッドのサポートが追加され、エンコーダーが利用できるスレッド数が大幅に増えます。これにより、VP9 のエンコード時に十分に活用されていないシステムでエンコード速度が大幅に向"
-"上します。追加されるスレッド数は「タイル」の数に依存し、タイル数はビデオの解像度に依存するため、より高解像度のビデオをエンコードするほど、大きな性能向上が得られます。"
+msgstr "有効にすると、行ベースのマルチスレッドのサポートが追加され、エンコーダーが利用できるスレッド数が大幅に増えます。これにより、VP9 のエンコード時に十分に活用されていないシステムでエンコード速度が大幅に向上します。追加されるスレッド数は「タイル」の数に依存し、タイル数はビデオの解像度に依存するため、より高解像度のビデオをエンコードするほど、大きな性能向上が得られます。"
 
 #: videomass/vdms_utils/presets_manager_utils.py:49
 #, python-brace-format
@@ -3989,3 +3962,4 @@ msgstr "現在不足している項目のみをキューに追加します。"
 #: videomass/vdms_utils/queue_utils.py:156
 msgid "Remove the current queue and replace it with the imported one."
 msgstr "現在のキューを削除し、インポートしたキューで置き換えます。"
+

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Videomass 6.1.20\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 16:07+0100\n"
+"POT-Creation-Date: 2026-12-08 09:31+0100\n"
 "PO-Revision-Date: 2026-02-25 03:16+0800\n"
 "Last-Translator: Peter Dave Hello <hsu@peterdavehello.org>\n"
 "Language: zh_TW\n"
@@ -18,23 +18,23 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: videomass/gui_app.py:149
+#: videomass/gui_app.py:157
 #, python-brace-format
 msgid ""
 "The Videomass trash folder has reached {0:.0f} MB.\n"
 "You can empty it from the menu when needed."
 msgstr ""
 
-#: videomass/gui_app.py:155
+#: videomass/gui_app.py:163
 msgid "Trash Folder Warning"
 msgstr ""
 
-#: videomass/gui_app.py:247
+#: videomass/gui_app.py:255
 #, fuzzy
 msgid "Unable to delete some cache files."
 msgstr "移除快取檔案"
 
-#: videomass/gui_app.py:268
+#: videomass/gui_app.py:276
 #, python-brace-format
 msgid ""
 "Could not clear some log files.\n"
@@ -42,7 +42,7 @@ msgid ""
 "{0}"
 msgstr ""
 
-#: videomass/gui_app.py:281
+#: videomass/gui_app.py:289
 #, fuzzy, python-brace-format
 msgid ""
 "Failed to auto-restart the application:\n"
@@ -85,12 +85,12 @@ msgstr "第二階段指令"
 msgid "Videomass - RAW Commands"
 msgstr "Videomass - RAW 指令"
 
-#: videomass/vdms_dialogs/avconv_cmd_line.py:68 videomass/vdms_dialogs/ffmpeg_help.py:133 videomass/vdms_dialogs/filter_scale.py:81 videomass/vdms_dialogs/shownormlist.py:100 videomass/vdms_dialogs/shownormlist.py:113 videomass/vdms_dialogs/shownormlist.py:126 videomass/vdms_miniframes/timeline.py:358 videomass/vdms_panels/audio_encoders/acodecs.py:339 videomass/vdms_panels/av_conversions.py:286
+#: videomass/vdms_dialogs/avconv_cmd_line.py:68 videomass/vdms_dialogs/ffmpeg_help.py:217 videomass/vdms_dialogs/filter_scale.py:81 videomass/vdms_dialogs/shownormlist.py:100 videomass/vdms_dialogs/shownormlist.py:113 videomass/vdms_dialogs/shownormlist.py:126 videomass/vdms_miniframes/timeline.py:359 videomass/vdms_panels/audio_encoders/acodecs.py:339 videomass/vdms_panels/av_conversions.py:286
 #: videomass/vdms_panels/concatenate.py:140 videomass/vdms_panels/sequence_to_video.py:114 videomass/vdms_panels/video_to_sequence.py:73
 msgid "?"
 msgstr ""
 
-#: videomass/vdms_dialogs/avconv_cmd_line.py:263
+#: videomass/vdms_dialogs/avconv_cmd_line.py:265
 msgid ""
 "The RAW commands reflect the user settings made on\n"
 "AV-Conversions interface and apply only to the individual\n"
@@ -120,7 +120,7 @@ msgstr "將來源檔案移至垃圾桶"
 msgid "Clear the File List"
 msgstr "清除檔案清單"
 
-#: videomass/vdms_dialogs/epilogue.py:102 videomass/vdms_dialogs/queuedlg.py:154 videomass/vdms_main/main_frame.py:1604
+#: videomass/vdms_dialogs/epilogue.py:102 videomass/vdms_dialogs/queuedlg.py:154 videomass/vdms_main/main_frame.py:1695
 msgid "Run"
 msgstr "執行"
 
@@ -231,130 +231,109 @@ msgstr "支援的格式"
 #: videomass/vdms_dialogs/ffmpeg_help.py:50
 msgid ""
 "Contextual help based on the argument entered in the additional text field.\n"
-"Each argument consists of the type and a type-specific name.\n"
+"Each argument consists of the type and a type-specific name (confirm by pressing the Enter key).\n"
 "\n"
-"For the list of encoders click the \"Encoders\" button.\n"
-"For the list of decoders click on the \"Decoders\" button.\n"
-"For the muxers and demuxers click on the \"Muxers and Demuxers\" button.\n"
-"For the filters, select \"Show available filters\" in the drop down menu.\n"
-"For the bsf, select \"Show available bitstream filters\" in the drop down menu.\n"
-"For the protocols, select \"Show available protocols\" in the drop down menu.\n"
-"\n"
-"Some examples:"
+"Some examples selecting 'Help topic':"
 msgstr ""
-"依據在附加文字欄位中輸入的引數提供關聯式說明。\n"
-"每個引數包含類型與類型特定的名稱。\n"
-"\n"
-"若要查看編碼器清單，請按一下 [編碼器] 按鈕。\n"
-"若要查看解碼器清單，請按一下 [解碼器] 按鈕。\n"
-"若要查看多工器與解多工器，請按一下 [多工器與解多工器] 按鈕。\n"
-"若要查看過濾器，請在下拉式選單中選取 [顯示可用的過濾器]。\n"
-"若要查看 bsf，請在下拉式選單中選取 [顯示可用的位元串流過濾器]。\n"
-"若要查看通訊協定，請在下拉式選單中選取 [顯示可用的通訊協定]。\n"
-"\n"
-"部分範例："
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:74 videomass/vdms_dialogs/ffmpeg_help.py:348 videomass/vdms_dialogs/ffmpeg_help.py:365
+#: videomass/vdms_dialogs/ffmpeg_help.py:65
+msgid ""
+"\n"
+"\n"
+"For further assistance, see the lists of your FFmpeg build configuration\n"
+"available in the menu bar:\n"
+"\n"
+"\tView -> FFmpeg -> Show configuration\n"
+"\tView -> FFmpeg -> Encoders\n"
+"\tView -> FFmpeg -> Decoders\n"
+"\tView -> FFmpeg -> Muxers and Demuxers"
+msgstr ""
+
+#: videomass/vdms_dialogs/ffmpeg_help.py:73 videomass/vdms_dialogs/ffmpeg_help.py:116 videomass/vdms_dialogs/ffmpeg_help.py:304 videomass/vdms_dialogs/ffmpeg_help.py:331
 msgid "Help topic"
 msgstr "說明主題"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:75
+#: videomass/vdms_dialogs/ffmpeg_help.py:74
 msgid "List basic options"
 msgstr "列出基本選項"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:76
+#: videomass/vdms_dialogs/ffmpeg_help.py:75
 msgid "List more options"
 msgstr "列出更多選項"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:77
+#: videomass/vdms_dialogs/ffmpeg_help.py:76
 msgid "List all options (very long)"
 msgstr "列出所有選項 (非常長)"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:78
+#: videomass/vdms_dialogs/ffmpeg_help.py:77
 msgid "Show available devices"
 msgstr "顯示可用的裝置"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:79
+#: videomass/vdms_dialogs/ffmpeg_help.py:78
 msgid "Show available bit stream filters"
 msgstr "顯示可用的位元串流過濾器"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:80
+#: videomass/vdms_dialogs/ffmpeg_help.py:79
 msgid "Show available protocols"
 msgstr "顯示可用的通訊協定"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:81
+#: videomass/vdms_dialogs/ffmpeg_help.py:80
 msgid "Show available filters"
 msgstr "顯示可用的過濾器"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:82
+#: videomass/vdms_dialogs/ffmpeg_help.py:81
 msgid "Show available pixel formats"
 msgstr "顯示可用的像素格式"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:83
+#: videomass/vdms_dialogs/ffmpeg_help.py:82
 msgid "Show available audio sample formats"
 msgstr "顯示可用的音訊取樣格式"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:84
+#: videomass/vdms_dialogs/ffmpeg_help.py:83
 msgid "Show available color names"
 msgstr "顯示可用的顏色名稱"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:85
+#: videomass/vdms_dialogs/ffmpeg_help.py:84
 msgid "List sources of the input device"
 msgstr "列出輸入裝置的來源"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:86
+#: videomass/vdms_dialogs/ffmpeg_help.py:85
 msgid "List sinks of the output device"
 msgstr "列出輸出裝置的接收端"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:87
+#: videomass/vdms_dialogs/ffmpeg_help.py:86
 msgid "Show available HW acceleration methods"
 msgstr "顯示可用的硬體加速方法"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:88
+#: videomass/vdms_dialogs/ffmpeg_help.py:87
 msgid "Show license"
 msgstr "顯示授權"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:146 videomass/vdms_main/main_frame.py:605
-msgid "Show configuration"
-msgstr "顯示設定"
-
-#: videomass/vdms_dialogs/ffmpeg_help.py:152 videomass/vdms_main/main_frame.py:617
-msgid "Encoders"
-msgstr "編碼器"
-
-#: videomass/vdms_dialogs/ffmpeg_help.py:158 videomass/vdms_main/main_frame.py:622
-msgid "Decoders"
-msgstr "解碼器"
-
-#: videomass/vdms_dialogs/ffmpeg_help.py:164 videomass/vdms_main/main_frame.py:611
-msgid "Muxers and Demuxers"
-msgstr "多工器與解多工器"
-
-#: videomass/vdms_dialogs/ffmpeg_help.py:194
+#: videomass/vdms_dialogs/ffmpeg_help.py:161
 msgid "help topic list"
 msgstr "說明主題清單"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:215
+#: videomass/vdms_dialogs/ffmpeg_help.py:186
 msgid "Type the argument here and confirm with the enter key on your keyboard"
 msgstr "請在此輸入引數，並按鍵盤上的 Enter 鍵確認"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:228
+#: videomass/vdms_dialogs/ffmpeg_help.py:200
 msgid "The search function allows you to find entries in the current topic"
 msgstr "搜尋功能可讓您在目前的主題中尋找項目"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:233
+#: videomass/vdms_dialogs/ffmpeg_help.py:205
 msgid "Ignore case"
 msgstr "忽略大小寫"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:236
+#: videomass/vdms_dialogs/ffmpeg_help.py:208
 msgid "Ignore case distinctions: characters with different case will match."
 msgstr "忽略大小寫區別：不同大小寫的字元也會視為符合。"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:247
+#: videomass/vdms_dialogs/ffmpeg_help.py:229
 msgid "FFmpeg help topics"
 msgstr "FFmpeg 說明主題"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:302
+#: videomass/vdms_dialogs/ffmpeg_help.py:276
 msgid ""
 "This is a multifunctional search tool useful for local help searches\n"
 "on multiple FFmpeg topics and options. The search control, to\n"
@@ -376,7 +355,7 @@ msgstr ""
 "可能是您的 FFmpeg 版本太舊，或未設定\n"
 "這些功能。"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:370 videomass/vdms_dialogs/ffmpeg_help.py:396 videomass/vdms_dialogs/ffmpeg_help.py:425
+#: videomass/vdms_dialogs/ffmpeg_help.py:362 videomass/vdms_dialogs/ffmpeg_help.py:447
 msgid ""
 "\n"
 "  ..Nothing available"
@@ -384,7 +363,7 @@ msgstr ""
 "\n"
 "  ..沒有可用的資料"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:444
+#: videomass/vdms_dialogs/ffmpeg_help.py:470
 msgid ""
 "\n"
 "  ..Not found"
@@ -925,7 +904,7 @@ msgstr "複製到剪貼簿"
 msgid "FILE SELECTION"
 msgstr "檔案選取"
 
-#: videomass/vdms_dialogs/mediainfo.py:137 videomass/vdms_dialogs/mediainfo.py:140 videomass/vdms_dialogs/mediainfo.py:143 videomass/vdms_dialogs/mediainfo.py:146 videomass/vdms_main/main_frame.py:1600
+#: videomass/vdms_dialogs/mediainfo.py:137 videomass/vdms_dialogs/mediainfo.py:140 videomass/vdms_dialogs/mediainfo.py:143 videomass/vdms_dialogs/mediainfo.py:146 videomass/vdms_main/main_frame.py:1691
 msgid "Properties"
 msgstr "屬性"
 
@@ -957,11 +936,11 @@ msgstr "無法在 [字幕串流] 分頁開啟剪貼簿"
 msgid "Where do you prefer to save your transcodes?"
 msgstr "您希望將轉碼檔案儲存到哪裡？"
 
-#: videomass/vdms_dialogs/preferences.py:108 videomass/vdms_dialogs/preferences.py:135 videomass/vdms_dialogs/preferences.py:159 videomass/vdms_dialogs/preferences.py:171 videomass/vdms_dialogs/preferences.py:183 videomass/vdms_panels/filedrop.py:461
+#: videomass/vdms_dialogs/preferences.py:108 videomass/vdms_dialogs/preferences.py:138 videomass/vdms_dialogs/preferences.py:162 videomass/vdms_dialogs/preferences.py:174 videomass/vdms_dialogs/preferences.py:186 videomass/vdms_panels/filedrop.py:461
 msgid "Change"
 msgstr "變更"
 
-#: videomass/vdms_dialogs/preferences.py:110 videomass/vdms_panels/av_conversions.py:1403 videomass/vdms_panels/filedrop.py:789 videomass/vdms_panels/presets_manager.py:1223
+#: videomass/vdms_dialogs/preferences.py:110 videomass/vdms_panels/av_conversions.py:1403 videomass/vdms_panels/filedrop.py:789 videomass/vdms_panels/presets_manager.py:1219
 msgid "Same destination paths as source files"
 msgstr "與來源檔案相同的目的地路徑"
 
@@ -969,23 +948,27 @@ msgstr "與來源檔案相同的目的地路徑"
 msgid "Assign optional suffix to destination file names:"
 msgstr "指派選用的後綴到目的地檔案名稱："
 
-#: videomass/vdms_dialogs/preferences.py:121
+#: videomass/vdms_dialogs/preferences.py:120
+msgid "Always apply the optional suffix to all output files"
+msgstr ""
+
+#: videomass/vdms_dialogs/preferences.py:124
 msgid "File removal preferences"
 msgstr "檔案移除偏好設定"
 
-#: videomass/vdms_dialogs/preferences.py:125
+#: videomass/vdms_dialogs/preferences.py:128
 msgid "Trash the source files after successful encoding"
 msgstr "編碼成功後將來源檔案移至垃圾桶"
 
-#: videomass/vdms_dialogs/preferences.py:138
+#: videomass/vdms_dialogs/preferences.py:141
 msgid "File Preferences"
 msgstr "檔案偏好設定"
 
-#: videomass/vdms_dialogs/preferences.py:145
+#: videomass/vdms_dialogs/preferences.py:148
 msgid "Location of executables"
 msgstr "執行檔位置"
 
-#: videomass/vdms_dialogs/preferences.py:149
+#: videomass/vdms_dialogs/preferences.py:152
 msgid ""
 "FFmpeg can be built by enabling/disabling its options and this depends on your needs.\n"
 "For some use cases it is possible to provide a custom build of FFmpeg where you can specify\n"
@@ -995,107 +978,107 @@ msgstr ""
 "在某些使用案例中，可能需要提供自訂建置的 FFmpeg，您可以在\n"
 "此偏好設定分頁中指定它。"
 
-#: videomass/vdms_dialogs/preferences.py:157
+#: videomass/vdms_dialogs/preferences.py:160
 msgid "Enable a custom location to run FFmpeg"
 msgstr "啟用自訂位置以執行 FFmpeg"
 
-#: videomass/vdms_dialogs/preferences.py:169
+#: videomass/vdms_dialogs/preferences.py:172
 msgid "Enable a custom location to run FFprobe"
 msgstr "啟用自訂位置以執行 FFprobe"
 
-#: videomass/vdms_dialogs/preferences.py:181
+#: videomass/vdms_dialogs/preferences.py:184
 msgid "Enable a custom location to run FFplay"
 msgstr "啟用自訂位置以執行 FFplay"
 
-#: videomass/vdms_dialogs/preferences.py:193
+#: videomass/vdms_dialogs/preferences.py:196
 msgid "FFmpeg"
 msgstr "FFmpeg"
 
-#: videomass/vdms_dialogs/preferences.py:199
+#: videomass/vdms_dialogs/preferences.py:202
 msgid "Look and Feel (requires application restart)"
 msgstr "外觀與風格 (需要重新啟動應用程式)"
 
-#: videomass/vdms_dialogs/preferences.py:204
+#: videomass/vdms_dialogs/preferences.py:207
 msgid "Icon themes"
 msgstr "圖示主題"
 
-#: videomass/vdms_dialogs/preferences.py:222
+#: videomass/vdms_dialogs/preferences.py:224
 msgid "At the top of window (default)"
 msgstr "在視窗頂端 (預設)"
 
-#: videomass/vdms_dialogs/preferences.py:223
+#: videomass/vdms_dialogs/preferences.py:225
 msgid "At the bottom of window"
 msgstr "在視窗底部"
 
-#: videomass/vdms_dialogs/preferences.py:224
+#: videomass/vdms_dialogs/preferences.py:226
 msgid "At the right of window"
 msgstr "在視窗右側"
 
-#: videomass/vdms_dialogs/preferences.py:225
+#: videomass/vdms_dialogs/preferences.py:227
 msgid "At the left of window"
 msgstr "在視窗左側"
 
-#: videomass/vdms_dialogs/preferences.py:230
+#: videomass/vdms_dialogs/preferences.py:232
 msgid "Place the toolbar"
 msgstr "工具列位置"
 
-#: videomass/vdms_dialogs/preferences.py:239
+#: videomass/vdms_dialogs/preferences.py:241
 msgid "Toolbar's icons size:"
 msgstr "工具列圖示大小："
 
-#: videomass/vdms_dialogs/preferences.py:255
+#: videomass/vdms_dialogs/preferences.py:257
 msgid "Application Language (requires application restart)"
 msgstr "應用程式語言 (需要重新啟動應用程式)"
 
-#: videomass/vdms_dialogs/preferences.py:269
+#: videomass/vdms_dialogs/preferences.py:271
 msgid "Look and Language"
 msgstr "外觀與語言"
 
-#: videomass/vdms_dialogs/preferences.py:275
+#: videomass/vdms_dialogs/preferences.py:277
 msgid "Upon exiting the application"
 msgstr "退出應用程式時"
 
-#: videomass/vdms_dialogs/preferences.py:280
+#: videomass/vdms_dialogs/preferences.py:282
 msgid "Always ask me to confirm"
 msgstr "總是詢問我以確認"
 
-#: videomass/vdms_dialogs/preferences.py:283
+#: videomass/vdms_dialogs/preferences.py:285
 msgid "Clean the log files"
 msgstr "清除記錄檔"
 
-#: videomass/vdms_dialogs/preferences.py:286
+#: videomass/vdms_dialogs/preferences.py:288
 msgid "Remove cached files"
 msgstr "移除快取檔案"
 
-#: videomass/vdms_dialogs/preferences.py:290
+#: videomass/vdms_dialogs/preferences.py:292
 msgid "On operations completion"
 msgstr "操作完成時"
 
-#: videomass/vdms_dialogs/preferences.py:294
+#: videomass/vdms_dialogs/preferences.py:296
 msgid "These settings will remain active until the application is closed, If necessary, remember to reactivate them."
 msgstr "這些設定將保持啟用直到應用程式關閉，如有必要，請記得重新啟用它們。"
 
-#: videomass/vdms_dialogs/preferences.py:300
+#: videomass/vdms_dialogs/preferences.py:302
 msgid "Exit the application"
 msgstr "退出應用程式"
 
-#: videomass/vdms_dialogs/preferences.py:303
+#: videomass/vdms_dialogs/preferences.py:305
 msgid "Shutdown the system"
 msgstr "關閉系統"
 
-#: videomass/vdms_dialogs/preferences.py:307
+#: videomass/vdms_dialogs/preferences.py:309
 msgid "SUDO password:"
 msgstr "SUDO 密碼："
 
-#: videomass/vdms_dialogs/preferences.py:317
+#: videomass/vdms_dialogs/preferences.py:319
 msgid "Exit and Shutdown"
 msgstr "退出並關機"
 
-#: videomass/vdms_dialogs/preferences.py:323
+#: videomass/vdms_dialogs/preferences.py:325
 msgid "Specify the character encoding format"
 msgstr "指定字元編碼格式"
 
-#: videomass/vdms_dialogs/preferences.py:327
+#: videomass/vdms_dialogs/preferences.py:329
 msgid ""
 "Although UTF-8 is the default and most widely used standard encoding format, it is not the only encoding format available.\n"
 "Some file metadata may still contain non-UTF-8 character encodings resulting in the error \"'utf-8' codec can't decode bytes...\".\n"
@@ -1105,31 +1088,31 @@ msgstr ""
 "某些檔案中繼資料可能仍包含非 UTF-8 字元編碼，導致錯誤「'utf-8' codec can't decode bytes...」。\n"
 "如果您知道檔案寫入時的編碼格式，可以嘗試在此指定，例如 ISO 8859-1、ISO 8859-16 等。"
 
-#: videomass/vdms_dialogs/preferences.py:338
+#: videomass/vdms_dialogs/preferences.py:340
 msgid "Character encoding:"
 msgstr "字元編碼："
 
-#: videomass/vdms_dialogs/preferences.py:349
+#: videomass/vdms_dialogs/preferences.py:351
 msgid "Default application directories"
 msgstr "預設應用程式目錄"
 
-#: videomass/vdms_dialogs/preferences.py:353
+#: videomass/vdms_dialogs/preferences.py:355
 msgid "Configuration directory"
 msgstr "設定目錄"
 
-#: videomass/vdms_dialogs/preferences.py:371
+#: videomass/vdms_dialogs/preferences.py:373
 msgid "Cache directory"
 msgstr "快取目錄"
 
-#: videomass/vdms_dialogs/preferences.py:387
+#: videomass/vdms_dialogs/preferences.py:389
 msgid "Log directory"
 msgstr "記錄目錄"
 
-#: videomass/vdms_dialogs/preferences.py:405
+#: videomass/vdms_dialogs/preferences.py:407
 msgid "Advanced"
 msgstr "進階"
 
-#: videomass/vdms_dialogs/preferences.py:412
+#: videomass/vdms_dialogs/preferences.py:414
 msgid ""
 "The following settings affect output messages and the log messages during transcoding processes.\n"
 "Be careful, by changing these settings some functions of the application may not work correctly,\n"
@@ -1139,39 +1122,57 @@ msgstr ""
 "請小心，變更這些設定可能會導致應用程式的某些功能無法正常運作，\n"
 "除非您知道自己在做什麼，否則請勿變更。\n"
 
-#: videomass/vdms_dialogs/preferences.py:420
+#: videomass/vdms_dialogs/preferences.py:422
 msgid "Set logging level flags used by FFmpeg"
 msgstr "設定 FFmpeg 使用的記錄層級旗標"
 
-#: videomass/vdms_dialogs/preferences.py:430
+#: videomass/vdms_dialogs/preferences.py:432
 msgid "Set logging level flags used by FFplay"
 msgstr "設定 FFplay 使用的記錄層級旗標"
 
-#: videomass/vdms_dialogs/preferences.py:441
+#: videomass/vdms_dialogs/preferences.py:443
 msgid "FFmpeg logging levels"
 msgstr "FFmpeg 記錄層級"
 
-#: videomass/vdms_dialogs/preferences.py:488
-msgid "By assigning an additional suffix you could avoid overwriting files"
-msgstr "透過指派額外的後綴，您可以避免覆寫檔案"
+#: videomass/vdms_dialogs/preferences.py:490
+#, python-brace-format
+msgid ""
+"Supported dynamic tokens:\n"
+"  {datetime} - YYYYMMDD_HHMMSS\n"
+"  {date} - YYYY-MM-DD\n"
+"  {time} - HHMMSS\n"
+"  {uuid} - 8-char unique ID\n"
+"  {username} - current system user"
+msgstr ""
 
-#: videomass/vdms_dialogs/preferences.py:493
+#: videomass/vdms_dialogs/preferences.py:499
 msgid "Type sudo password here, only for Unix-like operating systems, not for MS Windows"
 msgstr "請在此輸入 sudo 密碼，僅適用於 Unix-like 作業系統，不適用於 MS Windows"
 
-#: videomass/vdms_dialogs/preferences.py:497
+#: videomass/vdms_dialogs/preferences.py:503
 msgid "Preferences"
 msgstr "偏好設定"
 
-#: videomass/vdms_dialogs/preferences.py:662 videomass/vdms_dialogs/preferences.py:749 videomass/vdms_main/main_frame.py:1103 videomass/vdms_main/main_frame.py:1318
+#: videomass/vdms_dialogs/preferences.py:676 videomass/vdms_dialogs/preferences.py:801 videomass/vdms_main/main_frame.py:1121 videomass/vdms_main/main_frame.py:1383
 msgid "Choose Destination"
 msgstr "選擇目的地"
 
-#: videomass/vdms_dialogs/preferences.py:697
-msgid "Enter only alphanumeric characters. You can also use the hyphen (\"-\") and the underscore (\"_\"). Spaces are not allowed."
-msgstr "請僅輸入英數字元。您也可以使用連字號 (\"-\") 與底線 (\"_\")。不允許使用空格。"
+#: videomass/vdms_dialogs/preferences.py:756
+#, fuzzy
+msgid "Incorrect assignment suffix"
+msgstr "不完整的設定檔指派"
 
-#: videomass/vdms_dialogs/preferences.py:811 videomass/vdms_dialogs/preferences.py:859 videomass/vdms_dialogs/preferences.py:907 videomass/vdms_dialogs/wizard_dlg.py:443 videomass/vdms_dialogs/wizard_dlg.py:469 videomass/vdms_dialogs/wizard_dlg.py:495
+#: videomass/vdms_dialogs/preferences.py:758
+#, python-brace-format
+msgid ""
+"Enter only alphanumeric characters, hyphens ('-'), underscores ('_'), or valid tokens: {datetime}, {date}, {time}, {uuid}, {username}.\n"
+"\n"
+"For example: '_codec_H264-{datetime}-{uuid}_'\n"
+"\n"
+"Note that any spaces and tabs will silently ignored."
+msgstr ""
+
+#: videomass/vdms_dialogs/preferences.py:863 videomass/vdms_dialogs/preferences.py:911 videomass/vdms_dialogs/preferences.py:959 videomass/vdms_dialogs/wizard_dlg.py:443 videomass/vdms_dialogs/wizard_dlg.py:469 videomass/vdms_dialogs/wizard_dlg.py:495
 #, python-brace-format
 msgid "{} location"
 msgstr "{} 位置"
@@ -1184,35 +1185,35 @@ msgstr "單次行程 (One-Pass)，請勿以 `ffmpeg -i filename` 開頭；請勿
 msgid "Two-Pass (optional), Do not start with `ffmpeg -i filename`; do not end with `output-filename`"
 msgstr "二次行程 (Two-Pass) (選用)，請勿以 `ffmpeg -i filename` 開頭；請勿以 `output-filename` 結尾"
 
-#: videomass/vdms_dialogs/queue_edit.py:66
+#: videomass/vdms_dialogs/queue_edit.py:63
 msgid "Videomass - Edit the selected item in the queue"
 msgstr "Videomass - 編輯佇列中選取的項目"
 
-#: videomass/vdms_dialogs/queue_edit.py:78 videomass/vdms_dialogs/setting_profiles.py:107
+#: videomass/vdms_dialogs/queue_edit.py:75 videomass/vdms_dialogs/setting_profiles.py:107
 msgid "Pre-input arguments for One-Pass (optional)"
 msgstr "單次行程的預輸入引數 (選用)"
 
-#: videomass/vdms_dialogs/queue_edit.py:87 videomass/vdms_dialogs/setting_profiles.py:170 videomass/vdms_panels/presets_manager.py:273
+#: videomass/vdms_dialogs/queue_edit.py:84 videomass/vdms_dialogs/setting_profiles.py:168 videomass/vdms_panels/presets_manager.py:273
 msgid "FFmpeg arguments for one-pass encoding"
 msgstr "單次行程編碼的 FFmpeg 引數"
 
-#: videomass/vdms_dialogs/queue_edit.py:92 videomass/vdms_dialogs/setting_profiles.py:183 videomass/vdms_panels/presets_manager.py:278
+#: videomass/vdms_dialogs/queue_edit.py:89 videomass/vdms_dialogs/setting_profiles.py:181 videomass/vdms_panels/presets_manager.py:278
 msgid "Any optional arguments to add before input file on the one-pass encoding, e.g required names of some hardware accelerations like -hwaccel to use with CUDA."
 msgstr "在單次行程編碼的輸入檔案前加入任何選用引數，例如使用 CUDA 時所需的一些硬體加速名稱，如 -hwaccel。"
 
-#: videomass/vdms_dialogs/queue_edit.py:107 videomass/vdms_dialogs/setting_profiles.py:113
+#: videomass/vdms_dialogs/queue_edit.py:104 videomass/vdms_dialogs/setting_profiles.py:113
 msgid "Pre-input arguments for Two-Pass (optional)"
 msgstr "二次行程的預輸入引數 (選用)"
 
-#: videomass/vdms_dialogs/queue_edit.py:116 videomass/vdms_dialogs/setting_profiles.py:171 videomass/vdms_panels/presets_manager.py:275
+#: videomass/vdms_dialogs/queue_edit.py:113 videomass/vdms_dialogs/setting_profiles.py:169 videomass/vdms_panels/presets_manager.py:275
 msgid "FFmpeg arguments for two-pass encoding"
 msgstr "二次行程編碼的 FFmpeg 引數"
 
-#: videomass/vdms_dialogs/queue_edit.py:122 videomass/vdms_dialogs/setting_profiles.py:189 videomass/vdms_panels/presets_manager.py:284
+#: videomass/vdms_dialogs/queue_edit.py:119 videomass/vdms_dialogs/setting_profiles.py:187 videomass/vdms_panels/presets_manager.py:284
 msgid "Any optional arguments to add before input file on the two-pass encoding, e.g required names of some hardware accelerations like -hwaccel to use with CUDA."
 msgstr "在二次行程編碼的輸入檔案前加入任何選用引數，例如使用 CUDA 時所需的一些硬體加速名稱，如 -hwaccel。"
 
-#: videomass/vdms_dialogs/queuedlg.py:68 videomass/vdms_main/main_frame.py:571 videomass/vdms_panels/presets_manager.py:193 videomass/vdms_panels/video_to_sequence.py:196
+#: videomass/vdms_dialogs/queuedlg.py:68 videomass/vdms_main/main_frame.py:581 videomass/vdms_panels/presets_manager.py:193 videomass/vdms_panels/video_to_sequence.py:196
 msgid "Edit"
 msgstr "編輯"
 
@@ -1256,7 +1257,7 @@ msgstr "Videomass - 佇列"
 msgid "Export queue file"
 msgstr "匯出佇列檔案"
 
-#: videomass/vdms_dialogs/queuedlg.py:312 videomass/vdms_panels/av_conversions.py:1398 videomass/vdms_panels/presets_manager.py:1217 videomass/vdms_panels/video_to_sequence.py:689
+#: videomass/vdms_dialogs/queuedlg.py:312 videomass/vdms_panels/av_conversions.py:1398 videomass/vdms_panels/presets_manager.py:1213 videomass/vdms_panels/video_to_sequence.py:689
 msgid "Same as source"
 msgstr "與來源相同"
 
@@ -1298,7 +1299,7 @@ msgstr "顯示文字方塊"
 msgid "Box Color"
 msgstr "方塊顏色"
 
-#: videomass/vdms_dialogs/set_timestamp.py:144 videomass/vdms_main/main_frame.py:673
+#: videomass/vdms_dialogs/set_timestamp.py:144 videomass/vdms_main/main_frame.py:683
 msgid "Timestamp settings"
 msgstr "時間戳記設定"
 
@@ -1318,31 +1319,31 @@ msgstr "設定檔名稱"
 msgid "Description"
 msgstr "描述"
 
-#: videomass/vdms_dialogs/setting_profiles.py:168
+#: videomass/vdms_dialogs/setting_profiles.py:166
 msgid "A short profile name"
 msgstr "簡短的設定檔名稱"
 
-#: videomass/vdms_dialogs/setting_profiles.py:169
+#: videomass/vdms_dialogs/setting_profiles.py:167
 msgid "A long description of the profile"
 msgstr "設定檔的詳細描述"
 
-#: videomass/vdms_dialogs/setting_profiles.py:174
+#: videomass/vdms_dialogs/setting_profiles.py:172
 msgid "One or more comma-separated format names compatible with this profile"
 msgstr "一個或多個與此設定檔相容的格式名稱 (以逗號分隔)"
 
-#: videomass/vdms_dialogs/setting_profiles.py:179
+#: videomass/vdms_dialogs/setting_profiles.py:177
 msgid "Output format extension. Leave empty to copy codec and format"
 msgstr "輸出格式副檔名。留空以複製編解碼器與格式"
 
-#: videomass/vdms_dialogs/setting_profiles.py:292
+#: videomass/vdms_dialogs/setting_profiles.py:290
 msgid "Incomplete profile assignments"
 msgstr "不完整的設定檔指派"
 
-#: videomass/vdms_dialogs/setting_profiles.py:303
+#: videomass/vdms_dialogs/setting_profiles.py:301
 msgid "Formats must be comma-separated"
 msgstr "格式必須以逗號分隔"
 
-#: videomass/vdms_dialogs/setting_profiles.py:324 videomass/vdms_utils/queue_utils.py:100
+#: videomass/vdms_dialogs/setting_profiles.py:322 videomass/vdms_utils/queue_utils.py:100
 #, python-brace-format
 msgid ""
 "ERROR: Keys mismatched for requested data.\n"
@@ -1351,15 +1352,15 @@ msgstr ""
 "錯誤：請求資料的鍵值不符。\n"
 "無效檔案：«{0}»"
 
-#: videomass/vdms_dialogs/setting_profiles.py:336 videomass/vdms_dialogs/setting_profiles.py:363
+#: videomass/vdms_dialogs/setting_profiles.py:334 videomass/vdms_dialogs/setting_profiles.py:361
 msgid "Profile already stored with same name"
 msgstr "已儲存相同名稱的設定檔"
 
-#: videomass/vdms_dialogs/setting_profiles.py:346
+#: videomass/vdms_dialogs/setting_profiles.py:344
 msgid "Profile stored successfully!"
 msgstr "設定檔儲存成功！"
 
-#: videomass/vdms_dialogs/setting_profiles.py:369
+#: videomass/vdms_dialogs/setting_profiles.py:367
 msgid "Profile change successful!"
 msgstr "設定檔變更成功！"
 
@@ -1387,8 +1388,8 @@ msgstr "選取記錄檔"
 msgid "Are you sure you want to clear the selected log file?"
 msgstr "您確定要清除選取的記錄檔嗎？"
 
-#: videomass/vdms_dialogs/showlogs.py:177 videomass/vdms_dialogs/wizard_dlg.py:308 videomass/vdms_io/checkup.py:77 videomass/vdms_main/main_frame.py:209 videomass/vdms_main/main_frame.py:989 videomass/vdms_main/main_frame.py:1989 videomass/vdms_panels/presets_manager.py:384 videomass/vdms_panels/presets_manager.py:624 videomass/vdms_panels/presets_manager.py:680
-#: videomass/vdms_panels/presets_manager.py:754 videomass/vdms_panels/presets_manager.py:797 videomass/vdms_panels/presets_manager.py:885 videomass/vdms_panels/presets_manager.py:916 videomass/vdms_panels/presets_manager.py:1027 videomass/vdms_panels/presets_manager.py:1068
+#: videomass/vdms_dialogs/showlogs.py:177 videomass/vdms_dialogs/wizard_dlg.py:308 videomass/vdms_io/checkup.py:132 videomass/vdms_main/main_frame.py:210 videomass/vdms_main/main_frame.py:999 videomass/vdms_main/main_frame.py:2080 videomass/vdms_panels/presets_manager.py:384 videomass/vdms_panels/presets_manager.py:624 videomass/vdms_panels/presets_manager.py:680
+#: videomass/vdms_panels/presets_manager.py:754 videomass/vdms_panels/presets_manager.py:797 videomass/vdms_panels/presets_manager.py:885 videomass/vdms_panels/presets_manager.py:916 videomass/vdms_panels/presets_manager.py:1027 videomass/vdms_panels/presets_manager.py:1067
 msgid "Please confirm"
 msgstr "請確認"
 
@@ -1650,7 +1651,19 @@ msgstr "Videomass 精靈"
 msgid "Finish"
 msgstr "完成"
 
-#: videomass/vdms_io/checkup.py:48 videomass/vdms_io/checkup.py:103
+#: videomass/vdms_io/checkup.py:80
+msgid "Not found"
+msgstr "找不到"
+
+#: videomass/vdms_io/checkup.py:81 videomass/vdms_io/checkup.py:114 videomass/vdms_panels/filedrop.py:355
+msgid "Error list"
+msgstr "錯誤清單"
+
+#: videomass/vdms_io/checkup.py:82
+msgid "File(s) not found"
+msgstr "找不到檔案"
+
+#: videomass/vdms_io/checkup.py:93
 #, python-brace-format
 msgid ""
 "Output folder does not exist:\n"
@@ -1661,36 +1674,35 @@ msgstr ""
 "\n"
 "\"{}\"\n"
 
-#: videomass/vdms_io/checkup.py:73
+#: videomass/vdms_io/checkup.py:107
+msgid ""
+"The output file cannot overwrite the source file.\n"
+"Please set a suffix in preferences or choose a different output folder."
+msgstr ""
+
+#: videomass/vdms_io/checkup.py:113
+#, fuzzy
+msgid "Same as input"
+msgstr "與來源相同"
+
+#: videomass/vdms_io/checkup.py:128
 msgid "Files already exist, do you want to overwrite them?"
 msgstr "檔案已存在，您要覆寫它們嗎？"
 
-#: videomass/vdms_io/checkup.py:76
+#: videomass/vdms_io/checkup.py:131
 msgid "Already exist"
 msgstr "已存在"
 
-#: videomass/vdms_io/checkup.py:91
-msgid "Not found"
-msgstr "找不到"
-
-#: videomass/vdms_io/checkup.py:92 videomass/vdms_panels/filedrop.py:355
-msgid "Error list"
-msgstr "錯誤清單"
-
-#: videomass/vdms_io/checkup.py:93
-msgid "File(s) not found"
-msgstr "找不到檔案"
-
-#: videomass/vdms_io/io_tools.py:80
+#: videomass/vdms_io/io_tools.py:77
 #, python-brace-format
 msgid "Please, see «{0}» file for details."
 msgstr "請參閱 «{0}» 檔案以取得詳細資料。"
 
-#: videomass/vdms_io/io_tools.py:149 videomass/vdms_io/io_tools.py:218
+#: videomass/vdms_io/io_tools.py:146 videomass/vdms_io/io_tools.py:215
 msgid "Videomass - Loading..."
 msgstr "Videomass - 正在載入..."
 
-#: videomass/vdms_io/io_tools.py:219
+#: videomass/vdms_io/io_tools.py:216
 msgid ""
 "Wait....\n"
 "Audio peak analysis."
@@ -1698,15 +1710,15 @@ msgstr ""
 "請稍候....\n"
 "音訊峰值分析。"
 
-#: videomass/vdms_io/io_tools.py:346
+#: videomass/vdms_io/io_tools.py:354
 msgid "Videomass - Downloading..."
 msgstr "Videomass - 正在下載..."
 
-#: videomass/vdms_main/main_frame.py:184 videomass/vdms_main/main_frame.py:1692 videomass/vdms_main/main_frame.py:1725
+#: videomass/vdms_main/main_frame.py:185 videomass/vdms_main/main_frame.py:1783 videomass/vdms_main/main_frame.py:1816
 msgid "Ready"
 msgstr "就緒"
 
-#: videomass/vdms_main/main_frame.py:206
+#: videomass/vdms_main/main_frame.py:207
 msgid ""
 "Not all items in the queue were completed.\n"
 "\n"
@@ -1716,369 +1728,385 @@ msgstr ""
 "\n"
 "您要將它們保留在佇列中嗎？"
 
-#: videomass/vdms_main/main_frame.py:233
+#: videomass/vdms_main/main_frame.py:234
 #, python-brace-format
 msgid "Queue ({0})"
 msgstr "佇列 ({0})"
 
-#: videomass/vdms_main/main_frame.py:238 videomass/vdms_main/main_frame.py:1616
+#: videomass/vdms_main/main_frame.py:239 videomass/vdms_main/main_frame.py:1707
 msgid "Queue"
 msgstr "佇列"
 
-#: videomass/vdms_main/main_frame.py:424 videomass/vdms_main/main_frame.py:459
+#: videomass/vdms_main/main_frame.py:434 videomass/vdms_main/main_frame.py:469
 msgid "There are still active windows with running processes, make sure you finish your work before exit."
 msgstr "仍有包含執行中程序的活動視窗，請確保在退出前完成您的工作。"
 
-#: videomass/vdms_main/main_frame.py:437
+#: videomass/vdms_main/main_frame.py:447
 msgid "Are you sure you want to exit the application?"
 msgstr "您確定要退出應用程式嗎？"
 
-#: videomass/vdms_main/main_frame.py:438
+#: videomass/vdms_main/main_frame.py:448
 msgid "Exit"
 msgstr "退出"
 
-#: videomass/vdms_main/main_frame.py:516
+#: videomass/vdms_main/main_frame.py:526
 msgid "Import files\tCtrl+O"
 msgstr "匯入檔案 (&O)\tCtrl+O"
 
-#: videomass/vdms_main/main_frame.py:519
+#: videomass/vdms_main/main_frame.py:529
 msgid "Open destination folder of encodings\tCtrl+D"
 msgstr "開啟編碼目的地資料夾 (&D)\tCtrl+D"
 
-#: videomass/vdms_main/main_frame.py:523
+#: videomass/vdms_main/main_frame.py:533
 msgid "Load queue file"
 msgstr "載入佇列檔案 (&L)"
 
-#: videomass/vdms_main/main_frame.py:524
+#: videomass/vdms_main/main_frame.py:534
 msgid "Load a previously exported queue file"
 msgstr "載入先前匯出的佇列檔案"
 
-#: videomass/vdms_main/main_frame.py:528
+#: videomass/vdms_main/main_frame.py:538
 msgid "Open trash"
 msgstr "開啟垃圾桶 (&T)"
 
-#: videomass/vdms_main/main_frame.py:528
+#: videomass/vdms_main/main_frame.py:538
 msgid "Open the Videomass trash folder"
 msgstr "開啟 Videomass 垃圾桶資料夾"
 
-#: videomass/vdms_main/main_frame.py:531
+#: videomass/vdms_main/main_frame.py:541
 msgid "Empty trash"
 msgstr "清空垃圾桶 (&E)"
 
-#: videomass/vdms_main/main_frame.py:532
+#: videomass/vdms_main/main_frame.py:542
 msgid "Delete all files in the Videomass trash folder"
 msgstr "刪除 Videomass 垃圾桶資料夾中的所有檔案"
 
-#: videomass/vdms_main/main_frame.py:537
+#: videomass/vdms_main/main_frame.py:547
 msgid "Exit\tCtrl+Q"
 msgstr "退出 (&Q)\tCtrl+Q"
 
-#: videomass/vdms_main/main_frame.py:537
+#: videomass/vdms_main/main_frame.py:547
 msgid "Completely exit the application"
 msgstr "完全退出應用程式"
 
-#: videomass/vdms_main/main_frame.py:539
+#: videomass/vdms_main/main_frame.py:549
 msgid "File"
 msgstr "檔案 (&F)"
 
-#: videomass/vdms_main/main_frame.py:544 videomass/vdms_panels/filedrop.py:519 videomass/vdms_panels/filedrop.py:558
+#: videomass/vdms_main/main_frame.py:554 videomass/vdms_panels/filedrop.py:519 videomass/vdms_panels/filedrop.py:558
 msgid "Rename selected file\tCtrl+R"
 msgstr "重新命名選取的檔案 (&R)\tCtrl+R"
 
-#: videomass/vdms_main/main_frame.py:545
+#: videomass/vdms_main/main_frame.py:555
 msgid "Rename the destination of the selected file"
 msgstr "重新命名選取檔案的目的地"
 
-#: videomass/vdms_main/main_frame.py:550 videomass/vdms_panels/filedrop.py:520 videomass/vdms_panels/filedrop.py:561
+#: videomass/vdms_main/main_frame.py:560 videomass/vdms_panels/filedrop.py:520 videomass/vdms_panels/filedrop.py:561
 msgid "Batch rename files\tCtrl+B"
 msgstr "批次重新命名檔案 (&B)\tCtrl+B"
 
-#: videomass/vdms_main/main_frame.py:551
+#: videomass/vdms_main/main_frame.py:561
 msgid "Numerically renames the destination of all items in the list"
 msgstr "以數字重新命名清單中所有項目的目的地"
 
-#: videomass/vdms_main/main_frame.py:557 videomass/vdms_panels/filedrop.py:522 videomass/vdms_panels/filedrop.py:565
+#: videomass/vdms_main/main_frame.py:567 videomass/vdms_panels/filedrop.py:522 videomass/vdms_panels/filedrop.py:565
 msgid "Remove selected entry\tDEL"
 msgstr "移除選取的項目\tDEL"
 
-#: videomass/vdms_main/main_frame.py:558
+#: videomass/vdms_main/main_frame.py:568
 msgid "Remove the selected file from the list"
 msgstr "從清單中移除選取的檔案"
 
-#: videomass/vdms_main/main_frame.py:562 videomass/vdms_panels/filedrop.py:523 videomass/vdms_panels/filedrop.py:568
+#: videomass/vdms_main/main_frame.py:572 videomass/vdms_panels/filedrop.py:523 videomass/vdms_panels/filedrop.py:568
 msgid "Clear list\tShift+DEL"
 msgstr "清除清單\tShift+DEL"
 
-#: videomass/vdms_main/main_frame.py:562
+#: videomass/vdms_main/main_frame.py:572
 msgid "Clear the file list"
 msgstr "清除檔案清單"
 
-#: videomass/vdms_main/main_frame.py:568
+#: videomass/vdms_main/main_frame.py:578
 msgid "Preferences\tCtrl+P"
 msgstr "偏好設定 (&P)\tCtrl+P"
 
-#: videomass/vdms_main/main_frame.py:569
+#: videomass/vdms_main/main_frame.py:579
 msgid "Application preferences"
 msgstr "應用程式偏好設定"
 
-#: videomass/vdms_main/main_frame.py:576
+#: videomass/vdms_main/main_frame.py:586
 msgid "Find FFmpeg topics"
 msgstr "尋找 FFmpeg 主題 (&F)"
 
-#: videomass/vdms_main/main_frame.py:577
+#: videomass/vdms_main/main_frame.py:587
 msgid "A useful tool to search for FFmpeg help topics and options"
 msgstr "搜尋 FFmpeg 說明主題與選項的實用工具"
 
-#: videomass/vdms_main/main_frame.py:583
+#: videomass/vdms_main/main_frame.py:593
 msgid "Check for preset updates"
 msgstr "檢查預設設定更新 (&C)"
 
-#: videomass/vdms_main/main_frame.py:584
+#: videomass/vdms_main/main_frame.py:594
 #, python-brace-format
 msgid "Check for new presets updates from {0}"
 msgstr "從 {0} 檢查新的預設設定更新"
 
-#: videomass/vdms_main/main_frame.py:588
+#: videomass/vdms_main/main_frame.py:598
 msgid "Get latest presets"
 msgstr "取得最新預設設定 (&G)"
 
-#: videomass/vdms_main/main_frame.py:589
+#: videomass/vdms_main/main_frame.py:599
 #, python-brace-format
 msgid "Get the latest presets from {0}"
 msgstr "從 {0} 取得最新預設設定"
 
-#: videomass/vdms_main/main_frame.py:594
+#: videomass/vdms_main/main_frame.py:604
 msgid "Work notes\tCtrl+N"
 msgstr "工作筆記 (&N)\tCtrl+N"
 
-#: videomass/vdms_main/main_frame.py:595
+#: videomass/vdms_main/main_frame.py:605
 msgid "Read and write useful notes and reminders."
 msgstr "讀取與寫入實用的筆記與提醒。"
 
-#: videomass/vdms_main/main_frame.py:598
+#: videomass/vdms_main/main_frame.py:608
 msgid "Tools"
 msgstr "工具 (&T)"
 
-#: videomass/vdms_main/main_frame.py:606
+#: videomass/vdms_main/main_frame.py:615
+msgid "Show configuration"
+msgstr "顯示設定"
+
+#: videomass/vdms_main/main_frame.py:616
 msgid "Show FFmpeg's built-in configuration capabilities"
 msgstr "顯示 FFmpeg 的內建設定功能"
 
-#: videomass/vdms_main/main_frame.py:612
+#: videomass/vdms_main/main_frame.py:621
+msgid "Muxers and Demuxers"
+msgstr "多工器與解多工器"
+
+#: videomass/vdms_main/main_frame.py:622
 msgid "Muxers and demuxers available on your version of FFmpeg"
 msgstr "您 FFmpeg 版本上可用的多工器與解多工器"
 
-#: videomass/vdms_main/main_frame.py:618
+#: videomass/vdms_main/main_frame.py:627
+msgid "Encoders"
+msgstr "編碼器"
+
+#: videomass/vdms_main/main_frame.py:628
 msgid "Encoders available on your version of FFmpeg"
 msgstr "您 FFmpeg 版本上可用的編碼器"
 
-#: videomass/vdms_main/main_frame.py:623
+#: videomass/vdms_main/main_frame.py:632
+msgid "Decoders"
+msgstr "解碼器"
+
+#: videomass/vdms_main/main_frame.py:633
 msgid "Decoders available on your version of FFmpeg"
 msgstr "您 FFmpeg 版本上可用的解碼器"
 
-#: videomass/vdms_main/main_frame.py:629
+#: videomass/vdms_main/main_frame.py:639
 msgid "Enable timestamps on playback"
 msgstr "播放時啟用時間戳記 (&E)"
 
-#: videomass/vdms_main/main_frame.py:630
+#: videomass/vdms_main/main_frame.py:640
 msgid "Displays timestamp when playing media with FFplay"
 msgstr "使用 FFplay 播放媒體時顯示時間戳記"
 
-#: videomass/vdms_main/main_frame.py:636
+#: videomass/vdms_main/main_frame.py:646
 msgid "Auto-exit after playback"
 msgstr "播放後自動退出 (&A)"
 
-#: videomass/vdms_main/main_frame.py:638
+#: videomass/vdms_main/main_frame.py:648
 msgid "If checked, the FFplay window will auto-close when playback is complete"
 msgstr "若勾選，FFplay 視窗將在播放完成時自動關閉"
 
-#: videomass/vdms_main/main_frame.py:647
+#: videomass/vdms_main/main_frame.py:657
 msgid "Window dimension"
 msgstr ""
 
-#: videomass/vdms_main/main_frame.py:650
+#: videomass/vdms_main/main_frame.py:660
 #, fuzzy
 msgid "Native"
 msgstr "波形"
 
-#: videomass/vdms_main/main_frame.py:651
+#: videomass/vdms_main/main_frame.py:661
 msgid "Use native video dimensions"
 msgstr ""
 
-#: videomass/vdms_main/main_frame.py:656
+#: videomass/vdms_main/main_frame.py:666
 msgid "Medium (854x480)"
 msgstr ""
 
-#: videomass/vdms_main/main_frame.py:657
+#: videomass/vdms_main/main_frame.py:667
 msgid "Set preview window to 854x480"
 msgstr ""
 
-#: videomass/vdms_main/main_frame.py:662
+#: videomass/vdms_main/main_frame.py:672
 msgid "Small (640x360)"
 msgstr ""
 
-#: videomass/vdms_main/main_frame.py:663
+#: videomass/vdms_main/main_frame.py:673
 msgid "Set preview window to 640x360"
 msgstr ""
 
-#: videomass/vdms_main/main_frame.py:673
+#: videomass/vdms_main/main_frame.py:683
 msgid "Customize the timestamp style"
 msgstr "自訂時間戳記樣式"
 
-#: videomass/vdms_main/main_frame.py:677
+#: videomass/vdms_main/main_frame.py:687
 msgid "While playing..."
 msgstr "播放時...(&W)"
 
-#: videomass/vdms_main/main_frame.py:679
+#: videomass/vdms_main/main_frame.py:689
 msgid "Show useful shortcut keys when playing or previewing using FFplay"
 msgstr "顯示使用 FFplay 播放或預覽時的實用快速鍵"
 
-#: videomass/vdms_main/main_frame.py:686
+#: videomass/vdms_main/main_frame.py:696
 msgid "Show timeline editor\tCtrl+T"
 msgstr "顯示時間軸編輯器 (&T)\tCtrl+T"
 
-#: videomass/vdms_main/main_frame.py:688
+#: videomass/vdms_main/main_frame.py:698
 msgid "Set duration or trim slices of time to remove unwanted parts from your files"
 msgstr "設定持續時間或修剪時間片段，以移除檔案中不需要的部分"
 
-#: videomass/vdms_main/main_frame.py:696
+#: videomass/vdms_main/main_frame.py:706
 msgid "View"
 msgstr "檢視 (&V)"
 
-#: videomass/vdms_main/main_frame.py:704
+#: videomass/vdms_main/main_frame.py:714
 msgid "Home panel\tCtrl+Shift+H"
 msgstr "首頁面板 (&H)\tCtrl+Shift+H"
 
-#: videomass/vdms_main/main_frame.py:705
+#: videomass/vdms_main/main_frame.py:715
 msgid "Go to the «Home» panel"
 msgstr "前往 «首頁» 面板"
 
-#: videomass/vdms_main/main_frame.py:710
+#: videomass/vdms_main/main_frame.py:720
 msgid "Presets Manager\tCtrl+Shift+P"
 msgstr "預設設定管理員 (&P)\tCtrl+Shift+P"
 
-#: videomass/vdms_main/main_frame.py:711
+#: videomass/vdms_main/main_frame.py:721
 msgid "Go to the «Presets Manager» panel"
 msgstr "前往 «預設設定管理員» 面板"
 
-#: videomass/vdms_main/main_frame.py:715
+#: videomass/vdms_main/main_frame.py:725
 msgid "A/V Conversions\tCtrl+Shift+V"
 msgstr "影音轉換 (&V)\tCtrl+Shift+V"
 
-#: videomass/vdms_main/main_frame.py:716
+#: videomass/vdms_main/main_frame.py:726
 msgid "Go to the «A/V Conversions» panel"
 msgstr "前往 «影音轉換» 面板"
 
-#: videomass/vdms_main/main_frame.py:720
+#: videomass/vdms_main/main_frame.py:730
 msgid "Concatenate Demuxer\tCtrl+Shift+D"
 msgstr "串接解多工器 (&D)\tCtrl+Shift+D"
 
-#: videomass/vdms_main/main_frame.py:721
+#: videomass/vdms_main/main_frame.py:731
 msgid "Go to the «Concatenate Demuxer» panel"
 msgstr "前往 «串接解多工器» 面板"
 
-#: videomass/vdms_main/main_frame.py:725
+#: videomass/vdms_main/main_frame.py:735
 msgid "Still Image Maker\tCtrl+Shift+I"
 msgstr "靜態影像製作器 (&I)\tCtrl+Shift+I"
 
-#: videomass/vdms_main/main_frame.py:726
+#: videomass/vdms_main/main_frame.py:736
 msgid "Go to the «Still Image Maker» panel"
 msgstr "前往 «靜態影像製作器» 面板"
 
-#: videomass/vdms_main/main_frame.py:730
+#: videomass/vdms_main/main_frame.py:740
 msgid "From Movie to Pictures\tCtrl+Shift+S"
 msgstr "從影片轉圖片 (&S)\tCtrl+Shift+S"
 
-#: videomass/vdms_main/main_frame.py:731
+#: videomass/vdms_main/main_frame.py:741
 msgid "Go to the «From Movie to Pictures» panel"
 msgstr "前往 «從影片轉圖片» 面板"
 
-#: videomass/vdms_main/main_frame.py:735
+#: videomass/vdms_main/main_frame.py:745
 msgid "Output monitor\tCtrl+Shift+O"
 msgstr "輸出監控 (&O)\tCtrl+Shift+O"
 
-#: videomass/vdms_main/main_frame.py:736
+#: videomass/vdms_main/main_frame.py:746
 msgid "Keeps track of the output for debugging errors"
 msgstr "追蹤輸出以偵錯"
 
-#: videomass/vdms_main/main_frame.py:739
+#: videomass/vdms_main/main_frame.py:749
 msgid "Go"
 msgstr "前往 (&G)"
 
-#: videomass/vdms_main/main_frame.py:745
+#: videomass/vdms_main/main_frame.py:755
 msgid "User guide"
 msgstr "使用者指南 (&U)"
 
-#: videomass/vdms_main/main_frame.py:750
+#: videomass/vdms_main/main_frame.py:760
 msgid "System version"
 msgstr "系統版本 (&S)"
 
-#: videomass/vdms_main/main_frame.py:752
+#: videomass/vdms_main/main_frame.py:762
 msgid "Get version about your operating system, version of Python and wxPython."
 msgstr "取得您的作業系統、Python 與 wxPython 的版本。"
 
-#: videomass/vdms_main/main_frame.py:758
+#: videomass/vdms_main/main_frame.py:768
 msgid "Show log files\tCtrl+L"
 msgstr "顯示記錄檔 (&L)\tCtrl+L"
 
-#: videomass/vdms_main/main_frame.py:758
+#: videomass/vdms_main/main_frame.py:768
 msgid "Viewing log messages"
 msgstr "檢視記錄訊息"
 
-#: videomass/vdms_main/main_frame.py:763
+#: videomass/vdms_main/main_frame.py:773
 msgid "Issue tracker"
 msgstr "問題追蹤器 (&I)"
 
-#: videomass/vdms_main/main_frame.py:768
+#: videomass/vdms_main/main_frame.py:778
 msgid "Contribute to the project"
 msgstr "貢獻至專案"
 
-#: videomass/vdms_main/main_frame.py:773
+#: videomass/vdms_main/main_frame.py:783
 msgid "Sponsor this project"
 msgstr "贊助此專案 (&S)"
 
-#: videomass/vdms_main/main_frame.py:774
+#: videomass/vdms_main/main_frame.py:784
 msgid "Become a developer supporter"
 msgstr "成為開發者的支持者"
 
-#: videomass/vdms_main/main_frame.py:777
+#: videomass/vdms_main/main_frame.py:787
 #, fuzzy
 msgid "Donate now ❤️"
 msgstr "捐款 (&D)"
 
-#: videomass/vdms_main/main_frame.py:777
+#: videomass/vdms_main/main_frame.py:787
 #, fuzzy
 msgid "Donate to the Videomass project."
 msgstr "貢獻至專案"
 
-#: videomass/vdms_main/main_frame.py:782
+#: videomass/vdms_main/main_frame.py:792
 msgid "Other projects by the developer"
 msgstr "開發者的其他專案 (&O)"
 
-#: videomass/vdms_main/main_frame.py:805
+#: videomass/vdms_main/main_frame.py:815
 msgid "About Videomass"
 msgstr "關於 Videomass(&A)"
 
-#: videomass/vdms_main/main_frame.py:807
+#: videomass/vdms_main/main_frame.py:817
 msgid "Check for newer version"
 msgstr "檢查是否有較新版本 (&C)"
 
-#: videomass/vdms_main/main_frame.py:808
+#: videomass/vdms_main/main_frame.py:818
 msgid "Check for the latest Videomass version"
 msgstr "檢查最新的 Videomass 版本"
 
-#: videomass/vdms_main/main_frame.py:811
+#: videomass/vdms_main/main_frame.py:821
 msgid "Help"
 msgstr "說明 (&H)"
 
-#: videomass/vdms_main/main_frame.py:906
+#: videomass/vdms_main/main_frame.py:916
 msgid "Import files"
 msgstr "匯入檔案"
 
-#: videomass/vdms_main/main_frame.py:930
+#: videomass/vdms_main/main_frame.py:940
 msgid "No default folder has been set for the destination of the encodings. The current setting is \"Same destination paths as source files\"."
 msgstr "尚未設定編碼目的地的預設資料夾。目前的設定是「與來源檔案相同的目的地路徑」。"
 
-#: videomass/vdms_main/main_frame.py:970 videomass/vdms_main/main_frame.py:1008
+#: videomass/vdms_main/main_frame.py:980 videomass/vdms_main/main_frame.py:1018
 #, python-brace-format
 msgid ""
 "'{}':\n"
@@ -2087,11 +2115,11 @@ msgstr ""
 "'{}'：\n"
 "沒有此檔案或目錄"
 
-#: videomass/vdms_main/main_frame.py:988
+#: videomass/vdms_main/main_frame.py:998
 msgid "Are you sure to empty trash folder?"
 msgstr "您確定要清空垃圾桶資料夾嗎？"
 
-#: videomass/vdms_main/main_frame.py:1001
+#: videomass/vdms_main/main_frame.py:1011
 #, python-brace-format
 msgid ""
 "'{}':\n"
@@ -2100,17 +2128,37 @@ msgstr ""
 "'{}'：\n"
 "沒有要刪除的檔案。"
 
-#: videomass/vdms_main/main_frame.py:1073
+#: videomass/vdms_main/main_frame.py:1070
+msgid ""
+"Wait....\n"
+"Retrieving the requested data"
+msgstr ""
+
+#: videomass/vdms_main/main_frame.py:1072 videomass/vdms_main/main_frame.py:1129 videomass/vdms_main/main_frame.py:1570
+msgid "Please wait, retrieving information..."
+msgstr ""
+
+#: videomass/vdms_main/main_frame.py:1073 videomass/vdms_main/main_frame.py:1571
+#, fuzzy
+msgid "Videomass - Checking for updates"
+msgstr "Videomass - 正在退出！"
+
+#: videomass/vdms_main/main_frame.py:1091
 #, python-brace-format
 msgid "Installed release v{0}. A new presets release is available {1}"
 msgstr "已安裝版本 v{0}。有新的預設設定版本可用 {1}"
 
-#: videomass/vdms_main/main_frame.py:1082
+#: videomass/vdms_main/main_frame.py:1100
 #, python-brace-format
 msgid "Installed release v{0}. No new updates found."
 msgstr "已安裝版本 v{0}。找不到新的更新。"
 
-#: videomass/vdms_main/main_frame.py:1120
+#: videomass/vdms_main/main_frame.py:1130
+#, fuzzy
+msgid "Videomass - Checking the latest news"
+msgstr "Videomass - 檔案清單"
+
+#: videomass/vdms_main/main_frame.py:1146
 msgid ""
 "Wait....\n"
 "The archive is being downloaded"
@@ -2118,124 +2166,117 @@ msgstr ""
 "請稍候....\n"
 "正在下載封存檔"
 
-#: videomass/vdms_main/main_frame.py:1133
+#: videomass/vdms_main/main_frame.py:1159
 #, python-brace-format
 msgid "Successfully downloaded to \"{0}\""
 msgstr "成功下載至 \"{0}\""
 
-#: videomass/vdms_main/main_frame.py:1401
-msgid "Some changes require restarting the application."
-msgstr "某些變更需要重新啟動應用程式。"
-
-#: videomass/vdms_main/main_frame.py:1409
-#, python-brace-format
+#: videomass/vdms_main/main_frame.py:1473
+#, fuzzy
 msgid ""
-"{0}\n"
+"Some changes require restarting the application.\n"
 "\n"
 "Do you want to restart the application now?"
-msgstr ""
-"{0}\n"
-"\n"
-"您要立即重新啟動應用程式嗎？"
+msgstr "某些變更需要重新啟動應用程式。"
 
-#: videomass/vdms_main/main_frame.py:1411
+#: videomass/vdms_main/main_frame.py:1492
 msgid "Restart Videomass?"
 msgstr "重新啟動 Videomass？"
 
-#: videomass/vdms_main/main_frame.py:1500
+#: videomass/vdms_main/main_frame.py:1591
 #, python-brace-format
 msgid "A new release is available - v.{0}\n"
 msgstr "有新版本可用 - v.{0}\n"
 
-#: videomass/vdms_main/main_frame.py:1503
+#: videomass/vdms_main/main_frame.py:1594
 msgid "You are using a development version that has not yet been released!\n"
 msgstr "您正在使用尚未釋出的開發版本！\n"
 
-#: videomass/vdms_main/main_frame.py:1508
+#: videomass/vdms_main/main_frame.py:1599
 msgid "Congratulation! You are already using the latest version.\n"
 msgstr "恭喜！您已經在使用最新版本。\n"
 
-#: videomass/vdms_main/main_frame.py:1589
+#: videomass/vdms_main/main_frame.py:1680
 msgid "Previous panel"
 msgstr "上一個面板"
 
-#: videomass/vdms_main/main_frame.py:1590
+#: videomass/vdms_main/main_frame.py:1681
 msgid "Back"
 msgstr "上一步"
 
-#: videomass/vdms_main/main_frame.py:1591
+#: videomass/vdms_main/main_frame.py:1682
 msgid "Next panel"
 msgstr "下一個面板"
 
-#: videomass/vdms_main/main_frame.py:1593
+#: videomass/vdms_main/main_frame.py:1684
 msgid "Next"
 msgstr "下一步"
 
-#: videomass/vdms_main/main_frame.py:1595
+#: videomass/vdms_main/main_frame.py:1686
 msgid "Home panel"
 msgstr "首頁面板"
 
-#: videomass/vdms_main/main_frame.py:1596
+#: videomass/vdms_main/main_frame.py:1687
 msgid "Home"
 msgstr "首頁"
 
-#: videomass/vdms_main/main_frame.py:1598
+#: videomass/vdms_main/main_frame.py:1689
 msgid "Get informative data about imported media streams"
 msgstr "取得關於匯入媒體串流的資訊資料"
 
-#: videomass/vdms_main/main_frame.py:1602
+#: videomass/vdms_main/main_frame.py:1693
 msgid "Start batch processing"
 msgstr "開始批次處理"
 
-#: videomass/vdms_main/main_frame.py:1606
+#: videomass/vdms_main/main_frame.py:1697
 msgid "Stops current process"
 msgstr "停止目前程序"
 
-#: videomass/vdms_main/main_frame.py:1608 videomass/vdms_utils/widget_utils.py:157
+#: videomass/vdms_main/main_frame.py:1699 videomass/vdms_utils/widget_utils.py:157
 msgid "Stop"
 msgstr "停止"
 
-#: videomass/vdms_main/main_frame.py:1610
+#: videomass/vdms_main/main_frame.py:1701
 msgid "Add an item to Queue"
 msgstr "新增項目至佇列"
 
-#: videomass/vdms_main/main_frame.py:1612
+#: videomass/vdms_main/main_frame.py:1703
 msgid "Add to Queue"
 msgstr "加入佇列"
 
-#: videomass/vdms_main/main_frame.py:1614
+#: videomass/vdms_main/main_frame.py:1705
 msgid "Show queue"
 msgstr "顯示佇列"
 
-#: videomass/vdms_main/main_frame.py:1726
+#: videomass/vdms_main/main_frame.py:1817
 msgid "Videomass - File List"
 msgstr "Videomass - 檔案清單"
 
-#: videomass/vdms_main/main_frame.py:1744
+#: videomass/vdms_main/main_frame.py:1835
 msgid "Videomass - AV Conversions"
 msgstr "Videomass - 影音轉換"
 
-#: videomass/vdms_main/main_frame.py:1774
+#: videomass/vdms_main/main_frame.py:1865
 msgid "Videomass - Presets Manager"
 msgstr "Videomass - 預設設定管理員"
 
-#: videomass/vdms_main/main_frame.py:1805
+#: videomass/vdms_main/main_frame.py:1896
 msgid "Videomass - Concatenate Demuxer"
 msgstr "Videomass - 串接解多工器"
 
-#: videomass/vdms_main/main_frame.py:1835
+#: videomass/vdms_main/main_frame.py:1926
 msgid "Videomass - From Movie to Pictures"
 msgstr "Videomass - 從影片轉圖片"
 
-#: videomass/vdms_main/main_frame.py:1865
+#: videomass/vdms_main/main_frame.py:1956
 msgid "Videomass - Still Image Maker"
 msgstr "Videomass - 靜態影像製作器"
 
-#: videomass/vdms_main/main_frame.py:1956 videomass/vdms_miniframes/timeline.py:497 videomass/vdms_panels/audio_encoders/acodecs.py:717 videomass/vdms_panels/av_conversions.py:707 videomass/vdms_panels/av_conversions.py:1451 videomass/vdms_panels/filedrop.py:805 videomass/vdms_panels/sequence_to_video.py:373 videomass/vdms_panels/video_to_sequence.py:425 videomass/vdms_panels/video_to_sequence.py:574
+#: videomass/vdms_main/main_frame.py:2047 videomass/vdms_miniframes/timeline.py:498 videomass/vdms_panels/audio_encoders/acodecs.py:717 videomass/vdms_panels/av_conversions.py:707 videomass/vdms_panels/av_conversions.py:1451 videomass/vdms_panels/filedrop.py:805 videomass/vdms_panels/sequence_to_video.py:373 videomass/vdms_panels/video_to_sequence.py:425 videomass/vdms_panels/video_to_sequence.py:574
 msgid "Have to select an item in the file list first"
 msgstr "必須先在檔案清單中選取項目"
 
-#: videomass/vdms_main/main_frame.py:1985
+#: videomass/vdms_main/main_frame.py:2076
 msgid ""
 "An item with the same destination file already exists.\n"
 "\n"
@@ -2245,112 +2286,112 @@ msgstr ""
 "\n"
 "您要加入新項目至佇列以取代它嗎？"
 
-#: videomass/vdms_main/main_frame.py:2002
+#: videomass/vdms_main/main_frame.py:2093
 #, python-brace-format
 msgid ""
 "Queue limit reached ({} items).\n"
 "Please remove some items before adding more."
 msgstr ""
 
-#: videomass/vdms_main/main_frame.py:2023
+#: videomass/vdms_main/main_frame.py:2114
 msgid "Videomass - FFmpeg Message Monitoring"
 msgstr "Videomass - FFmpeg 訊息監控"
 
-#: videomass/vdms_main/main_frame.py:2089
+#: videomass/vdms_main/main_frame.py:2180
 msgid "Please wait... interruption in progress"
 msgstr "請稍候... 正在中斷"
 
-#: videomass/vdms_main/main_frame.py:2161
+#: videomass/vdms_main/main_frame.py:2252
 #, python-brace-format
 msgid "The system will turn off in {0} seconds"
 msgstr "系統將在 {0} 秒後關閉"
 
-#: videomass/vdms_main/main_frame.py:2162
+#: videomass/vdms_main/main_frame.py:2253
 msgid "Videomass - Shutdown!"
 msgstr "Videomass - 關機！"
 
-#: videomass/vdms_main/main_frame.py:2176
+#: videomass/vdms_main/main_frame.py:2267
 msgid "Error while shutting down. Please see file log for details."
 msgstr "關機時發生錯誤。請參閱檔案記錄以取得詳細資料。"
 
-#: videomass/vdms_main/main_frame.py:2191
+#: videomass/vdms_main/main_frame.py:2282
 #, python-brace-format
 msgid "Exiting the application in {0} seconds"
 msgstr "應用程式將在 {0} 秒後退出"
 
-#: videomass/vdms_main/main_frame.py:2192
+#: videomass/vdms_main/main_frame.py:2283
 msgid "Videomass - Exiting!"
 msgstr "Videomass - 正在退出！"
 
-#: videomass/vdms_miniframes/timeline.py:60
+#: videomass/vdms_miniframes/timeline.py:61
 msgid "Start point adjustment"
 msgstr "起點調整"
 
-#: videomass/vdms_miniframes/timeline.py:62
+#: videomass/vdms_miniframes/timeline.py:63
 msgid "End point adjustment"
 msgstr "終點調整"
 
-#: videomass/vdms_miniframes/timeline.py:135
+#: videomass/vdms_miniframes/timeline.py:136
 msgid "Hours"
 msgstr "小時"
 
-#: videomass/vdms_miniframes/timeline.py:136
+#: videomass/vdms_miniframes/timeline.py:137
 msgid "Minutes"
 msgstr "分鐘"
 
-#: videomass/vdms_miniframes/timeline.py:137
+#: videomass/vdms_miniframes/timeline.py:138
 msgid "Seconds"
 msgstr "秒"
 
-#: videomass/vdms_miniframes/timeline.py:138
+#: videomass/vdms_miniframes/timeline.py:139
 msgid "Milliseconds"
 msgstr "毫秒"
 
-#: videomass/vdms_miniframes/timeline.py:291 videomass/vdms_miniframes/timeline.py:873
+#: videomass/vdms_miniframes/timeline.py:292 videomass/vdms_miniframes/timeline.py:877
 msgid "No source duration:"
 msgstr "無來源持續時間："
 
-#: videomass/vdms_miniframes/timeline.py:353
+#: videomass/vdms_miniframes/timeline.py:354
 msgid "Wave"
 msgstr "波形"
 
-#: videomass/vdms_miniframes/timeline.py:384 videomass/vdms_miniframes/timeline.py:850 videomass/vdms_miniframes/timeline.py:912 videomass/vdms_miniframes/timeline.py:918 videomass/vdms_miniframes/timeline.py:1034
+#: videomass/vdms_miniframes/timeline.py:385 videomass/vdms_miniframes/timeline.py:854 videomass/vdms_miniframes/timeline.py:916 videomass/vdms_miniframes/timeline.py:922 videomass/vdms_miniframes/timeline.py:1038
 #, python-brace-format
 msgid "{0} {1}  |  Segment Duration: {2}"
 msgstr "{0} {1}  |  片段持續時間：{2}"
 
-#: videomass/vdms_miniframes/timeline.py:413
+#: videomass/vdms_miniframes/timeline.py:414
 msgid "End adjustment"
 msgstr "終點調整"
 
-#: videomass/vdms_miniframes/timeline.py:415
+#: videomass/vdms_miniframes/timeline.py:416
 msgid "Start adjustment"
 msgstr "起點調整"
 
-#: videomass/vdms_miniframes/timeline.py:418
+#: videomass/vdms_miniframes/timeline.py:419
 msgid "Toggles the display of the audio waveform in the background ruler"
 msgstr "切換在背景尺規顯示音訊波形"
 
-#: videomass/vdms_miniframes/timeline.py:421
+#: videomass/vdms_miniframes/timeline.py:422
 msgid "Reset segment on timeline"
 msgstr "重設時間軸上的片段"
 
-#: videomass/vdms_miniframes/timeline.py:423
+#: videomass/vdms_miniframes/timeline.py:424
 msgid "Timeline Editor Usage"
 msgstr "時間軸編輯器用法"
 
-#: videomass/vdms_miniframes/timeline.py:425
+#: videomass/vdms_miniframes/timeline.py:426
 #, fuzzy
 msgid "Play/Stop segment"
 msgstr "播放片段"
 
-#: videomass/vdms_miniframes/timeline.py:549
+#: videomass/vdms_miniframes/timeline.py:553
 msgid ""
 "Please wait...\n"
 "Loading waveform."
 msgstr ""
 
-#: videomass/vdms_miniframes/timeline.py:631
+#: videomass/vdms_miniframes/timeline.py:635
 msgid ""
 "Invalid segment selection!\n"
 "«End» cursor must be moved to the right side of the «Start» cursor."
@@ -2358,14 +2399,14 @@ msgstr ""
 "無效的片段選取！\n"
 "«終點» 游標必須移動到 «起點» 游標的右側。"
 
-#: videomass/vdms_miniframes/timeline.py:658
+#: videomass/vdms_miniframes/timeline.py:662
 #, fuzzy, python-brace-format
 msgid ""
 "Invalid or unsupported file:\n"
 "'{}'"
 msgstr "無效或不支援的檔案： %s"
 
-#: videomass/vdms_miniframes/timeline.py:784
+#: videomass/vdms_miniframes/timeline.py:788
 #, python-brace-format
 msgid ""
 "Unable to create waveform.\n"
@@ -2376,7 +2417,7 @@ msgstr ""
 "選取的來源檔案不包含任何音訊串流：\n"
 "\"{}\""
 
-#: videomass/vdms_miniframes/timeline.py:810
+#: videomass/vdms_miniframes/timeline.py:814
 #, fuzzy
 msgid ""
 "The timeline editor allows you to trim slices of time on selected files.\n"
@@ -2411,15 +2452,15 @@ msgstr ""
 "(00:00:00.000)，且所有時間軸控制項將被停用。\n"
 "此行為也適用於取消選取檔案時。"
 
-#: videomass/vdms_miniframes/timeline.py:889
+#: videomass/vdms_miniframes/timeline.py:893
 msgid "Source duration:"
 msgstr "來源持續時間："
 
-#: videomass/vdms_miniframes/timeline.py:978
+#: videomass/vdms_miniframes/timeline.py:982
 msgid "WARNING: Invalid segment selection, out of range."
 msgstr "警告：無效的片段選取，超出範圍。"
 
-#: videomass/vdms_miniframes/timeline.py:1093
+#: videomass/vdms_miniframes/timeline.py:1097
 msgid ""
 "Start by dragging the handles in the left corners or\n"
 "click the Start/End adjustment buttons for fine tuning."
@@ -2427,11 +2468,11 @@ msgstr ""
 "從左下角拖曳控制點開始，或\n"
 "按一下 [起點/終點調整] 按鈕進行微調。"
 
-#: videomass/vdms_miniframes/timeline.py:1129
+#: videomass/vdms_miniframes/timeline.py:1133
 msgid "Start"
 msgstr "開始"
 
-#: videomass/vdms_miniframes/timeline.py:1130
+#: videomass/vdms_miniframes/timeline.py:1134
 msgid "End"
 msgstr "結束"
 
@@ -2861,55 +2902,55 @@ msgstr "將 {0} 個項目重新命名為："
 msgid "New Name #"
 msgstr "新名稱 #"
 
-#: videomass/vdms_panels/long_processing_task.py:120
+#: videomass/vdms_panels/long_processing_task.py:122
 msgid "For details, please read the log file by clicking the \"Current Log\" button at the bottom, if available, or consult the complete activity logs now (Ctrl+L)."
 msgstr ""
 
-#: videomass/vdms_panels/long_processing_task.py:125
+#: videomass/vdms_panels/long_processing_task.py:127
 msgid "Sorry, all task failed !"
 msgstr "抱歉，所有工作皆失敗！"
 
-#: videomass/vdms_panels/long_processing_task.py:126
+#: videomass/vdms_panels/long_processing_task.py:128
 msgid "The process was stopped due to a fatal error."
 msgstr "由於發生嚴重錯誤，程序已停止。"
 
-#: videomass/vdms_panels/long_processing_task.py:127
+#: videomass/vdms_panels/long_processing_task.py:129
 msgid "Interrupted Process !"
 msgstr "程序已中斷！"
 
-#: videomass/vdms_panels/long_processing_task.py:128
+#: videomass/vdms_panels/long_processing_task.py:130
 msgid "Successfully completed !"
 msgstr "成功完成！"
 
-#: videomass/vdms_panels/long_processing_task.py:129
+#: videomass/vdms_panels/long_processing_task.py:131
 msgid "Not everything was successful."
 msgstr "並非所有項目都成功。"
 
-#: videomass/vdms_panels/long_processing_task.py:155
+#: videomass/vdms_panels/long_processing_task.py:157
 msgid "Encoding Status"
 msgstr "編碼狀態"
 
-#: videomass/vdms_panels/long_processing_task.py:160
+#: videomass/vdms_panels/long_processing_task.py:162
 msgid "Current Log"
 msgstr "目前記錄"
 
-#: videomass/vdms_panels/long_processing_task.py:265
+#: videomass/vdms_panels/long_processing_task.py:267
 msgid "...Interrupted"
 msgstr "...已中斷"
 
-#: videomass/vdms_panels/long_processing_task.py:381
+#: videomass/vdms_panels/long_processing_task.py:383
 msgid "Fatal Error !"
 msgstr "嚴重錯誤！"
 
-#: videomass/vdms_panels/long_processing_task.py:392
+#: videomass/vdms_panels/long_processing_task.py:394
 msgid "Get your files at the destination you specified"
 msgstr "在您指定的目的地取得您的檔案"
 
-#: videomass/vdms_panels/long_processing_task.py:409
+#: videomass/vdms_panels/long_processing_task.py:411
 msgid "For more details please read the Current Log."
 msgstr "如需更多詳細資料，請閱讀目前記錄。"
 
-#: videomass/vdms_panels/long_processing_task.py:413
+#: videomass/vdms_panels/long_processing_task.py:415
 msgid "...Finished"
 msgstr "...已完成"
 
@@ -3161,7 +3202,7 @@ msgstr "您確定要刪除選取的設定檔嗎？它將無法再還原。"
 msgid "First select a profile in the list"
 msgstr "請先在清單中選取設定檔"
 
-#: videomass/vdms_panels/presets_manager.py:1060
+#: videomass/vdms_panels/presets_manager.py:1059
 msgid ""
 "The selected profile command has been changed manually.\n"
 "Do you want to apply it during the conversion process?"
@@ -3169,11 +3210,11 @@ msgstr ""
 "選取的設定檔指令已手動變更。\n"
 "您要在轉換過程套用它嗎？"
 
-#: videomass/vdms_panels/presets_manager.py:1071
+#: videomass/vdms_panels/presets_manager.py:1070
 msgid "Don't show this dialog again"
 msgstr "不再顯示此對話方塊"
 
-#: videomass/vdms_panels/presets_manager.py:1228
+#: videomass/vdms_panels/presets_manager.py:1224
 msgid ""
 "Batch processing items\n"
 "Destination\n"
