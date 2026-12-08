@@ -453,7 +453,7 @@ def get_data_platform():
     """
     Retrieves data options and generates spec file.
     """
-    if not platform.system() in ("Windows", "Darwin", "Linux"):
+    if platform.system() not in ("Windows", "Darwin", "Linux"):
         sys.exit(
             "\nERROR: Unsupported platform.\n"
             "Try creating a 'spec' file by typing the "

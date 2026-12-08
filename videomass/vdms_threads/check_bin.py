@@ -222,7 +222,7 @@ def ff_topics(ffmpeg_url, topic, ostype):
     Returns tuple("None", data) object
     Returns ("Not found", error) if any error occurs
     """
-    args = [ffmpeg_url, "-loglevel", "error"] + list(topic)
+    args = [ffmpeg_url, "-loglevel", "error", *list(topic)]
     ret, err = subp(args, ostype)
 
     if err is not None:

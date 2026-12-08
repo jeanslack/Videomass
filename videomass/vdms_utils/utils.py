@@ -25,6 +25,7 @@ This file is part of Videomass.
    along with Videomass.  If not, see <http://www.gnu.org/licenses/>.
 """
 
+import contextlib
 import glob
 import math
 import os
@@ -243,10 +244,8 @@ def to_bytes(string):
 
     # Fallback if nothing unity (es. "1024"), try to convert directly
     if exponent == 0 and value == 0.0:
-        try:
+        with contextlib.suppress(ValueError):
             value = float(clean_string)
-        except ValueError:
-            pass
 
     return round(value * (const**exponent), 2)
 
@@ -292,7 +291,7 @@ def time_to_integer(
     if len(parts) > 3:
         return 0
 
-    hours, minutes, seconds = (["0", "0"] + parts)[-3:]
+    hours, minutes, seconds = ["0", "0", *parts][-3:]
 
     try:
         h_val = int(hours)

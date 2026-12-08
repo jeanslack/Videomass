@@ -285,7 +285,7 @@ class MainFrame(wx.Frame):
             self.logpan,
         ]
 
-        [x.Enable(y) for x, y in zip(items, enablelist)]
+        [x.Enable(y) for x, y in zip(items, enablelist, strict=True)]
 
     # ------------------------------------------------------------------#
 

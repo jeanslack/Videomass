@@ -1051,9 +1051,8 @@ class PrstPan(wx.Panel):
             )
             return None
 
-        if (
-            self.array[2].strip() != self.txt_1cmd.GetValue().strip()
-            or self.array[3].strip() != self.txt_2cmd.GetValue().strip()
+        if self.array[2].strip() != self.txt_1cmd.GetValue().strip() or (
+            self.array[3].strip() != self.txt_2cmd.GetValue().strip()
             and self.txtcmdedited
         ):
             msg = _(
@@ -1110,10 +1109,7 @@ class PrstPan(wx.Panel):
         Get data from encoder panels and set ffmpeg
         command arguments
         """
-        if self.array[3]:
-            thrtype = "Two pass"
-        else:
-            thrtype = "One pass"
+        thrtype = "Two pass" if self.array[3] else "One pass"
 
         preinput_1 = " ".join(self.pass_1_pre.GetValue().split())
         preinput_2 = " ".join(self.pass_2_pre.GetValue().split())

@@ -148,10 +148,8 @@ class SettingProfile(wx.Dialog):
         size_base.Add(grdBtn, 0, wx.EXPAND)
 
         # ----- set_properties:
-        if self.appdata["ostype"] == "Darwin":
-            fontsize = 10
-        else:
-            fontsize = 8
+        fontsize = 10 if self.appdata["ostype"] == "Darwin" else 8
+
         self.pass_1_cmd.SetFont(
             wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL)
         )
@@ -277,7 +275,7 @@ class SettingProfile(wx.Dialog):
         pass_2 = self.pass_2_cmd.GetValue()
         file_support = self.txt_supp.GetValue().strip()
         extens = self.txt_ext.GetValue().strip()
-        extens = "copy" if not extens else extens
+        extens = extens if extens else "copy"
         preinput1 = self.pass_1_pre.GetValue()
         preinput2 = self.pass_2_pre.GetValue()
 

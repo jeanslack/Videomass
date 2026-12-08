@@ -329,7 +329,9 @@ def auto_restart(apptype, portmode):
 
     except OSError as err:
         # Raise the OSError exception so that OnExit can catch it
-        raise OSError(f"Unable to initiate the restart process: {err}")
+        raise OSError(
+            f"Unable to initiate the restart process: {err}"
+        ) from None
 
 
 def main():
@@ -337,10 +339,7 @@ def main():
     With the default command line arguments starts
     wx.App mainloop with default keyword arguments.
     """
-    if not sys.argv[1:]:
-        kwargs = {"make_portable": None}
-    else:
-        kwargs = arguments()
+    kwargs = {"make_portable": None} if not sys.argv[1:] else arguments()
 
     app = Videomass(redirect=False, **kwargs)
     app.MainLoop()

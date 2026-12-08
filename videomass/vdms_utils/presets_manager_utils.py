@@ -195,7 +195,7 @@ def write_new_profile(filename, **kwargs):
         if x["Name"] == kwargs["Name"]:
             return "already exist"
 
-    new_data = stored_data + [kwargs]
+    new_data = [*stored_data, kwargs]
     new_data.sort(key=lambda s: s["Name"])  # make sorted by name
 
     with open(filename, "w", encoding="utf-8") as outfile:

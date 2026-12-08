@@ -97,7 +97,9 @@ def pairwise(iterable):
     two-elements-in-a-list>
     """
     itobj = iter(iterable)  # list_iterator object
-    return zip(itobj, itobj)  # zip object pairs from list iterable object
+    return zip(
+        itobj, itobj, strict=True
+    )  # zip object pairs from list iterable object
 
 
 # ----------------------------------------------------------------------#

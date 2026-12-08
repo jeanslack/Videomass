@@ -35,16 +35,15 @@ This file is part of Videomass.
     You should have received a copy of the GNU General Public License
     along with Videomass.  If not, see <http://www.gnu.org/licenses/>.
 """
+
 import argparse
 import glob
 import os
-import platform
 import subprocess
 import sys
 
 
-def svg2png(delete, paths, parameters,
-            outputdir, recursive: bool = False):
+def svg2png(delete, paths, parameters, outputdir, recursive: bool = False):
     """
     Iterates on a generator given from `glob.iglob` method.
     glob treats filenames beginning with a dot (.) as special cases,
@@ -52,15 +51,15 @@ def svg2png(delete, paths, parameters,
     filenames use `fnmatch` module instead of `glob` module.
 
     """
-    cmd = ['rsvg-convert']
-    recurs = '**' if recursive else ''
+    cmd = ["rsvg-convert"]
+    recurs = "**" if recursive else ""
 
-    if parameters["-f"] == 'recording':
-        outext = 'png'
+    if parameters["-f"] == "recording":
+        outext = "png"
     elif parameters["-f"]:
         outext = parameters["-f"]
     else:
-        outext = 'png'
+        outext = "png"
 
     for key, val in parameters.items():
         if val:
@@ -68,22 +67,21 @@ def svg2png(delete, paths, parameters,
             cmd.append(str(val))
 
     for path in paths:
-        for files in glob.iglob(os.path.join(path, recurs, '*.svg'),
-                                recursive=recursive
-                                ):
+        for files in glob.iglob(
+            os.path.join(path, recurs, "*.svg"), recursive=recursive
+        ):
             out = outputdir if outputdir else os.path.dirname(files)
             basename = os.path.splitext(os.path.basename(files))
-            saveto = os.path.join(out, f'{basename[0]}.{outext}')
-            if platform.system() == 'Windows':
-                command = ' '.join(cmd + [files, '-o', saveto])
-            else:
-                command = cmd + [files, '-o', saveto]
+            saveto = os.path.join(out, f"{basename[0]}.{outext}")
+            command = [*cmd, files, "-o", saveto]
+
             try:
-                proc = subprocess.run(command,
-                                      capture_output=True,
-                                      text=True,
-                                      check=True,
-                                      )
+                proc = subprocess.run(
+                    command,
+                    capture_output=True,
+                    text=True,
+                    check=True,
+                )
             except FileNotFoundError:
                 return "ERROR: 'rsvg-convert': Command not found"
 
@@ -105,91 +103,111 @@ def main():
     arguments)
 
     """
-    descrstr = ('Wrapper interface to perform batch conversion '
-                'using the `rsvg` library. Given a list of '
-                'pathnames, recursively converts images found in '
-                'SVG vector format to PNG raster format or to '
-                'the formats specified in the --format argument:'
-                )
+    descrstr = (
+        "Wrapper interface to perform batch conversion "
+        "using the `rsvg` library. Given a list of "
+        "pathnames, recursively converts images found in "
+        "SVG vector format to PNG raster format or to "
+        "the formats specified in the --format argument:"
+    )
     parser = argparse.ArgumentParser(description=descrstr)
-    parser.add_argument('-d', '--dpi',
-                        required=False,
-                        type=float,
-                        help="pixels per inch; defaults to 90dpi",
-                        )
-    parser.add_argument('-W', '--width',
-                        required=False,
-                        type=int,
-                        help="width; defaults to the SVG's width",
-                        )
-    parser.add_argument('-H', '--height',
-                        required=False,
-                        type=int,
-                        help="height; defaults to the SVG's height",
-                        )
-    parser.add_argument('-f', '--format',
-                        choices=['png', 'pdf', 'ps', 'eps',
-                                 'svg', 'xml', 'recording'],
-                        required=False,
-                        type=str,
-                        help="Save format; defaults to 'png'",
-                        )
-    parser.add_argument('-p', '--paths',
-                        nargs='+',
-                        metavar='..DIR ..DIR',
-                        required=True,
-                        help="Input dirname list separated by spaces",
-                        )
-    parser.add_argument('-r', '--remove',
-                        action='store_true',
-                        required=False,
-                        help=("If successful, remove all SVG "
-                              "source files when finished"),
-                        )
-    parser.add_argument('-R', '--recursive',
-                        action='store_true',
-                        required=False,
-                        help=("Recursive use (please be careful "
-                              "when used with "
-                              "the `-r` argument)"),
-                        )
-    parser.add_argument('-o', '--output',
-                        metavar='..DIR',
-                        required=False,
-                        help="Provide an output directory to save all files",
-                        )
+    parser.add_argument(
+        "-d",
+        "--dpi",
+        required=False,
+        type=float,
+        help="pixels per inch; defaults to 90dpi",
+    )
+    parser.add_argument(
+        "-W",
+        "--width",
+        required=False,
+        type=int,
+        help="width; defaults to the SVG's width",
+    )
+    parser.add_argument(
+        "-H",
+        "--height",
+        required=False,
+        type=int,
+        help="height; defaults to the SVG's height",
+    )
+    parser.add_argument(
+        "-f",
+        "--format",
+        choices=["png", "pdf", "ps", "eps", "svg", "xml", "recording"],
+        required=False,
+        type=str,
+        help="Save format; defaults to 'png'",
+    )
+    parser.add_argument(
+        "-p",
+        "--paths",
+        nargs="+",
+        metavar="..DIR ..DIR",
+        required=True,
+        help="Input dirname list separated by spaces",
+    )
+    parser.add_argument(
+        "-r",
+        "--remove",
+        action="store_true",
+        required=False,
+        help=("If successful, remove all SVG source files when finished"),
+    )
+    parser.add_argument(
+        "-R",
+        "--recursive",
+        action="store_true",
+        required=False,
+        help=(
+            "Recursive use (please be careful "
+            "when used with "
+            "the `-r` argument)"
+        ),
+    )
+    parser.add_argument(
+        "-o",
+        "--output",
+        metavar="..DIR",
+        required=False,
+        help="Provide an output directory to save all files",
+    )
     args = parser.parse_args()
 
     for pth in args.paths:
         if not os.path.isdir(pth):
-            raise NotADirectoryError(f"Invalid or inexistent pathname for "
-                                     f"inputdir '{pth}'")
+            raise NotADirectoryError(
+                f"Invalid or inexistent pathname for inputdir '{pth}'"
+            )
 
     if args.output and not os.path.isdir(args.output):
-        raise NotADirectoryError(f"Invalid or inexistent pathname for "
-                                 f"outputdir '{args.output}'")
+        raise NotADirectoryError(
+            f"Invalid or inexistent pathname for outputdir '{args.output}'"
+        )
 
-    if args.format == 'svg' and not args.output:
-        raise FileExistsError('Could not overwrite the SVG files themselves. '
-                              'You must provide an output pathname using the '
-                              '`-o` argument.')
+    if args.format == "svg" and not args.output:
+        raise FileExistsError(
+            "Could not overwrite the SVG files themselves. "
+            "You must provide an output pathname using the "
+            "`-o` argument."
+        )
 
-    adds = {'-d': args.dpi, '-w': args.width,
-            '-h': args.height, '-f': args.format}
+    adds = {
+        "-d": args.dpi,
+        "-w": args.width,
+        "-h": args.height,
+        "-f": args.format,
+    }
 
-    ret = svg2png(args.remove,
-                  args.paths,
-                  adds,
-                  args.output,
-                  args.recursive
-                  )
+    ret = svg2png(args.remove, args.paths, adds, args.output, args.recursive)
     if ret:
         sys.exit(ret)
     else:
-        print('Done! :-)')
+        print("Done! :-)")
         sys.exit()
     # ----------------------------------------------------------------#
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
