@@ -228,9 +228,7 @@ class AV_Conv(wx.Panel):
         # END BOX top Media and Format
 
         # ------------------ BEGIN NOTEBOOK CONSTRUCTOR
-        self.notebook = wx.Notebook(
-            self, wx.ID_ANY, style=wx.NB_NOPAGETHEME | wx.NB_TOP
-        )
+        self.notebook = wx.Notebook(self, wx.ID_ANY, style=wx.NB_NOPAGETHEME | wx.NB_TOP)
         sizer_base.Add(self.notebook, 1, wx.ALL | wx.EXPAND, 5)
         # -------------- BEGIN NOTEBOOK PANEL 1
         self.nb_Video = wx.Panel(self.notebook, wx.ID_ANY)
@@ -282,17 +280,13 @@ class AV_Conv(wx.Panel):
         )
         sizer_Vfilter = wx.BoxSizer(wx.VERTICAL)
 
-        btn_quicktip = wx.Button(
-            self.filterVpanel, wx.ID_ANY, _("?"), size=(40, -1)
-        )
+        btn_quicktip = wx.Button(self.filterVpanel, wx.ID_ANY, _("?"), size=(40, -1))
         font = btn_quicktip.GetFont()
         font.SetWeight(wx.FONTWEIGHT_BOLD)
         btn_quicktip.SetFont(font)
         btn_quicktip.SetForegroundColour(wx.Colour(COLOR_INFO))
         sizer_Vfilter.Add(btn_quicktip, 0, wx.ALL | wx.CENTRE, 5)
-        self.btn_reset = wx.Button(
-            self.filterVpanel, wx.ID_ANY, "", size=(40, -1)
-        )
+        self.btn_reset = wx.Button(self.filterVpanel, wx.ID_ANY, "", size=(40, -1))
         self.btn_reset.SetBitmap(self.bmpreset, wx.LEFT)
         sizer_Vfilter.Add(self.btn_reset, 0, wx.ALL | wx.CENTRE, 5)
         self.btn_reset.Disable()
@@ -305,41 +299,27 @@ class AV_Conv(wx.Panel):
             name=wx.StaticLineNameStr,
         )
         sizer_Vfilter.Add(lineflt, 0, wx.ALL | wx.EXPAND, 10)
-        self.btn_videosize = wx.Button(
-            self.filterVpanel, wx.ID_ANY, "", size=(40, -1)
-        )
+        self.btn_videosize = wx.Button(self.filterVpanel, wx.ID_ANY, "", size=(40, -1))
         self.btn_videosize.SetBitmap(bmpresize, wx.LEFT)
         sizer_Vfilter.Add(self.btn_videosize, 0, wx.ALL | wx.CENTRE, 5)
-        self.btn_crop = wx.Button(
-            self.filterVpanel, wx.ID_ANY, "", size=(40, -1)
-        )
+        self.btn_crop = wx.Button(self.filterVpanel, wx.ID_ANY, "", size=(40, -1))
         self.btn_crop.SetBitmap(bmpcrop, wx.LEFT)
         sizer_Vfilter.Add(self.btn_crop, 0, wx.ALL | wx.CENTRE, 5)
-        self.btn_rotate = wx.Button(
-            self.filterVpanel, wx.ID_ANY, "", size=(40, -1)
-        )
+        self.btn_rotate = wx.Button(self.filterVpanel, wx.ID_ANY, "", size=(40, -1))
         self.btn_rotate.SetBitmap(bmprotate, wx.LEFT)
 
         sizer_Vfilter.Add(self.btn_rotate, 0, wx.ALL | wx.CENTRE, 5)
-        self.btn_lacing = wx.Button(
-            self.filterVpanel, wx.ID_ANY, "", size=(40, -1)
-        )
+        self.btn_lacing = wx.Button(self.filterVpanel, wx.ID_ANY, "", size=(40, -1))
         self.btn_lacing.SetBitmap(bmpdeinterlace, wx.LEFT)
         sizer_Vfilter.Add(self.btn_lacing, 0, wx.ALL | wx.CENTRE, 5)
-        self.btn_denois = wx.Button(
-            self.filterVpanel, wx.ID_ANY, "", size=(40, -1)
-        )
+        self.btn_denois = wx.Button(self.filterVpanel, wx.ID_ANY, "", size=(40, -1))
         self.btn_denois.SetBitmap(bmpdenoiser, wx.LEFT)
         sizer_Vfilter.Add(self.btn_denois, 0, wx.ALL | wx.CENTRE, 5)
-        self.btn_vidstab = wx.Button(
-            self.filterVpanel, wx.ID_ANY, "", size=(40, -1)
-        )
+        self.btn_vidstab = wx.Button(self.filterVpanel, wx.ID_ANY, "", size=(40, -1))
         self.btn_vidstab.SetBitmap(bmpstab, wx.LEFT)
         sizer_Vfilter.Add(self.btn_vidstab, 0, wx.ALL | wx.CENTRE, 5)
 
-        self.btn_coloreq = wx.Button(
-            self.filterVpanel, wx.ID_ANY, "", size=(40, -1)
-        )
+        self.btn_coloreq = wx.Button(self.filterVpanel, wx.ID_ANY, "", size=(40, -1))
         self.btn_coloreq.SetBitmap(bmpcoloreq, wx.LEFT)
         sizer_Vfilter.Add(self.btn_coloreq, 0, wx.ALL | wx.CENTRE, 5)
 
@@ -545,9 +525,7 @@ class AV_Conv(wx.Panel):
 
         # Excludes Vidstab (and the associated Unsharp) from the preview
         excluded = {self.opt["Vidstabtransform"], self.opt["Unsharp"]}
-        flt = ",".join(
-            f for f in raw_flt.split(",") if f and f not in excluded
-        )
+        flt = ",".join(f for f in raw_flt.split(",") if f and f not in excluded)
         vf = flt
 
         if self.parent.checktimestamp:
@@ -792,9 +770,7 @@ class AV_Conv(wx.Panel):
                     self.opt["Setsar"] = ""
                     self.opt["Scale"] = ""
                 else:
-                    self.btn_videosize.SetBackgroundColour(
-                        wx.Colour(AV_Conv.VIOLET)
-                    )
+                    self.btn_videosize.SetBackgroundColour(wx.Colour(AV_Conv.VIOLET))
                     self.opt["Scale"] = data["scale"]
                     self.opt["Setdar"] = data["setdar"]
                     self.opt["Setsar"] = data["setsar"]
@@ -824,9 +800,7 @@ class AV_Conv(wx.Panel):
                 if not data[0]:
                     self.btn_rotate.SetBackgroundColour(wx.NullColour)
                 else:
-                    self.btn_rotate.SetBackgroundColour(
-                        wx.Colour(AV_Conv.VIOLET)
-                    )
+                    self.btn_rotate.SetBackgroundColour(wx.Colour(AV_Conv.VIOLET))
                 self.chain_all_video_filters()
 
     # ------------------------------------------------------------------#
@@ -838,9 +812,7 @@ class AV_Conv(wx.Panel):
         kwa = self.get_video_stream()
         if not kwa:
             return
-        with Crop(
-            self, self.opt["Crop"], self.opt["CropColor"], self.bmpreset, **kwa
-        ) as crop:
+        with Crop(self, self.opt["Crop"], self.opt["CropColor"], self.bmpreset, **kwa) as crop:
             if crop.ShowModal() == wx.ID_OK:
                 data = crop.getvalue()
                 if not data:
@@ -848,9 +820,7 @@ class AV_Conv(wx.Panel):
                     self.opt["Crop"] = ""
                     self.opt["CropColor"] = ""
                 else:
-                    self.btn_crop.SetBackgroundColour(
-                        wx.Colour(AV_Conv.VIOLET)
-                    )
+                    self.btn_crop.SetBackgroundColour(wx.Colour(AV_Conv.VIOLET))
                     self.opt["Crop"] = f"crop={data[0]}"
                     self.opt["CropColor"] = data[1]
                 self.chain_all_video_filters()
@@ -878,9 +848,7 @@ class AV_Conv(wx.Panel):
                     self.opt["Deinterlace"] = ""
                     self.opt["Interlace"] = ""
                 else:
-                    self.btn_lacing.SetBackgroundColour(
-                        wx.Colour(AV_Conv.VIOLET)
-                    )
+                    self.btn_lacing.SetBackgroundColour(wx.Colour(AV_Conv.VIOLET))
                     if "deinterlace" in data:
                         self.opt["Deinterlace"] = data["deinterlace"]
                         self.opt["Interlace"] = ""
@@ -908,9 +876,7 @@ class AV_Conv(wx.Panel):
                     self.btn_denois.SetBackgroundColour(wx.NullColour)
                     self.opt["Denoiser"] = ""
                 else:
-                    self.btn_denois.SetBackgroundColour(
-                        wx.Colour(AV_Conv.VIOLET)
-                    )
+                    self.btn_denois.SetBackgroundColour(wx.Colour(AV_Conv.VIOLET))
                     self.opt["Denoiser"] = data
                 self.chain_all_video_filters()
 
@@ -943,9 +909,7 @@ class AV_Conv(wx.Panel):
                     self.opt["Unsharp"] = ""
                     self.opt["Makeduo"] = False
                 else:
-                    self.btn_vidstab.SetBackgroundColour(
-                        wx.Colour(AV_Conv.VIOLET)
-                    )
+                    self.btn_vidstab.SetBackgroundColour(wx.Colour(AV_Conv.VIOLET))
                     self.opt["Vidstabdetect"] = data[0]
                     self.opt["Vidstabtransform"] = data[1]
                     self.opt["Unsharp"] = data[2]
@@ -974,9 +938,7 @@ class AV_Conv(wx.Panel):
                     self.btn_coloreq.SetBackgroundColour(wx.NullColour)
                     self.opt["ColorEQ"] = ""
                 else:
-                    self.btn_coloreq.SetBackgroundColour(
-                        wx.Colour(AV_Conv.VIOLET)
-                    )
+                    self.btn_coloreq.SetBackgroundColour(wx.Colour(AV_Conv.VIOLET))
                     self.opt["ColorEQ"] = data
                 self.chain_all_video_filters()
 
@@ -1002,10 +964,7 @@ class AV_Conv(wx.Panel):
             return kwargs
 
         # self.opt["Media"] == 'Audio':
-        if self.opt["EBU"][0] == "EBU R128 (High-Quality)":
-            kwargs = self.audio_ebu()
-        else:
-            kwargs = self.audio_std()
+        kwargs = self.audio_ebu() if self.opt["EBU"][0] == "EBU R128 (High-Quality)" else self.audio_std()
 
         return kwargs
 
@@ -1035,9 +994,7 @@ class AV_Conv(wx.Panel):
             return None
 
         norm_sel = self.audioenc.rdbx_normalize.GetSelection()
-        needs_vol = (norm_sel == 1 and not self.opt["PEAK"]) or (
-            norm_sel == 2 and not self.opt["RMS"]
-        )
+        needs_vol = (norm_sel == 1 and not self.opt["PEAK"]) or (norm_sel == 2 and not self.opt["RMS"])
         if needs_vol and self.audioenc.on_analyzes():
             return
 
@@ -1060,9 +1017,7 @@ class AV_Conv(wx.Panel):
 
         f_src, f_dest = check[0][0], check[1][0]
         kwargs = self.get_codec_args()
-        dur, ss, et = update_timeseq_duration(
-            self.parent.time_seq, self.parent.duration
-        )
+        dur, ss, et = update_timeseq_duration(self.parent.time_seq, self.parent.duration)
         kwargs["extension"] = self.opt["OutputFormat"]
         kwargs["pre-input-1"], kwargs["pre-input-2"] = "", ""
         kwargs["logname"] = logname
@@ -1092,9 +1047,7 @@ class AV_Conv(wx.Panel):
 
         f_src, f_dest = check
         kwargs = self.get_codec_args()
-        dur, ss, et = update_timeseq_duration(
-            self.parent.time_seq, self.parent.duration
-        )
+        dur, ss, et = update_timeseq_duration(self.parent.time_seq, self.parent.duration)
         kwargs["extension"] = self.opt["OutputFormat"]
         kwargs["pre-input-1"], kwargs["pre-input-2"] = "", ""
         kwargs["logname"] = logname
@@ -1120,12 +1073,8 @@ class AV_Conv(wx.Panel):
             **keyval,
         )
         if ending.ShowModal() == wx.ID_OK:
-            (self.parent.movetotrash, self.parent.emptylist) = (
-                ending.getvalue()
-            )
-            self.parent.switch_to_processing(
-                kwargs["type"], logname, datalist=batchlist
-            )
+            (self.parent.movetotrash, self.parent.emptylist) = ending.getvalue()
+            self.parent.switch_to_processing(kwargs["type"], logname, datalist=batchlist)
         return
 
     # ------------------------------------------------------------------#
@@ -1173,9 +1122,7 @@ class AV_Conv(wx.Panel):
                 "preset name": "A/V Conversions - Video VIDSTAB/EBU Norm.",
             }
         else:
-            audnorm = (
-                self.opt["RMS"] if not self.opt["PEAK"] else self.opt["PEAK"]
-            )
+            audnorm = self.opt["RMS"] if not self.opt["PEAK"] else self.opt["PEAK"]
 
             cmd1 = f"-filter:v {self.opt['Vidstabdetect']} -an -sn -dn -f null"
             cmd2 = (
@@ -1263,10 +1210,7 @@ class AV_Conv(wx.Panel):
 
         """
         if self.cmb_vencoder.GetValue() == "Copy":
-            cmd_1 = (
-                f"{self.opt['AudioIndex']} "
-                f"-filter:a: {self.opt['EBU'][1]} -vn -sn -dn  -f null"
-            )
+            cmd_1 = f"{self.opt['AudioIndex']} -filter:a: {self.opt['EBU'][1]} -vn -sn -dn  -f null"
             cmd_2 = (
                 f"{self.opt['CmdVideoParams']} {self.opt['VFilters']} "
                 f"{self.opt['CmdAudioParams']} {self.opt['SubtitleEnc']} "
@@ -1306,10 +1250,7 @@ class AV_Conv(wx.Panel):
                 "preset name": "A/V Conversions - Video/EBU Norm.",
             }
         else:
-            cmd_1 = (
-                f"{self.opt['AudioIndex']} "
-                f"-filter:a: {self.opt['EBU'][1]} -vn -sn -dn -f null"
-            )
+            cmd_1 = f"{self.opt['AudioIndex']} -filter:a: {self.opt['EBU'][1]} -vn -sn -dn -f null"
             cmd_2 = (
                 f"{self.opt['CmdVideoParams']} {self.opt['VFilters']} "
                 f"{self.opt['CmdAudioParams']} {self.opt['SubtitleEnc']} "
@@ -1337,10 +1278,7 @@ class AV_Conv(wx.Panel):
         """
         audnorm = self.opt["RMS"] if not self.opt["PEAK"] else self.opt["PEAK"]
 
-        args = (
-            f"{self.opt['CmdAudioParams']} "
-            f"{self.opt['EBU'][1]} -vn -sn {self.opt['MetaData']}"
-        )
+        args = f"{self.opt['CmdAudioParams']} {self.opt['EBU'][1]} -vn -sn {self.opt['MetaData']}"
         pass1, pass2 = " ".join(args.split()), ""
         kwargs = {
             "type": "One pass",
@@ -1360,10 +1298,7 @@ class AV_Conv(wx.Panel):
         and not send self.opt["AudioMap"] to process because the files
         audio has not indexes
         """
-        cmd_1 = (
-            f"{self.opt['AudioMap'][0]} -filter:a: {self.opt['EBU'][1]} "
-            f"-vn -sn -dn -f null"
-        )
+        cmd_1 = f"{self.opt['AudioMap'][0]} -filter:a: {self.opt['EBU'][1]} -vn -sn -dn -f null"
         cmd_2 = f"{self.opt['CmdAudioParams']} -vn -sn {self.opt['MetaData']}"
         pass1 = " ".join(cmd_1.split())
         pass2 = " ".join(cmd_2.split())
@@ -1390,10 +1325,9 @@ class AV_Conv(wx.Panel):
             normalize = self.opt["EBU"][0]
         else:
             normalize = _("Off")
-        if self.cmb_cont.GetValue() == "Copy":
-            outputformat = "Copy"
-        else:
-            outputformat = self.opt["OutputFormat"]
+
+        outputformat = "Copy" if self.cmb_cont.GetValue() == "Copy" else self.opt["OutputFormat"]
+
         if not self.parent.time_seq:
             sst, endt = _("Same as source"), _("Same as source")
         else:
@@ -1460,9 +1394,7 @@ class AV_Conv(wx.Panel):
             return
         f_src, f_dest = check[0][0], check[1][0]
         kwargs = self.get_codec_args()
-        dur, ss, et = update_timeseq_duration(
-            self.parent.time_seq, self.parent.duration
-        )
+        dur, ss, et = update_timeseq_duration(self.parent.time_seq, self.parent.duration)
         kwargs["extension"] = self.opt["OutputFormat"]
         kwargs["pre-input-1"], kwargs["pre-input-2"] = "", ""
         kwargs["source"] = f_src
@@ -1500,10 +1432,7 @@ class AV_Conv(wx.Panel):
 
         else:  # self.cmb_Media.GetValue() == 'Audio'
             self.opt["CmdAudioParams"] = self.audioenc.audio_options()
-            if self.opt["EBU"][0] == "EBU R128 (High-Quality)":
-                kwargs = self.audio_ebu()
-            else:
-                kwargs = self.audio_std()
+            kwargs = self.audio_ebu() if self.opt["EBU"][0] == "EBU R128 (High-Quality)" else self.audio_std()
 
         fname = os.path.basename(presetname)
         title = _("Write profile on «{0}»").format(fname)
@@ -1541,22 +1470,14 @@ class AV_Conv(wx.Panel):
                 filename = fileDialog.GetPath()
                 if os.path.splitext(filename)[1].strip() != ".json":
                     wx.LogError(
-                        _(
-                            "Invalid file name, make sure to provide a "
-                            "valid name including the «.json» "
-                            "extension"
-                        )
+                        _("Invalid file name, make sure to provide a valid name including the «.json» extension")
                     )
                     return None
             try:
                 with open(filename, "w", encoding="utf-8") as file:
                     file.write("[]")
             except OSError:
-                wx.LogError(
-                    _("Cannot save current data in file «{}».").format(
-                        filename
-                    )
-                )
+                wx.LogError(_("Cannot save current data in file «{}».").format(filename))
                 return None
 
         elif action == 1:

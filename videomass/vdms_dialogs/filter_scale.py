@@ -103,9 +103,7 @@ class Scale(wx.Dialog):
             max=9000,
             style=wx.TE_PROCESS_ENTER | wx.SP_ARROW_KEYS,
         )
-        Flex_scale.Add(
-            self.spin_scale_width, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5
-        )
+        Flex_scale.Add(self.spin_scale_width, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
         label_height = wx.StaticText(sbox0, wx.ID_ANY, (_("Height:")))
         Flex_scale.Add(label_height, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
         self.spin_scale_height = wx.SpinCtrl(
@@ -116,12 +114,8 @@ class Scale(wx.Dialog):
             max=9000,
             style=wx.TE_PROCESS_ENTER | wx.SP_ARROW_KEYS,
         )
-        Flex_scale.Add(
-            self.spin_scale_height, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5
-        )
-        dim = _("Source size: {0} x {1} pixels").format(
-            kwa["width"], kwa["height"]
-        )
+        Flex_scale.Add(self.spin_scale_height, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
+        dim = _("Source size: {0} x {1} pixels").format(kwa["width"], kwa["height"])
         label_sdim = wx.StaticText(sbox0, wx.ID_ANY, dim)
         box_scale.Add(label_sdim, 0, wx.BOTTOM | wx.CENTER, 10)
         # ----- options
@@ -161,16 +155,10 @@ class Scale(wx.Dialog):
             style=wx.TE_PROCESS_ENTER | wx.SP_ARROW_KEYS,
             size=(-1, -1),
         )
-        Flex_dar.Add(
-            self.spin_setdarNum, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5
-        )
+        Flex_dar.Add(self.spin_setdarNum, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
         self.label_sepdar = wx.StaticText(sbox1, wx.ID_ANY, ("/"))
-        self.label_sepdar.SetFont(
-            wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD, 0, "")
-        )
-        Flex_dar.Add(
-            self.label_sepdar, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5
-        )
+        self.label_sepdar.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD, 0, ""))
+        Flex_dar.Add(self.label_sepdar, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
         self.spin_setdarDen = wx.SpinCtrl(
             sbox1,
             wx.ID_ANY,
@@ -180,9 +168,7 @@ class Scale(wx.Dialog):
             style=wx.TE_PROCESS_ENTER | wx.SP_ARROW_KEYS,
             size=(-1, -1),
         )
-        Flex_dar.Add(
-            self.spin_setdarDen, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5
-        )
+        Flex_dar.Add(self.spin_setdarDen, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
         self.label_den = wx.StaticText(sbox1, wx.ID_ANY, (_("Denominator")))
         Flex_dar.Add(self.label_den, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
         # ----- setsar section:
@@ -203,16 +189,10 @@ class Scale(wx.Dialog):
             style=wx.TE_PROCESS_ENTER | wx.SP_ARROW_KEYS,
             size=(-1, -1),
         )
-        Flex_sar.Add(
-            self.spin_setsarNum, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5
-        )
+        Flex_sar.Add(self.spin_setsarNum, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
         self.label_sepsar = wx.StaticText(sbox1, wx.ID_ANY, ("/"))
-        self.label_sepsar.SetFont(
-            wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD, 0, "")
-        )
-        Flex_sar.Add(
-            self.label_sepsar, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5
-        )
+        self.label_sepsar.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD, 0, ""))
+        Flex_sar.Add(self.label_sepsar, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
         self.spin_setsarDen = wx.SpinCtrl(
             sbox1,
             wx.ID_ANY,
@@ -222,9 +202,7 @@ class Scale(wx.Dialog):
             style=wx.TE_PROCESS_ENTER | wx.SP_ARROW_KEYS,
             size=(-1, -1),
         )
-        Flex_sar.Add(
-            self.spin_setsarDen, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5
-        )
+        Flex_sar.Add(self.spin_setsarDen, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
         self.label_den1 = wx.StaticText(sbox1, wx.ID_ANY, (_("Denominator")))
         Flex_sar.Add(self.label_den1, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
 
@@ -401,9 +379,7 @@ class Scale(wx.Dialog):
 
         msg = _("Please wait...\nLoading image.")
         parent = self.GetParent()
-        data = generic_operation_process(
-            args, editor="Scale", msg=msg, parent=parent, showlog=False
-        )
+        data = generic_operation_process(args, editor="Scale", msg=msg, parent=parent, showlog=False)
         if data:
             return data
         return None
@@ -460,9 +436,7 @@ class Scale(wx.Dialog):
                 return
 
             if os.path.exists(self.frame) and os.path.isfile(self.frame):
-                time.sleep(
-                    0.5
-                )  # to ensure correct size in default image viewer
+                time.sleep(0.5)  # to ensure correct size in default image viewer
                 io_tools.openpath(self.frame)
 
         finally:
@@ -485,10 +459,7 @@ class Scale(wx.Dialog):
         the image height scaling. That is, exactly the same as when the
         "Constrain Proportion" checkbox is checked.
         """
-        if (
-            not self.ckbx_keep.IsChecked()
-            and self.spin_scale_width.GetValue() in (-1, -2)
-        ):
+        if not self.ckbx_keep.IsChecked() and self.spin_scale_width.GetValue() in (-1, -2):
             self.ckbx_keep.SetValue(True)
             self.rdb_scale.SetSelection(1)  # call this before on_constrain
             self.on_constrain(None)
@@ -504,10 +475,7 @@ class Scale(wx.Dialog):
         the image width scaling. That is, exactly the same as when the
         "Constrain Proportion" checkbox is checked.
         """
-        if (
-            not self.ckbx_keep.IsChecked()
-            and self.spin_scale_height.GetValue() in (-1, -2)
-        ):
+        if not self.ckbx_keep.IsChecked() and self.spin_scale_height.GetValue() in (-1, -2):
             self.ckbx_keep.SetValue(True)
             self.rdb_scale.SetSelection(0)  # call this before on_constrain
             self.on_constrain(None)

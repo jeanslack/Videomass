@@ -114,14 +114,10 @@ class VideoToSequence(wx.Panel):
         self.spin_rate.SetFormat("%f")
         self.spin_rate.SetDigits(1)
         siz_ctrl.Add(self.spin_rate, 0, wx.ALL, 5)
-        self.btn_resize = wx.Button(
-            sbox, wx.ID_ANY, _("Resize"), size=(-1, -1)
-        )
+        self.btn_resize = wx.Button(sbox, wx.ID_ANY, _("Resize"), size=(-1, -1))
         self.btn_resize.SetBitmap(bmpresize, wx.LEFT)
         siz_ctrl.Add(self.btn_resize, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
-        self.lbl_frmt = wx.StaticText(
-            sbox, wx.ID_ANY, label=_("Output format:")
-        )
+        self.lbl_frmt = wx.StaticText(sbox, wx.ID_ANY, label=_("Output format:"))
         siz_ctrl.Add(self.lbl_frmt, 0, wx.LEFT | wx.ALIGN_CENTER_VERTICAL, 5)
         self.cmb_frmt = wx.ComboBox(
             sbox,
@@ -206,9 +202,7 @@ class VideoToSequence(wx.Panel):
         fgs1 = wx.BoxSizer(wx.VERTICAL)
         sizer_link1 = wx.BoxSizer(wx.HORIZONTAL)
         fgs1.Add(sizer_link1)
-        lbl_msg1 = wx.StaticText(
-            self, wx.ID_ANY, label=_("Official FFmpeg documentation:")
-        )
+        lbl_msg1 = wx.StaticText(self, wx.ID_ANY, label=_("Official FFmpeg documentation:"))
         link1 = hpl.HyperLinkCtrl(
             self,
             -1,
@@ -219,16 +213,13 @@ class VideoToSequence(wx.Panel):
             self,
             -1,
             ("FFmpeg FAQ"),
-            URL="https://ffmpeg.org/faq.html#How-do-I-"
-            "encode-movie-to-single-pictures_003f",
+            URL="https://ffmpeg.org/faq.html#How-do-I-encode-movie-to-single-pictures_003f",
         )
         link3 = hpl.HyperLinkCtrl(
             self,
             -1,
             ("FFmpeg Wiki"),
-            URL="https://trac.ffmpeg.org/wiki/Create%"
-            "20a%20thumbnail%20image%20every"
-            "%20X%20seconds%20of%20the%20video",
+            URL="https://trac.ffmpeg.org/wiki/Create%20a%20thumbnail%20image%20every%20X%20seconds%20of%20the%20video",
         )
         sizer_link1.Add(lbl_msg1, 0, wx.ALL | wx.EXPAND, 5)
         sizer_link1.Add(link1)
@@ -238,9 +229,7 @@ class VideoToSequence(wx.Panel):
         sizer_link1.Add(link3)
         sizer_link2 = wx.BoxSizer(wx.HORIZONTAL)
         fgs1.Add(sizer_link2)
-        lbl_msg2 = wx.StaticText(
-            self, wx.ID_ANY, label=_("Other unofficial resources:")
-        )
+        lbl_msg2 = wx.StaticText(self, wx.ID_ANY, label=_("Other unofficial resources:"))
         link4 = hpl.HyperLinkCtrl(
             self,
             -1,
@@ -267,10 +256,7 @@ class VideoToSequence(wx.Panel):
             lbl_msg1.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL))
             lbl_msg2.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL))
 
-        tip = _(
-            "Set FPS control from 0.1 to 30.0 fps. The higher this "
-            "value, the more images will be extracted."
-        )
+        tip = _("Set FPS control from 0.1 to 30.0 fps. The higher this value, the more images will be extracted.")
         self.spin_rate.SetToolTip(tip)
         tip = _("Spaces around the mosaic tiles. From 0 to 32 pixels")
         self.spin_pad.SetToolTip(tip)
@@ -471,9 +457,7 @@ class VideoToSequence(wx.Panel):
                     self.opt["Setsar"] = ""
                     self.opt["Scale"] = "scale=w=320:h=-2"
                 else:
-                    self.btn_resize.SetBackgroundColour(
-                        wx.Colour(VideoToSequence.VIOLET)
-                    )
+                    self.btn_resize.SetBackgroundColour(wx.Colour(VideoToSequence.VIOLET))
                     self.opt["Scale"] = data["scale"]
                     self.opt["Setdar"] = data["setdar"]
                     self.opt["Setsar"] = data["setsar"]
@@ -498,10 +482,7 @@ class VideoToSequence(wx.Panel):
 
             cmd = (
                 "-skip_frame nokey",
-                (
-                    f'-vf "{scale},tile={rows}x{cols}:padding={pad}:margin'
-                    f'={marg}:color=White" -an -fps_mode vfr'
-                ),
+                (f'-vf "{scale},tile={rows}x{cols}:padding={pad}:margin={marg}:color=White" -an -fps_mode vfr'),
             )
 
         elif self.rdbx_opt.GetSelection() == 2:
@@ -528,31 +509,19 @@ class VideoToSequence(wx.Panel):
             arg = {
                 "jpeg": (
                     "",
-                    (
-                        f"-fps_mode cfr -r {self.spin_rate.GetValue()} "
-                        f'-vf "{scale}" -pix_fmt yuvj420p'
-                    ),
+                    (f'-fps_mode cfr -r {self.spin_rate.GetValue()} -vf "{scale}" -pix_fmt yuvj420p'),
                 ),
                 "png": (
                     "",
-                    (
-                        f"-fps_mode cfr -r {self.spin_rate.GetValue()} "
-                        f'-vf "{scale}" -pix_fmt rgb24'
-                    ),
+                    (f'-fps_mode cfr -r {self.spin_rate.GetValue()} -vf "{scale}" -pix_fmt rgb24'),
                 ),
                 "bmp": (
                     "",
-                    (
-                        f"-fps_mode cfr -r {self.spin_rate.GetValue()} "
-                        f'-vf "{scale}" -pix_fmt bgr24'
-                    ),
+                    (f'-fps_mode cfr -r {self.spin_rate.GetValue()} -vf "{scale}" -pix_fmt bgr24'),
                 ),
                 "gif": (
                     "",
-                    (
-                        f"-fps_mode cfr -r {self.spin_rate.GetValue()} "
-                        f'-vf "{scale}"'
-                    ),
+                    (f'-fps_mode cfr -r {self.spin_rate.GetValue()} -vf "{scale}"'),
                 ),
             }
             cmd = arg[fmt]
@@ -637,9 +606,7 @@ class VideoToSequence(wx.Panel):
             user_txt = f"{arg[1]} {self.txt_args.GetValue()} -y".strip()
             command = user_txt, outfilename
 
-        dur, ss, et = update_timeseq_duration(
-            self.parent.time_seq, self.parent.duration
-        )
+        dur, ss, et = update_timeseq_duration(self.parent.time_seq, self.parent.duration)
         kwargs = {
             "logname": "From Movie to Pictures.log",
             "type": "video_to_sequence",
@@ -661,9 +628,7 @@ class VideoToSequence(wx.Panel):
             **keyval,
         )
         if ending.ShowModal() == wx.ID_OK:
-            (self.parent.movetotrash, self.parent.emptylist) = (
-                ending.getvalue()
-            )
+            (self.parent.movetotrash, self.parent.emptylist) = ending.getvalue()
         else:
             return
 
@@ -673,9 +638,7 @@ class VideoToSequence(wx.Panel):
             wx.MessageBox(f"{err}", "Videomass", wx.ICON_ERROR, self)
             return
 
-        self.parent.switch_to_processing(
-            kwargs["type"], kwargs["logname"], datalist=kwargs
-        )
+        self.parent.switch_to_processing(kwargs["type"], kwargs["logname"], datalist=kwargs)
         return
 
     # ------------------------------------------------------------------#
@@ -697,11 +660,7 @@ class VideoToSequence(wx.Panel):
             resize, rows, cols, pad, marg = "", "", "", "", ""
         else:
             args = _("Disabled")
-            resize = (
-                f"{self.opt['Scale']} "
-                f"{self.opt['Setdar']} "
-                f"{self.opt['Setsar']}"
-            )
+            resize = f"{self.opt['Scale']} {self.opt['Setdar']} {self.opt['Setsar']}"
             if self.rdbx_opt.GetSelection() == 0:
                 rate = self.spin_rate.GetValue()
                 rows, cols, pad, marg = "", "", "", ""

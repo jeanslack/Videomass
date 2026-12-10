@@ -53,9 +53,7 @@ class MediaStreams(wx.Dialog):
         wx.Dialog.__init__(
             self,
             None,
-            style=wx.DEFAULT_DIALOG_STYLE
-            | wx.RESIZE_BORDER
-            | wx.DIALOG_NO_PARENT,
+            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER | wx.DIALOG_NO_PARENT,
         )
         sizerBase = wx.BoxSizer(wx.VERTICAL)
         self.file_select = wx.ListCtrl(
@@ -159,11 +157,7 @@ class MediaStreams(wx.Dialog):
         self.Layout()
         self.CentreOnScreen()
 
-        flist = [
-            x["format"]["filename"]
-            for x in self.data
-            if x["format"]["filename"]
-        ]
+        flist = [x["format"]["filename"] for x in self.data if x["format"]["filename"]]
 
         for index, files in enumerate(flist):
             self.file_select.InsertItem(index, files)
@@ -358,9 +352,7 @@ class MediaStreams(wx.Dialog):
                         self.video_ctrl.InsertItem(index, str(k))
                         self.video_ctrl.SetItem(index, 1, str(v))
                         if k == "index":
-                            self.video_ctrl.SetItemBackgroundColour(
-                                index, self.mark
-                            )
+                            self.video_ctrl.SetItemBackgroundColour(index, self.mark)
                         index += 1
             index = 0
             for t in select.get("streams"):
@@ -369,9 +361,7 @@ class MediaStreams(wx.Dialog):
                         self.audio_ctrl.InsertItem(index, str(k))
                         self.audio_ctrl.SetItem(index, 1, str(v))
                         if k == "index":
-                            self.audio_ctrl.SetItemBackgroundColour(
-                                index, self.mark
-                            )
+                            self.audio_ctrl.SetItemBackgroundColour(index, self.mark)
                         index += 1
             index = 0
             for t in select.get("streams"):
@@ -380,9 +370,7 @@ class MediaStreams(wx.Dialog):
                         self.subt_ctrl.InsertItem(index, str(k))
                         self.subt_ctrl.SetItem(index, 1, str(v))
                         if k == "index":
-                            self.subt_ctrl.SetItemBackgroundColour(
-                                index, self.mark
-                            )
+                            self.subt_ctrl.SetItemBackgroundColour(index, self.mark)
                         index += 1
 
         self.btn_copyclip.Disable()

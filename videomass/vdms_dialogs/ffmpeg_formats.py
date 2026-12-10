@@ -51,9 +51,7 @@ class FFmpegFormats(wx.Dialog):
         wx.Dialog.__init__(
             self,
             None,
-            style=wx.DEFAULT_DIALOG_STYLE
-            | wx.RESIZE_BORDER
-            | wx.DIALOG_NO_PARENT,
+            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER | wx.DIALOG_NO_PARENT,
         )
         # add panel
         self.panel = wx.Panel(

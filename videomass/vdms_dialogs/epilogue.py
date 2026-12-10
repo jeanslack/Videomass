@@ -45,9 +45,7 @@ class Formula(wx.Dialog):
         self.movetotrash = args[1]
         self.emptylist = args[2]
 
-        wx.Dialog.__init__(
-            self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER
-        )
+        wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
         sizbase = wx.BoxSizer(wx.VERTICAL)
         panelscroll = scrolled.ScrolledPanel(
             self,
@@ -80,10 +78,7 @@ class Formula(wx.Dialog):
         panelscroll.SetAutoLayout(1)
         panelscroll.SetupScrolling()
 
-        lab = _(
-            "When finished, once the operations "
-            "have been completed successfully:"
-        )
+        lab = _("When finished, once the operations have been completed successfully:")
         lbl = wx.StaticText(self, label=lab)
         sizbase.Add(lbl, 0, wx.LEFT | wx.TOP, 5)
         sizeropt = wx.BoxSizer(wx.HORIZONTAL)

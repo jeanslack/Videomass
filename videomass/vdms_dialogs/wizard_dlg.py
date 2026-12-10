@@ -140,14 +140,9 @@ class PageTwo(wx.Panel):
 
     MSG0 = _("Videomass is an application based on FFmpeg\n")
 
-    MSG1 = _(
-        "If FFmpeg is not on your computer, this application will be unusable"
-    )
+    MSG1 = _("If FFmpeg is not on your computer, this application will be unusable")
 
-    MSG2 = _(
-        "If you have already installed FFmpeg on your operating "
-        'system,\nclick the "Auto-detection" button.'
-    )
+    MSG2 = _('If you have already installed FFmpeg on your operating system,\nclick the "Auto-detection" button.')
 
     MSG3 = _(
         "If you want to use a version of FFmpeg located on your "
@@ -193,9 +188,7 @@ class PageTwo(wx.Panel):
             PageTwo.MSG3,
             style=wx.ALIGN_CENTRE_HORIZONTAL,
         )
-        self.detectBtn = wx.Button(
-            self, wx.ID_ANY, _("Auto-detection"), size=(-1, -1)
-        )
+        self.detectBtn = wx.Button(self, wx.ID_ANY, _("Auto-detection"), size=(-1, -1))
         self.locateBtn = wx.Button(self, wx.ID_ANY, _("Locate"), size=(-1, -1))
         self.labFFpath = wx.StaticText(
             self,
@@ -207,15 +200,11 @@ class PageTwo(wx.Panel):
         if PageTwo.OS == "Darwin":
             lab0.SetFont(wx.Font(14, wx.DEFAULT, wx.ITALIC, wx.NORMAL, 0, ""))
             lab1.SetFont(wx.Font(10, wx.SWISS, wx.ITALIC, wx.NORMAL, 0, ""))
-            self.labFFpath.SetFont(
-                wx.Font(13, wx.MODERN, wx.NORMAL, wx.BOLD, 0, "")
-            )
+            self.labFFpath.SetFont(wx.Font(13, wx.MODERN, wx.NORMAL, wx.BOLD, 0, ""))
         else:
             lab0.SetFont(wx.Font(12, wx.DEFAULT, wx.ITALIC, wx.NORMAL, 0, ""))
             lab1.SetFont(wx.Font(8, wx.SWISS, wx.ITALIC, wx.NORMAL, 0, ""))
-            self.labFFpath.SetFont(
-                wx.Font(10, wx.MODERN, wx.NORMAL, wx.BOLD, 0, "")
-            )
+            self.labFFpath.SetFont(wx.Font(10, wx.MODERN, wx.NORMAL, wx.BOLD, 0, ""))
         lab1.Wrap(450)
 
         # layout con margini laterali (wx.LEFT | wx.RIGHT)
@@ -233,9 +222,7 @@ class PageTwo(wx.Panel):
         sizer_base.Add(self.locateBtn, 0, wx.CENTER)
         sizer_base.Add((0, 25), 0)
         sizer_base.Add(self.labFFpath, 0, wx.LEFT | wx.RIGHT | wx.EXPAND, 20)
-        sizer_base.Add(
-            (0, 25), 0
-        )  # Margine inferiore per bilanciare quello superiore
+        sizer_base.Add((0, 25), 0)  # Margine inferiore per bilanciare quello superiore
 
         self.SetSizer(sizer_base)
 
@@ -301,10 +288,7 @@ class PageTwo(wx.Panel):
         if (
             exiting == "provided"
             and wx.MessageBox(
-                _(
-                    "Videomass already seems to include "
-                    "FFmpeg.\n\nDo you want to use that?"
-                ),
+                _("Videomass already seems to include FFmpeg.\n\nDo you want to use that?"),
                 _("Please confirm"),
                 wx.ICON_QUESTION | wx.CANCEL | wx.YES_NO,
                 self,
@@ -378,9 +362,7 @@ class PageThree(wx.Panel):
 
         # 350px per TextCtrl per leggere agevolmente i percorsi ffmpeg
         gridffmpeg = wx.BoxSizer(wx.HORIZONTAL)
-        self.ffmpegTxt = wx.TextCtrl(
-            self, wx.ID_ANY, "", size=(350, -1), style=wx.TE_READONLY
-        )
+        self.ffmpegTxt = wx.TextCtrl(self, wx.ID_ANY, "", size=(350, -1), style=wx.TE_READONLY)
         gridffmpeg.Add(self.ffmpegTxt, 1, wx.ALL | wx.EXPAND, 5)
 
         self.ffmpegBtn = wx.Button(self, wx.ID_ANY, "ffmpeg")
@@ -388,9 +370,7 @@ class PageThree(wx.Panel):
 
         # ffprobe
         gridffprobe = wx.BoxSizer(wx.HORIZONTAL)
-        self.ffprobeTxt = wx.TextCtrl(
-            self, wx.ID_ANY, "", size=(350, -1), style=wx.TE_READONLY
-        )
+        self.ffprobeTxt = wx.TextCtrl(self, wx.ID_ANY, "", size=(350, -1), style=wx.TE_READONLY)
         gridffprobe.Add(self.ffprobeTxt, 1, wx.ALL | wx.EXPAND, 5)
 
         self.ffprobeBtn = wx.Button(self, wx.ID_ANY, "ffprobe")
@@ -398,9 +378,7 @@ class PageThree(wx.Panel):
 
         # ffplay
         gridffplay = wx.BoxSizer(wx.HORIZONTAL)
-        self.ffplayTxt = wx.TextCtrl(
-            self, wx.ID_ANY, "", size=(350, -1), style=wx.TE_READONLY
-        )
+        self.ffplayTxt = wx.TextCtrl(self, wx.ID_ANY, "", size=(350, -1), style=wx.TE_READONLY)
         gridffplay.Add(self.ffplayTxt, 1, wx.ALL | wx.EXPAND, 5)
 
         self.ffplayBtn = wx.Button(self, wx.ID_ANY, "ffplay")
@@ -443,15 +421,10 @@ class PageThree(wx.Panel):
             _("{} location").format(self.ffmpeg),
             "",
             "",
-            "ffmpeg binary "
-            f"(*{self.ffmpeg})|*{self.ffmpeg}| "
-            f"All files (*.*)|*.*",
+            f"ffmpeg binary (*{self.ffmpeg})|*{self.ffmpeg}| All files (*.*)|*.*",
             wx.FD_OPEN | wx.FD_FILE_MUST_EXIST,
         ) as dlgfile:
-            if (
-                dlgfile.ShowModal() == wx.ID_OK
-                and os.path.basename(dlgfile.GetPath()) == self.ffmpeg
-            ):
+            if dlgfile.ShowModal() == wx.ID_OK and os.path.basename(dlgfile.GetPath()) == self.ffmpeg:
                 self.ffmpegTxt.Clear()
                 ffmpegpath = PageThree.GETPATH(dlgfile.GetPath())
                 self.ffmpegTxt.write(ffmpegpath)
@@ -469,15 +442,10 @@ class PageThree(wx.Panel):
             _("{} location").format(self.ffprobe),
             "",
             "",
-            "ffprobe binary "
-            f"(*{self.ffprobe})|*{self.ffprobe}| "
-            f"All files (*.*)|*.*",
+            f"ffprobe binary (*{self.ffprobe})|*{self.ffprobe}| All files (*.*)|*.*",
             wx.FD_OPEN | wx.FD_FILE_MUST_EXIST,
         ) as dlgfile:
-            if (
-                dlgfile.ShowModal() == wx.ID_OK
-                and os.path.basename(dlgfile.GetPath()) == self.ffprobe
-            ):
+            if dlgfile.ShowModal() == wx.ID_OK and os.path.basename(dlgfile.GetPath()) == self.ffprobe:
                 self.ffprobeTxt.Clear()
                 ffprobepath = PageThree.GETPATH(dlgfile.GetPath())
                 self.ffprobeTxt.write(ffprobepath)
@@ -495,15 +463,10 @@ class PageThree(wx.Panel):
             _("{} location").format(self.ffplay),
             "",
             "",
-            "ffplay binary "
-            f"(*{self.ffplay})|*{self.ffplay}| "
-            f"All files (*.*)|*.*",
+            f"ffplay binary (*{self.ffplay})|*{self.ffplay}| All files (*.*)|*.*",
             wx.FD_OPEN | wx.FD_FILE_MUST_EXIST,
         ) as dlgfile:
-            if (
-                dlgfile.ShowModal() == wx.ID_OK
-                and os.path.basename(dlgfile.GetPath()) == self.ffplay
-            ):
+            if dlgfile.ShowModal() == wx.ID_OK and os.path.basename(dlgfile.GetPath()) == self.ffplay:
                 self.ffplayTxt.Clear()
                 ffplaypath = PageThree.GETPATH(dlgfile.GetPath())
                 self.ffplayTxt.write(ffplaypath)
@@ -517,11 +480,7 @@ class PageThree(wx.Panel):
         Text boxes must not be empty to enable the
         `parent.Next` button.
         """
-        if (
-            self.ffprobeTxt.GetValue()
-            and self.ffmpegTxt.GetValue()
-            and self.ffplayTxt.GetValue()
-        ):
+        if self.ffprobeTxt.GetValue() and self.ffmpegTxt.GetValue() and self.ffplayTxt.GetValue():
             self.parent.btnNext.Enable()
         else:
             self.parent.btnNext.Disable()
@@ -536,10 +495,7 @@ class PageFinish(wx.Panel):
     get = wx.GetApp()
     OS = get.appset["ostype"]
     MSG0 = _("Wizard completed successfully!\n")
-    MSG1 = _(
-        "Remember that you can always change these settings "
-        "later, through the Preferences dialog."
-    )
+    MSG1 = _("Remember that you can always change these settings later, through the Preferences dialog.")
     MSG3 = _("Thank You!")
     MSG2 = _('To exit click the "Finish" button')
 
@@ -550,18 +506,10 @@ class PageFinish(wx.Panel):
         wx.Panel.__init__(self, parent, -1, style=wx.BORDER_THEME)
 
         sizer_base = wx.BoxSizer(wx.VERTICAL)
-        lab0 = wx.StaticText(
-            self, wx.ID_ANY, PageFinish.MSG0, style=wx.ALIGN_CENTRE_HORIZONTAL
-        )
-        lab1 = wx.StaticText(
-            self, wx.ID_ANY, PageFinish.MSG1, style=wx.ALIGN_CENTRE_HORIZONTAL
-        )
-        lab2 = wx.StaticText(
-            self, wx.ID_ANY, PageFinish.MSG2, style=wx.ALIGN_CENTRE_HORIZONTAL
-        )
-        lab3 = wx.StaticText(
-            self, wx.ID_ANY, PageFinish.MSG3, style=wx.ALIGN_CENTRE_HORIZONTAL
-        )
+        lab0 = wx.StaticText(self, wx.ID_ANY, PageFinish.MSG0, style=wx.ALIGN_CENTRE_HORIZONTAL)
+        lab1 = wx.StaticText(self, wx.ID_ANY, PageFinish.MSG1, style=wx.ALIGN_CENTRE_HORIZONTAL)
+        lab2 = wx.StaticText(self, wx.ID_ANY, PageFinish.MSG2, style=wx.ALIGN_CENTRE_HORIZONTAL)
+        lab3 = wx.StaticText(self, wx.ID_ANY, PageFinish.MSG3, style=wx.ALIGN_CENTRE_HORIZONTAL)
         if PageFinish.OS == "Darwin":
             lab0.SetFont(wx.Font(14, wx.DEFAULT, wx.NORMAL, wx.BOLD, 0, ""))
             lab1.SetFont(wx.Font(10, wx.SWISS, wx.ITALIC, wx.NORMAL, 0, ""))
@@ -686,10 +634,7 @@ class Wizard(wx.Dialog):
             self.pageOne.Hide()
             self.pageTwo.Show()
             self.btnBack.Enable()
-            if (
-                self.pageTwo.locateBtn.IsEnabled()
-                and self.pageTwo.detectBtn.IsEnabled()
-            ):
+            if self.pageTwo.locateBtn.IsEnabled() and self.pageTwo.detectBtn.IsEnabled():
                 self.btnNext.Disable()
 
         elif self.pageTwo.IsShown():
@@ -746,10 +691,7 @@ class Wizard(wx.Dialog):
         e.g. when the user has reached the last step of the wizard
 
         """
-        if not self.pageTwo.locateBtn.IsEnabled():
-            binfound = "local"
-        else:  # if not self.pageTwo.detectBtn.IsEnabled():
-            binfound = "system"
+        binfound = "local" if not self.pageTwo.locateBtn.IsEnabled() else "system"
 
         write_changes(self.ffmpeg, self.ffplay, self.ffprobe, binfound)
         get = wx.GetApp()

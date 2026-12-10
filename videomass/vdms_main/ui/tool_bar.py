@@ -142,9 +142,7 @@ class MainToolBar(wx.ToolBar):
 
         self.Realize()
 
-    def set_enabled_tools(
-        self, enabled: tuple[int, ...], disabled: tuple[int, ...]
-    ) -> None:
+    def set_enabled_tools(self, enabled: tuple[int, ...], disabled: tuple[int, ...]) -> None:
         """Batch enable/disable toolbar buttons by ToolID."""
         for tid in enabled:
             self.EnableTool(tid, True)

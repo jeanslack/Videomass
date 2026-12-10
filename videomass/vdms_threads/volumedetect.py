@@ -106,11 +106,7 @@ class VolumeDetectThread(BaseVideomassThread):
             *split_args("-af volumedetect -vn -sn -dn -f null "),
             nul,
         ]
-        cmd_log = (
-            subprocess.list2cmdline(cmd)
-            if self.appdata["ostype"] == "Windows"
-            else shlex.join(cmd)
-        )
+        cmd_log = subprocess.list2cmdline(cmd) if self.appdata["ostype"] == "Windows" else shlex.join(cmd)
 
         tolog(
             f"INFO: VIDEOMASS COMMAND: {cmd_log}",

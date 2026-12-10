@@ -76,9 +76,7 @@ class Transpose(wx.Dialog):
         stat = os.stat(self.video)  # reads size/modification date in ns.
         fingerprint = f"{stat.st_size}_{stat.st_mtime_ns}"
         name = os.path.splitext(os.path.basename(self.video))[0][:100]
-        self.frame = os.path.join(
-            Transpose.TMPSRC, f"{name}-{fingerprint}.png"
-        )
+        self.frame = os.path.join(Transpose.TMPSRC, f"{name}-{fingerprint}.png")
         self.stbitmap = None
         self.scaled_img = None  # Cache per l'immagine pre-scalata
         self.mills = time_to_integer(kwa["duration"].split(".")[0])
@@ -200,9 +198,7 @@ class Transpose(wx.Dialog):
         ]
         msg = _("Please wait...\nLoading image.")
         parent = self.GetParent()
-        data = generic_operation_process(
-            args, editor="Transpose", msg=msg, parent=parent, showlog=False
-        )
+        data = generic_operation_process(args, editor="Transpose", msg=msg, parent=parent, showlog=False)
         if data:
             return
         self.on_frame_ready()
@@ -220,9 +216,7 @@ class Transpose(wx.Dialog):
             self.statictxt.SetLabel(_("Preview unavailable"))
             return
 
-        self.scaled_img = img.Scale(
-            self.w_ratio, self.h_ratio, wx.IMAGE_QUALITY_NORMAL
-        )
+        self.scaled_img = img.Scale(self.w_ratio, self.h_ratio, wx.IMAGE_QUALITY_NORMAL)
         bmp = wx.Bitmap(self.scaled_img)
         self.stbitmap = wx.StaticBitmap(self.panelimg, wx.ID_ANY, bmp)
         self._center_bitmap(bmp)
@@ -311,9 +305,7 @@ class Transpose(wx.Dialog):
         """
         Rotate 180 degrees
         """
-        self._apply_rotation(
-            "transpose=2,transpose=2", 180, _("Rotate 180 degrees")
-        )
+        self._apply_rotation("transpose=2,transpose=2", 180, _("Rotate 180 degrees"))
 
     # ------------------------------------------------------------------#
 

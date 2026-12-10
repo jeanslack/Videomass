@@ -77,10 +77,7 @@ def compare_media_param(data):
             if codec_type == "video" and codec_name in image_codecs:
                 return (
                     "info",
-                    _(
-                        "Image formats (static or animated) cannot be "
-                        "concatenated with stream copy."
-                    ),
+                    _("Image formats (static or animated) cannot be concatenated with stream copy."),
                 )
                 # if items.get("codec_type") == "video":
                 com[name][items.get("index")] = [codec_name]
@@ -146,23 +143,14 @@ class Conc_Demuxer(wx.Panel):
         sizer.Add((20, 20))
         sizer_link2 = wx.BoxSizer(wx.HORIZONTAL)
         sizer.Add(sizer_link2)
-        self.lbl_msg3 = wx.StaticText(
-            self, wx.ID_ANY, label=_("Videomass Documentation:")
-        )
-        page = (
-            "https://jeanslack.github.io/Videomass/User-guide/"
-            "User_Interface_Overview_en.pdf"
-        )
-        link2 = hpl.HyperLinkCtrl(
-            self, -1, ("User Interface Overview"), URL=page
-        )
+        self.lbl_msg3 = wx.StaticText(self, wx.ID_ANY, label=_("Videomass Documentation:"))
+        page = "https://jeanslack.github.io/Videomass/User-guide/User_Interface_Overview_en.pdf"
+        link2 = hpl.HyperLinkCtrl(self, -1, ("User Interface Overview"), URL=page)
         sizer_link2.Add(self.lbl_msg3, 0, wx.ALL | wx.EXPAND, 5)
         sizer_link2.Add(link2)
         sizer_link1 = wx.BoxSizer(wx.HORIZONTAL)
         sizer.Add(sizer_link1)
-        self.lbl_msg2 = wx.StaticText(
-            self, wx.ID_ANY, label=_("Official FFmpeg documentation:")
-        )
+        self.lbl_msg2 = wx.StaticText(self, wx.ID_ANY, label=_("Official FFmpeg documentation:"))
         link1 = hpl.HyperLinkCtrl(
             self,
             -1,
@@ -241,10 +229,7 @@ class Conc_Demuxer(wx.Panel):
             textstr.append(f"file '{escaped}'")
         self.args = (
             ftext,
-            (
-                "-map 0:v? -map_chapters 0 "
-                "-map 0:s? -map 0:a? -map_metadata 0 -c copy"
-            ),
+            ("-map 0:v? -map_chapters 0 -map 0:s? -map 0:a? -map_metadata 0 -c copy"),
         )
         with open(ftext, "w", encoding="utf-8") as txt:
             txt.write("\n".join(textstr))
@@ -293,12 +278,8 @@ class Conc_Demuxer(wx.Panel):
             **keyval,
         )
         if ending.ShowModal() == wx.ID_OK:
-            (self.parent.movetotrash, self.parent.emptylist) = (
-                ending.getvalue()
-            )
-            self.parent.switch_to_processing(
-                kwargs["type"], logname, datalist=kwargs
-            )
+            (self.parent.movetotrash, self.parent.emptylist) = ending.getvalue()
+            self.parent.switch_to_processing(kwargs["type"], logname, datalist=kwargs)
 
     # -----------------------------------------------------------
 
@@ -311,10 +292,7 @@ class Conc_Demuxer(wx.Panel):
         dur = integer_to_time(self.duration)
         dest = os.path.join(destdir, newfile)
 
-        keys = _(
-            "Items to concatenate\nFile destination\nOutput Format"
-            "\nOutput multimedia type\nDuration"
-        )
+        keys = _("Items to concatenate\nFile destination\nOutput Format\nOutput multimedia type\nDuration")
         vals = f"{lenfile}\n{dest}\n{self.ext}\n{self.mediatype}\n{dur}"
 
         return {"key": keys, "val": vals}

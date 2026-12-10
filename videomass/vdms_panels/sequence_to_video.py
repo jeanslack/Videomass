@@ -124,9 +124,7 @@ class SequenceToVideo(wx.Panel):
         sizer.Add(boxctrl, 0, wx.ALL | wx.EXPAND, 5)
         siz_format = wx.BoxSizer(wx.HORIZONTAL)
         boxctrl.Add(siz_format)
-        self.ckbx_static_img = wx.CheckBox(
-            sbox, wx.ID_ANY, _("Enable a single still image")
-        )
+        self.ckbx_static_img = wx.CheckBox(sbox, wx.ID_ANY, _("Enable a single still image"))
         boxctrl.Add(self.ckbx_static_img, 0, wx.ALL | wx.EXPAND, 5)
         boxctrl.Add((15, 15), 0)
         siz_sec = wx.BoxSizer(wx.HORIZONTAL)
@@ -172,18 +170,13 @@ class SequenceToVideo(wx.Panel):
         )
         siz_pict.Add(self.cmb_fps, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
         self.cmb_fps.SetSelection(10)
-        self.btn_resize = wx.Button(
-            sbox, wx.ID_ANY, _("Resize"), size=(-1, -1)
-        )
+        self.btn_resize = wx.Button(sbox, wx.ID_ANY, _("Resize"), size=(-1, -1))
         self.btn_resize.SetBitmap(bmpresize, wx.LEFT)
         siz_pict.Add(self.btn_resize, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
         self.ckbx_far = wx.CheckBox(
             sbox,
             wx.ID_ANY,
-            _(
-                "Force original aspect ratio using\n"
-                "padding rather than stretching"
-            ),
+            _("Force original aspect ratio using\npadding rather than stretching"),
         )
         siz_pict.Add(self.ckbx_far, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
         self.ckbx_far.Disable()
@@ -193,25 +186,17 @@ class SequenceToVideo(wx.Panel):
         boxctrl.Add(siz_audio)
         self.ckbx_audio = wx.CheckBox(sbox, wx.ID_ANY, _("Include audio file"))
         siz_audio.Add(self.ckbx_audio, 0, wx.ALL | wx.CENTRE, 5)
-        self.ckbx_shortest = wx.CheckBox(
-            sbox, wx.ID_ANY, _("Play the video until audio track finishes")
-        )
+        self.ckbx_shortest = wx.CheckBox(sbox, wx.ID_ANY, _("Play the video until audio track finishes"))
         siz_audio.Add(self.ckbx_shortest, 0, wx.ALL | wx.CENTRE, 5)
         self.ckbx_shortest.Disable()
         siz_afile = wx.BoxSizer(wx.HORIZONTAL)
         boxctrl.Add(siz_afile)
-        self.btn_openaudio = wx.Button(
-            sbox, wx.ID_ANY, _("Open audio file"), size=(-1, -1)
-        )
+        self.btn_openaudio = wx.Button(sbox, wx.ID_ANY, _("Open audio file"), size=(-1, -1))
         self.btn_openaudio.SetBitmap(bmpatrack, wx.LEFT)
-        siz_afile.Add(
-            self.btn_openaudio, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5
-        )
+        siz_afile.Add(self.btn_openaudio, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
         self.btn_openaudio.Disable()
 
-        self.txt_apath = wx.TextCtrl(
-            sbox, wx.ID_ANY, size=(500, -1), style=wx.TE_READONLY
-        )
+        self.txt_apath = wx.TextCtrl(sbox, wx.ID_ANY, size=(500, -1), style=wx.TE_READONLY)
         siz_afile.Add(self.txt_apath, 0, wx.ALL, 5)
         self.txt_apath.Disable()
 
@@ -219,9 +204,7 @@ class SequenceToVideo(wx.Panel):
         siz_addparams = wx.BoxSizer(wx.HORIZONTAL)
         boxctrl.Add(siz_addparams, 0, wx.EXPAND, 0)
 
-        self.ckbx_edit = wx.CheckBox(
-            sbox, wx.ID_ANY, _("Additional arguments")
-        )
+        self.ckbx_edit = wx.CheckBox(sbox, wx.ID_ANY, _("Additional arguments"))
         siz_addparams.Add(self.ckbx_edit, 0, wx.ALL | wx.CENTRE, 5)
         self.txt_addparams = wx.TextCtrl(
             sbox,
@@ -235,9 +218,7 @@ class SequenceToVideo(wx.Panel):
         fgs1 = wx.BoxSizer(wx.VERTICAL)
         sizer_link1 = wx.BoxSizer(wx.HORIZONTAL)
         fgs1.Add(sizer_link1)
-        lbl_link = wx.StaticText(
-            self, wx.ID_ANY, label=_("Official FFmpeg documentation:")
-        )
+        lbl_link = wx.StaticText(self, wx.ID_ANY, label=_("Official FFmpeg documentation:"))
         link1 = hpl.HyperLinkCtrl(
             self,
             -1,
@@ -338,10 +319,7 @@ class SequenceToVideo(wx.Panel):
         if self.ckbx_far.IsChecked():
             width = self.opt["Scale"].split(":", maxsplit=1)[0][8:]
             height = self.opt["Scale"].split(":", maxsplit=1)[1][2:]
-            params = (
-                f":force_original_aspect_ratio=decrease:eval=frame,"
-                f"pad={width}:{height}:-1:-1:eval=frame"
-            )
+            params = f":force_original_aspect_ratio=decrease:eval=frame,pad={width}:{height}:-1:-1:eval=frame"
             scale = "".join(self.opt["Scale"] + params)
             if self.opt["Setdar"]:
                 scale = f"{scale},{self.opt['Setdar']}"
@@ -419,9 +397,7 @@ class SequenceToVideo(wx.Panel):
                     self.ckbx_far.SetValue(False)
                     self.ckbx_far.Disable()
                 else:
-                    self.btn_resize.SetBackgroundColour(
-                        wx.Colour(SequenceToVideo.VIOLET)
-                    )
+                    self.btn_resize.SetBackgroundColour(wx.Colour(SequenceToVideo.VIOLET))
                     self.opt["Scale"] = data["scale"]
                     self.opt["Setdar"] = data["setdar"]
                     self.opt["Setsar"] = data["setsar"]
@@ -492,10 +468,7 @@ class SequenceToVideo(wx.Panel):
         """
         Add audio track to video.
         """
-        fmt = (
-            "*.wav;*.aiff;*.flac;*.oga;*.ogg;*.opus;*.tta;*.m4a;"
-            "*.aac;*.ac3;*.mp3;"
-        )
+        fmt = "*.wav;*.aiff;*.flac;*.oga;*.ogg;*.opus;*.tta;*.m4a;*.aac;*.ac3;*.mp3;"
         wild = f"Audio source ({fmt})|{fmt}| All files (*.*)|*.*"
 
         with wx.FileDialog(
@@ -520,15 +493,11 @@ class SequenceToVideo(wx.Panel):
             return
 
         if probe[0]["streams"][0]["codec_type"] != "audio":
-            msg = _(
-                "Invalid file: '{}'\n\nIt doesn't appear to be an audio file."
-            ).format(pathname)
+            msg = _("Invalid file: '{}'\n\nIt doesn't appear to be an audio file.").format(pathname)
             wx.MessageBox(msg, "Videomass", wx.ICON_ERROR, self)
             return
 
-        self.btn_openaudio.SetBackgroundColour(
-            wx.Colour(SequenceToVideo.VIOLET)
-        )
+        self.btn_openaudio.SetBackgroundColour(wx.Colour(SequenceToVideo.VIOLET))
         ext = os.path.splitext(pathname)[1].replace(".", "").upper()
         self.btn_openaudio.SetLabel(ext)
         self.txt_apath.write(pathname)
@@ -544,11 +513,7 @@ class SequenceToVideo(wx.Panel):
         Set ffmpeg arguments for a slideshow.
         """
         loop = ""
-        if (
-            self.ckbx_audio.IsChecked()
-            and self.txt_apath.GetValue().strip()
-            and not self.opt["Shortest"][0]
-        ):
+        if self.ckbx_audio.IsChecked() and self.txt_apath.GetValue().strip() and not self.opt["Shortest"][0]:
             self.opt["Clock"] = integer_to_time(self.opt["ADuration"])
             sec = time_to_integer(timeline, sec=True, rnd=True)
             duration = self.opt["ADuration"]
@@ -562,10 +527,7 @@ class SequenceToVideo(wx.Panel):
         self.opt["Preinput"] = f"{loop} {framerate}"
         self.opt["Interval"] = sec
 
-        if self.txt_addparams.IsEnabled():
-            addparam = self.txt_addparams.GetValue().strip()
-        else:
-            addparam = ""
+        addparam = self.txt_addparams.GetValue().strip() if self.txt_addparams.IsEnabled() else ""
 
         cmd_2 = (
             f"{self.opt['AudioMerging']} {addparam} -vf "
@@ -583,11 +545,7 @@ class SequenceToVideo(wx.Panel):
         the checkbox `create a static video from image` is checked.
 
         """
-        if (
-            self.ckbx_audio.IsChecked()
-            and self.txt_apath.GetValue().strip()
-            and not self.opt["Shortest"][0]
-        ):
+        if self.ckbx_audio.IsChecked() and self.txt_apath.GetValue().strip() and not self.opt["Shortest"][0]:
             self.opt["Clock"] = integer_to_time(self.opt["ADuration"])
             duration = self.opt["ADuration"]
             sec = round(self.opt["ADuration"] / 1000)
@@ -599,10 +557,7 @@ class SequenceToVideo(wx.Panel):
         self.opt["Preinput"] = f"-loop 1 -t {self.opt['Clock']}"
         self.opt["Interval"] = sec
 
-        if self.txt_addparams.IsEnabled():
-            addparam = self.txt_addparams.GetValue().strip()
-        else:
-            addparam = ""
+        addparam = self.txt_addparams.GetValue().strip() if self.txt_addparams.IsEnabled() else ""
 
         cmd_2 = (
             f"{self.opt['AudioMerging']} {addparam} -vf "
@@ -623,10 +578,7 @@ class SequenceToVideo(wx.Panel):
             fname = item.get("format", {})["filename"]
 
             video_format = item.get("format", {}).get("format_name", "")
-            if (
-                not video_format
-                or video_format not in SequenceToVideo.SUPPORTED_FORMAT_NAME
-            ):
+            if not video_format or video_format not in SequenceToVideo.SUPPORTED_FORMAT_NAME:
                 wx.MessageBox(
                     _("Invalid file: '{}'").format(fname),
                     "Videomass",
@@ -656,10 +608,7 @@ class SequenceToVideo(wx.Panel):
         item = self.parent.data_files[index]
         fname = item.get("format", {})["filename"]
         video_format = item.get("format", {}).get("format_name", "")
-        if (
-            not video_format
-            or video_format not in SequenceToVideo.SUPPORTED_FORMAT_NAME
-        ):
+        if not video_format or video_format not in SequenceToVideo.SUPPORTED_FORMAT_NAME:
             wx.MessageBox(
                 _("Invalid file: '{}'").format(fname),
                 "Videomass",
@@ -704,10 +653,7 @@ class SequenceToVideo(wx.Panel):
         if not fget:
             return
 
-        if self.appdata["outputdir_asinput"]:
-            destdir = os.path.dirname(fget[1])
-        else:
-            destdir = self.appdata["outputdir"]
+        destdir = os.path.dirname(fget[1]) if self.appdata["outputdir_asinput"] else self.appdata["outputdir"]
 
         name = self.parent.fileDnDTarget.flCtrl.GetItemText(fget[0], 5)
         outputdir = trailing_name_with_prog_digit(destdir, "Still_Images")
@@ -728,16 +674,9 @@ class SequenceToVideo(wx.Panel):
             countmax = len(files)
             if self.check_to_slide():
                 return
-            if (
-                not self.opt["RESIZE"]
-                and countmax != 1
-                and compare_video_dimension(self.parent.data_files)
-            ):
+            if not self.opt["RESIZE"] and countmax != 1 and compare_video_dimension(self.parent.data_files):
                 wx.MessageBox(
-                    _(
-                        "Images need to be resized, please use Resize "
-                        "function."
-                    ),
+                    _("Images need to be resized, please use Resize function."),
                     "Videomass",
                     wx.ICON_INFORMATION,
                 )
@@ -768,9 +707,7 @@ class SequenceToVideo(wx.Panel):
             **keyval,
         )
         if ending.ShowModal() == wx.ID_OK:
-            (self.parent.movetotrash, self.parent.emptylist) = (
-                ending.getvalue()
-            )
+            (self.parent.movetotrash, self.parent.emptylist) = ending.getvalue()
         else:
             return
 
@@ -780,9 +717,7 @@ class SequenceToVideo(wx.Panel):
             wx.MessageBox(f"{err}", "Videomass", wx.ICON_ERROR, self)
             return
 
-        self.parent.switch_to_processing(
-            kwargs["type"], kwargs["logname"], datalist=kwargs
-        )
+        self.parent.switch_to_processing(kwargs["type"], kwargs["logname"], datalist=kwargs)
         return
 
     # -----------------------------------------------------------
@@ -797,10 +732,7 @@ class SequenceToVideo(wx.Panel):
         short = self.opt["Shortest"][1]
         preinput = self.opt["Preinput"]
         duration = self.opt["Interval"]
-        if self.ckbx_edit.IsChecked():
-            addargs = self.txt_addparams.GetValue()
-        else:
-            addargs = ""
+        addargs = self.txt_addparams.GetValue() if self.ckbx_edit.IsChecked() else ""
 
         keys = _(
             "Items to concatenate\nOutput filename"

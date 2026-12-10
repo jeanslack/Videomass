@@ -62,14 +62,10 @@ class Video_No_Enc(scrolled.ScrolledPanel):
         sizerbase.Add(self.labsubinfo, 0, wx.ALL | wx.CENTER, 2)
         if self.appdata["ostype"] == "Darwin":
             self.labinfo.SetFont(wx.Font(14, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            self.labsubinfo.SetFont(
-                wx.Font(12, wx.DEFAULT, wx.NORMAL, wx.NORMAL)
-            )
+            self.labsubinfo.SetFont(wx.Font(12, wx.DEFAULT, wx.NORMAL, wx.NORMAL))
         else:
             self.labinfo.SetFont(wx.Font(11, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            self.labsubinfo.SetFont(
-                wx.Font(9, wx.DEFAULT, wx.NORMAL, wx.NORMAL)
-            )
+            self.labsubinfo.SetFont(wx.Font(9, wx.DEFAULT, wx.NORMAL, wx.NORMAL))
         self.SetSizer(sizerbase)  # set panel
         self.SetAutoLayout(1)
         self.SetupScrolling()

@@ -82,11 +82,7 @@ class ConcatDemuxer(BaseVideomassThread):
             *split_args(self.kwa["args"][1]),
             self.kwa["destination"],
         ]
-        cmd_log = (
-            subprocess.list2cmdline(cmd)
-            if sys.platform == "win32"
-            else shlex.join(cmd)
-        )
+        cmd_log = subprocess.list2cmdline(cmd) if sys.platform == "win32" else shlex.join(cmd)
         count = (
             f"{self.kwa['nmax']} Items in progress...\nSource: "
             f'"{self.kwa["source"]}"\nDestination: '
@@ -175,10 +171,7 @@ class ConcatDemuxer(BaseVideomassThread):
 
                     exit_code = self.process.wait()
                     if exit_code != 0:  # ffmpeg error
-                        errstr = (
-                            f"[VIDEOMASS]: Failed! Error "
-                            f"Exit Code: {exit_code}"
-                        )
+                        errstr = f"[VIDEOMASS]: Failed! Error Exit Code: {exit_code}"
                         logfile.write(errstr)
                         wx.CallAfter(
                             pub.sendMessage,

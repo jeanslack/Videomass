@@ -51,10 +51,7 @@ def convert_images(*varargs, **kwargs):
     imagenames = varargs[3]
     creationflags = varargs[4]
 
-    count1 = (
-        f"Preparing temporary files...\nSource: Imported file list\n"
-        f'Destination: "{tmpdir}"\n'
-    )
+    count1 = f'Preparing temporary files...\nSource: Imported file list\nDestination: "{tmpdir}"\n'
     wx.CallAfter(
         pub.sendMessage,
         "COUNT_EVT",
@@ -80,11 +77,7 @@ def convert_images(*varargs, **kwargs):
                 files,
                 tmpf,
             ]
-            cmd_log = (
-                subprocess.list2cmdline(cmd_1)
-                if sys.platform != "win32"
-                else shlex.join(cmd_1)
-            )
+            cmd_log = subprocess.list2cmdline(cmd_1) if sys.platform != "win32" else shlex.join(cmd_1)
             logf.write(f"\n|{prognum}|[COMMAND]:\n{cmd_log}\n")
 
             try:
@@ -101,10 +94,7 @@ def convert_images(*varargs, **kwargs):
 
                 if proc1.returncode:  # ffmpeg error
                     if error:
-                        status = (
-                            f"[VIDEOMASS]: Error Exit Status: "
-                            f"{proc1.returncode} {error}"
-                        )
+                        status = f"[VIDEOMASS]: Error Exit Status: {proc1.returncode} {error}"
                         wx.CallAfter(
                             pub.sendMessage,
                             "NOTIFICATIONS_MSG_EVT",
@@ -134,9 +124,7 @@ def convert_images(*varargs, **kwargs):
                 return f"[PYTHON]: error: {err}"
 
     time.sleep(0.5)
-    wx.CallAfter(
-        pub.sendMessage, "COUNT_EVT", count="", duration=0, end="DONE"
-    )
+    wx.CallAfter(pub.sendMessage, "COUNT_EVT", count="", duration=0, end="DONE")
     return None
 
 
@@ -152,10 +140,7 @@ def resizing_process(*varargs, **kwargs):
     logfile = varargs[3]
     creationflags = varargs[4]
 
-    count1 = (
-        f"\n\nFile resizing...\nSource: Temporary directory\n"
-        f'Destination: "{tmpdir}"'
-    )
+    count1 = f'\n\nFile resizing...\nSource: Temporary directory\nDestination: "{tmpdir}"'
 
     wx.CallAfter(
         pub.sendMessage,
@@ -176,11 +161,7 @@ def resizing_process(*varargs, **kwargs):
         *split_args(cmdargs),
         tmpfout,
     ]
-    cmd_log = (
-        subprocess.list2cmdline(cmd_1)
-        if sys.platform != "win32"
-        else shlex.join(cmd_1)
-    )
+    cmd_log = subprocess.list2cmdline(cmd_1) if sys.platform != "win32" else shlex.join(cmd_1)
     tolog(
         f"\nFile resizing...\n\n[COMMAND]:\n{cmd_log}",
         logfile,
@@ -202,10 +183,7 @@ def resizing_process(*varargs, **kwargs):
 
         if proc1.returncode:  # ffmpeg error
             if error:
-                status = (
-                    f"[VIDEOMASS]: Error Exit Status: "
-                    f"{proc1.returncode} {error}"
-                )
+                status = f"[VIDEOMASS]: Error Exit Status: {proc1.returncode} {error}"
                 wx.CallAfter(
                     pub.sendMessage,
                     "NOTIFICATIONS_MSG_EVT",
@@ -236,9 +214,7 @@ def resizing_process(*varargs, **kwargs):
         return f"[PYTHON]: error: {err}"
 
     time.sleep(0.5)
-    wx.CallAfter(
-        pub.sendMessage, "COUNT_EVT", count="", duration=0, end="DONE"
-    )
+    wx.CallAfter(pub.sendMessage, "COUNT_EVT", count="", duration=0, end="DONE")
     return None
 
 
@@ -284,15 +260,8 @@ class SlideshowMaker(BaseVideomassThread):
             *split_args(self.kwa["args"]),
             self.destination,
         ]
-        cmd_log = (
-            subprocess.list2cmdline(cmd_2)
-            if self.appdata["ostype"] == "Windows"
-            else shlex.join(cmd_2)
-        )
-        count = (
-            f'\n\nVideo production...\nSource: "{tempdir}"\n'
-            f'Destination: "{self.destination}"\n'
-        )
+        cmd_log = subprocess.list2cmdline(cmd_2) if self.appdata["ostype"] == "Windows" else shlex.join(cmd_2)
+        count = f'\n\nVideo production...\nSource: "{tempdir}"\nDestination: "{self.destination}"\n'
         tolog(
             f"{count}\n\n[COMMAND]:\n{cmd_log}",
             logf,
@@ -360,9 +329,7 @@ class SlideshowMaker(BaseVideomassThread):
                 if tmpproc2 is not None or self.stop_work_thread:
                     msg = "STOP" if self.stop_work_thread else "FAILED"
                     stopcmd = "[VIDEOMASS]: STOP command received."
-                    errstr = (
-                        f"[VIDEOMASS]: Failed! Error Exit Code: {tmpproc2}"
-                    )
+                    errstr = f"[VIDEOMASS]: Failed! Error Exit Code: {tmpproc2}"
                     out = stopcmd if self.stop_work_thread else errstr
 
                     wx.CallAfter(
@@ -425,10 +392,7 @@ class SlideshowMaker(BaseVideomassThread):
                     exit_code = self.process.wait()
                     if exit_code != 0:  # ffmpeg error
                         out = self.process.communicate()[1]
-                        errstr = (
-                            f"[VIDEOMASS]: Failed! Error "
-                            f"Exit Code: {exit_code}"
-                        )
+                        errstr = f"[VIDEOMASS]: Failed! Error Exit Code: {exit_code}"
                         logfile.write(errstr)
                         wx.CallAfter(
                             pub.sendMessage,

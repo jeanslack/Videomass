@@ -111,13 +111,7 @@ class PrstPan(wx.Panel):
         bmprestall = get_bmp(icons["restoreall"], ((16, 16)))
         bmprestsel = get_bmp(icons["restoreselected"], ((16, 16)))
 
-        prst = sorted(
-            [
-                os.path.splitext(x)[0]
-                for x in os.listdir(self.user_prst)
-                if os.path.splitext(x)[1] == ".json"
-            ]
-        )
+        prst = sorted([os.path.splitext(x)[0] for x in os.listdir(self.user_prst) if os.path.splitext(x)[1] == ".json"])
         wx.Panel.__init__(self, parent, -1)
         sizer_base = wx.BoxSizer(wx.VERTICAL)
         boxprst = wx.StaticBox(self, wx.ID_ANY, _("Presets"))
@@ -154,9 +148,7 @@ class PrstPan(wx.Panel):
         self.btn_restoredef = wx.Button(boxprst, wx.ID_ANY, "", size=(40, -1))
         self.btn_restoredef.SetBitmap(bmprestsel, wx.LEFT)
         fgs1.Add(self.btn_restoredef, 0, wx.ALL | wx.CENTRE, 5)
-        self.btn_restorealldefault = wx.Button(
-            boxprst, wx.ID_ANY, "", size=(40, -1)
-        )
+        self.btn_restorealldefault = wx.Button(boxprst, wx.ID_ANY, "", size=(40, -1))
         self.btn_restorealldefault.SetBitmap(bmprestall, wx.LEFT)
         fgs1.Add(self.btn_restorealldefault, 0, wx.ALL | wx.CENTRE, 5)
         self.btn_refresh = wx.Button(boxprst, wx.ID_ANY, "", size=(40, -1))
@@ -178,26 +170,18 @@ class PrstPan(wx.Panel):
         )
         # --- profile buttons
         grid_profiles = wx.FlexGridSizer(0, 4, 0, 5)
-        self.btn_newprofile = wx.Button(
-            boxprof_obj, wx.ID_ANY, _("Write"), size=(-1, -1)
-        )
+        self.btn_newprofile = wx.Button(boxprof_obj, wx.ID_ANY, _("Write"), size=(-1, -1))
         self.btn_newprofile.SetBitmap(bmpnewprf, wx.LEFT)
         grid_profiles.Add(self.btn_newprofile, 0, wx.ALL, 0)
-        self.btn_delprofile = wx.Button(
-            boxprof_obj, wx.ID_ANY, _("Delete"), size=(-1, -1)
-        )
+        self.btn_delprofile = wx.Button(boxprof_obj, wx.ID_ANY, _("Delete"), size=(-1, -1))
         self.btn_delprofile.SetBitmap(bmpdelprf, wx.LEFT)
         self.btn_delprofile.Disable()
         grid_profiles.Add(self.btn_delprofile, 0, wx.ALL, 0)
-        self.btn_editprofile = wx.Button(
-            boxprof_obj, wx.ID_ANY, _("Edit"), size=(-1, -1)
-        )
+        self.btn_editprofile = wx.Button(boxprof_obj, wx.ID_ANY, _("Edit"), size=(-1, -1))
         self.btn_editprofile.SetBitmap(bmpeditprf, wx.LEFT)
         self.btn_editprofile.Disable()
         grid_profiles.Add(self.btn_editprofile, 0, wx.ALL, 0)
-        self.btn_copyprofile = wx.Button(
-            boxprof_obj, wx.ID_ANY, _("Duplicate"), size=(-1, -1)
-        )
+        self.btn_copyprofile = wx.Button(boxprof_obj, wx.ID_ANY, _("Duplicate"), size=(-1, -1))
         self.btn_copyprofile.SetBitmap(bmpcopyprf, wx.LEFT)
         self.btn_copyprofile.Disable()
         grid_profiles.Add(self.btn_copyprofile, 0, wx.ALL, 0)
@@ -291,31 +275,15 @@ class PrstPan(wx.Panel):
         self.Layout()
 
         if self.appdata["ostype"] == "Darwin":
-            self.pass_1_pre.SetFont(
-                wx.Font(10, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL)
-            )
-            self.pass_2_pre.SetFont(
-                wx.Font(10, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL)
-            )
-            self.txt_1cmd.SetFont(
-                wx.Font(10, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL)
-            )
-            self.txt_2cmd.SetFont(
-                wx.Font(10, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL)
-            )
+            self.pass_1_pre.SetFont(wx.Font(10, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
+            self.pass_2_pre.SetFont(wx.Font(10, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
+            self.txt_1cmd.SetFont(wx.Font(10, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
+            self.txt_2cmd.SetFont(wx.Font(10, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
         else:
-            self.pass_1_pre.SetFont(
-                wx.Font(8, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL)
-            )
-            self.pass_2_pre.SetFont(
-                wx.Font(8, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL)
-            )
-            self.txt_1cmd.SetFont(
-                wx.Font(8, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL)
-            )
-            self.txt_2cmd.SetFont(
-                wx.Font(8, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL)
-            )
+            self.pass_1_pre.SetFont(wx.Font(8, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
+            self.pass_2_pre.SetFont(wx.Font(8, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
+            self.txt_1cmd.SetFont(wx.Font(8, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
+            self.txt_2cmd.SetFont(wx.Font(8, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
 
         # ----------------------Binder (EVT)----------------------#
         self.Bind(wx.EVT_COMBOBOX, self.on_preset_selection, self.cmbx_prst)
@@ -332,9 +300,7 @@ class PrstPan(wx.Panel):
         self.Bind(wx.EVT_BUTTON, self.preset_import, self.btn_restore)
         self.Bind(wx.EVT_BUTTON, self.preset_default, self.btn_restoredef)
         self.Bind(wx.EVT_BUTTON, self.preset_import_all, self.btn_restoreall)
-        self.Bind(
-            wx.EVT_BUTTON, self.preset_default_all, self.btn_restorealldefault
-        )
+        self.Bind(wx.EVT_BUTTON, self.preset_default_all, self.btn_restorealldefault)
         self.Bind(wx.EVT_BUTTON, self.presets_refresh, self.btn_refresh)
 
         # ---------------------------- defaults
@@ -411,11 +377,7 @@ class PrstPan(wx.Panel):
         """
         if reset_cmbx:
             prst = sorted(
-                [
-                    os.path.splitext(x)[0]
-                    for x in os.listdir(self.user_prst)
-                    if os.path.splitext(x)[1] == ".json"
-                ]
+                [os.path.splitext(x)[0] for x in os.listdir(self.user_prst) if os.path.splitext(x)[1] == ".json"]
             )
             self.cmbx_prst.Clear()
             self.cmbx_prst.AppendItems(prst)
@@ -451,9 +413,7 @@ class PrstPan(wx.Panel):
         self.lctrl.InsertColumn(2, _("Output Format"), width=colw[2])
         self.lctrl.InsertColumn(3, _("Supported Format List"), width=colw[3])
 
-        tofile = os.path.join(
-            self.user_prst, self.cmbx_prst.GetValue() + ".json"
-        )
+        tofile = os.path.join(self.user_prst, self.cmbx_prst.GetValue() + ".json")
         collections = json_data(tofile)
         if collections == "error":
             return
@@ -510,9 +470,7 @@ class PrstPan(wx.Panel):
         Event when selecting a profile in the lctrl,
         this update the request data of the objects.
         """
-        tofile = os.path.join(
-            self.user_prst, self.cmbx_prst.GetValue() + ".json"
-        )
+        tofile = os.path.join(self.user_prst, self.cmbx_prst.GetValue() + ".json")
         collections = json_data(tofile)
         selected = event.GetText()  # event.GetText is a Name Profile
         self.txt_1cmd.SetValue("")
@@ -579,22 +537,13 @@ class PrstPan(wx.Panel):
 
             filename = fileDialog.GetPath()
             if os.path.splitext(filename)[1].strip() != ".json":
-                wx.LogError(
-                    _(
-                        "Invalid file name, make sure to provide a "
-                        "valid name including the «.json» extension"
-                    )
-                )
+                wx.LogError(_("Invalid file name, make sure to provide a valid name including the «.json» extension"))
                 return
             try:
                 with open(filename, "w", encoding="utf-8") as file:
                     file.write("[]")
             except OSError:
-                wx.LogError(
-                    _("Cannot save current data in file '{}'.").format(
-                        filename
-                    )
-                )
+                wx.LogError(_("Cannot save current data in file '{}'.").format(filename))
                 return
         if filename:
             wx.MessageBox(
@@ -634,9 +583,7 @@ class PrstPan(wx.Panel):
                 os.mkdir(os.path.join(self.user_prst, "Removals"))
         except OSError as err:
             wx.MessageBox(
-                _("{}\n\nSorry, removal failed, cannot continue..").format(
-                    err
-                ),
+                _("{}\n\nSorry, removal failed, cannot continue..").format(err),
                 "Videomass",
                 wx.ICON_ERROR,
                 self,
@@ -665,18 +612,13 @@ class PrstPan(wx.Panel):
         combvalue = self.cmbx_prst.GetValue()
         tofile = os.path.join(self.user_prst, combvalue + ".json")
 
-        dlg = wx.DirDialog(
-            self, _("Open a destination folder"), "", style=wx.DD_DEFAULT_STYLE
-        )
+        dlg = wx.DirDialog(self, _("Open a destination folder"), "", style=wx.DD_DEFAULT_STYLE)
         if dlg.ShowModal() == wx.ID_OK:
             path = dlg.GetPath()
             if (
                 os.path.exists(os.path.join(path, combvalue + ".json"))
                 and wx.MessageBox(
-                    _(
-                        "A file with this name already exists, "
-                        "do you want to overwrite it?"
-                    ),
+                    _("A file with this name already exists, do you want to overwrite it?"),
                     _("Please confirm"),
                     wx.ICON_QUESTION | wx.CANCEL | wx.YES_NO,
                     self,
@@ -685,17 +627,13 @@ class PrstPan(wx.Panel):
             ):
                 return
 
-            status = copy_restore(
-                tofile, os.path.join(path, combvalue + ".json")
-            )
+            status = copy_restore(tofile, os.path.join(path, combvalue + ".json"))
             dlg.Destroy()
 
             if status:
                 wx.MessageBox(f"{status}", "Videomass", wx.ICON_ERROR, self)
                 return
-            wx.MessageBox(
-                _("Backup completed successfully"), "Videomass", wx.OK, self
-            )
+            wx.MessageBox(_("Backup completed successfully"), "Videomass", wx.OK, self)
 
     # ------------------------------------------------------------------#
 
@@ -705,9 +643,7 @@ class PrstPan(wx.Panel):
         """
         src = self.user_prst
 
-        dialsave = wx.DirDialog(
-            self, _("Open a destination folder"), "", wx.DD_DEFAULT_STYLE
-        )
+        dialsave = wx.DirDialog(self, _("Open a destination folder"), "", wx.DD_DEFAULT_STYLE)
         if dialsave.ShowModal() == wx.ID_OK:
             dest = dialsave.GetPath()
             status = copydir_recursively(src, dest, "Videomass-presets-backup")
@@ -759,9 +695,7 @@ class PrstPan(wx.Panel):
             ):
                 return
 
-            update_oudated_profiles(
-                newincoming, os.path.join(self.user_prst, new)
-            )
+            update_oudated_profiles(newincoming, os.path.join(self.user_prst, new))
         status = copy_restore(newincoming, os.path.join(self.user_prst, new))
         if status:
             wx.MessageBox(f"{status}", "Videomass", wx.ICON_ERROR, self)
@@ -830,9 +764,7 @@ class PrstPan(wx.Panel):
         # Return a new set with elements common to the set and all others.
         # In short, copy only files with matching basenames.
         for f in set(incom).intersection(outcom):
-            err = update_oudated_profiles(
-                os.path.join(source, f), os.path.join(self.user_prst, f)
-            )
+            err = update_oudated_profiles(os.path.join(source, f), os.path.join(self.user_prst, f))
             if err:
                 wx.MessageBox(f"{err}", "Videomass", wx.ICON_ERROR, self)
                 return err
@@ -864,10 +796,7 @@ class PrstPan(wx.Panel):
         userprst = os.path.join(self.user_prst, combvalue + ".json")
         if not os.path.exists(sourceprst) and not os.path.isfile(sourceprst):
             wx.MessageBox(
-                _(
-                    "The selected preset is not part of Videomass's "
-                    "default presets."
-                ),
+                _("The selected preset is not part of Videomass's default presets."),
                 "Videomass",
                 wx.ICON_INFORMATION,
                 self,
@@ -922,9 +851,7 @@ class PrstPan(wx.Panel):
             if os.path.exists(self.user_prst):
                 # create a dir backup
                 datenow = time.strftime("%H%M%S-%a_%d_%B_%Y")
-                err = os.rename(
-                    self.user_prst, f"{self.user_prst}-{datenow}-Backup"
-                )
+                err = os.rename(self.user_prst, f"{self.user_prst}-{datenow}-Backup")
                 if err:
                     wx.MessageBox(f"{err}", "Videomass", wx.ICON_ERROR, self)
                     return
@@ -933,9 +860,7 @@ class PrstPan(wx.Panel):
             if err:
                 wx.MessageBox(f"{err}", "Videomass", wx.ICON_ERROR, self)
             else:
-                wx.MessageBox(
-                    _("Successful recovery"), "Videomass", wx.OK, self
-                )
+                wx.MessageBox(_("Successful recovery"), "Videomass", wx.OK, self)
                 self.reset_list(True)
                 self.on_deselect(self, cleardata=False)
 
@@ -978,9 +903,7 @@ class PrstPan(wx.Panel):
         selprst = self.cmbx_prst.GetValue()
         tofile = os.path.join(self.user_prst, selprst + ".json")
         title = _("Edit profile on «{0}»").format(selprst)
-        prstdialog = setting_profiles.SettingProfile(
-            self, "edit", tofile, self.array, title
-        )
+        prstdialog = setting_profiles.SettingProfile(self, "edit", tofile, self.array, title)
         ret = prstdialog.ShowModal()
         if ret == wx.ID_OK:
             self.reset_list()  # re-charging lctrl with newer
@@ -992,9 +915,7 @@ class PrstPan(wx.Panel):
         """
         Copy (duplicate) selected profile
         """
-        tofile = os.path.join(
-            self.user_prst, self.cmbx_prst.GetValue() + ".json"
-        )
+        tofile = os.path.join(self.user_prst, self.cmbx_prst.GetValue() + ".json")
         newprst = write_new_profile(
             tofile,
             Name=f"{self.array[0]} (duplicated)",
@@ -1019,20 +940,14 @@ class PrstPan(wx.Panel):
         """
         if (
             wx.MessageBox(
-                _(
-                    "Are you sure you want to delete the "
-                    "selected profile? It will no longer be "
-                    "possible to recover it."
-                ),
+                _("Are you sure you want to delete the selected profile? It will no longer be possible to recover it."),
                 _("Please confirm"),
                 wx.ICON_WARNING | wx.YES_NO | wx.CANCEL,
                 self,
             )
             == wx.YES
         ):
-            tofile = os.path.join(
-                self.user_prst, self.cmbx_prst.GetValue() + ".json"
-            )
+            tofile = os.path.join(self.user_prst, self.cmbx_prst.GetValue() + ".json")
             delete_profiles(tofile, self.array[0])
             self.reset_list()
             self.on_deselect(self, cleardata=False)
@@ -1052,8 +967,7 @@ class PrstPan(wx.Panel):
             return None
 
         if self.array[2].strip() != self.txt_1cmd.GetValue().strip() or (
-            self.array[3].strip() != self.txt_2cmd.GetValue().strip()
-            and self.txtcmdedited
+            self.array[3].strip() != self.txt_2cmd.GetValue().strip() and self.txtcmdedited
         ):
             msg = _(
                 "The selected profile command has been "
@@ -1142,9 +1056,7 @@ class PrstPan(wx.Panel):
 
         f_src, f_dest = check[0][0], check[1][0]
         kwargs = self.get_codec_args()
-        dur, ss, et = update_timeseq_duration(
-            self.parent.time_seq, self.parent.duration
-        )
+        dur, ss, et = update_timeseq_duration(self.parent.time_seq, self.parent.duration)
         kwargs["start-time"], kwargs["end-time"] = ss, et
         kwargs["logname"] = logname
         kwargs["extension"] = "" if self.array[5] == "copy" else self.array[5]
@@ -1169,9 +1081,7 @@ class PrstPan(wx.Panel):
 
         f_src, f_dest = check
         kwargs = self.get_codec_args()
-        dur, ss, et = update_timeseq_duration(
-            self.parent.time_seq, self.parent.duration
-        )
+        dur, ss, et = update_timeseq_duration(self.parent.time_seq, self.parent.duration)
         kwargs["start-time"], kwargs["end-time"] = ss, et
         kwargs["extension"] = "" if self.array[5] == "copy" else self.array[5]
 
@@ -1192,12 +1102,8 @@ class PrstPan(wx.Panel):
             **keyval,
         )
         if ending.ShowModal() == wx.ID_OK:
-            (self.parent.movetotrash, self.parent.emptylist) = (
-                ending.getvalue()
-            )
-            self.parent.switch_to_processing(
-                kwargs["type"], logname, datalist=batchlist
-            )
+            (self.parent.movetotrash, self.parent.emptylist) = ending.getvalue()
+            self.parent.switch_to_processing(kwargs["type"], logname, datalist=batchlist)
         return
 
     # ----------------------------------------------------------------#
@@ -1225,8 +1131,5 @@ class PrstPan(wx.Panel):
             "Encoding passes\nProfile Used\nOutput Format\n"
             "Start of segment\nClip duration"
         )
-        vals = (
-            f"{cntmax}\n{dest}\n{kwa['preset name']}"
-            f"\n{passes}\n{self.array[0]}\n{self.array[5]}\n{sst}\n{endt}"
-        )
+        vals = f"{cntmax}\n{dest}\n{kwa['preset name']}\n{passes}\n{self.array[0]}\n{self.array[5]}\n{sst}\n{endt}"
         return {"key": keys, "val": vals}

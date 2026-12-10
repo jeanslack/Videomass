@@ -83,9 +83,7 @@ def ffprobe(filename, cmd="ffprobe", txtenc="utf-8", **kwargs):
     args.extend(from_kwargs_to_args(kwargs))
     args.append(filename)
 
-    creationflags = (
-        subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
-    )
+    creationflags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
     try:
         with subprocess.Popen(
             args,

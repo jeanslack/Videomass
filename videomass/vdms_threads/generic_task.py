@@ -63,10 +63,7 @@ class FFmpegGenericTaskOutLines(BaseVideomassThread):
 
     """
 
-    STOP = (
-        "WARNING: [VIDEOMASS]: STOP command received by signal "
-        "event.\nTerminated process "
-    )
+    STOP = "WARNING: [VIDEOMASS]: STOP command received by signal event.\nTerminated process "
 
     def __init__(self, args, procname="Unknown", logfile="logfile.log"):
         """
@@ -90,15 +87,10 @@ class FFmpegGenericTaskOutLines(BaseVideomassThread):
         Start thread
 
         """
-        cmd_log = (
-            subprocess.list2cmdline(self.cmd)
-            if sys.platform == "win32"
-            else shlex.join(self.cmd)
-        )
+        cmd_log = subprocess.list2cmdline(self.cmd) if sys.platform == "win32" else shlex.join(self.cmd)
         with open(self.logfile, "a", encoding="utf-8") as logfile:
             tolog(
-                f"INFO: VIDEOMASS TASK: {self.procname}\n"
-                f"INFO: VIDEOMASS COMMAND: {cmd_log}",
+                f"INFO: VIDEOMASS TASK: {self.procname}\nINFO: VIDEOMASS COMMAND: {cmd_log}",
                 logfile,
                 sep=True,
                 wdate=True,
@@ -125,8 +117,7 @@ class FFmpegGenericTaskOutLines(BaseVideomassThread):
                                 return
                             output = self.process.communicate()[1]
                             tolog(
-                                FFmpegGenericTaskOutLines.STOP
-                                + f"with PID {self.process.pid}",
+                                FFmpegGenericTaskOutLines.STOP + f"with PID {self.process.pid}",
                                 logfile,
                                 openf=False,
                             )
@@ -190,11 +181,7 @@ class FFmpegGenericTask(Thread):
         self.status = None
         self.stop_work_thread = None
         self.proc = None
-        self.creationflags = (
-            subprocess.CREATE_NO_WINDOW
-            if self.appdata["ostype"] == "Windows"
-            else 0
-        )
+        self.creationflags = subprocess.CREATE_NO_WINDOW if self.appdata["ostype"] == "Windows" else 0
 
         Thread.__init__(self)
 
@@ -205,14 +192,9 @@ class FFmpegGenericTask(Thread):
         Start thread
 
         """
-        cmd_log = (
-            subprocess.list2cmdline(self.cmd)
-            if sys.platform == "win32"
-            else shlex.join(self.cmd)
-        )
+        cmd_log = subprocess.list2cmdline(self.cmd) if sys.platform == "win32" else shlex.join(self.cmd)
         tolog(
-            f"INFO: VIDEOMASS TASK: {self.procname}\n"
-            f"INFO: VIDEOMASS COMMAND: {cmd_log}",
+            f"INFO: VIDEOMASS TASK: {self.procname}\nINFO: VIDEOMASS COMMAND: {cmd_log}",
             self.logfile,
             sep=True,
             wdate=True,

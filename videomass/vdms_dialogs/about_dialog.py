@@ -50,37 +50,25 @@ def show_about_dlg(parent, videomass_icon, aboutrel=about_app):
     info.SetIcon(wx.Icon(videomass_icon, type=wx.BITMAP_TYPE_PNG))
     info.SetName(f"{name_upper}")
     info.SetVersion(f"v{version}")
-    info.SetDescription(
-        _("Cross-platform graphical user interface for FFmpeg\n")
-    )
+    info.SetDescription(_("Cross-platform graphical user interface for FFmpeg\n"))
     info.SetCopyright(f"Copyright {copyr} {author[0]} {author[1]}")
     info.SetWebSite(website)
     info.SetLicence(long_lic)
     info.AddDeveloper(f"{author[0]} <{mail}>")
     info.AddDocWriter("Gianluca Pernigotto <jeanlucperni@gmail.com>")
 
-    info.AddTranslator(
-        "AbdEl-Rahman Mohammed Hassan https://github.com/vfggf95565 (ar_SA)"
-    )
+    info.AddTranslator("AbdEl-Rahman Mohammed Hassan https://github.com/vfggf95565 (ar_SA)")
     info.AddTranslator("schenklklopfer <@schenklklopfer> (de_DE)")
-    info.AddTranslator(
-        "katnatek from blogdrake https://www.blogdrake.net/ (es_ES)"
-    )
-    info.AddTranslator(
-        "katnatek from blogdrake https://www.blogdrake.net/ (es_CU)"
-    )
-    info.AddTranslator(
-        "katnatek from blogdrake https://www.blogdrake.net/ (es_MX)"
-    )
+    info.AddTranslator("katnatek from blogdrake https://www.blogdrake.net/ (es_ES)")
+    info.AddTranslator("katnatek from blogdrake https://www.blogdrake.net/ (es_CU)")
+    info.AddTranslator("katnatek from blogdrake https://www.blogdrake.net/ (es_MX)")
     info.AddTranslator("Phil Aug <philiaug@live.fr> (fr_FR)")
     info.AddTranslator("Gianluca Pernigotto <jeanlucperni@gmail.com> (it_IT)")
     info.AddTranslator("bovirus https://github.com/bovirus (it_IT)")
     info.AddTranslator("coolvitto https://github.com/coolvitto (ja_JP)")
 
     info.AddTranslator("Roelof Berkepeis <roelof@imoma.eu> (nl_NL)")
-    info.AddTranslator(
-        "johannesdedoper https://github.com/johannesdedoper (nl_NL)"
-    )
+    info.AddTranslator("johannesdedoper https://github.com/johannesdedoper (nl_NL)")
     info.AddTranslator("Samuel http://littlesvr.ca/ostd/ (pt_BR)")
     info.AddTranslator("ChourS <ChourS2008@yandex.ru> (ru_RU)")
     info.AddTranslator("Olesya Gerasimenko <goa@altlinux.org> (ru_RU)")

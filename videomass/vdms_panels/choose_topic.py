@@ -58,9 +58,7 @@ class Choose_Topic(wx.Panel):
 
         wx.Panel.__init__(self, parent, -1, style=wx.TAB_TRAVERSAL)
 
-        welcome = wx.StaticText(
-            self, wx.ID_ANY, (_("Welcome to Videomass")), style=wx.ALIGN_CENTER
-        )
+        welcome = wx.StaticText(self, wx.ID_ANY, (_("Welcome to Videomass")), style=wx.ALIGN_CENTER)
         version = wx.StaticText(
             self,
             wx.ID_ANY,
@@ -71,17 +69,10 @@ class Choose_Topic(wx.Panel):
         sizer_base.Add(50, 50)
         sizer_base.Add(welcome, 0, wx.EXPAND | wx.TOP, 10)
         sizer_base.Add(version, 0, wx.BOTTOM | wx.ALIGN_CENTER, 10)
-        if self.appdata["ostype"] == "Windows":
-            style = wx.BU_LEFT | wx.BORDER_NONE
-        else:
-            style = wx.BU_LEFT
-        presets_mng = wx.Button(
-            self, wx.ID_ANY, _("Presets Manager"), size=(300, -1), style=style
-        )
+        style = wx.BU_LEFT | wx.BORDER_NONE if self.appdata["ostype"] == "Windows" else wx.BU_LEFT
+        presets_mng = wx.Button(self, wx.ID_ANY, _("Presets Manager"), size=(300, -1), style=style)
         presets_mng.SetBitmap(bmpPrstmng, wx.LEFT)
-        avconv = wx.Button(
-            self, wx.ID_ANY, _("AV-Conversions"), size=(300, -1), style=style
-        )
+        avconv = wx.Button(self, wx.ID_ANY, _("AV-Conversions"), size=(300, -1), style=style)
         avconv.SetBitmap(bmpAVconv, wx.LEFT)
         conc = wx.Button(
             self,
@@ -108,22 +99,16 @@ class Choose_Topic(wx.Panel):
         )
         videotoimages.SetBitmap(bmpTopictures, wx.LEFT)
         grid_btntop = wx.FlexGridSizer(1, 2, 20, 20)
-        grid_btntop.AddMany(
-            [(presets_mng, 0, wx.EXPAND), (avconv, 0, wx.EXPAND)]
-        )
+        grid_btntop.AddMany([(presets_mng, 0, wx.EXPAND), (avconv, 0, wx.EXPAND)])
         grid_btnbot = wx.FlexGridSizer(2, 2, 20, 20)
-        grid_btnbot.AddMany(
-            [(slideshow, 0, wx.EXPAND), (videotoimages, 0, wx.EXPAND)]
-        )
+        grid_btnbot.AddMany([(slideshow, 0, wx.EXPAND), (videotoimages, 0, wx.EXPAND)])
         sizer_base.Add(grid_btntop, 0, wx.ALIGN_CENTER | wx.TOP, 20)
         sizer_base.Add(conc, 0, wx.ALIGN_CENTER | wx.TOP | wx.BOTTOM, 20)
         sizer_base.Add(grid_btnbot, 0, wx.ALIGN_CENTER | wx.BOTTOM, 30)
 
         # Pushes everything that follows toward the bottom of the panel
         sizer_base.AddStretchSpacer(1)  # proportional stretching
-        btn_don = wx.BitmapButton(
-            self, wx.ID_ANY, bmpPaypal, size=wx.DefaultSize, style=wx.LEFT
-        )
+        btn_don = wx.BitmapButton(self, wx.ID_ANY, bmpPaypal, size=wx.DefaultSize, style=wx.LEFT)
         sizer_base.Add(btn_don, 0, wx.ALIGN_CENTER, 0)
 
         msg = _(
@@ -150,20 +135,11 @@ class Choose_Topic(wx.Panel):
             "Manager."
         )
         avconv.SetToolTip(tip)
-        tip = _(
-            "Concatenate multiple media files based on import "
-            "order without re-encoding"
-        )
+        tip = _("Concatenate multiple media files based on import order without re-encoding")
         conc.SetToolTip(tip)
-        tip = _(
-            "Create video from a sequence of images, based on import "
-            "order, with the ability to add an audio file."
-        )
+        tip = _("Create video from a sequence of images, based on import order, with the ability to add an audio file.")
         slideshow.SetToolTip(tip)
-        tip = _(
-            "Extract images (frames) from your movies "
-            "in JPG, PNG, BMP, GIF formats."
-        )
+        tip = _("Extract images (frames) from your movies in JPG, PNG, BMP, GIF formats.")
         videotoimages.SetToolTip(tip)
 
         tip = _("Click here to make a donation to the Videomass project.")

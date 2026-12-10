@@ -261,18 +261,14 @@ class AV1_Svt(scrolled.ScrolledPanel):
         boxprst = wx.BoxSizer(wx.HORIZONTAL)
         labqtz = wx.StaticText(self, wx.ID_ANY, "CRF:")
         boxprst.Add(labqtz, 0, wx.ALIGN_CENTER)
-        self.slider_crf = wx.Slider(
-            self, wx.ID_ANY, 30, -1, 63, size=(230, -1), style=wx.SL_HORIZONTAL
-        )
+        self.slider_crf = wx.Slider(self, wx.ID_ANY, 30, -1, 63, size=(230, -1), style=wx.SL_HORIZONTAL)
         boxprst.Add(self.slider_crf, 0, wx.LEFT | wx.ALIGN_CENTER, 2)
         self.labcrfmt = wx.StaticText(self, wx.ID_ANY, "")
         boxprst.Add(self.labcrfmt, 0, wx.LEFT | wx.ALIGN_CENTER, 2)
         boxprst.Add((20, 0), 0)
         labpreset = wx.StaticText(self, wx.ID_ANY, "Preset:")
         boxprst.Add(labpreset, 0, wx.LEFT | wx.ALIGN_CENTER, 20)
-        self.slider_prs = wx.Slider(
-            self, wx.ID_ANY, 5, 0, 13, size=(230, -1), style=wx.SL_HORIZONTAL
-        )
+        self.slider_prs = wx.Slider(self, wx.ID_ANY, 5, 0, 13, size=(230, -1), style=wx.SL_HORIZONTAL)
         boxprst.Add(self.slider_prs, 0, wx.LEFT | wx.ALIGN_CENTER, 2)
 
         self.labprstmt = wx.StaticText(self, wx.ID_ANY, "")
@@ -292,9 +288,7 @@ class AV1_Svt(scrolled.ScrolledPanel):
         labpfgrain = wx.StaticText(self, wx.ID_ANY, "Film Grain:")
         boxsfgr.Add(labpfgrain, 0, wx.ALIGN_CENTER_VERTICAL)
         boxsfgr.Add((10, 10), 0)
-        self.slider_fgr = wx.Slider(
-            self, wx.ID_ANY, 0, -1, 50, size=(230, -1), style=wx.SL_HORIZONTAL
-        )
+        self.slider_fgr = wx.Slider(self, wx.ID_ANY, 0, -1, 50, size=(230, -1), style=wx.SL_HORIZONTAL)
         boxsfgr.Add(self.slider_fgr, 0, wx.LEFT | wx.ALIGN_CENTER, 2)
         self.labpfgrainmt = wx.StaticText(self, wx.ID_ANY, "")
         boxsfgr.Add(self.labpfgrainmt, 0, wx.LEFT | wx.ALIGN_CENTER, 2)
@@ -480,10 +474,7 @@ class AV1_Svt(scrolled.ScrolledPanel):
         self.SetAutoLayout(1)
         self.SetupScrolling()
 
-        tip = _(
-            "Reloads the selected video encoder settings. "
-            "Changes will be discarded."
-        )
+        tip = _("Reloads the selected video encoder settings. Changes will be discarded.")
         self.btn_reset.SetToolTip(tip)
         tip = _(
             "presets 1-3 represent extremely high efficiency, for use "
@@ -538,9 +529,7 @@ class AV1_Svt(scrolled.ScrolledPanel):
         self.ckbx_fastd.SetToolTip(tip)
         tip = _("Number of tile rows to use, default changes per resolution")
         self.cmb_trows.SetToolTip(tip)
-        tip = _(
-            "Number of tile columns to use, default changes per resolution"
-        )
+        tip = _("Number of tile columns to use, default changes per resolution")
         self.cmb_tcols.SetToolTip(tip)
         tip = _("Set profile restrictions")
         self.cmb_profile.SetToolTip(tip)
@@ -548,10 +537,7 @@ class AV1_Svt(scrolled.ScrolledPanel):
         self.cmb_level.SetToolTip(tip)
         tip = _("Tune the encoding params")
         self.cmb_tune.SetToolTip(tip)
-        tip = _(
-            "Set the Group Of Picture (GOP). Set to -1 to disable "
-            "this control."
-        )
+        tip = _("Set the Group Of Picture (GOP). Set to -1 to disable this control.")
         self.spin_gop.SetToolTip(tip)
         tip = _("It can reduce the file size, but takes longer.")
         self.ckbx_pass.SetToolTip(tip)
@@ -561,10 +547,7 @@ class AV1_Svt(scrolled.ScrolledPanel):
             "disable this control."
         )
         self.spin_minr.SetToolTip(tip)
-        tip = _(
-            "Specifies a maximum tolerance. Requires bufsize to be set. "
-            "Set to -1 to disable this control."
-        )
+        tip = _("Specifies a maximum tolerance. Requires bufsize to be set. Set to -1 to disable this control.")
         self.spin_maxr.SetToolTip(tip)
         tip = _(
             "Set ratecontrol buffer size, which determines the "
@@ -608,9 +591,7 @@ class AV1_Svt(scrolled.ScrolledPanel):
         self.Bind(wx.EVT_COMBOBOX, self.on_tile_columns, self.cmb_tcols)
         self.Bind(wx.EVT_CHECKBOX, self.on_scene_detect, self.ckbx_scd)
         self.Bind(wx.EVT_COMMAND_SCROLL, self.on_filmgrain, self.slider_fgr)
-        self.Bind(
-            wx.EVT_CHECKBOX, self.on_filmgrane_denoiser, self.ckbx_fgrden
-        )
+        self.Bind(wx.EVT_CHECKBOX, self.on_filmgrane_denoiser, self.ckbx_fgrden)
         self.Bind(wx.EVT_CHECKBOX, self.on_fast_decode, self.ckbx_fastd)
 
     # ------------------------------------------------------------------#

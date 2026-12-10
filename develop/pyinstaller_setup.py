@@ -39,10 +39,7 @@ from babel.messages.pofile import read_po
 
 for x in ("pyinstaller", "pyi-makespec"):
     if not shutil.which(x):
-        sys.exit(
-            f"ERROR: {x} is required, please install "
-            f"`pyinstaller` before launch this script."
-        )
+        sys.exit(f"ERROR: {x} is required, please install `pyinstaller` before launch this script.")
 
 THIS = os.path.realpath(os.path.abspath(__file__))
 sys.path.insert(0, os.getcwd())
@@ -50,10 +47,7 @@ sys.path.insert(0, os.getcwd())
 try:
     from videomass.vdms_sys import about_app
 except ModuleNotFoundError as modulerror:
-    sys.exit(
-        f"ERROR: {modulerror}\nMake sure to cd to Videomass source "
-        f"directory first."
-    )
+    sys.exit(f"ERROR: {modulerror}\nMake sure to cd to Videomass source directory first.")
 
 SCRIPT = "launcher"
 NAME = about_app.PRGNAME
@@ -67,9 +61,7 @@ def build_language_catalog():
     MO files for this macchine.
     """
     while True:
-        quest = input(
-            "\nDo you want to compile MO files for this macchine? (y/n)? "
-        )
+        quest = input("\nDo you want to compile MO files for this macchine? (y/n)? ")
         if quest.strip() in ("Y", "y", "n", "N"):
             break
         print(f"\nInvalid option '{quest}'")
@@ -87,10 +79,7 @@ def build_language_catalog():
         for pf in popath:
             if os.path.exists(pf):
                 mf = os.path.splitext(pf)[0] + ".mo"
-                print(
-                    f'Compiling "{pf.replace(localedir, "")}" '
-                    f'to "{mf.replace(localedir, "")}"...'
-                )
+                print(f'Compiling "{pf.replace(localedir, "")}" to "{mf.replace(localedir, "")}"...')
 
                 with open(pf, "r", encoding="utf-8") as po_file:
                     catalog = read_po(po_file)
@@ -227,10 +216,7 @@ class PyinstallerSpec:
         Set options flags and spec file pathname
         on Linux platform.
         """
-        options = (
-            f"--name {self.getdata['NAME']} {self.onedf} "
-            f"--windowed --noconsole {self.datas}"
-        )
+        options = f"--name {self.getdata['NAME']} {self.onedf} --windowed --noconsole {self.datas}"
 
         return options
 
@@ -289,9 +275,7 @@ def genspec(options, specfile=SPECFILE, addplist=None, script=SCRIPT):
     an existing videomass.spec file.
     """
     try:
-        subprocess.run(
-            f"pyi-makespec {options} {script}", shell=True, check=True
-        )
+        subprocess.run(f"pyi-makespec {options} {script}", shell=True, check=True)
     except subprocess.CalledProcessError as err:
         sys.exit(f"\nERROR: {err}\n")
 
@@ -299,12 +283,8 @@ def genspec(options, specfile=SPECFILE, addplist=None, script=SCRIPT):
         with open(specfile, "r", encoding="utf-8") as specf:
             arr = specf.readlines()
 
-        idx = arr.index(
-            "             bundle_identifier='com.jeanslack.videomass')\n"
-        )
-        arr[idx] = (
-            "             bundle_identifier='com.jeanslack.videomass',\n"
-        )
+        idx = arr.index("             bundle_identifier='com.jeanslack.videomass')\n")
+        arr[idx] = "             bundle_identifier='com.jeanslack.videomass',\n"
         newspec = "".join(arr) + addplist
         with open(specfile, "w", encoding="utf-8") as specf:
             specf.write(newspec)
@@ -348,9 +328,7 @@ def run_pyinst(specfile=SPECFILE, this=THIS):
         fetch_exec()  # fetch videomass binary
         time.sleep(1)
         try:
-            subprocess.run(
-                f"pyinstaller --clean {specfile}", shell=True, check=True
-            )
+            subprocess.run(f"pyinstaller --clean {specfile}", shell=True, check=True)
         except subprocess.CalledProcessError as err:
             return f"\nERROR: {err}\n"
 

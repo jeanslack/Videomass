@@ -374,16 +374,12 @@ class AudioEncoders(scrolled.ScrolledPanel):
 
         grid_peak = wx.FlexGridSizer(1, 3, 15, 4)
         sizer_a_normaliz.Add(grid_peak, 0, wx.ALL | wx.CENTRE, 5)
-        self.btn_stat = wx.Button(
-            self, wx.ID_ANY, _("Volume Statistics"), size=(-1, -1)
-        )
+        self.btn_stat = wx.Button(self, wx.ID_ANY, _("Volume Statistics"), size=(-1, -1))
         self.btn_stat.SetBitmap(bmpanalyzes, wx.LEFT)
         grid_peak.Add(self.btn_stat, 0, wx.ALIGN_CENTER_VERTICAL, 0)
 
         self.lab_amplitude = wx.StaticText(self, wx.ID_ANY, _("Target level:"))
-        grid_peak.Add(
-            self.lab_amplitude, 0, wx.LEFT | wx.ALIGN_CENTER_VERTICAL, 20
-        )
+        grid_peak.Add(self.lab_amplitude, 0, wx.LEFT | wx.ALIGN_CENTER_VERTICAL, 20)
         self.spin_target = FS.FloatSpin(
             self,
             wx.ID_ANY,
@@ -397,9 +393,7 @@ class AudioEncoders(scrolled.ScrolledPanel):
         self.spin_target.SetFormat("%f"), self.spin_target.SetDigits(1)
         grid_peak.Add(self.spin_target, 0, wx.LEFT | wx.CENTRE, 2)
 
-        self.lab_help_norm = wx.StaticText(
-            self, wx.ID_ANY, (""), style=wx.ALIGN_CENTRE_HORIZONTAL
-        )
+        self.lab_help_norm = wx.StaticText(self, wx.ID_ANY, (""), style=wx.ALIGN_CENTRE_HORIZONTAL)
         sizer_a_normaliz.Add(self.lab_help_norm, 0, wx.ALL | wx.CENTRE, 5)
 
         sizer_a_normaliz.AddSpacer(15)
@@ -449,33 +443,20 @@ class AudioEncoders(scrolled.ScrolledPanel):
         )
         self.spin_lra.SetFormat("%f"), self.spin_lra.SetDigits(1)
         grid_ebu.Add(self.spin_lra, 0, wx.LEFT | wx.CENTRE, 5)
-        self.lab_help_ebu = wx.StaticText(
-            self, wx.ID_ANY, (""), style=wx.ALIGN_CENTRE_HORIZONTAL
-        )
+        self.lab_help_ebu = wx.StaticText(self, wx.ID_ANY, (""), style=wx.ALIGN_CENTRE_HORIZONTAL)
         sizer_a_normaliz.Add(self.lab_help_ebu, 0, wx.ALL | wx.CENTRE, 5)
 
         if self.appdata["ostype"] == "Darwin":
-            self.lab_help_norm.SetFont(
-                wx.Font(11, wx.DEFAULT, wx.NORMAL, wx.NORMAL)
-            )
-            self.lab_help_ebu.SetFont(
-                wx.Font(11, wx.DEFAULT, wx.NORMAL, wx.NORMAL)
-            )
+            self.lab_help_norm.SetFont(wx.Font(11, wx.DEFAULT, wx.NORMAL, wx.NORMAL))
+            self.lab_help_ebu.SetFont(wx.Font(11, wx.DEFAULT, wx.NORMAL, wx.NORMAL))
         else:
-            self.lab_help_norm.SetFont(
-                wx.Font(8, wx.DEFAULT, wx.NORMAL, wx.NORMAL)
-            )
-            self.lab_help_ebu.SetFont(
-                wx.Font(8, wx.DEFAULT, wx.NORMAL, wx.NORMAL)
-            )
+            self.lab_help_norm.SetFont(wx.Font(8, wx.DEFAULT, wx.NORMAL, wx.NORMAL))
+            self.lab_help_ebu.SetFont(wx.Font(8, wx.DEFAULT, wx.NORMAL, wx.NORMAL))
         self.SetSizer(sizerbase)  # set panel
         self.SetAutoLayout(1)
         self.SetupScrolling()
 
-        tip = _(
-            "View statistics for maximum volume (peak level) or average "
-            "volume (RMS level) in dBFS."
-        )
+        tip = _("View statistics for maximum volume (peak level) or average volume (RMS level) in dBFS.")
         self.btn_stat.SetToolTip(tip)
         tip = _(
             "Limiter for the maximum peak level or the mean level "
@@ -505,19 +486,11 @@ class AudioEncoders(scrolled.ScrolledPanel):
             "from the output video."
         )
         self.cmb_A_outMap.SetToolTip(tip)
-        tip = _(
-            "Integrated Loudness Target in LUFS. "
-            "From -70.0 to -5.0, default is -16.0"
-        )
+        tip = _("Integrated Loudness Target in LUFS. From -70.0 to -5.0, default is -16.0")
         self.spin_i.SetToolTip(tip)
-        tip = _(
-            "Maximum True Peak in dBTP. From -1.5 to +0.0, default is -2.0"
-        )
+        tip = _("Maximum True Peak in dBTP. From -1.5 to +0.0, default is -2.0")
         self.spin_tp.SetToolTip(tip)
-        tip = _(
-            "Loudness Range Target in LUFS. "
-            "From +1.0 to +20.0, default is +11.0"
-        )
+        tip = _("Loudness Range Target in LUFS. From +1.0 to +20.0, default is +11.0")
         self.spin_lra.SetToolTip(tip)
         tip = _("Quick tip")
         btn_quicktip.SetToolTip(tip)
@@ -674,10 +647,7 @@ class AudioEncoders(scrolled.ScrolledPanel):
             if self.on_analyzes():
                 return True
 
-        if self.cmb_A_inMap.GetValue() == "Auto":
-            idx = ""
-        else:
-            idx = f"-ast a:{(int(self.cmb_A_inMap.GetValue()) - 1)}"
+        idx = "" if self.cmb_A_inMap.GetValue() == "Auto" else f"-ast a:{int(self.cmb_A_inMap.GetValue()) - 1}"
 
         if self.rdbx_normalize.GetSelection() == 0:
             afilter = ""
@@ -750,10 +720,9 @@ class AudioEncoders(scrolled.ScrolledPanel):
             # e.g user has selected an index (1-16)
             if idx.isdigit() and not (1 <= int(idx) <= len(streamindexes)):
                 wx.MessageBox(
-                    _(
-                        "Audio index ({0}) does not exist in the "
-                        'selected source file:\n"{1}"'
-                    ).format(int(idx), fileselected[1]),
+                    _('Audio index ({0}) does not exist in the selected source file:\n"{1}"').format(
+                        int(idx), fileselected[1]
+                    ),
                     "Videomass",
                     wx.ICON_INFORMATION,
                     self,
@@ -762,9 +731,7 @@ class AudioEncoders(scrolled.ScrolledPanel):
             return streamindexes  # e.g user has selected 'Auto'
 
         wx.MessageBox(
-            _(
-                'The source file does not contain any audio stream:\n"{}"'
-            ).format(fileselected[1]),
+            _('The source file does not contain any audio stream:\n"{}"').format(fileselected[1]),
             "Videomass",
             wx.ICON_INFORMATION,
             self,
@@ -784,9 +751,7 @@ class AudioEncoders(scrolled.ScrolledPanel):
                 for n in range(self.rdb_a.GetCount()):
                     self.rdb_a.EnableItem(n, enable=True)
             else:
-                for n, v in enumerate(
-                    AudioEncoders.AV_FORMATS[self.opt["OutputFormat"]]
-                ):
+                for n, v in enumerate(AudioEncoders.AV_FORMATS[self.opt["OutputFormat"]]):
                     if v:
                         self.rdb_a.EnableItem(n, enable=True)
                     else:
@@ -794,9 +759,7 @@ class AudioEncoders(scrolled.ScrolledPanel):
             self.rdb_a.SetSelection(0)
 
         if self.opt["Media"] == "Audio":
-            for n, v in enumerate(
-                AudioEncoders.AV_FORMATS[self.opt["OutputFormat"]]
-            ):
+            for n, v in enumerate(AudioEncoders.AV_FORMATS[self.opt["OutputFormat"]]):
                 if v:
                     self.rdb_a.EnableItem(n, enable=True)
                     # self.rdb_a.SetSelection(n)
@@ -1010,10 +973,7 @@ class AudioEncoders(scrolled.ScrolledPanel):
             self.rdbx_normalize.SetSelection(0)
             return
 
-        msg_1 = _(
-            "PEAK level normalization, which will produce "
-            "a maximum peak level equal to the set target level."
-        )
+        msg_1 = _("PEAK level normalization, which will produce a maximum peak level equal to the set target level.")
         msg_2 = _(
             "RMS-based normalization, which according to "
             "mean volume calculates the amount of gain to reach same "

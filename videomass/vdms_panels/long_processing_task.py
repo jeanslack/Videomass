@@ -65,9 +65,7 @@ def delete_file_source(flist, trashdir):
         date = time.strftime("%H%M%S-%a_%d_%B_%Y")
         for name in set(flist):
             if os.path.exists(name) and os.path.isfile(name):
-                dest = os.path.join(
-                    trashdir, f"{date}_{os.path.basename(name)}"
-                )
+                dest = os.path.join(trashdir, f"{date}_{os.path.basename(name)}")
                 move(name, dest)
 
 
@@ -97,9 +95,7 @@ def pairwise(iterable):
     two-elements-in-a-list>
     """
     itobj = iter(iterable)  # list_iterator object
-    return zip(
-        itobj, itobj, strict=True
-    )  # zip object pairs from list iterable object
+    return zip(itobj, itobj, strict=True)  # zip object pairs from list iterable object
 
 
 # ----------------------------------------------------------------------#
@@ -158,9 +154,7 @@ class LogOut(wx.Panel):
         lbl = wx.StaticText(self, label=infolbl)
         if self.appdata["ostype"] != "Darwin":
             lbl.SetLabelMarkup(f"<b>{infolbl}</b>")
-        self.btn_viewlog = wx.Button(
-            self, wx.ID_ANY, _("Current Log"), size=(-1, -1)
-        )
+        self.btn_viewlog = wx.Button(self, wx.ID_ANY, _("Current Log"), size=(-1, -1))
         self.btn_viewlog.Disable()
         self.txtout = wx.TextCtrl(
             self,
@@ -306,9 +300,7 @@ class LogOut(wx.Panel):
             elif msec > 0:
                 self.barprog.SetValue(msec)
 
-            percentage = round(
-                (msec / duration) * 100 if duration != 0 else 100
-            )
+            percentage = round((msec / duration) * 100 if duration != 0 else 100)
             ffprog = [f"{k}: {v}" for k, v in data.items()]
 
             # ETA
@@ -316,11 +308,7 @@ class LogOut(wx.Panel):
             if self.with_eta:
                 speed_str = data.get("speed", "N/A").replace("x", "").strip()
 
-                if (
-                    speed_str in ("N/A", "0")
-                    or "N/A" in speed_str
-                    or not speed_str
-                ):
+                if speed_str in ("N/A", "0") or "N/A" in speed_str or not speed_str:
                     eta = "   ETA: N/A"
                 else:
                     try:
@@ -379,9 +367,7 @@ class LogOut(wx.Panel):
         if self.error:
             self.txtout.SetDefaultStyle(wx.TextAttr(self.clr["TXT0"]))
             self.txtout.AppendText(f"{LogOut.MSG_fatalerror}")
-            notification_area(
-                _("Fatal Error !"), LogOut.MSG_fatalerror, wx.ICON_ERROR
-            )
+            notification_area(_("Fatal Error !"), LogOut.MSG_fatalerror, wx.ICON_ERROR)
         elif self.abort:
             self.txtout.SetDefaultStyle(wx.TextAttr(self.clr["ABORT"]))
             self.txtout.AppendText(f"\n{LogOut.MSG_interrupted}\n")

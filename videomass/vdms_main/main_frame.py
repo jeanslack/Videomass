@@ -894,11 +894,12 @@ class MainFrame(wx.Frame):
         """
         if self.removequeue and msg == "Done":
             queuef = os.path.join(self.appdata["confdir"], "queue.backup")
-        if os.path.exists(queuef):
-            os.remove(queuef)
-            self.queuelist.clear()
-            self.toolbar.EnableTool(ToolID.PROC_QUEUE, False)
-            self.queue_tool_counter()
+            if os.path.exists(queuef):
+                os.remove(queuef)
+            if self.queuelist:
+                self.queuelist.clear()
+                self.toolbar.EnableTool(ToolID.PROC_QUEUE, False)
+                self.queue_tool_counter()
         else:
             self.toolbar.EnableTool(ToolID.PROC_QUEUE, True)
 
