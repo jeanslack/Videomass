@@ -5,10 +5,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Videomass - IT - 27.11.2026\n"
+"Project-Id-Version: Videomass - IT - 10.12.2026\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-12-08 09:31+0100\n"
-"PO-Revision-Date: 2026-11-27 16:11+0100\n"
+"PO-Revision-Date: 2026-12-10 19:27+0100\n"
 "Last-Translator: bovirus <bovirus@gmail.com>\n"
 "Language: it_IT\n"
 "Language-Team: bovirus (bovirus@gmail.com)\n"
@@ -238,6 +238,10 @@ msgid ""
 "\n"
 "Some examples selecting 'Help topic':"
 msgstr ""
+"Aiuto contestuale basato sull'argomento inserito nel campo testo aggiuntivo.\n"
+"Ogni argomento è costituito dal tipo e da un nome specifico del tipo (conferma premendo il tasto 'Invio').\n"
+"\n"
+"Alcuni esempi di selezione di 'Argomento guida':"
 
 #: videomass/vdms_dialogs/ffmpeg_help.py:65
 msgid ""
@@ -251,14 +255,23 @@ msgid ""
 "\tView -> FFmpeg -> Decoders\n"
 "\tView -> FFmpeg -> Muxers and Demuxers"
 msgstr ""
+"\n"
+"\n"
+"Per ulteriore assistenza, consulta gli elenchi configurazione della build di FFmpeg\n"
+"disponibile nella barra menu:\n"
+"\n"
+"\tVisualizza -> FFmpeg -> Visualizza configurazione\n"
+"\tVisualizza -> FFmpeg -> Encoder\n"
+"\tVisualizza -> FFmpeg -> Decoder\n"
+"\tVisualizza -> FFmpeg -> Muxer e demuxer"
 
 #: videomass/vdms_dialogs/ffmpeg_help.py:73 videomass/vdms_dialogs/ffmpeg_help.py:116 videomass/vdms_dialogs/ffmpeg_help.py:304 videomass/vdms_dialogs/ffmpeg_help.py:331
 msgid "Help topic"
-msgstr "Argomenti di aiuto"
+msgstr "Argomenti Guida"
 
 #: videomass/vdms_dialogs/ffmpeg_help.py:74
 msgid "List basic options"
-msgstr "Elenca le opzioni basilari"
+msgstr "Elenca opzioni base"
 
 #: videomass/vdms_dialogs/ffmpeg_help.py:75
 msgid "List more options"
@@ -970,7 +983,7 @@ msgstr "Assegna un suffisso opzionale ai nomi file destinazione:"
 
 #: videomass/vdms_dialogs/preferences.py:120
 msgid "Always apply the optional suffix to all output files"
-msgstr ""
+msgstr "Applica sempre a tutti i file destinazione il suffisso opzionale"
 
 #: videomass/vdms_dialogs/preferences.py:124
 msgid "File removal preferences"
@@ -1167,6 +1180,12 @@ msgid ""
 "  {uuid} - 8-char unique ID\n"
 "  {username} - current system user"
 msgstr ""
+"Token dinamici supportati:\n"
+" {datetime} - AAAAMMGG_OOMMSS\n"
+"{date} - AAAA-MM-GG\n"
+"{time} - OOMMSS\n"
+"{uuid} - ID univoco di 8 caratteri\n"
+"{username} - utente attuale del sistema"
 
 #: videomass/vdms_dialogs/preferences.py:499
 msgid "Type sudo password here, only for Unix-like operating systems, not for MS Windows"
@@ -1181,9 +1200,8 @@ msgid "Choose Destination"
 msgstr "Scegli la Destinazione"
 
 #: videomass/vdms_dialogs/preferences.py:756
-#, fuzzy
 msgid "Incorrect assignment suffix"
-msgstr "Le assegnazioni del profilo sono incomplete"
+msgstr "Assegnazioni profilo nopn corrette"
 
 #: videomass/vdms_dialogs/preferences.py:758
 #, python-brace-format
@@ -1194,6 +1212,11 @@ msgid ""
 "\n"
 "Note that any spaces and tabs will silently ignored."
 msgstr ""
+"Inserisci solo caratteri alfanumerici, trattini ('-'), trattini bassi ('_') o token validi: {datetime}, {date}, {time}, {uuid}, {username}.\n"
+"\n"
+"Ad esempio: '_codec_H264-{datetime}-{uuid}_'\n"
+"\n"
+"Nota che eventuali spazi e tabulazioni verranno silenziosamente ignorati."
 
 #: videomass/vdms_dialogs/preferences.py:863 videomass/vdms_dialogs/preferences.py:911 videomass/vdms_dialogs/preferences.py:959 videomass/vdms_dialogs/wizard_dlg.py:443 videomass/vdms_dialogs/wizard_dlg.py:469 videomass/vdms_dialogs/wizard_dlg.py:495
 #, python-brace-format
@@ -1701,11 +1724,12 @@ msgid ""
 "The output file cannot overwrite the source file.\n"
 "Please set a suffix in preferences or choose a different output folder."
 msgstr ""
+"Il file destinazione non può sovrascrivere il file sorgente.\n"
+"Imposta nelle preferenze un suffisso o scegli una diversa cartella destinazione."
 
 #: videomass/vdms_io/checkup.py:113
-#, fuzzy
 msgid "Same as input"
-msgstr "Uguale all'origine"
+msgstr "Uguale alla sorgente"
 
 #: videomass/vdms_io/checkup.py:128
 msgid "Files already exist, do you want to overwrite them?"
@@ -2154,15 +2178,16 @@ msgid ""
 "Wait....\n"
 "Retrieving the requested data"
 msgstr ""
+"Aspetta...\n"
+"Recupero dati richiesti"
 
 #: videomass/vdms_main/main_frame.py:1072 videomass/vdms_main/main_frame.py:1129 videomass/vdms_main/main_frame.py:1570
 msgid "Please wait, retrieving information..."
-msgstr ""
+msgstr "Attendi, recupero informazioni..."
 
 #: videomass/vdms_main/main_frame.py:1073 videomass/vdms_main/main_frame.py:1571
-#, fuzzy
 msgid "Videomass - Checking for updates"
-msgstr "Videomass - Uscita dall'applicazione!"
+msgstr "Videomass - Controllo aggiornamenti"
 
 #: videomass/vdms_main/main_frame.py:1091
 #, python-brace-format
@@ -2179,9 +2204,8 @@ msgstr ""
 "Nessun nuovo aggiornamento trovato."
 
 #: videomass/vdms_main/main_frame.py:1130
-#, fuzzy
 msgid "Videomass - Checking the latest news"
-msgstr "Videomass - Elenco file"
+msgstr "Videomass - Verifica ultime novità"
 
 #: videomass/vdms_main/main_frame.py:1146
 msgid ""
@@ -2197,12 +2221,14 @@ msgid "Successfully downloaded to \"{0}\""
 msgstr "Scaricato correttamente in '{0}'"
 
 #: videomass/vdms_main/main_frame.py:1473
-#, fuzzy
 msgid ""
 "Some changes require restarting the application.\n"
 "\n"
 "Do you want to restart the application now?"
-msgstr "Alcune modifiche richiedono il riavvio dell'applicazione."
+msgstr ""
+"Alcune modifiche richiedono il riavvio dell'applicazione."
+"\n"
+"Vuoi riavviare l'applicazione?"
 
 #: videomass/vdms_main/main_frame.py:1492
 msgid "Restart Videomass?"
