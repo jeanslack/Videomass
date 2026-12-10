@@ -171,14 +171,14 @@ disable = [
 [tool.pylint.format]
 # Opzionale: Alza il limite di lunghezza delle righe a 120 caratteri
 # (molto utile per le lunghe righe di configurazione dei widget grafici)
-max-line-length = 80
+max-line-length = 120
 
 # --------------------------------------- Ruff linter configuration
 [tool.ruff]
 # Ignores F821 Undefined name '_'
 builtins = ["_"]
 # Limit code line length to 79 characters
-line-length = 79
+line-length = 120
 # Minimun Python version of the project
 target-version = "py311"
 
