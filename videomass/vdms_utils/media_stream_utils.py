@@ -43,12 +43,7 @@ def extract_video_stream(index):
         return None
 
     video_stream = next(
-        (
-            s
-            for s in streams
-            if s.get("codec_type") == "video"
-            and not s.get("disposition", {}).get("attached_pic", 0)
-        ),
+        (s for s in streams if s.get("codec_type") == "video" and not s.get("disposition", {}).get("attached_pic", 0)),
         None,
     )
     # Fallback: se non trova video reali, controlla se c'è almeno
@@ -86,8 +81,4 @@ def extract_audio_streams(index):
     if not isinstance(streams, list):
         return []
 
-    return [
-        s
-        for s in streams
-        if isinstance(s, dict) and s.get("codec_type") == "audio"
-    ]
+    return [s for s in streams if isinstance(s, dict) and s.get("codec_type") == "audio"]

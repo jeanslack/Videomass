@@ -9,10 +9,7 @@ import unittest
 
 
 if sys.version_info[0] >= 3.11:
-    sys.exit(
-        "\nERROR: You are using an unsupported version of Python. "
-        "Python >= 3.11 is required.\n"
-    )
+    sys.exit("\nERROR: You are using an unsupported version of Python. Python >= 3.11 is required.\n")
 
 PATH = os.path.realpath(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(PATH)))
@@ -32,9 +29,7 @@ class FFprobeTestCase(unittest.TestCase):
         filename_url = "url"
         ffprobe_url = ""
 
-        self.data = ffprobe(
-            filename_url, ffprobe_url, hide_banner=None, pretty=None
-        )
+        self.data = ffprobe(filename_url, ffprobe_url, hide_banner=None, pretty=None)
 
     def test_invalid_urls(self):
         """

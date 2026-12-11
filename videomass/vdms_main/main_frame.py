@@ -6,7 +6,7 @@ Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
 Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Oct.31.2026
+Rev: Dec.10.2026
 Code checker: flake8, pylint, ruff
 
 This file is part of Videomass.
@@ -26,18 +26,12 @@ This file is part of Videomass.
 """
 
 import os
-import webbrowser
 from functools import partial
 
 import wx
 from pubsub import pub
 
-from videomass.vdms_dialogs import (
-    about_dialog,
-    preferences,
-    set_timestamp,
-    videomass_check_version,
-)
+from videomass.vdms_dialogs import about_dialog, preferences, set_timestamp
 from videomass.vdms_dialogs.ffmpeg_codecs import FFmpegCodecs
 from videomass.vdms_dialogs.ffmpeg_conf import FFmpegConf
 from videomass.vdms_dialogs.ffmpeg_formats import FFmpegFormats
@@ -47,6 +41,17 @@ from videomass.vdms_dialogs.queuedlg import QueueManager
 from videomass.vdms_dialogs.showlogs import ShowLogs
 from videomass.vdms_dialogs.while_playing import WhilePlaying
 from videomass.vdms_io import io_tools
+from videomass.vdms_main import theme
+from videomass.vdms_main.controllers import services_ctrl
+from videomass.vdms_main.controllers.queue_ctrl import (
+    append_to_queue,
+    merge_loaded_queue,
+    restore_backup_queue,
+)
+from videomass.vdms_main.state import AppState
+from videomass.vdms_main.ui.menu_bar import MainMenuBar
+from videomass.vdms_main.ui.panel_switcher import PanelSwitcher
+from videomass.vdms_main.ui.tool_bar import MainToolBar, ToolID
 from videomass.vdms_miniframes import timeline
 from videomass.vdms_panels import (
     av_conversions,
@@ -58,17 +63,8 @@ from videomass.vdms_panels import (
     video_to_sequence,
 )
 from videomass.vdms_panels.long_processing_task import LogOut
-from videomass.vdms_sys.about_app import VERSION
 from videomass.vdms_sys.argparser import info_this_platform
 from videomass.vdms_sys.settings_manager import ConfigManager
-from videomass.vdms_threads.shutdown import shutdown_system
-from videomass.vdms_utils.get_bmpfromsvg import get_bmp
-from videomass.vdms_utils.queue_utils import (
-    extend_data_queue,
-    load_json_file_queue,
-    write_json_file_queue,
-)
-from videomass.vdms_utils.utils import copydir_recursively
 from videomass.vdms_utils.widget_utils import CountDownDlg
 
 
@@ -78,181 +74,149 @@ class MainFrame(wx.Frame):
     window for implementing panels and/or other child frames.
     """
 
-    # colour rappresentetion in rgb
-    AZURE_NEON = 158, 201, 232
-    YELLOW_LMN = 255, 255, 0
-    BLUE = 0, 7, 12
-    # set widget colours with html rappresentation:
-    ORANGE = "#f28924"
-    YELLOW = "#bd9f00"
-    LIMEGREEN = "#87A615"
-    DARK_BROWN = "#262222"
-    WHITE = "#fbf4f4"
-    BLACK = "#060505"
-    # -------------------------------------------------------------#
+    # Backward-compatible theme aliases for child panels
+    AZURE_NEON = theme.AZURE_NEON
+    YELLOW_LMN = theme.YELLOW_LMN
+    BLUE = theme.BLUE
+    ORANGE = theme.ORANGE
+    YELLOW = theme.YELLOW
+    LIMEGREEN = theme.LIMEGREEN
+    DARK_BROWN = theme.DARK_BROWN
+    WHITE = theme.WHITE
+    BLACK = theme.BLACK
+    # ------------------------------------------------------------------#
 
     def __init__(self, appdata):
-        """
-        Note, self.topic name attr must be None on Start panel,
-        see `startPanel` event handler, it is the panel that
-        should be shown at startup.
-        """
-        get = wx.GetApp()
+        super().__init__(None, -1, style=wx.DEFAULT_FRAME_STYLE)
         self.appdata = appdata
-        self.icons = get.iconset
-        # -------------------------------#
-        self.data_files = []  # list of items in list control
-        self.outputnames = []  # output file basenames (even renames)
-        self.file_src = []  # input full file names list
-        self.filedropselected = None  # selected file str() or None type
-        self.time_seq = ""  # FFmpeg time seq.
-        self.duration = []  # empty if not file imported
-        self.topicname = None  # shown panel name
-        self.checktimestamp = True  # show timestamp during playback
-        self.autoexit = True  # set autoexit during ffplay playback
-        self.movetotrash = self.appdata["move_file_to_trash"]  # boolean
-        self.emptylist = self.appdata["move_file_to_trash"]  # boolean
-        self.queuelist = None  # list data to process queue
-        self.removequeue = True  # Remove items queue when finished
-        self.mediastreams = False
-        self.showlogs = False
-        self.helptopic = False
-        self.whileplay = False
-        self.ffmpegconf = False
-        self.ffmpegcodecs = False
-        self.ffmpegdecoders = False
-        self.ffmpegformats = False
-        self.timestampfilter = self.appdata["ffplaytstamp"]
+        self.icons = wx.GetApp().iconset
+        self.state = AppState.from_appdata(appdata)
 
-        wx.Frame.__init__(self, None, -1, style=wx.DEFAULT_FRAME_STYLE)
+        self._init_panels()
+        self._init_window_properties()
+        self._init_bars()
+        self._bind_events()
 
-        # panel instances:
+        restored = restore_backup_queue(self, self.appdata)
+        if restored:
+            self.state.queuelist = restored
+            self.queue_tool_counter()
+
+    def _init_panels(self):
+        """Instantiate and lay out all main panels and floating timeline."""
         self.ChooseTopic = choose_topic.Choose_Topic(self)
-        self.AVconvPanel = av_conversions.AV_Conv(self)
-        self.fileDnDTarget = filedrop.FileDnD(
-            self,
-            self.outputnames,
-            self.data_files,
-            self.file_src,
-            self.duration,
+        self.AVconvPanel = av_conversions.AV_Conv(self, self.state)
+        self.fileDnDTarget = filedrop.FileDnD(self, self.state)
+        self.ProcessPanel = LogOut(self, self.state)
+        self.PrstsPanel = presets_manager.PrstPan(self, self.state)
+        self.ConcatDemuxer = concatenate.Conc_Demuxer(self, self.state)
+        self.toPictures = video_to_sequence.VideoToSequence(self, self.state)
+        self.toSlideshow = sequence_to_video.SequenceToVideo(self, self.state)
+
+        self.TimeLine = timeline.Float_TL(
+            parent=wx.GetTopLevelParent(self), state=self.state, get_preview_args=self.get_preview_args
         )
-        self.ProcessPanel = LogOut(self)
-        self.PrstsPanel = presets_manager.PrstPan(self)
-        self.ConcatDemuxer = concatenate.Conc_Demuxer(self)
-        self.toPictures = video_to_sequence.VideoToSequence(self)
-        self.toSlideshow = sequence_to_video.SequenceToVideo(self)
-        # miniframes
-        self.TimeLine = timeline.Float_TL(parent=wx.GetTopLevelParent(self))
         if self.appdata["timeline_window_show"]:
             self.TimeLine.Show()
-        # hide all panels
-        self.fileDnDTarget.Hide()
-        self.AVconvPanel.Hide()
-        self.ProcessPanel.Hide()
-        self.PrstsPanel.Hide()
-        self.ConcatDemuxer.Hide()
-        self.toPictures.Hide()
-        self.toSlideshow.Hide()
-        # global sizer base
-        self.mainSizer = wx.BoxSizer(wx.VERTICAL)
-        # Layout external panels:
-        self.mainSizer.Add(self.ChooseTopic, 1, wx.EXPAND)
-        self.mainSizer.Add(self.fileDnDTarget, 1, wx.EXPAND)
-        self.mainSizer.Add(self.AVconvPanel, 1, wx.EXPAND)
-        self.mainSizer.Add(self.ProcessPanel, 1, wx.EXPAND)
-        self.mainSizer.Add(self.PrstsPanel, 1, wx.EXPAND)
-        self.mainSizer.Add(self.ConcatDemuxer, 1, wx.EXPAND)
-        self.mainSizer.Add(self.toPictures, 1, wx.EXPAND)
-        self.mainSizer.Add(self.toSlideshow, 1, wx.EXPAND)
 
-        # Set frame properties
+        self.switcher = PanelSwitcher(self)
+        self.mainSizer = wx.BoxSizer(wx.VERTICAL)
+        for panel in self.switcher.all_panels:
+            if panel is not self.ChooseTopic:
+                panel.Hide()
+            self.mainSizer.Add(panel, 1, wx.EXPAND)
+
+    def _init_window_properties(self):
+        """Set window icon, title, min size, and initial geometry."""
         self.SetTitle("Videomass")
         icon = wx.Icon()
-        icon.CopyFromBitmap(
-            wx.Bitmap(self.icons["videomass"], wx.BITMAP_TYPE_ANY)
-        )
+        icon.CopyFromBitmap(wx.Bitmap(self.icons["videomass"], wx.BITMAP_TYPE_ANY))
         self.SetIcon(icon)
-        self.SetMinSize((1070, 685))  # ideal minsize (1140, 800)
+        self.SetMinSize((1070, 685))
         self.SetSizer(self.mainSizer)
         self.Fit()
 
-        # create menu bar
-        self.videomass_menu_bar()
-        # cretae tool bar
-        self.videomass_tool_bar()
-        # create status bar
+    def _init_bars(self):
+        """Build menu bar, toolbar, and status bar."""
+        self.menuBar = MainMenuBar(self)
+        self.toolbar = MainToolBar(self)
+        self.SetToolBar(self.toolbar)
+
         self.sb = self.CreateStatusBar(1)
         self.statusbar_msg(_("Ready"), None)
-        # disabling toolbar/menu items
-        [self.toolbar.EnableTool(x, False) for x in (3, 4, 5, 6, 7, 8, 36, 37)]
-        self.menu_go_items((0, 1, 1, 1, 1, 1, 1))  # Go menu items
+
+        self.toolbar.set_enabled_tools(
+            (),
+            (
+                ToolID.BACK,
+                ToolID.FORWARD,
+                ToolID.HOME,
+                ToolID.PROPERTIES,
+                ToolID.RUN,
+                ToolID.STOP,
+                ToolID.ADD_QUEUE,
+                ToolID.PROC_QUEUE,
+            ),
+        )
+        self.menu_go_items((0, 1, 1, 1, 1, 1, 1))
         self.Layout()
 
         self.SetSize(tuple(self.appdata["main_window_size"]))
         self.Move(tuple(self.appdata["main_window_pos"]))
-        # ---------------------- Binding (EVT) ----------------------#
+
+    def _bind_events(self):
+        """Bind top-level window events and pubsub subscriptions."""
         self.Bind(wx.EVT_BUTTON, self.on_destpath_setup)
         self.Bind(wx.EVT_CLOSE, self.on_close)
 
+        pub.subscribe(self._on_select_topic, "SELECT_TOPIC")
+        pub.subscribe(self._on_start_processing, "START_PROCESSING")
+        pub.subscribe(self._on_timeline_closed, "TIMELINE_CLOSED")
+        pub.subscribe(self._on_filedrop_ui_sync, "FILEDROP_UI_SYNC")
+        pub.subscribe(self._on_update_statusbar, "UPDATE_STATUSBAR")
         pub.subscribe(self.check_modeless_window, "DESTROY_ORPHANED_WINDOWS")
         pub.subscribe(self.process_terminated, "PROCESS TERMINATED")
         pub.subscribe(self.end_queue_processing, "QUEUE PROCESS SUCCESSFULLY")
 
-        # this block need to initilizes queue.backup on startup
-        fque = os.path.join(self.appdata["confdir"], "queue.backup")
-        if os.path.exists(fque):
-            if (
-                wx.MessageBox(
-                    _(
-                        "Not all items in the queue were completed.\n\n"
-                        "Would you like to keep them in the queue?"
-                    ),
-                    _("Please confirm"),
-                    wx.ICON_QUESTION | wx.YES_NO,
-                    self,
-                )
-                == wx.YES
-            ):
-                queue = load_json_file_queue(fque)
-                if queue:
-                    self.queuelist = queue[: self.appdata["max_queue_items"]]
-                    self.queue_tool_counter()
-                    if len(queue) > self.appdata["max_queue_items"]:
-                        write_json_file_queue(self.queuelist)
-            else:
-                os.remove(fque)
+    # --------------------- File drop handler --------------------------#
+    def _on_select_topic(self, topic: str):
+        """Topic selection via pubsub: "SELECT_TOPIC", topic=topic)
+        to MainFrame."""
+        self.state.topicname = topic
+        self.switch_file_import(self)
 
-    # ------------------------------------------------------------------#
+    def _on_filedrop_ui_sync(self, rename: bool, batch: bool, clear: bool, destroy_orphans: bool = False):
+        """Sync Edit menu items and orphaned windows when file list changes."""
+        if destroy_orphans:
+            self.destroy_orphaned_window()
+        self.rename.Enable(rename)
+        self.delfile.Enable(rename)
+        self.rename_batch.Enable(batch)
+        self.clearall.Enable(clear)
+
+    def _on_update_statusbar(self, msg: str, bcolor=None, fcolor=None):
+        """Update statusbar message via pubsub."""
+        self.statusbar_msg(msg, bcolor, fcolor)
+
+    def _on_timeline_closed(self):
+        """Update timeline displays via pubsub."""
+        self.menuBar.Check(self.viewtimeline.GetId(), False)
+        self.appdata["timeline_window_show"] = False
+
+    def _on_start_processing(self, proc_type: str, logname: str, datalist: list):
+        """Start to processing"""
+        self.switch_to_processing(proc_type, logname, datalist=datalist)
+
+    # ---------------------- UI State Helpers --------------------------#
 
     def queue_tool_counter(self):
-        """
-        Set a counter aside Queue text when adding items
-        to queue list
-        """
-        if self.queuelist:
-            counter = len(self.queuelist)
-            self.pqueue.SetLabel(_("Queue ({0})").format(counter))
-            # need to call Realize() to re-draw the toolbar
-            self.toolbar.Realize()
-            self.toolbar.EnableTool(37, True)
-        else:
-            self.pqueue.SetLabel(_("Queue"))
-            self.toolbar.Realize()
+        self.toolbar.update_queue_counter(self.state.queuelist)
 
-    # ------------------------------------------------------------------#
+    def menu_go_items(self, enablelist: tuple[int, ...] | None = None):
+        self.menuBar.set_go_items(enablelist)
 
     def statusbar_msg(self, msg, bcolor, fcolor=None):
-        """
-        Set the status-bar message and color.
-        Note that These methods don't always work on every platform.
-        Usage:
-            - self.statusbar_msg(_('...Finished'))  # no color
-            - self.statusbar_msg(_('...Finished'),
-                                 bcolor=color,
-                                 fcolor=color)  # with colors
-
-        bcolor: background color, fcolor: foreground color
-        """
+        """Set status-bar text and optional Linux colors."""
         if self.appdata["ostype"] == "Linux":
             if not bcolor:
                 self.sb.SetBackgroundColour(wx.NullColour)
@@ -260,169 +224,71 @@ class MainFrame(wx.Frame):
             else:
                 self.sb.SetBackgroundColour(bcolor)
                 self.sb.SetForegroundColour(fcolor)
-
         self.sb.SetStatusText(msg)
         self.sb.Refresh()
 
-    # ------------------------------------------------------------------#
-
-    def menu_go_items(self, enablelist: tuple[int] | None = None):
-        """
-        Enables `Go` menu bar items based on showing panels.
-        The `enablelist` default arg is a boolean list containing
-        enable items (1) or disable items (0).
-        """
-        if not enablelist:
-            return
-
-        items = [
-            self.startpan,
-            self.prstpan,
-            self.avpan,
-            self.concpan,
-            self.slides,
-            self.toseq,
-            self.logpan,
-        ]
-
-        [x.Enable(y) for x, y in zip(items, enablelist, strict=True)]
-
-    # ------------------------------------------------------------------#
-
     def _toggle_menu_item(self, item_id, enable):
-        """
-        Safely enable or disable a menu bar item by ID.
-        """
         if self and self.GetMenuBar():
             self.GetMenuBar().Enable(item_id, enable)
 
-    # ------------------------------------------------------------------#
+    # ---------------------- Modeless Windows --------------------------#
 
     def check_modeless_window(self, msg=None):
-        """
-        Receives a message from a modeless window close event.
-        This method is called using pub/sub protocol subscribing
-        "DESTROY_ORPHANED_WINDOWS".
-        """
-        if msg == "MediaStreams":
-            self.mediastreams.Destroy()
-            self.mediastreams = False
-        elif msg == "ShowLogs":
-            self.showlogs.Destroy()
-            self.showlogs = False
-        elif msg == "HelpTopic":
-            self.helptopic.Destroy()
-            self.helptopic = False
-        elif msg == "WhilePlaying":
-            self.whileplay.Destroy()
-            self.whileplay = False
-        elif msg == "FFmpegConf":
-            self.ffmpegconf.Destroy()
-            self.ffmpegconf = False
-        elif msg == "FFmpegCodecs":
-            self.ffmpegcodecs.Destroy()
-            self.ffmpegcodecs = False
-        elif msg == "FFmpegDecoders":
-            self.ffmpegdecoders.Destroy()
-            self.ffmpegdecoders = False
-        elif msg == "FFmpegFormats":
-            self.ffmpegformats.Destroy()
-            self.ffmpegformats = False
-
-    # ---------------------- Event handler (callback) ------------------#
-
-    def media_streams(self, event):
-        """
-        Show the Media Stream Analyzer in modeless way (non-modal)
-        """
-        if self.mediastreams:
-            self.mediastreams.Raise()
-            return
-
-        if self.filedropselected:  # is not None
-            indx = self.file_src.index(self.filedropselected)
-        else:
-            indx = 0
-
-        self.mediastreams = MediaStreams(self.data_files, selindx=indx)
-        self.mediastreams.Show()
-
-    # ------------------------------------------------------------------#
+        """Destroy a specific modeless dialog upon pubsub close notification."""
+        win = self.state.modeless_windows.pop(msg, None)
+        if win:
+            win.Destroy()
 
     def destroy_orphaned_window(self):
-        """
-        Destroys all orphaned modeless windows, ie. on
-        application exit or on opening or deleting files.
-        """
-        if self.mediastreams:
-            self.mediastreams.Destroy()
-            self.mediastreams = False
-        if self.showlogs:
-            self.showlogs.Destroy()
-            self.showlogs = False
-        if self.helptopic:
-            self.helptopic.Destroy()
-            self.helptopic = False
-        if self.whileplay:
-            self.whileplay.Destroy()
-            self.whileplay = False
-        if self.ffmpegconf:
-            self.ffmpegconf.Destroy()
-            self.ffmpegconf = False
-        if self.ffmpegcodecs:
-            self.ffmpegcodecs.Destroy()
-            self.ffmpegcodecs = False
-        if self.ffmpegdecoders:
-            self.ffmpegdecoders.Destroy()
-            self.ffmpegdecoders = False
-        if self.ffmpegformats:
-            self.ffmpegformats.Destroy()
-            self.ffmpegformats = False
+        """Destroy all open modeless dialogs."""
+        for win in self.state.modeless_windows.values():
+            if win:
+                win.Destroy()
+        self.state.modeless_windows.clear()
 
     # ------------------------------------------------------------------#
+    def _run_ffmpeg_query(self, key: str, event, query_fn, builder_fn):
+        """Generic async runner for FFmpeg inspection dialogs."""
+        existing = self.state.modeless_windows.get(key)
+        if existing:
+            existing.Raise()
+            return
+
+        item_id = event.GetId()
+        self._toggle_menu_item(item_id, False)
+        wx.BeginBusyCursor()
+        query_fn(partial(self._on_ffmpeg_query_ready, key, item_id, builder_fn))
+
+    def _on_ffmpeg_query_ready(self, key: str, item_id: int, builder_fn, out):
+        self._toggle_menu_item(item_id, True)
+        if wx.IsBusy():
+            wx.EndBusyCursor()
+        if not self or key in self.state.modeless_windows:
+            return
+
+        data, err = out
+        if err is not None:
+            wx.MessageBox(f"\n{err}", "Videomass", wx.ICON_INFORMATION, self)
+            return
+
+        win = builder_fn(data)
+        self.state.modeless_windows[key] = win
+        win.Show()
+
+    # ---------------------- Shutdown & Exit ---------------------------#
 
     def write_option_before_exit(self):
         """
         Write user settings to the configuration file
         before exit the application.
         """
-        confmanager = ConfigManager(self.appdata["fileconfpath"])
-        sett = confmanager.read_options()
-        sett["main_window_size"] = list(self.GetSize())
-        sett["main_window_pos"] = list(self.GetPosition())
-
-        sett["timeline_window_show"] = self.appdata["timeline_window_show"]
-        tpos = self.TimeLine.GetPosition()
-        sett["timeline_window_pos"] = list(tpos)
-        tsize = self.TimeLine.GetSize()
-        sett["timeline_window_size"] = list(tsize)
-
-        prst = self.PrstsPanel.lctrl
-        prstcw = [prst.GetColumnWidth(i) for i in range(prst.GetColumnCount())]
-        sett["prstmng_column_width"] = prstcw
-
-        fdrop = self.fileDnDTarget.flCtrl
-        fdcw = [fdrop.GetColumnWidth(i) for i in range(fdrop.GetColumnCount())]
-        sett["filedrop_column_width"] = fdcw
-
-        sett["ffplay_win_dim"] = self.appdata["ffplay_win_dim"]
-
-        confmanager.write_options(**sett)
-
-    # ------------------------------------------------------------------#
+        services_ctrl.save_window_options(self)
 
     def checks_running_processes(self):
         """
         Check currently running processes
         """
-        return (
-            self.ProcessPanel.IsShown()
-            and self.ProcessPanel.thread_type is not None
-        )
-
-        return False
-
-    # ------------------------------------------------------------------#
+        return self.ProcessPanel.IsShown() and self.ProcessPanel.thread_type is not None
 
     def on_close(self, event):
         """
@@ -430,11 +296,7 @@ class MainFrame(wx.Frame):
         """
         if self.checks_running_processes():
             wx.MessageBox(
-                _(
-                    "There are still active windows with running "
-                    "processes, make sure you finish your work "
-                    "before exit."
-                ),
+                _("There are still active windows with running processes, make sure you finish your work before exit."),
                 "Videomass",
                 wx.ICON_WARNING,
                 self,
@@ -457,19 +319,14 @@ class MainFrame(wx.Frame):
         self.destroy_orphaned_window()
         self.destroy_application()
 
-    # ------------------------------------------------------------------#
-
     def on_Kill(self):
         """
-        This method is called after from the `main_setup_dlg()` method.
+        This method is called by `main_setup_dlg()` method if
+        the user click for application re-start.
         """
         if self.checks_running_processes():
             wx.MessageBox(
-                _(
-                    "There are still active windows with running "
-                    "processes, make sure you finish your work "
-                    "before exit."
-                ),
+                _("There are still active windows with running processes, make sure you finish your work before exit."),
                 "Videomass",
                 wx.ICON_WARNING,
                 self,
@@ -479,425 +336,44 @@ class MainFrame(wx.Frame):
         self.destroy_orphaned_window()
         self.destroy_application()
 
-    # ------------------------------------------------------------------#
-
     def destroy_application(self):
         """
         Permanent exit from the application.
-        Do not use this method directly.
+        WARNING Do not use this method directly.
         """
         from videomass.vdms_threads.ffplay_file import BaseFilePlay
 
         BaseFilePlay.stop_all()
-
-        # A brief delay to allow threads to unblock/clear the `wx` event queue
         wx.SafeYield()
         self.Destroy()
 
-    # ------------------------------------------------------------------#
-
-    # -------------   BUILD THE MENU BAR  ----------------###
-
-    def videomass_menu_bar(self):
+    def auto_shutdown(self):
         """
-        Make the menu bar.
-        For disabling or enabling the menu items in methods or
-        event handlers in a class of type Frame, you first set
-        a `self` attribute on an item.
-
-        Disabling/Enabling a single item a time:
-
-            `self.item.Enable(False)`
-
-        to disable it or `True` to enable it.
-
-        If you want to disable a single top item:
-
-            `self.menuBar.EnableTop(0, False)`  # dis. the first item
-
-        To disable the entire top of items, use range func:
-            `[self.menuBar.EnableTop(x, False) for x in range(0, to n)`
-
+        Turn off the system when processing is finished
         """
-        self.menuBar = wx.MenuBar()
+        services_ctrl.trigger_auto_shutdown(self)
 
-        # ----------------------- file menu
-        fileButton = wx.Menu()
-        dscrp = _("Import files\tCtrl+O")
-        self.openmedia = fileButton.Append(wx.ID_OPEN, dscrp)
-        self.openmedia.Enable(False)
-        dscrp = _("Open destination folder of encodings\tCtrl+D")
-        opendest = fileButton.Append(wx.ID_ANY, dscrp)
-        fileButton.AppendSeparator()
-        dscrp = (
-            _("Load queue file"),
-            _("Load a previously exported queue file"),
-        )
-        self.loadqueue = fileButton.Append(wx.ID_ANY, dscrp[0], dscrp[1])
-        fileButton.AppendSeparator()
-        dscrp = (_("Open trash"), _("Open the Videomass trash folder"))
-        dir_trash = fileButton.Append(wx.ID_ANY, dscrp[0], dscrp[1])
-        dscrp = (
-            _("Empty trash"),
-            _("Delete all files in the Videomass trash folder"),
-        )
-        empty_trash = fileButton.Append(wx.ID_DELETE, dscrp[0], dscrp[1])
-        fileButton.AppendSeparator()
-        exitItem = fileButton.Append(
-            wx.ID_EXIT, _("Exit\tCtrl+Q"), _("Completely exit the application")
-        )
-        self.menuBar.Append(fileButton, _("File"))
+    def auto_exit(self):
+        """
+        Auto-exit the application when processing is finished
+        """
+        if self.checks_running_processes():
+            return
 
-        # ------------------ Edit menu
-        editButton = wx.Menu()
-        dscrp = (
-            _("Rename selected file\tCtrl+R"),
-            _("Rename the destination of the selected file"),
+        dlg = CountDownDlg(
+            self,
+            timeout=10,
+            message=_("Exiting the application in {0} seconds"),
+            caption=_("Videomass - Exiting!"),
         )
-        self.rename = editButton.Append(wx.ID_ANY, dscrp[0], dscrp[1])
-        self.rename.Enable(False)
-        dscrp = (
-            _("Batch rename files\tCtrl+B"),
-            _("Numerically renames the destination of all items in the list"),
-        )
-        self.rename_batch = editButton.Append(wx.ID_ANY, dscrp[0], dscrp[1])
-        self.rename_batch.Enable(False)
-        editButton.AppendSeparator()
-        dscrp = (
-            _("Remove selected entry\tDEL"),
-            _("Remove the selected file from the list"),
-        )
-        self.delfile = editButton.Append(wx.ID_REMOVE, dscrp[0], dscrp[1])
-        self.delfile.Enable(False)
-        dscrp = (_("Clear list\tShift+DEL"), _("Clear the file list"))
-        self.clearall = editButton.Append(wx.ID_CLEAR, dscrp[0], dscrp[1])
-        self.clearall.Enable(False)
-        editButton.AppendSeparator()
-        self.setupItem = editButton.Append(
-            wx.ID_PREFERENCES,
-            _("Preferences\tCtrl+P"),
-            _("Application preferences"),
-        )
-        self.menuBar.Append(editButton, _("Edit"))
+        res = dlg.ShowModal() == wx.ID_OK
+        dlg.Destroy()
+        if res:
+            self.write_option_before_exit()
+            self.destroy_orphaned_window()
+            self.destroy_application()
 
-        # ------------------ tools menu
-        toolsButton = wx.Menu()
-        dscrp = (
-            _("Find FFmpeg topics"),
-            _("A useful tool to search for FFmpeg help topics and options"),
-        )
-        searchtopic = toolsButton.Append(wx.ID_ANY, dscrp[0], dscrp[1])
-        toolsButton.AppendSeparator()
-        prstpage = "<https://github.com/jeanslack/Videomass-presets>"
-        dscrp = (
-            _("Check for preset updates"),
-            _("Check for new presets updates from {0}").format(prstpage),
-        )
-        self.prstcheck = toolsButton.Append(wx.ID_ANY, dscrp[0], dscrp[1])
-        dscrp = (
-            _("Get latest presets"),
-            _("Get the latest presets from {0}").format(prstpage),
-        )
-        self.prstdownload = toolsButton.Append(wx.ID_ANY, dscrp[0], dscrp[1])
-        toolsButton.AppendSeparator()
-        dscrp = (
-            _("Work notes\tCtrl+N"),
-            _("Read and write useful notes and reminders."),
-        )
-        notepad = toolsButton.Append(wx.ID_ANY, dscrp[0], dscrp[1])
-        self.menuBar.Append(toolsButton, _("Tools"))
-
-        # ------------------ View menu
-        viewButton = wx.Menu()
-        ffmpegButton = wx.Menu()  # ffmpeg sub menu
-        viewButton.AppendSubMenu(ffmpegButton, "FFmpeg")
-        dscrp = (
-            _("Show configuration"),
-            _("Show FFmpeg's built-in configuration capabilities"),
-        )
-        checkconf = ffmpegButton.Append(wx.ID_ANY, dscrp[0], dscrp[1])
-        ffmpegButton.AppendSeparator()
-        dscrp = (
-            _("Muxers and Demuxers"),
-            _("Muxers and demuxers available on your version of FFmpeg"),
-        )
-        ckformats = ffmpegButton.Append(wx.ID_ANY, dscrp[0], dscrp[1])
-        ffmpegButton.AppendSeparator()
-        dscrp = (
-            _("Encoders"),
-            _("Encoders available on your version of FFmpeg"),
-        )
-        ckcoders = ffmpegButton.Append(wx.ID_ANY, dscrp[0], dscrp[1])
-        dscrp = (
-            _("Decoders"),
-            _("Decoders available on your version of FFmpeg"),
-        )
-        ckdecoders = ffmpegButton.Append(wx.ID_ANY, dscrp[0], dscrp[1])
-        ffplayButton = wx.Menu()  # ffplay sub menu
-        viewButton.AppendSubMenu(ffplayButton, "FFplay")
-        dscrp = (
-            _("Enable timestamps on playback"),
-            _("Displays timestamp when playing media with FFplay"),
-        )
-        self.viewtimestamp = ffplayButton.Append(
-            wx.ID_ANY, dscrp[0], dscrp[1], kind=wx.ITEM_CHECK
-        )
-        dscrp = (
-            _("Auto-exit after playback"),
-            _(
-                "If checked, the FFplay window will auto-close "
-                "when playback is complete"
-            ),
-        )
-        self.exitplayback = ffplayButton.Append(
-            wx.ID_ANY, dscrp[0], dscrp[1], kind=wx.ITEM_CHECK
-        )
-        ffplayButton.AppendSeparator()
-        windowdimension = wx.Menu()  # ffmpeg sub menu
-        ffplayButton.AppendSubMenu(windowdimension, _("Window dimension"))
-        self.item_native = windowdimension.Append(
-            wx.ID_ANY,
-            _("Native"),
-            _("Use native video dimensions"),
-            kind=wx.ITEM_RADIO,
-        )
-        self.item_medium = windowdimension.Append(
-            wx.ID_ANY,
-            _("Medium (854x480)"),
-            _("Set preview window to 854x480"),
-            kind=wx.ITEM_RADIO,
-        )
-        self.item_small = windowdimension.Append(
-            wx.ID_ANY,
-            _("Small (640x360)"),
-            _("Set preview window to 640x360"),
-            kind=wx.ITEM_RADIO,
-        )
-        if self.appdata["ffplay_win_dim"] == "medium":
-            self.item_medium.Check(True)
-        elif self.appdata["ffplay_win_dim"] == "small":
-            self.item_small.Check(True)
-        else:
-            self.item_native.Check(True)
-        ffplayButton.AppendSeparator()
-        dscrp = (_("Timestamp settings"), _("Customize the timestamp style"))
-        tscustomize = ffplayButton.Append(wx.ID_ANY, dscrp[0], dscrp[1])
-        ffplayButton.AppendSeparator()
-        dscrp = (
-            _("While playing..."),
-            _(
-                "Show useful shortcut keys when playing or previewing "
-                "using FFplay"
-            ),
-        )
-        playing = ffplayButton.Append(wx.ID_ANY, dscrp[0], dscrp[1])
-        viewButton.AppendSeparator()
-        dscrp = (
-            _("Show timeline editor\tCtrl+T"),
-            _(
-                "Set duration or trim slices of time to remove unwanted "
-                "parts from your files"
-            ),
-        )
-        self.viewtimeline = viewButton.Append(
-            wx.ID_ANY, dscrp[0], dscrp[1], kind=wx.ITEM_CHECK
-        )
-        self.viewtimeline.Check(check=self.appdata["timeline_window_show"])
-        self.menuBar.Append(viewButton, _("View"))
-        self.menuBar.Check(self.exitplayback.GetId(), self.autoexit)
-        self.menuBar.Check(self.viewtimestamp.GetId(), True)
-
-        # ------------------ Go menu
-        goButton = wx.Menu()
-        self.startpan = goButton.Append(
-            wx.ID_ANY,
-            _("Home panel\tCtrl+Shift+H"),
-            _("Go to the «Home» panel"),
-        )
-        goButton.AppendSeparator()
-        self.prstpan = goButton.Append(
-            wx.ID_ANY,
-            _("Presets Manager\tCtrl+Shift+P"),
-            _("Go to the «Presets Manager» panel"),
-        )
-        self.avpan = goButton.Append(
-            wx.ID_ANY,
-            _("A/V Conversions\tCtrl+Shift+V"),
-            _("Go to the «A/V Conversions» panel"),
-        )
-        self.concpan = goButton.Append(
-            wx.ID_ANY,
-            _("Concatenate Demuxer\tCtrl+Shift+D"),
-            _("Go to the «Concatenate Demuxer» panel"),
-        )
-        self.slides = goButton.Append(
-            wx.ID_ANY,
-            _("Still Image Maker\tCtrl+Shift+I"),
-            _("Go to the «Still Image Maker» panel"),
-        )
-        self.toseq = goButton.Append(
-            wx.ID_ANY,
-            _("From Movie to Pictures\tCtrl+Shift+S"),
-            _("Go to the «From Movie to Pictures» panel"),
-        )
-        goButton.AppendSeparator()
-        dscrp = (
-            _("Output monitor\tCtrl+Shift+O"),
-            _("Keeps track of the output for debugging errors"),
-        )
-        self.logpan = goButton.Append(wx.ID_ANY, dscrp[0], dscrp[1])
-        self.menuBar.Append(goButton, _("Go"))
-
-        # ------------------ help menu
-        helpButton = wx.Menu()
-        helpItem = helpButton.Append(
-            wx.ID_HELP,
-            _("User guide"),
-            ("https://jeanslack.github.io/Videomass/videomass_use.html"),
-        )
-        helpButton.AppendSeparator()
-        dscrp = (
-            _("System version"),
-            _(
-                "Get version about your operating system, version of "
-                "Python and wxPython."
-            ),
-        )
-        sysinfo = helpButton.Append(wx.ID_ANY, dscrp[0], dscrp[1])
-        helpButton.AppendSeparator()
-        dscrp = (_("Show log files\tCtrl+L"), _("Viewing log messages"))
-        viewlogs = helpButton.Append(wx.ID_ANY, dscrp[0], dscrp[1])
-        helpButton.AppendSeparator()
-        issueItem = helpButton.Append(
-            wx.ID_ANY,
-            _("Issue tracker"),
-            "https://github.com/jeanslack/Videomass/issues",
-        )
-        contribution = helpButton.Append(
-            wx.ID_ANY,
-            _("Contribute to the project"),
-            ("https://jeanslack.github.io/Videomass/Contribute.html"),
-        )
-        spons = helpButton.Append(
-            wx.ID_ANY,
-            _("Sponsor this project"),
-            _("Become a developer supporter"),
-        )
-        donat = helpButton.Append(
-            wx.ID_ANY, _("Donate now ❤️"), _("Donate to the Videomass project.")
-        )
-        helpButton.AppendSeparator()
-        projButton = wx.Menu()  # projects sub menu
-        helpButton.AppendSubMenu(
-            projButton, _("Other projects by the developer")
-        )
-        dscrp = ("Vidtuber", ("A simple multi-platform GUI for yt-dlp"))
-        proj1 = projButton.Append(wx.ID_ANY, dscrp[0], dscrp[1])
-        dscrp = (
-            "FFcuesplitter",
-            (
-                "FFmpeg based audio splitter for CDDA images associated "
-                "with .cue files"
-            ),
-        )
-        proj2 = projButton.Append(wx.ID_ANY, dscrp[0], dscrp[1])
-        dscrp = (
-            "FFaudiocue",
-            ("GUI based on FFcuesplitter library written in wxPython-Phoenix"),
-        )
-        proj3 = projButton.Append(wx.ID_ANY, dscrp[0], dscrp[1])
-        dscrp = (
-            "Videomass-Presets",
-            "A collection of additional presets for Videomass",
-        )
-        proj4 = projButton.Append(wx.ID_ANY, dscrp[0], dscrp[1])
-        helpButton.AppendSeparator()
-        infoItem = helpButton.Append(wx.ID_ABOUT, _("About Videomass"), "")
-        dscrp = (
-            _("Check for newer version"),
-            _("Check for the latest Videomass version"),
-        )
-        chklatest = helpButton.Append(wx.ID_ANY, dscrp[0], dscrp[1])
-        self.menuBar.Append(helpButton, _("Help"))
-        self.SetMenuBar(self.menuBar)
-
-        # -----------------------Binding menu bar-------------------------#
-        # ----FILE----
-        self.Bind(wx.EVT_MENU, self.open_media_files, self.openmedia)
-        self.Bind(wx.EVT_MENU, self.open_dest_encodings, opendest)
-        self.Bind(wx.EVT_MENU, self.on_load_queue, self.loadqueue)
-        self.Bind(wx.EVT_MENU, self.open_trash_folder, dir_trash)
-        self.Bind(wx.EVT_MENU, self.empty_trash_folder, empty_trash)
-        self.Bind(wx.EVT_MENU, self.quiet_app, exitItem)
-        # ----EDIT----
-        self.Bind(wx.EVT_MENU, self.on_file_renaming, self.rename)
-        self.Bind(wx.EVT_MENU, self.on_batch_renaming, self.rename_batch)
-        self.Bind(
-            wx.EVT_MENU, self.fileDnDTarget.on_delete_selected, self.delfile
-        )
-        self.Bind(wx.EVT_MENU, self.fileDnDTarget.delete_all, self.clearall)
-        self.Bind(wx.EVT_MENU, self.main_setup_dlg, self.setupItem)
-        # ----TOOLS----
-        self.Bind(wx.EVT_MENU, self.find_topics, searchtopic)
-        self.Bind(wx.EVT_MENU, self.prst_downloader, self.prstdownload)
-        self.Bind(wx.EVT_MENU, self.prst_checkversion, self.prstcheck)
-        self.Bind(wx.EVT_MENU, self.reminder, notepad)
-        # ---- VIEW ----
-        self.Bind(wx.EVT_MENU, self.get_ffmpeg_conf, checkconf)
-        self.Bind(wx.EVT_MENU, self.get_ffmpeg_formats, ckformats)
-        self.Bind(wx.EVT_MENU, self.get_ffmpeg_codecs, ckcoders)
-        self.Bind(wx.EVT_MENU, self.get_ffmpeg_decoders, ckdecoders)
-        self.Bind(wx.EVT_MENU, self.showTimestamp, self.viewtimestamp)
-        self.Bind(wx.EVT_MENU, self.timestampCustomize, tscustomize)
-        self.Bind(wx.EVT_MENU, self.on_ffplay_dim, self.item_native)
-        self.Bind(wx.EVT_MENU, self.on_ffplay_dim, self.item_medium)
-        self.Bind(wx.EVT_MENU, self.on_ffplay_dim, self.item_small)
-
-        self.Bind(wx.EVT_MENU, self.autoexitFFplay, self.exitplayback)
-        self.Bind(wx.EVT_MENU, self.durinPlayng, playing)
-        self.Bind(wx.EVT_MENU, self.view_Timeline, self.viewtimeline)
-        # ---- GO -----
-        self.Bind(wx.EVT_MENU, self.startPanel, self.startpan)
-        self.Bind(wx.EVT_MENU, self.switch_presets_manager, self.prstpan)
-        self.Bind(wx.EVT_MENU, self.switch_av_conversions, self.avpan)
-        self.Bind(wx.EVT_MENU, self.switch_concat_demuxer, self.concpan)
-        self.Bind(wx.EVT_MENU, self.switch_slideshow_maker, self.slides)
-        self.Bind(wx.EVT_MENU, self.switch_video_to_pictures, self.toseq)
-        self.Bind(wx.EVT_MENU, self.logPan, self.logpan)
-        # ----HELP----
-        self.Bind(wx.EVT_MENU, self.helpme, helpItem)
-        self.Bind(wx.EVT_MENU, self.system_vers, sysinfo)
-        self.Bind(wx.EVT_MENU, self.view_logs, viewlogs)
-        self.Bind(wx.EVT_MENU, self.issues, issueItem)
-        self.Bind(wx.EVT_MENU, self.contribute, contribution)
-        self.Bind(wx.EVT_MENU, self.sponsor_this_project, spons)
-        self.Bind(wx.EVT_MENU, self.donate_to_dev, donat)
-        self.Bind(
-            wx.EVT_MENU,
-            lambda event: self.dev_projects(event, "Vidtuber"),
-            proj1,
-        )
-        self.Bind(
-            wx.EVT_MENU,
-            lambda event: self.dev_projects(event, "FFcuesplitter"),
-            proj2,
-        )
-        self.Bind(
-            wx.EVT_MENU,
-            lambda event: self.dev_projects(event, "FFaudiocue"),
-            proj3,
-        )
-        self.Bind(
-            wx.EVT_MENU,
-            lambda event: self.dev_projects(event, "Videomass-Presets"),
-            proj4,
-        )
-        self.Bind(wx.EVT_MENU, self.about_videomass, infoItem)
-        self.Bind(wx.EVT_MENU, self.check_new_releases, chklatest)
-
-    # --------Menu Bar Event handler (callback)
-
-    # --------- Menu  Files
+    # ---------------------- Menu Handlers -----------------------------#
 
     def open_media_files(self, event):
         """
@@ -910,47 +386,24 @@ class MainFrame(wx.Frame):
             "|*.mp3|*.mp3|*.ogg|*.ogg|*.flac|*.flac|*.opus|*.opus"
             "|*.jpg|*.jpg|*.png|*.png|*.bmp|*.bmp"
         )
-
         with wx.FileDialog(
             self,
             _("Import files"),
             defaultDir=os.path.expanduser("~"),
             wildcard=wild,
-            style=wx.FD_OPEN
-            | wx.FD_MULTIPLE
-            | wx.FD_FILE_MUST_EXIST
-            | wx.FD_PREVIEW,
+            style=wx.FD_OPEN | wx.FD_MULTIPLE | wx.FD_FILE_MUST_EXIST | wx.FD_PREVIEW,
         ) as filedlg:
             if filedlg.ShowModal() == wx.ID_CANCEL:
                 return
-
             self.switch_file_import(self)
             items = [(path, None) for path in filedlg.GetPaths()]
             self.fileDnDTarget.flCtrl.dropUpdateBatch(items)
-
-    # -------------------------------------------------------------------#
 
     def open_dest_encodings(self, event):
         """
         Open the conversions dir with file manager
         """
-        if self.appdata["outputdir_asinput"]:
-            wx.MessageBox(
-                _(
-                    "No default folder has been set for the "
-                    "destination of the encodings. The current "
-                    'setting is "Same destination paths as source '
-                    'files".'
-                ),
-                "Videomass",
-                wx.ICON_INFORMATION,
-                self,
-            )
-            return
-
-        io_tools.openpath(self.appdata["outputdir"])
-
-    # -------------------------------------------------------------------#
+        services_ctrl.open_dest_folder(self, self.appdata)
 
     def on_file_renaming(self, event):
         """
@@ -958,433 +411,162 @@ class MainFrame(wx.Frame):
         """
         self.fileDnDTarget.renaming_file()
 
-    # -------------------------------------------------------------------#
-
     def on_batch_renaming(self, event):
         """
         Batch file renaming
         """
         self.fileDnDTarget.renaming_batch_files()
 
-    # -------------------------------------------------------------------#
-
     def open_trash_folder(self, event):
         """
-        Open Videomass trash dir if it exists
+        Open Videomass trash folder
         """
-        trashdir = self.appdata["trashdir_loc"]
-        if os.path.exists(trashdir):
-            io_tools.openpath(trashdir)
-        else:
-            wx.MessageBox(
-                _("'{}':\nNo such file or directory").format(trashdir),
-                "Videomass",
-                wx.ICON_INFORMATION,
-                self,
-            )
-
-    # -------------------------------------------------------------------#
+        services_ctrl.open_trash_folder(self, self.appdata["trashdir_loc"])
 
     def empty_trash_folder(self, event):
         """
         Delete permanently all files inside trash folder
         """
-        trashdir = self.appdata["trashdir_loc"]
-        if os.path.exists(trashdir):
-            files = os.listdir(trashdir)
-            if len(files) > 0:
-                if (
-                    wx.MessageBox(
-                        _("Are you sure to empty trash folder?"),
-                        _("Please confirm"),
-                        wx.ICON_QUESTION | wx.CANCEL | wx.YES_NO,
-                        self,
-                    )
-                    != wx.YES
-                ):
-                    return
-
-                for fname in files:
-                    os.remove(os.path.join(trashdir, fname))
-            else:
-                wx.MessageBox(
-                    _("'{}':\nThere are no files to delete.").format(trashdir),
-                    "Videomass",
-                    wx.ICON_INFORMATION,
-                    self,
-                )
-        else:
-            wx.MessageBox(
-                _("'{}':\nNo such file or directory").format(trashdir),
-                "Videomass",
-                wx.ICON_INFORMATION,
-                self,
-            )
-
-    # -------------------------------------------------------------------#
+        services_ctrl.empty_trash_folder(self, self.appdata["trashdir_loc"])
 
     def quiet_app(self, event):
         """
-        destroy the videomass.
+        Quiet Application by menu bar event.
         """
         self.on_close(self)
 
-    # -------------------------------------------------------------------#
-    # --------- Menu Tools  ###
-
     def find_topics(self, event):
         """
-        Show a dialog box to help you find FFmpeg topics
+        Displays or Raise `Find FFmpeg Topics` modeless dialog.
         """
-        if self.helptopic:
-            self.helptopic.Raise()
+        if "HelpTopic" in self.state.modeless_windows:
+            self.state.modeless_windows["HelpTopic"].Raise()
             return
-        self.helptopic = FFmpegHelp(self)
-        self.helptopic.Show()
-
-    # -------------------------------------------------------------------#
+        win = FFmpegHelp(self)
+        self.state.modeless_windows["HelpTopic"] = win
+        win.Show()
 
     def prst_checkversion(self, event):
         """
-        compare the installed version of the presets
-        with the latest release on the development page.
+        Menu event on clicking check for latest release presets.
         """
-        url = (
-            "https://api.github.com/repos/jeanslack/"
-            "Videomass-presets/releases/latest"
-        )
-        presetsdir = os.path.join(
-            self.appdata["confdir"], "presets", "version", "version.txt"
-        )
-        presetsrecovery = os.path.join(
-            self.appdata["srcdata"], "presets", "version", "version.txt"
-        )
-        if not os.path.isfile(presetsdir):
-            copydir_recursively(
-                os.path.dirname(presetsrecovery),
-                os.path.dirname(os.path.dirname(presetsdir)),
-            )
-        with open(presetsdir, "r", encoding="utf-8") as vers:
-            fread = vers.read().strip()
-
-        msg = _("Wait....\nRetrieving the requested data")
-
-        msg = _("Please wait, retrieving information...")
-        capt = _("Videomass - Checking for updates")
-        newversion = io_tools.get_github_releases(
-            url,
-            "tag_name",
-            msg,
-            capt,
-            parent=self.GetParent(),
-        )
-        if newversion[1]:
-            caption = f"Videomass - {newversion[1].__class__.__name__}"
-            wx.MessageBox(str(newversion[1]), caption, wx.ICON_ERROR, self)
-            return
-
-        latest = sum(int(x) for x in newversion[0][1:].split("."))
-        current = sum(int(x) for x in fread.split("."))
-        if latest > current:
-            wx.MessageBox(
-                _(
-                    "Installed release v{0}. A new presets release "
-                    "is available {1}"
-                ).format(fread, newversion[0]),
-                "Videomass",
-                wx.ICON_INFORMATION,
-                self,
-            )
-        else:
-            wx.MessageBox(
-                _("Installed release v{0}. No new updates found.").format(
-                    fread
-                ),
-                "Videomass",
-                wx.ICON_INFORMATION,
-                self,
-            )
-
-    # ------------------------------------------------------------------#
+        services_ctrl.check_presets_version(self, self.appdata)
 
     def prst_downloader(self, event):
-        """
-        Ask the user where to download the new presets;
-        check tarball_url, then proceed to download.
-        """
-        url = (
-            "https://api.github.com/repos/jeanslack/"
-            "Videomass-presets/releases/latest"
-        )
-
-        dialdir = wx.DirDialog(
-            self, _("Choose Destination"), "", wx.DD_DEFAULT_STYLE
-        )
-        if dialdir.ShowModal() == wx.ID_OK:
-            path = dialdir.GetPath()
-            dialdir.Destroy()
-        else:
-            return
-
-        msg = _("Please wait, retrieving information...")
-        capt = _("Videomass - Checking the latest news")
-        tarball = io_tools.get_github_releases(
-            url,
-            "tarball_url",
-            msg,
-            capt,
-            parent=self.GetParent(),
-        )
-
-        if tarball[1]:
-            caption = f"Videomass - {tarball[1].__class__.__name__}"
-            wx.MessageBox(str(tarball[1]), caption, wx.ICON_ERROR, self)
-            return
-
-        name = f"Videomass-presets-{tarball[0].split('/v')[-1]}.tar.gz"
-        pathname = os.path.join(path, name)
-        msg = _("Wait....\nThe archive is being downloaded")
-        download = io_tools.get_presets(
-            tarball[0],
-            pathname,
-            msg,
-            parent=self.GetParent(),
-        )
-
-        if download[1]:
-            wx.MessageBox(f"{download[1]}", "Videomass", wx.ICON_ERROR, self)
-            return
-
-        wx.MessageBox(
-            _('Successfully downloaded to "{0}"').format(pathname),
-            "Videomass",
-            wx.ICON_INFORMATION,
-            self,
-        )
-        return
-
-    # -------------------------------------------------------------------#
+        """Menu event on clicking download latest presets"""
+        services_ctrl.download_latest_presets(self)
 
     def reminder(self, event):
         """
-        Call `io_tools.openpath` to open a 'user_memos.txt' file
-        with default GUI text editor.
+        Open the system default text editor on 'user_memos.txt' file.
         """
-        fname = os.path.join(self.appdata["confdir"], "user_memos.txt")
-
-        if os.path.exists(fname) and os.path.isfile(fname):
-            io_tools.openpath(fname)
-        else:
-            with open(fname, "w", encoding="utf-8") as text:
-                text.write("")
-            io_tools.openpath(fname)
-
-    # ------------------------------------------------------------------#
-    # --------- Menu View ###
+        services_ctrl.open_user_memos(self.appdata["confdir"])
 
     def get_ffmpeg_conf(self, event):
         """
-        Show dialog to check the ffmpeg configuration state.
+        Displays dialog to check the ffmpeg configuration.
         """
-        if self.ffmpegconf:
-            self.ffmpegconf.Raise()
-            return
-
-        item_id = event.GetId()
-        self._toggle_menu_item(item_id, False)
-        wx.BeginBusyCursor()
-        io_tools.test_conf(partial(self._on_ffmpeg_conf_ready, item_id))
-
-    def _on_ffmpeg_conf_ready(self, item_id, out):
-        """Callback when `io_tools.test_conf` completes."""
-        self._toggle_menu_item(item_id, True)
-        if wx.IsBusy():
-            wx.EndBusyCursor()
-        if not self or self.ffmpegconf:
-            return
-
-        data, err = out
-        if err is not None:
-            wx.MessageBox(f"\n{err}", "Videomass", wx.ICON_INFORMATION, self)
-            return
-        self.ffmpegconf = FFmpegConf(
-            data,
-            self.appdata["ffmpeg_cmd"],
-            self.appdata["ffprobe_cmd"],
-            self.appdata["ffplay_cmd"],
-            self.appdata["ostype"],
+        self._run_ffmpeg_query(
+            "FFmpegConf",
+            event,
+            io_tools.test_conf,
+            lambda data: FFmpegConf(
+                data,
+                self.appdata["ffmpeg_cmd"],
+                self.appdata["ffprobe_cmd"],
+                self.appdata["ffplay_cmd"],
+                self.appdata["ostype"],
+            ),
         )
-        self.ffmpegconf.Show()
-
-    # ------------------------------------------------------------------#
 
     def get_ffmpeg_formats(self, event):
         """
-        Show dialog to check the ffmpeg supported formats.
+        Displays dialog to check the ffmpeg supported formats.
         """
-        if self.ffmpegformats:
-            self.ffmpegformats.Raise()
-            return
-
-        item_id = event.GetId()
-        self._toggle_menu_item(item_id, False)
-        wx.BeginBusyCursor()
-        io_tools.test_formats(partial(self._on_ffmpeg_formats_ready, item_id))
-
-    def _on_ffmpeg_formats_ready(self, item_id, out):
-        """Callback when `io_tools.test_formats` completes."""
-        self._toggle_menu_item(item_id, True)
-        if wx.IsBusy():
-            wx.EndBusyCursor()
-        if not self or self.ffmpegformats:
-            return
-
-        data, err = out
-        if err is not None:
-            wx.MessageBox(f"\n{err}", "Videomass", wx.ICON_INFORMATION, self)
-            return
-        self.ffmpegformats = FFmpegFormats(data, self.appdata["ostype"])
-        self.ffmpegformats.Show()
-
-    # ------------------------------------------------------------------#
+        self._run_ffmpeg_query(
+            "FFmpegFormats",
+            event,
+            io_tools.test_formats,
+            lambda data: FFmpegFormats(data, self.appdata["ostype"]),
+        )
 
     def get_ffmpeg_codecs(self, event):
         """
-        Show dialog to check the ffmpeg supported codecs.
+        Displays dialog to check the ffmpeg supported codecs.
         Shares the same window as `get_ffmpeg_decoders`
         """
-        if self.ffmpegcodecs:
-            self.ffmpegcodecs.Raise()
-            return
-
-        item_id = event.GetId()
-        self._toggle_menu_item(item_id, False)
-        wx.BeginBusyCursor()
-        io_tools.test_codecs(
-            "-encoders", partial(self._on_ffmpeg_codecs_ready, item_id)
+        self._run_ffmpeg_query(
+            "FFmpegCodecs",
+            event,
+            partial(io_tools.test_codecs, "-encoders"),
+            lambda data: FFmpegCodecs(data, self.appdata["ostype"], "-encoders"),
         )
-
-    def _on_ffmpeg_codecs_ready(self, item_id, out):
-        """Callback when `io_tools.test_codecs('-encoders')` completes."""
-        self._toggle_menu_item(item_id, True)
-        if wx.IsBusy():
-            wx.EndBusyCursor()
-        if not self or self.ffmpegcodecs:
-            return
-
-        data, err = out
-        if err is not None:
-            wx.MessageBox(f"\n{err}", "Videomass", wx.ICON_INFORMATION, self)
-            return
-        self.ffmpegcodecs = FFmpegCodecs(
-            data, self.appdata["ostype"], "-encoders"
-        )
-        self.ffmpegcodecs.Show()
-
-    # ------------------------------------------------------------------#
 
     def get_ffmpeg_decoders(self, event):
         """
-        Show dialog to check the ffmpeg supported decoders.
+        Displays dialog to check the ffmpeg supported decoders.
         Shares the same window as `get_ffmpeg_codecs`
         """
-        if self.ffmpegdecoders:
-            self.ffmpegdecoders.Raise()
-            return
-
-        item_id = event.GetId()
-        self._toggle_menu_item(item_id, False)
-        wx.BeginBusyCursor()
-        io_tools.test_codecs(
-            "-decoders", partial(self._on_ffmpeg_decoders_ready, item_id)
+        self._run_ffmpeg_query(
+            "FFmpegDecoders",
+            event,
+            partial(io_tools.test_codecs, "-decoders"),
+            lambda data: FFmpegCodecs(data, self.appdata["ostype"], "-decoders"),
         )
-
-    def _on_ffmpeg_decoders_ready(self, item_id, out):
-        """Callback when `io_tools.test_codecs('-decoders')` completes."""
-        self._toggle_menu_item(item_id, True)
-        if wx.IsBusy():
-            wx.EndBusyCursor()
-        if not self or self.ffmpegdecoders:
-            return
-
-        data, err = out
-        if err is not None:
-            wx.MessageBox(f"\n{err}", "Videomass", wx.ICON_INFORMATION, self)
-            return
-        self.ffmpegdecoders = FFmpegCodecs(
-            data, self.appdata["ostype"], "-decoders"
-        )
-        self.ffmpegdecoders.Show()
-
-    # ------------------------------------------------------------------#
 
     def durinPlayng(self, event):
         """
-        FFplay submenu:
-        show dialog with shortcuts keyboard for FFplay
+        Displays modeless dialog with shortcuts keyboard
+        usable within FFplay window.
         """
-        if self.whileplay:
-            self.whileplay.Raise()
+        if "WhilePlaying" in self.state.modeless_windows:
+            self.state.modeless_windows["WhilePlaying"].Raise()
             return
-        self.whileplay = WhilePlaying(self.appdata["ostype"])
-        self.whileplay.Show()
-
-    # ------------------------------------------------------------------#
+        win = WhilePlaying(self.appdata["ostype"])
+        self.state.modeless_windows["WhilePlaying"] = win
+        win.Show()
 
     def view_logs(self, event, flog=None):
         """
         Displays log file dialog
         flog: filename to select on showlog if any.
         """
-        if self.showlogs:
-            self.showlogs.Raise()
-            self.showlogs.on_flog_select(flog)
+        if "ShowLogs" in self.state.modeless_windows:
+            win = self.state.modeless_windows["ShowLogs"]
+            win.Raise()
+            win.on_flog_select(flog)
             return
-
-        self.showlogs = ShowLogs(
-            self,
-            self.appdata["logdir"],
-            speclogname=flog,
-        )
-        self.showlogs.Show()
-
-    # ------------------------------------------------------------------#
+        win = ShowLogs(self, self.appdata["logdir"], speclogname=flog)
+        self.state.modeless_windows["ShowLogs"] = win
+        win.Show()
 
     def view_Timeline(self, event):
         """
-        View menu: show timeline via menu bar
+        Show or Hide the timeline editor bar
         """
-        if self.viewtimeline.IsChecked():
-            self.TimeLine.Show()
-            self.appdata["timeline_window_show"] = True
-        else:
-            self.TimeLine.Hide()
-            self.appdata["timeline_window_show"] = False
-
-    # ------------------------------------------------------------------#
-    # --------- Menu  Go  ###
+        shown = self.viewtimeline.IsChecked()
+        self.TimeLine.Show(shown)
+        self.appdata["timeline_window_show"] = shown
 
     def logPan(self, event):
         """
-        view last log on console
+        Switch to FFmpeg Message Monitoring (Encoding Status) panel.
         """
         self.switch_to_processing("View")
-
-    # ------------------------------------------------------------------#
-    # --------- Menu  Preferences  ###
 
     def on_destpath_setup(self, event):
         """
         This is a menu event and a filedrop button event.
-        It sets a new file destination path for conversions
+        It sets a new file destination path for conversions.
         """
-        dialdir = wx.DirDialog(
+        with wx.DirDialog(
             self,
             _("Choose Destination"),
             self.appdata["outputdir"],
             wx.DD_DEFAULT_STYLE,
-        )
-        if dialdir.ShowModal() == wx.ID_OK:
+        ) as dialdir:
+            if dialdir.ShowModal() != wx.ID_OK:
+                return
             getpath = self.appdata["getpath"](dialdir.GetPath())
             self.appdata["outputdir_asinput"] = False
             self.appdata["outputdir"] = getpath
@@ -1396,62 +578,43 @@ class MainFrame(wx.Frame):
             sett["outputdir_asinput"] = self.appdata["outputdir_asinput"]
             confmanager.write_options(**sett)
 
-            dialdir.Destroy()
-
-    # ------------------------------------------------------------------#
-
     def showTimestamp(self, event):
         """
-        FFplay submenu: enable filter for view timestamp with ffplay
-
+        Enable drawtext filter on FFplay window.
         """
-        if self.viewtimestamp.IsChecked():
-            self.checktimestamp = True
-        else:
-            self.checktimestamp = False
-
-    # ------------------------------------------------------------------#
+        self.state.checktimestamp = self.viewtimestamp.IsChecked()
 
     def timestampCustomize(self, event):
         """
-        FFplay submenu: customize the timestamp filter
-
+        Displays modal dialog to set text and color properties
+        for drawtext filter (FFplay windows).
         """
         ts = self.appdata["ffplaytstamp"]
         with set_timestamp.Set_Timestamp(self, ts) as dialog:
             if dialog.ShowModal() == wx.ID_OK:
                 data = dialog.getvalue()
-                if not data:
-                    return
-                self.appdata["ffplaytstamp"] = data
-
-    # ------------------------------------------------------------------#
+                if data:
+                    self.appdata["ffplaytstamp"] = data
 
     def autoexitFFplay(self, event):
         """
-        FFplay submenu:
-        set boolean value to self.autoexit attribute to allow
-        autoexit at the end of playback
-
+        Set boolean value to self.state.autoexit attribute to allow
+        autoexit at the end of ffplay playback.
         """
-        self.autoexit = self.exitplayback.IsChecked()
-
-    # ------------------------------------------------------------------#
+        self.state.autoexit = self.exitplayback.IsChecked()
 
     def on_ffplay_dim(self, event):
         """
-        FFplay submenu "Window dimension" event:
         Set a string value identifier to set ffplay
         window dimension.
-
         """
-        item_id = event.GetId()
-        if item_id == self.item_native.GetId():
-            self.appdata["ffplay_win_dim"] = "native"
-        elif item_id == self.item_medium.GetId():
-            self.appdata["ffplay_win_dim"] = "medium"
-        elif item_id == self.item_small.GetId():
-            self.appdata["ffplay_win_dim"] = "small"
+        dim_map = {
+            self.item_native.GetId(): "native",
+            self.item_medium.GetId(): "medium",
+            self.item_small.GetId(): "small",
+        }
+        if event.GetId() in dim_map:
+            self.appdata["ffplay_win_dim"] = dim_map[event.GetId()]
 
     # ------------------------------------------------------------------#
 
@@ -1469,10 +632,7 @@ class MainFrame(wx.Frame):
             self.appdata["ffplay_cmd"],
             self.appdata["ffprobe_cmd"],
         )
-        msg = _(
-            "Some changes require restarting the application.\n\n"
-            "Do you want to restart the application now?"
-        )
+        msg = _("Some changes require restarting the application.\n\nDo you want to restart the application now?")
         with preferences.SetUp(self) as set_up:
             if set_up.ShowModal() == wx.ID_OK:
                 changes = set_up.getvalue()
@@ -1500,495 +660,120 @@ class MainFrame(wx.Frame):
                     return
 
     # ------------------------------------------------------------------#
-    # --------- Menu Help  ###
-
     def helpme(self, event):
-        """
-        Online User guide: Open default web browser via Python
-        Web-browser controller.
-        see <https://docs.python.org/3.8/library/webbrowser.html>
-        """
-        page = "https://jeanslack.github.io/Videomass/Docs.html"
-        webbrowser.open(page)
-
-    # ------------------------------------------------------------------#
+        """Online User Guide"""
+        services_ctrl.open_web_link("docs")
 
     def issues(self, event):
-        """Display Issues page on github"""
-        page = "https://github.com/jeanslack/Videomass/issues"
-        webbrowser.open(page)
-
-    # ------------------------------------------------------------------#
+        """Online github issues page"""
+        services_ctrl.open_web_link("issues")
 
     def contribute(self, event):
-        """Display contribute web page"""
-        page = "https://jeanslack.github.io/Videomass/Contribute.html"
-        webbrowser.open(page)
-
-    # ------------------------------------------------------------------#
+        """Online github contribute page"""
+        services_ctrl.open_web_link("contribute")
 
     def sponsor_this_project(self, event):
-        """Go to sponsor page"""
-        page = "https://github.com/sponsors/jeanslack"
-        webbrowser.open(page)
-
-    # ------------------------------------------------------------------#
+        """Online github sponsor page"""
+        services_ctrl.open_web_link("sponsor")
 
     def donate_to_dev(self, event):
-        """Go to donation page"""
-        page = "https://www.paypal.me/GPernigotto"
-        webbrowser.open(page)
-
-    # ------------------------------------------------------------------#
+        """Online paypal donate page"""
+        services_ctrl.open_web_link("donate")
 
     def dev_projects(self, event, topic):
-        """Go to project pages"""
-        if topic == "Vidtuber":
-            page = "https://github.com/jeanslack/Vidtuber"
-        elif topic == "FFcuesplitter":
-            page = "https://github.com/jeanslack/FFcuesplitter"
-        elif topic == "Videomass-Presets":
-            page = "https://github.com/jeanslack/Videomass-presets"
-        elif topic == "FFaudiocue":
-            page = "https://github.com/jeanslack/FFaudiocue"
-        else:
-            page = None
-
-        if page:
-            webbrowser.open(page)
-
-    # ------------------------------------------------------------------#
+        """Open the requested url on appropiate topic"""
+        services_ctrl.open_web_link(topic)
 
     def check_new_releases(self, event):
-        """
-        Compare the Videomass version with a given
-        new version found on github.
-        """
-        url = (
-            "https://api.github.com/repos/jeanslack/Videomass/releases/latest"
-        )
-        msg = _("Please wait, retrieving information...")
-        capt = _("Videomass - Checking for updates")
-        vers = io_tools.get_github_releases(
-            url,
-            "tag_name",
-            msg,
-            capt,
-            parent=self.GetParent(),
-        )
-        if vers[1]:
-            caption = f"Videomass - {vers[1].__class__.__name__}"
-            wx.MessageBox(str(vers[1]), caption, wx.ICON_ERROR, self)
-            return
-
-        vers = vers[0].split("v")[1]
-        major, minor, micro = vers.split(".")
-        released_version = int(f"{major}{minor}{micro}")
-        major, minor, micro = VERSION.split(".")
-        this_version = int(f"{major}{minor}{micro}")
-
-        if released_version > this_version:
-            msg = _("A new release is available - v.{0}\n").format(vers)
-        elif this_version > released_version:
-            msg = _(
-                "You are using a development version "
-                "that has not yet been released!\n"
-            )
-        else:
-            msg = _(
-                "Congratulation! You are already using the latest version.\n"
-            )
-
-        dlg = videomass_check_version.CheckNewVersion(
-            self,
-            msg,
-            vers,
-            VERSION,
-        )
-        dlg.ShowModal()
-
-    # -------------------------------------------------------------------#
+        """Online Videomass check new release"""
+        services_ctrl.check_videomass_releases(self)
 
     def system_vers(self, event):
-        """
-        Get system version
-        """
-        wx.MessageBox(
-            info_this_platform(), "Videomass", wx.ICON_INFORMATION, self
-        )
-
-    # -------------------------------------------------------------------#
+        """Information about system, Python and wxPython package"""
+        wx.MessageBox(info_this_platform(), "Videomass", wx.ICON_INFORMATION, self)
 
     def about_videomass(self, event):
-        """
-        Display the program informations and developpers
-        """
+        """About dialog for Videomass"""
         about_dialog.show_about_dlg(self, self.icons["videomass"])
+        # ---------------------- Toolbar & Panel Navigation ----------------#
 
-    # -----------------  BUILD THE TOOL BAR  --------------------###
-
-    def get_toolbar_pos(self):
-        """
-        Get toolbar position properties according to
-        the user preferences.
-        """
-        if self.appdata["toolbarpos"] == 0:  # on top
-            return wx.TB_TEXT
-
-        if self.appdata["toolbarpos"] == 1:  # on bottom
-            return wx.TB_TEXT | wx.TB_BOTTOM
-
-        if self.appdata["toolbarpos"] == 2:  # on right
-            return wx.TB_TEXT | wx.TB_RIGHT
-
-        if self.appdata["toolbarpos"] == 3:
-            return wx.TB_TEXT | wx.TB_LEFT
-
-        return None
-
-    # ------------------------------------------------------------------#
-
-    def videomass_tool_bar(self):
-        """
-        Makes and attaches the toolsBtn bar.
-        To enable or disable styles, use method `SetWindowStyleFlag`
-        e.g.
-            self.toolbar.SetWindowStyleFlag(wx.TB_NODIVIDER | wx.TB_FLAT)
-
-        """
-        style = self.get_toolbar_pos()
-        self.toolbar = self.CreateToolBar(style=style)
-
-        bmp_size = (
-            int(self.appdata["toolbarsize"]),
-            int(self.appdata["toolbarsize"]),
-        )
-        self.toolbar.SetToolBitmapSize(bmp_size)
-
-        bmpback = get_bmp(self.icons["previous"], bmp_size)
-        bmpnext = get_bmp(self.icons["next"], bmp_size)
-        bmpinfo = get_bmp(self.icons["fileproperties"], bmp_size)
-        bmpconv = get_bmp(self.icons["startconv"], bmp_size)
-        bmpstop = get_bmp(self.icons["stop"], bmp_size)
-        bmphome = get_bmp(self.icons["home"], bmp_size)
-        bmpprocqueue = get_bmp(self.icons["proc-queue"], bmp_size)
-        bmpaddqueue = get_bmp(self.icons["add-queue"], bmp_size)
-
-        self.toolbar.SetFont(
-            wx.Font(9, wx.DEFAULT, wx.NORMAL, wx.NORMAL, 0, "")
-        )
-        tip = _("Previous panel")
-        back = self.toolbar.AddTool(3, _("Back"), bmpback, tip, wx.ITEM_NORMAL)
-        tip = _("Next panel")
-        forward = self.toolbar.AddTool(
-            4, _("Next"), bmpnext, tip, wx.ITEM_NORMAL
-        )
-        tip = _("Home panel")
-        home = self.toolbar.AddTool(5, _("Home"), bmphome, tip, wx.ITEM_NORMAL)
-
-        tip = _("Get informative data about imported media streams")
-        self.btn_streams = self.toolbar.AddTool(
-            6, _("Properties"), bmpinfo, tip, wx.ITEM_NORMAL
-        )
-        tip = _("Start batch processing")
-        self.run_coding = self.toolbar.AddTool(
-            7, _("Run"), bmpconv, tip, wx.ITEM_NORMAL
-        )
-        tip = _("Stops current process")
-        stop_coding = self.toolbar.AddTool(
-            8, _("Stop"), bmpstop, tip, wx.ITEM_NORMAL
-        )
-        tip = _("Add an item to Queue")
-        addqueue = self.toolbar.AddTool(
-            36, _("Add to Queue"), bmpaddqueue, tip, wx.ITEM_NORMAL
-        )
-        tip = _("Show queue")
-        self.pqueue = self.toolbar.AddTool(
-            37, _("Queue"), bmpprocqueue, tip, wx.ITEM_NORMAL
-        )
-        self.toolbar.Realize()
-
-        # ----------------- Tool Bar Binding (evt)-----------------------#
-        self.Bind(wx.EVT_TOOL, self.startPanel, home)
-        self.Bind(wx.EVT_TOOL, self.click_start, self.run_coding)
-        self.Bind(wx.EVT_TOOL, self.click_stop, stop_coding)
-        self.Bind(wx.EVT_TOOL, self.on_Back, back)
-        self.Bind(wx.EVT_TOOL, self.on_Forward, forward)
-        self.Bind(wx.EVT_TOOL, self.media_streams, self.btn_streams)
-        # self.Bind(wx.EVT_TOOL, self.fileDnDTarget.on_play_select, play)
-        self.Bind(wx.EVT_TOOL, self.on_add_to_queue, addqueue)
-        self.Bind(wx.EVT_TOOL, self.on_process_queue, self.pqueue)
-
-    # --------------- Tool Bar Callback (event handler) -----------------#
+    def media_streams(self, event):
+        """Displays modeless media stream dialog"""
+        if "MediaStreams" in self.state.modeless_windows:
+            self.state.modeless_windows["MediaStreams"].Raise()
+            return
+        indx = self.state.file_src.index(self.state.filedropselected) if self.state.filedropselected else 0
+        win = MediaStreams(self.state.data_files, selindx=indx)
+        self.state.modeless_windows["MediaStreams"] = win
+        win.Show()
 
     def on_Back(self, event):
-        """
-        Click Back toolbar button event
-        """
+        """Go back (switch to...)"""
         if self.ProcessPanel.IsShown():
             self.panelShown(self.ProcessPanel.previous)
-            return
-
-        if self.fileDnDTarget.IsShown():
+        elif self.fileDnDTarget.IsShown():
             self.startPanel(None)
         else:
             self.switch_file_import(None)
 
-    # ------------------------------------------------------------------#
-
     def on_Forward(self, event):
-        """
-        Click Next toolbar button event
-        """
+        """Go forward (switch to...)"""
         if self.fileDnDTarget.IsShown():
-            if self.topicname == "Audio/Video Conversions":
-                self.switch_av_conversions(None)
-            elif self.topicname == "Concatenate Demuxer":
-                self.switch_concat_demuxer(None)
-            elif self.topicname == "Presets Manager":
-                self.switch_presets_manager(None)
-            elif self.topicname == "Image Sequence to Video":
-                self.switch_slideshow_maker(None)
-            elif self.topicname == "Video to Pictures":
-                self.switch_video_to_pictures(None)
+            self.switcher.show_by_topic(self.state.topicname)
         else:
             self.switch_to_processing("View")
 
-    # ------------------------------------------------------------------#
-
     def startPanel(self, event):
-        """
-        Shared event from the menu bar and the "Home" toolbar
-        button to switch at the Home panel.
-        Note, this event could be called indirectly from the
-        "Back" toolbar button.
-        """
-        self.topicname = None
-        self.ProcessPanel.Hide()
-        self.fileDnDTarget.Hide()
-        self.AVconvPanel.Hide()
-        self.PrstsPanel.Hide()
-        self.ConcatDemuxer.Hide()
-        self.toPictures.Hide()
-        self.toSlideshow.Hide()
-        [self.toolbar.EnableTool(x, False) for x in (3, 4, 5, 6, 7, 8, 36)]
-        self.ChooseTopic.Show()
-        self.openmedia.Enable(False)
-        self.menu_go_items((0, 1, 1, 1, 1, 1, 1))  # Go menu items
-        self.delfile.Enable(False)
-        self.clearall.Enable(False)
-        self.rename.Enable(False)
-        self.rename_batch.Enable(False)
-        self.SetTitle("Videomass")
-        self.statusbar_msg(_("Ready"), None)
-        self.Layout()
-
-    # ------------------------------------------------------------------#
+        """Go Home panel"""
+        self.switcher.show_panel("home")
 
     def switch_file_import(self, event):
-        """
-        Shared event by menubar and toolbar
-        to switch on Drag&Drop panel.
-        """
-        self.ProcessPanel.Hide()
-        self.AVconvPanel.Hide()
-        self.ChooseTopic.Hide()
-        self.PrstsPanel.Hide()
-        self.ConcatDemuxer.Hide()
-        self.toPictures.Hide()
-        self.toSlideshow.Hide()
-        self.fileDnDTarget.Show()
-        pub.sendMessage("SET_DRAG_AND_DROP_TOPIC", topic=self.topicname)
-        self.menu_go_items((1, 1, 1, 1, 1, 1, 1))  # Go menu items
-        if self.filedropselected:
-            self.delfile.Enable(True)
-            self.rename.Enable(True)
-        if len(self.outputnames) > 1:
-            self.clearall.Enable(True)
-            self.rename_batch.Enable(True)
-        self.openmedia.Enable(True)
-        [self.toolbar.EnableTool(x, True) for x in (3, 4, 5, 6)]
-        [self.toolbar.EnableTool(x, False) for x in (7, 8, 36)]
-        if self.queuelist:
-            self.toolbar.EnableTool(37, True)
-        self.toolbar.Realize()
-        self.Layout()
-        self.statusbar_msg(_("Ready"), None)
-        self.SetTitle(_("Videomass - File List"))
-
-    # ------------------------------------------------------------------#
+        """Go to file import panel"""
+        self.switcher.show_file_import()
 
     def switch_av_conversions(self, event):
-        """
-        Called by self.ChooseTopic object on start.
-        Menu bar event to show Video converter panel
-        """
-        self.topicname = "Audio/Video Conversions"
-        self.ProcessPanel.Hide()
-        self.ChooseTopic.Hide()
-        self.fileDnDTarget.Hide()
-        self.PrstsPanel.Hide()
-        self.ConcatDemuxer.Hide()
-        self.toPictures.Hide()
-        self.toSlideshow.Hide()
-        self.AVconvPanel.Show()
-        self.SetTitle(_("Videomass - AV Conversions"))
-        self.menu_go_items((1, 1, 0, 1, 1, 1, 1))  # Go menu items
-        self.delfile.Enable(False)
-        self.clearall.Enable(False)
-        self.rename.Enable(False)
-        self.rename_batch.Enable(False)
-        self.openmedia.Enable(True)
-        self.loadqueue.Enable(True)
-        [self.toolbar.EnableTool(x, True) for x in (3, 4, 5, 6, 7, 36)]
-        self.toolbar.EnableTool(8, False)
-        if self.queuelist:
-            self.toolbar.EnableTool(37, True)
-        self.Layout()
-
-    # ------------------------------------------------------------------#
+        """Go to AV_Conv panel"""
+        self.switcher.show_panel("av_conversions")
 
     def switch_presets_manager(self, event):
-        """
-        Called by self.ChooseTopic object on start.
-        Menu bar event to show presets manager panel
-        """
-        self.topicname = "Presets Manager"
-        self.ProcessPanel.Hide()
-        self.ChooseTopic.Hide()
-        self.fileDnDTarget.Hide()
-        self.AVconvPanel.Hide()
-        self.ConcatDemuxer.Hide()
-        self.toPictures.Hide()
-        self.toSlideshow.Hide()
-        self.PrstsPanel.Show()
-        self.SetTitle(_("Videomass - Presets Manager"))
-        self.menu_go_items((1, 0, 1, 1, 1, 1, 1))  # Go menu items
-        self.delfile.Enable(False)
-        self.clearall.Enable(False)
-        self.rename.Enable(False)
-        self.rename_batch.Enable(False)
-        self.openmedia.Enable(True)
-        self.loadqueue.Enable(True)
-        [self.toolbar.EnableTool(x, True) for x in (3, 4, 5, 6, 7, 36)]
-        self.toolbar.EnableTool(8, False)
-        if self.queuelist:
-            self.toolbar.EnableTool(37, True)
-        self.Layout()
-        self.PrstsPanel.update_preset_state()
-
-    # ------------------------------------------------------------------#
+        """Go to Presets manager panel"""
+        self.switcher.show_panel("presets_manager")
 
     def switch_concat_demuxer(self, event):
-        """
-        Called by self.ChooseTopic object on start.
-        Menu bar event to show `ConcatDemuxer` panel
-        """
-        self.topicname = "Concatenate Demuxer"
-        self.ProcessPanel.Hide()
-        self.ChooseTopic.Hide()
-        self.fileDnDTarget.Hide()
-        self.AVconvPanel.Hide()
-        self.PrstsPanel.Hide()
-        self.toPictures.Hide()
-        self.toSlideshow.Hide()
-        self.ConcatDemuxer.Show()
-        self.SetTitle(_("Videomass - Concatenate Demuxer"))
-        self.menu_go_items((1, 1, 1, 0, 1, 1, 1))  # Go menu items
-        self.delfile.Enable(False)
-        self.clearall.Enable(False)
-        self.rename.Enable(False)
-        self.rename_batch.Enable(False)
-        self.openmedia.Enable(True)
-        self.loadqueue.Enable(True)
-        [self.toolbar.EnableTool(x, True) for x in (3, 4, 5, 6, 7)]
-        [self.toolbar.EnableTool(x, False) for x in (8, 36)]
-        if self.queuelist:
-            self.toolbar.EnableTool(37, True)
-        self.Layout()
-
-    # ------------------------------------------------------------------#
+        """Go to concatenate panel"""
+        self.switcher.show_panel("concat_demuxer")
 
     def switch_video_to_pictures(self, event):
-        """
-        Called by self.ChooseTopic object on start.
-        Menu bar event to show `toPictures` panel
-        """
-        self.topicname = "Video to Pictures"
-        self.ProcessPanel.Hide()
-        self.ChooseTopic.Hide()
-        self.fileDnDTarget.Hide()
-        self.AVconvPanel.Hide()
-        self.PrstsPanel.Hide()
-        self.ConcatDemuxer.Hide()
-        self.toSlideshow.Hide()
-        self.toPictures.Show()
-        self.SetTitle(_("Videomass - From Movie to Pictures"))
-        self.menu_go_items((1, 1, 1, 1, 1, 0, 1))  # Go menu items
-        self.delfile.Enable(False)
-        self.clearall.Enable(False)
-        self.rename.Enable(False)
-        self.rename_batch.Enable(False)
-        self.openmedia.Enable(True)
-        self.loadqueue.Enable(True)
-        [self.toolbar.EnableTool(x, True) for x in (3, 4, 5, 6, 7)]
-        [self.toolbar.EnableTool(x, False) for x in (8, 36)]
-        if self.queuelist:
-            self.toolbar.EnableTool(37, True)
-        self.Layout()
-
-    # ------------------------------------------------------------------#
+        """Go to video to pictures panel"""
+        self.switcher.show_panel("video_to_pictures")
 
     def switch_slideshow_maker(self, event):
-        """
-        Called by self.ChooseTopic object on start.
-        Menu bar event to show `toSlideshow` panel
-        """
-        self.topicname = "Image Sequence to Video"
-        self.ProcessPanel.Hide()
-        self.ChooseTopic.Hide()
-        self.fileDnDTarget.Hide()
-        self.AVconvPanel.Hide()
-        self.PrstsPanel.Hide()
-        self.ConcatDemuxer.Hide()
-        self.toPictures.Hide()
-        self.toSlideshow.Show()
-        self.SetTitle(_("Videomass - Still Image Maker"))
-        self.menu_go_items((1, 1, 1, 1, 0, 1, 1))  # Go menu items
-        self.delfile.Enable(False)
-        self.clearall.Enable(False)
-        self.rename.Enable(False)
-        self.rename_batch.Enable(False)
-        self.openmedia.Enable(True)
-        self.loadqueue.Enable(True)
-        [self.toolbar.EnableTool(x, True) for x in (3, 4, 5, 6, 7)]
-        [self.toolbar.EnableTool(x, False) for x in (8, 36)]
-        if self.queuelist:
-            self.toolbar.EnableTool(37, True)
-        self.Layout()
+        """Go to slideshow_maker panel"""
+        self.switcher.show_panel("slideshow_maker")
 
-    # ------------------------------------------------------------------#
+    def switch_to_processing(self, *args, datalist=None):
+        """
+        Go to processing/encoding status panel. This method is called
+        by start methods of any topic. It call `ProcessPanel.topic_thread`
+        method assigning the corresponding thread.
+        """
+        self.switcher.show_processing(*args, datalist=datalist)
 
+    def panelShown(self, panelshown=None):
+        """
+        Set which panel is shown. Clicking Back arrow on tool bar
+        it Closes the `long_processing_task` panel and retrieval at
+        previous panel shown (see `switch_to_processing` method above).
+        """
+        self.switcher.show_by_topic(panelshown)
+
+    # ---------------------- Queue & Execution -------------------------#
     def on_load_queue(self, event):
         """
         Load a previously saved json queue file
         """
-        queue = load_json_file_queue()
-        if not queue:
-            return
-
-        if not self.queuelist:
-            self.queuelist = []
-            self.queuelist.extend(queue)
-        else:
-            update = extend_data_queue(self, self.queuelist, queue)
-            if not update:
-                return
-
-        write_json_file_queue(self.queuelist)
+        self.state.queuelist = merge_loaded_queue(self, self.state.queuelist)
         self.queue_tool_counter()
-
-    # ------------------------------------------------------------------#
 
     def on_process_queue(self, event):
         """
@@ -1996,29 +781,23 @@ class MainFrame(wx.Frame):
         """
         with QueueManager(
             self,
-            self.queuelist,
-            self.movetotrash,
-            self.emptylist,
-            self.removequeue,
+            self.state.queuelist,
+            self.state.movetotrash,
+            self.state.emptylist,
+            self.state.removequeue,
         ) as queman:
             if queman.ShowModal() == wx.ID_OK:
                 data = queman.getvalue()
-                self.queuelist = data[0]
-                self.movetotrash = data[1]
-                self.emptylist = data[2]
-                self.removequeue = data[3]
-                if not self.queuelist:
-                    self.toolbar.EnableTool(37, False)
+                self.state.queuelist = data[0]
+                self.state.movetotrash = data[1]
+                self.state.emptylist = data[2]
+                self.state.removequeue = data[3]
+                if not self.state.queuelist:
+                    self.toolbar.EnableTool(ToolID.PROC_QUEUE, False)
                     return
-                self.switch_to_processing(
-                    "Queue Processing",
-                    "Queue Processing.log",
-                    datalist=self.queuelist,
-                )
-            else:
-                if not self.queuelist:
-                    self.toolbar.EnableTool(37, False)
-        return
+                self.switch_to_processing("Queue Processing", "Queue Processing.log", datalist=self.state.queuelist)
+            elif not self.state.queuelist:
+                self.toolbar.EnableTool(ToolID.PROC_QUEUE, False)
 
     # ------------------------------------------------------------------#
 
@@ -2027,14 +806,16 @@ class MainFrame(wx.Frame):
         QUEUE PROCESS SUCCESSFULLY. This method is called using
         pub/sub protocol. see `long_processing_task.end_proc()`)
         """
-        if self.removequeue and msg == "Done":
+        if self.state.removequeue and msg == "Done":
             queuef = os.path.join(self.appdata["confdir"], "queue.backup")
-            os.remove(queuef)  # remove queue.backup
-            self.queuelist.clear()
-            self.toolbar.EnableTool(37, False)
-            self.queue_tool_counter()
+            if os.path.exists(queuef):
+                os.remove(queuef)
+            if self.state.queuelist:
+                self.state.queuelist.clear()
+                self.toolbar.EnableTool(ToolID.PROC_QUEUE, False)
+                self.queue_tool_counter()
         else:
-            self.toolbar.EnableTool(37, True)
+            self.toolbar.EnableTool(ToolID.PROC_QUEUE, True)
 
     # ------------------------------------------------------------------#
 
@@ -2042,7 +823,7 @@ class MainFrame(wx.Frame):
         """
         Append data of selected file to queue
         """
-        if not self.data_files or not self.filedropselected:
+        if not self.state.data_files or not self.state.filedropselected:
             wx.MessageBox(
                 _("Have to select an item in the file list first"),
                 "Videomass",
@@ -2050,95 +831,20 @@ class MainFrame(wx.Frame):
                 self,
             )
             return
-
         kwargs = None
         if self.AVconvPanel.IsShown():
             kwargs = self.AVconvPanel.queue_mode()
         elif self.PrstsPanel.IsShown():
             kwargs = self.PrstsPanel.queue_mode()
-
         if not kwargs:
             return
-        if not self.queuelist:
-            self.queuelist = []
-            self.queuelist.append(kwargs)
-            self.toolbar.EnableTool(37, True)
-        else:
-            dup = None
-            for idx, item in enumerate(self.queuelist):
-                if item["destination"] == kwargs["destination"]:
-                    dup = idx
-                    break
-            if dup is not None:
-                if (
-                    wx.MessageBox(
-                        _(
-                            "An item with the same destination file "
-                            "already exists.\n\nDo you want to replace "
-                            "it by adding the new item to the queue?"
-                        ),
-                        _("Please confirm"),
-                        wx.ICON_QUESTION | wx.CANCEL | wx.YES_NO,
-                        self,
-                    )
-                    != wx.YES
-                ):
-                    return
-                self.queuelist[dup] = kwargs
-
-            else:
-                if len(self.queuelist) >= self.appdata["max_queue_items"]:
-                    wx.MessageBox(
-                        _(
-                            "Queue limit reached ({} items).\nPlease remove "
-                            "some items before adding more."
-                        ).format(self.appdata["max_queue_items"]),
-                        "Videomass",
-                        wx.OK | wx.ICON_INFORMATION,
-                        self,
-                    )
-                    return
-                self.queuelist.append(kwargs)
-
-        write_json_file_queue(self.queuelist)
+        self.state.queuelist = append_to_queue(
+            self,
+            self.state.queuelist,
+            kwargs,
+            self.appdata["max_queue_items"],
+        )
         self.queue_tool_counter()
-
-    # ------------------------------------------------------------------#
-
-    def switch_to_processing(self, *args, datalist=None):
-        """
-        This method is called by start methods of any
-        topic. It call `ProcessPanel.topic_thread`
-        method assigning the corresponding thread.
-        """
-        self.SetTitle(_("Videomass - FFmpeg Message Monitoring"))
-        self.ChooseTopic.Hide()
-        self.fileDnDTarget.Hide()
-        self.AVconvPanel.Hide()
-        self.PrstsPanel.Hide()
-        self.ConcatDemuxer.Hide()
-        self.toPictures.Hide()
-        self.toSlideshow.Hide()
-        self.ProcessPanel.Show()
-        self.delfile.Enable(False)
-        self.clearall.Enable(False)
-        self.rename.Enable(False)
-        self.rename_batch.Enable(False)
-        if args[0] != "View":
-            self.menu_go_items((0, 0, 0, 0, 0, 0, 0))  # Go menu items
-            self.openmedia.Enable(False)
-            self.loadqueue.Enable(False)
-            self.setupItem.Enable(False)
-            [self.toolbar.EnableTool(x, True) for x in (6, 8)]
-            [self.toolbar.EnableTool(x, False) for x in (3, 4, 5, 36, 37, 7)]
-        else:
-            self.menu_go_items((1, 1, 1, 1, 1, 1, 0))  # Go menu items
-            [self.toolbar.EnableTool(x, False) for x in (4, 8, 36)]
-            [self.toolbar.EnableTool(x, True) for x in (3, 5, 6, 7)]
-        self.ProcessPanel.topic_thread(args, datalist, self.topicname)
-        self.Layout()
-
-    # ------------------------------------------------------------------#
 
     def click_start(self, event):
         """
@@ -2146,14 +852,12 @@ class MainFrame(wx.Frame):
         of the corresponding class panel shown, which calls the
         'switch_to_processing' method above.
         """
-        if not self.topicname:
+        if not self.state.topicname:
             self.startPanel(None)
             return
-
-        if not self.data_files:
+        if not self.state.data_files:
             self.switch_file_import(None)
             return
-
         if self.AVconvPanel.IsShown():
             self.AVconvPanel.batch_mode()
         elif self.PrstsPanel.IsShown():
@@ -2165,140 +869,48 @@ class MainFrame(wx.Frame):
         elif self.toSlideshow.IsShown():
             self.toSlideshow.on_start()
         elif self.ProcessPanel.IsShown():
-            self.panelShown(self.topicname)
-            #  self.click_start(None)  # need recursion here
-
-    # ------------------------------------------------------------------#
+            self.panelShown(self.state.topicname)
 
     def click_stop(self, event):
         """
         Click stop toolbar event, set to abort True the current process
         """
         if self.ProcessPanel.IsShown() and self.ProcessPanel.thread_type:
-            self.toolbar.EnableTool(8, False)  # disable stop btn
+            self.toolbar.EnableTool(ToolID.STOP, False)
             self.statusbar_msg(
                 _("Please wait... interruption in progress"),
-                MainFrame.YELLOW,
-                MainFrame.BLACK,
+                theme.YELLOW,
+                theme.BLACK,
             )
             self.ProcessPanel.on_stop()
-
-    # ------------------------------------------------------------------#
 
     def process_terminated(self, msg):
         """
         Process report terminated. This method is called using
         pub/sub protocol. see `long_processing_task.end_proc()`)
         """
-        self.menu_go_items((1, 1, 1, 1, 1, 1, 0))  # Go menu items
+        self.menu_go_items((1, 1, 1, 1, 1, 1, 0))
         self.openmedia.Enable(False)
         self.loadqueue.Enable(False)
         self.setupItem.Enable(True)
-
-        [self.toolbar.EnableTool(x, True) for x in (3, 5, 7)]
-        self.toolbar.EnableTool(8, False)
-
-        if self.emptylist:
+        self.toolbar.set_enabled_tools(
+            (ToolID.BACK, ToolID.HOME, ToolID.RUN),
+            (ToolID.STOP,),
+        )
+        if self.state.emptylist:
             self.fileDnDTarget.delete_all(self)
-
-        if self.filedropselected is not None:
+        if self.state.filedropselected is not None:
             self.rename.Enable(True)
-        if self.file_src:
+        if self.state.file_src:
             self.rename_batch.Enable(True)
-
         if self.appdata["shutdown"]:
             self.auto_shutdown()
         elif self.appdata["auto_exit"]:
             self.auto_exit()
 
-    # ------------------------------------------------------------------#
-
-    def panelShown(self, panelshown=None):
-        """
-        Clicking Back arrow on tool bar it Closes the
-        `long_processing_task` panel and retrieval at previous
-        panel shown (see `switch_to_processing` method above).
-        """
-        if panelshown == "Audio/Video Conversions":
-            self.switch_av_conversions(None)
-        elif panelshown == "Presets Manager":
-            self.switch_presets_manager(None)
-        elif panelshown == "Concatenate Demuxer":
-            self.switch_concat_demuxer(None)
-        elif panelshown == "Video to Pictures":
-            self.switch_video_to_pictures(None)
-        elif panelshown == "Image Sequence to Video":
-            self.switch_slideshow_maker(None)
-
-        if not panelshown:
-            self.startPanel(None)
-
-        self.Layout()
-
-    # ------------------------------------------------------------------#
-
-    def auto_shutdown(self):
-        """
-        Turn off the system when processing is finished
-        """
-        if self.checks_running_processes():
-            return
-
-        # Securely pre-detect password before writing options to disk
-        sudo_pwd = self.appdata.get("sudo_password", None)
-
-        self.write_option_before_exit()
-
-        msgdlg = _("The system will turn off in {0} seconds")
-        title = _("Videomass - Shutdown!")
-
-        # dispays countdown popup
-        dlg = CountDownDlg(self, timeout=5, message=msgdlg, caption=title)
-        res = dlg.ShowModal() == wx.ID_OK
-        dlg.Destroy()
-
-        if res:
-            # Passing the extracted credential temporarily
-            succ = shutdown_system(sudo_pwd)
-
-            # if exception (i.e OSError or False)
-            if not succ:
-                msg = _(
-                    "Error while shutting down. Please see "
-                    "file log for details."
-                )
-                wx.LogError(msg)
-                self.view_logs(None, flog="Shutdown.log")
-
-    # ------------------------------------------------------------------#
-
-    def auto_exit(self):
-        """
-        Auto-exit the application when processing is finished
-        """
-        if self.checks_running_processes():
-            return
-
-        msgdlg = _("Exiting the application in {0} seconds")
-        title = _("Videomass - Exiting!")
-        dlg = CountDownDlg(self, timeout=10, message=msgdlg, caption=title)
-        res = dlg.ShowModal() == wx.ID_OK
-        dlg.Destroy()
-        if res:
-            self.write_option_before_exit()
-            self.destroy_orphaned_window()
-            self.destroy_application()
-
-    # ------------------------------------------------------------------#
-
+    # ---------------------- Timeline Callbacks ------------------------#
     def get_preview_args(self):
         """
         Get ffplay command arguments for playback on Timeline.
         """
         return self.AVconvPanel.on_media_preview()
-
-    def set_audio_index_timeline(self, event, dataindex):
-        """
-        Set the selected audio index on Timeline attributes
-        """
-        self.TimeLine.on_audio_index(event, dataindex)

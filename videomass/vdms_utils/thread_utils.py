@@ -54,9 +54,7 @@ class BaseVideomassThread(threading.Thread):
         self.stop_work_thread = False  # set stop ffmpeg
         self.fatal = None  # fatal error I/O flag before `communicate`
 
-        self.creationflags = (
-            subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
-        )
+        self.creationflags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
 
     def stop(self):
         """

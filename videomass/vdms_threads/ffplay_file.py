@@ -177,11 +177,7 @@ class BaseFilePlay(Thread):
         """
         Prepare and format the command in a cross-platform way.
         """
-        cmd_log = (
-            subprocess.list2cmdline(self.cmd)
-            if self.appdata["ostype"] == "Windows"
-            else shlex.join(self.cmd)
-        )
+        cmd_log = subprocess.list2cmdline(self.cmd) if self.appdata["ostype"] == "Windows" else shlex.join(self.cmd)
 
         tolog(
             f"INFO: VIDEOMASS COMMAND: {cmd_log}",
@@ -308,9 +304,7 @@ class FilePlayWithprogress(BaseFilePlay):
         THROTTLE_INTERVAL = 0.1
         last_gui_update = time.monotonic()
 
-        with open(
-            self.logfile, "a", newline="\n", encoding="utf-8"
-        ) as logfile:
+        with open(self.logfile, "a", newline="\n", encoding="utf-8") as logfile:
             try:
                 self.process = subprocess.Popen(
                     cmd,

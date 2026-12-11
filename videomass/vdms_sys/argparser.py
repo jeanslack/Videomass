@@ -110,10 +110,7 @@ def arguments():
             if key in ("Required", "Recommended", "Optional"):
                 for exe in val:
                     val[exe] = which(exe, mode=os.F_OK | os.X_OK, path=None)
-        print(
-            "\nList of executables found in the environment "
-            "variables potentially usable by Videomass:"
-        )
+        print("\nList of executables found in the environment variables potentially usable by Videomass:")
         for key, val in deps.items():
             for exe, path in val.items():
                 if path:

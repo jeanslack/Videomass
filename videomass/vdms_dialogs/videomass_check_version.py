@@ -59,11 +59,7 @@ class CheckNewVersion(wx.Dialog):
             self,
             wx.ID_ANY,
             "",
-            style=wx.TE_MULTILINE
-            | wx.TE_READONLY
-            | wx.TE_RICH2
-            | wx.TE_AUTO_URL
-            | wx.TE_CENTRE,
+            style=wx.TE_MULTILINE | wx.TE_READONLY | wx.TE_RICH2 | wx.TE_AUTO_URL | wx.TE_CENTRE,
         )
         btn_get = wx.Button(self, wx.ID_ANY, _("Get Latest Version"))
         btn_ok = wx.Button(self, wx.ID_OK, "")
@@ -121,41 +117,23 @@ class CheckNewVersion(wx.Dialog):
         """
         if CheckNewVersion.OS == "Linux":
             if CheckNewVersion.APPTYPE == "appimage":
-                page = (
-                    "https://jeanslack.github.io/Videomass"
-                    "/Pages/Packages/Linux.html#appimage"
-                )
+                page = "https://jeanslack.github.io/Videomass/Pages/Packages/Linux.html#appimage"
             else:
-                page = (
-                    "https://github.com/jeanslack/Videomass/releases/latest/"
-                )
+                page = "https://github.com/jeanslack/Videomass/releases/latest/"
 
         elif CheckNewVersion.OS == "Darwin":
             if CheckNewVersion.APPTYPE == "pyinstaller":
-                page = (
-                    "https://jeanslack.github.io/Videomass"
-                    "/Pages/Packages/MacOS.html"
-                )
+                page = "https://jeanslack.github.io/Videomass/Pages/Packages/MacOS.html"
             else:
-                page = (
-                    "https://github.com/jeanslack/Videomass/releases/latest/"
-                )
+                page = "https://github.com/jeanslack/Videomass/releases/latest/"
 
         elif CheckNewVersion.OS == "Windows":
             if CheckNewVersion.APPTYPE == "pyinstaller":
-                page = (
-                    "https://jeanslack.github.io/Videomass"
-                    "/Pages/Packages/Windows.html"
-                )
+                page = "https://jeanslack.github.io/Videomass/Pages/Packages/Windows.html"
             else:
-                page = (
-                    "https://github.com/jeanslack/Videomass/releases/latest/"
-                )
+                page = "https://github.com/jeanslack/Videomass/releases/latest/"
         else:
-            page = (
-                "https://jeanslack.github.io/Videomass/"
-                "download_installation.html"
-            )
+            page = "https://jeanslack.github.io/Videomass/download_installation.html"
 
         webbrowser.open(page)
 

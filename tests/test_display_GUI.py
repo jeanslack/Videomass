@@ -9,10 +9,7 @@ import unittest
 
 
 if sys.version_info[0] != 3:
-    sys.exit(
-        "\nERROR: You are using an unsupported version of Python. "
-        "Python3 is required..\n"
-    )
+    sys.exit("\nERROR: You are using an unsupported version of Python. Python3 is required..\n")
 
 PATH = os.path.realpath(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.dirname(PATH)))

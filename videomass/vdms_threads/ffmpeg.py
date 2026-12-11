@@ -125,15 +125,8 @@ def one_pass(*args, **kwa):
         *split_args(kwa["args"][0]),
         nul,
     ]
-    cmd_log = (
-        subprocess.list2cmdline(pass1)
-        if sys.platform == "win32"
-        else shlex.join(pass1)
-    )
-    count1 = (
-        f"File {args[0]}/{args[1]} - Pass One\n"
-        f'Source: "{kwa["source"]}"\nDestination: "{nul}"'
-    )
+    cmd_log = subprocess.list2cmdline(pass1) if sys.platform == "win32" else shlex.join(pass1)
+    count1 = f'File {args[0]}/{args[1]} - Pass One\nSource: "{kwa["source"]}"\nDestination: "{nul}"'
     stamp1 = f"{count1}\n\n[COMMAND]:\n{cmd_log}"
 
     return {"pass1": pass1, "count1": count1, "stamp1": stamp1}
@@ -159,16 +152,8 @@ def two_pass(*args, **kwa):
         *split_args(kwa.get("volume", "")),
         kwa["destination"],
     ]
-    cmd_log = (
-        subprocess.list2cmdline(pass2)
-        if sys.platform == "win32"
-        else shlex.join(pass2)
-    )
-    count2 = (
-        f"File {args[0]}/{args[1]} - Pass Two\n"
-        f'Source: "{kwa["source"]}"\nDestination: '
-        f'"{kwa["destination"]}"'
-    )
+    cmd_log = subprocess.list2cmdline(pass2) if sys.platform == "win32" else shlex.join(pass2)
+    count2 = f'File {args[0]}/{args[1]} - Pass Two\nSource: "{kwa["source"]}"\nDestination: "{kwa["destination"]}"'
     stamp2 = f"\n{count2}\n\n[COMMAND]:\n{cmd_log}"
 
     return {"pass2": pass2, "count2": count2, "stamp2": stamp2}
@@ -194,11 +179,7 @@ def one_pass_stab(*args, **kwa):
         *split_args(kwa["args"][0]),
         nul,
     ]
-    cmd_log = (
-        subprocess.list2cmdline(pass1)
-        if sys.platform == "win32"
-        else shlex.join(pass1)
-    )
+    cmd_log = subprocess.list2cmdline(pass1) if sys.platform == "win32" else shlex.join(pass1)
     count1 = (
         f"File {args[0]}/{args[1]} - Pass One\n"
         f"Detecting statistics for measurements...\n\nSource: "
@@ -229,11 +210,7 @@ def two_pass_stab(*args, **kwa):
         *split_args(kwa.get("volume", "")),
         kwa["destination"],
     ]
-    cmd_log = (
-        subprocess.list2cmdline(pass2)
-        if sys.platform == "win32"
-        else shlex.join(pass2)
-    )
+    cmd_log = subprocess.list2cmdline(pass2) if sys.platform == "win32" else shlex.join(pass2)
     count2 = (
         f"File {args[0]}/{args[1]} - Pass Two\n"
         f"Application of Audio/Video filters...\n\nSource: "
@@ -264,15 +241,8 @@ def simple_one_pass(*args, **kwa):
         *split_args(kwa.get("volume", "")),
         kwa["destination"],
     ]
-    cmd_log = (
-        subprocess.list2cmdline(pass1)
-        if sys.platform == "win32"
-        else shlex.join(pass1)
-    )
-    count1 = (
-        f"File {args[0]}/{args[1]}\nSource: "
-        f'"{kwa["source"]}"\nDestination: "{kwa["destination"]}"'
-    )
+    cmd_log = subprocess.list2cmdline(pass1) if sys.platform == "win32" else shlex.join(pass1)
+    count1 = f'File {args[0]}/{args[1]}\nSource: "{kwa["source"]}"\nDestination: "{kwa["destination"]}"'
     stamp1 = f"{count1}\n\n[COMMAND]:\n{cmd_log}"
 
     return {"pass1": pass1, "count1": count1, "stamp1": stamp1}
@@ -299,11 +269,7 @@ def one_pass_ebu(*args, **kwa):
         *split_args(kwa["args"][0]),
         nul,
     ]
-    cmd_log = (
-        subprocess.list2cmdline(pass1)
-        if sys.platform == "win32"
-        else shlex.join(pass1)
-    )
+    cmd_log = subprocess.list2cmdline(pass1) if sys.platform == "win32" else shlex.join(pass1)
     count1 = (
         f"File {args[0]}/{args[1]} - Pass One\n"
         f"Detecting statistics for measurements...\n\nSource: "
@@ -352,11 +318,7 @@ def two_pass_ebu(*args, **kwa):
         *split_args(args[2]),
         kwa["destination"],
     ]
-    cmd_log = (
-        subprocess.list2cmdline(pass2)
-        if sys.platform == "win32"
-        else shlex.join(pass2)
-    )
+    cmd_log = subprocess.list2cmdline(pass2) if sys.platform == "win32" else shlex.join(pass2)
     count2 = (
         f"File {args[0]}/{args[1]} - Pass Two\n"
         f"Application of Audio/Video filters...\n\nSource: "
@@ -430,9 +392,7 @@ class FFmpeg(BaseVideomassThread):
                     duration=kwa["duration"],
                     end="CONTINUE",
                 )
-                tolog(
-                    model["stamp1"], logfile, sep=True, wdate=True, openf=False
-                )
+                tolog(model["stamp1"], logfile, sep=True, wdate=True, openf=False)
                 try:
                     with subprocess.Popen(
                         model["pass1"],
@@ -466,9 +426,7 @@ class FFmpeg(BaseVideomassThread):
                                 summary = model["summary"]
                                 for k in summary:
                                     if line.startswith(k):
-                                        summary[k] = line.split(":")[
-                                            1
-                                        ].split()[0]
+                                        summary[k] = line.split(":")[1].split()[0]
 
                             if self.stop_work_thread:
                                 if self.fatal:
@@ -492,10 +450,7 @@ class FFmpeg(BaseVideomassThread):
 
                         exit_code = self.process.wait()
                         if exit_code != 0:  # ffmpeg error
-                            errstr = (
-                                f"[VIDEOMASS]: Failed! Error "
-                                f"Exit Code: {exit_code}"
-                            )
+                            errstr = f"[VIDEOMASS]: Failed! Error Exit Code: {exit_code}"
                             logfile.write(errstr)
                             wx.CallAfter(
                                 pub.sendMessage,
@@ -539,9 +494,7 @@ class FFmpeg(BaseVideomassThread):
                         f":offset={summary['Target Offset:']}"
                         f":linear=true:dual_mono=true"
                     )
-                    model = two_pass_ebu(
-                        self.count, self.nargs, filters, **kwa
-                    )
+                    model = two_pass_ebu(self.count, self.nargs, filters, **kwa)
                     time.sleep(0.5)
 
                 elif kwa["type"] == "Two pass VIDSTAB":
@@ -600,17 +553,12 @@ class FFmpeg(BaseVideomassThread):
                             )
                             logfile.write(f"{out}\n{stopstr}")
 
-                            wx.CallAfter(
-                                pub.sendMessage, "END_EVT", filetotrash=None
-                            )
+                            wx.CallAfter(pub.sendMessage, "END_EVT", filetotrash=None)
                             return
 
                     exit_code = self.process.wait()
                     if exit_code != 0:  # ffmpeg error
-                        errstr = (
-                            f"[VIDEOMASS]: Failed! Error "
-                            f"Exit Code: {exit_code}"
-                        )
+                        errstr = f"[VIDEOMASS]: Failed! Error Exit Code: {exit_code}"
                         logfile.write(errstr)
                         wx.CallAfter(
                             pub.sendMessage,

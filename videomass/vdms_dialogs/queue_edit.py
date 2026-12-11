@@ -35,16 +35,8 @@ class Edit_Queue_Item(wx.Dialog):
 
     """
 
-    PASS_1 = _(
-        "One-Pass, Do not start with `ffmpeg "
-        "-i filename`; do not end with "
-        "`output-filename`"
-    )
-    PASS_2 = _(
-        "Two-Pass (optional), Do not start with "
-        "`ffmpeg -i filename`; do not end with "
-        "`output-filename`"
-    )
+    PASS_1 = _("One-Pass, Do not start with `ffmpeg -i filename`; do not end with `output-filename`")
+    PASS_2 = _("Two-Pass (optional), Do not start with `ffmpeg -i filename`; do not end with `output-filename`")
     # ------------------------------------------------------------------
 
     def __init__(self, parent, kwargs):
@@ -67,9 +59,7 @@ class Edit_Queue_Item(wx.Dialog):
         size_base.Add((0, 15), 0)
         labpass1 = wx.StaticText(self, wx.ID_ANY, Edit_Queue_Item.PASS_1)
         size_base.Add(labpass1, 0, wx.ALL | wx.EXPAND, 5)
-        self.pass_1_cmd = wx.TextCtrl(
-            self, wx.ID_ANY, "", style=wx.TE_MULTILINE
-        )
+        self.pass_1_cmd = wx.TextCtrl(self, wx.ID_ANY, "", style=wx.TE_MULTILINE)
         size_base.Add(self.pass_1_cmd, 1, wx.ALL | wx.EXPAND, 5)
 
         msg = _("Pre-input arguments for One-Pass (optional)")
@@ -78,13 +68,9 @@ class Edit_Queue_Item(wx.Dialog):
 
         self.pass_1_pre = wx.TextCtrl(self, wx.ID_ANY, "")
         size_base.Add(self.pass_1_pre, 0, wx.ALL | wx.EXPAND, 5)
-        self.pass_1_cmd.SetFont(
-            wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL)
-        )
+        self.pass_1_cmd.SetFont(wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
         self.pass_1_cmd.SetToolTip(_("FFmpeg arguments for one-pass encoding"))
-        self.pass_1_pre.SetFont(
-            wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL)
-        )
+        self.pass_1_pre.SetFont(wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
         tip = _(
             "Any optional arguments to add before input file on the "
             "one-pass encoding, e.g required names of some hardware "
@@ -97,9 +83,7 @@ class Edit_Queue_Item(wx.Dialog):
         if self.kwargs["args"][1].strip() != "":
             labpass2 = wx.StaticText(self, wx.ID_ANY, Edit_Queue_Item.PASS_2)
             size_base.Add(labpass2, 0, wx.ALL | wx.EXPAND, 5)
-            self.pass_2_cmd = wx.TextCtrl(
-                self, wx.ID_ANY, "", style=wx.TE_MULTILINE
-            )
+            self.pass_2_cmd = wx.TextCtrl(self, wx.ID_ANY, "", style=wx.TE_MULTILINE)
             size_base.Add(self.pass_2_cmd, 1, wx.ALL | wx.EXPAND, 5)
             msg = _("Pre-input arguments for Two-Pass (optional)")
             labpre2 = wx.StaticText(self, wx.ID_ANY, msg)
@@ -107,14 +91,10 @@ class Edit_Queue_Item(wx.Dialog):
 
             self.pass_2_pre = wx.TextCtrl(self, wx.ID_ANY, "")
             size_base.Add(self.pass_2_pre, 0, wx.ALL | wx.EXPAND, 5)
-            self.pass_2_cmd.SetFont(
-                wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL)
-            )
+            self.pass_2_cmd.SetFont(wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
             tip = _("FFmpeg arguments for two-pass encoding")
             self.pass_2_cmd.SetToolTip(tip)
-            self.pass_2_pre.SetFont(
-                wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL)
-            )
+            self.pass_2_pre.SetFont(wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
             tip = _(
                 "Any optional arguments to add before input file on the "
                 "two-pass encoding, e.g required names of some hardware "
@@ -133,9 +113,7 @@ class Edit_Queue_Item(wx.Dialog):
         btngrid = wx.FlexGridSizer(1, 2, 0, 0)
         btngrid.Add(btncancel, 0)
         btngrid.Add(btnok, 0, wx.LEFT, 5)
-        size_base.Add(
-            btngrid, flag=wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT, border=5
-        )
+        size_base.Add(btngrid, flag=wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT, border=5)
         # ------ Set Layout
         self.SetMinSize(minsize)
         self.SetSizer(size_base)

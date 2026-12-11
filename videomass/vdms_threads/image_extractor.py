@@ -88,15 +88,8 @@ class PicturesFromVideo(BaseVideomassThread):
             *split_args(self.args[0]),
             self.args[1],  # dest files
         ]
-        cmd_log = (
-            subprocess.list2cmdline(cmd)
-            if self.appdata["ostype"] == "Windows"
-            else shlex.join(cmd)
-        )
-        count1 = (
-            f'File 1/1\nSource: "{self.fname}"\n'
-            f'Destination: "{self.outputdir}"'
-        )
+        cmd_log = subprocess.list2cmdline(cmd) if self.appdata["ostype"] == "Windows" else shlex.join(cmd)
+        count1 = f'File 1/1\nSource: "{self.fname}"\nDestination: "{self.outputdir}"'
         com = f"{count1}\n\n[COMMAND]:\n{cmd_log}"
         tolog(com, logf, sep=True, wdate=True, openf=False)
 
@@ -160,10 +153,7 @@ class PicturesFromVideo(BaseVideomassThread):
 
                     exit_code = self.process.wait()
                     if exit_code != 0:  # ffmpeg error
-                        errstr = (
-                            f"[VIDEOMASS]: Failed! Error "
-                            f"Exit Code: {exit_code}"
-                        )
+                        errstr = f"[VIDEOMASS]: Failed! Error Exit Code: {exit_code}"
                         logfile.write(errstr)
                         wx.CallAfter(
                             pub.sendMessage,

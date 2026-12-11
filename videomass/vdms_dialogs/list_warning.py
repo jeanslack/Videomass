@@ -111,9 +111,7 @@ class ListWarning(wx.Dialog):
             btn_ok = wx.Button(self, wx.ID_OK, "")
             btngrid = wx.FlexGridSizer(1, 1, 0, 0)
             btngrid.Add(btn_ok, 0)
-            sizer.Add(
-                btngrid, 0, flag=wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT, border=5
-            )
+            sizer.Add(btngrid, 0, flag=wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT, border=5)
             self.Bind(wx.EVT_BUTTON, self.on_ok, btn_ok)
 
         textlist.SetBackgroundColour(colorscheme["BACKGRD"])

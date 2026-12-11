@@ -234,9 +234,7 @@ class ConfigManager:
         set_options = options or ConfigManager.DEFAULT_OPTIONS
 
         with open(self.filename, "w", encoding="utf-8") as settings_file:
-            json.dump(
-                set_options, settings_file, indent=4, separators=(",", ": ")
-            )
+            json.dump(set_options, settings_file, indent=4, separators=(",", ": "))
 
     def read_options(self):
         """

@@ -141,10 +141,7 @@ def conventional_paths():
         trash_dir = os.path.join(dir_conf, "Trash")
 
         win_font = r"C:\Windows\Fonts\arial.ttf"
-        if os.path.exists(win_font):
-            tsfont = r"fontfile='C\:/Windows/Fonts/arial.ttf'"
-        else:
-            tsfont = "font='Arial'"
+        tsfont = r"fontfile='C\:/Windows/Fonts/arial.ttf'" if os.path.exists(win_font) else "font='Arial'"
 
     elif platform.system() == "Darwin":
         fpath = "Library/Application Support/videomass/settings.json"
@@ -295,13 +292,9 @@ def data_location(kwargs):
     """
     if kwargs["make_portable"]:
         portdir = kwargs["make_portable"]
-        (conffile, confdir, logdir, cachedir, trash_dir) = portable_paths(
-            portdir
-        )
+        (conffile, confdir, logdir, cachedir, trash_dir) = portable_paths(portdir)
     else:
-        conffile, confdir, logdir, cachedir, trash_dir, _ = (
-            conventional_paths()
-        )
+        conffile, confdir, logdir, cachedir, trash_dir, _ = conventional_paths()
 
     return {
         "conffile": conffile,
@@ -337,9 +330,7 @@ class DataSource:
             self.dataloc["app"] = "pyinstaller"
             msg("Info: Stand-Alone application bundle (build by pyinstaller)")
         else:
-            sitepkg = os.path.dirname(
-                os.path.dirname(os.path.dirname(__file__))
-            )
+            sitepkg = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
             srcdata = os.path.join(sitepkg, "videomass", "data")
             self.dataloc["app"] = None
             msg(f"Info: Package: «videomass»\nInfo: Location: «{sitepkg}»")
@@ -427,9 +418,7 @@ class DataSource:
             "ffplay_cmd": _relativize(userconf["ffplay_cmd"]),
             "ffplaytstamp": timestampfilter,
             "ffmpeg-default-args": "-y -stats -hide_banner",
-            "ffplay-default-args": (
-                '-alwaysontop -window_title "Videomass Preview" -hide_banner'
-            ),
+            "ffplay-default-args": ('-alwaysontop -window_title "Videomass Preview" -hide_banner'),
             "auto-restart-app": False,
             "make_portable": self.makeportable,
             "applognames": (
@@ -506,11 +495,7 @@ class DataSource:
         )  # order must match with items on `iconset` tuple, see following
 
         icodir = self.dataloc["icodir"]
-
-        if defaulticons in ("Default", "Windows dark theme"):
-            icontheme = "COLORFUL"
-        else:
-            icontheme = "DARK" if isdark else "LIGHT"
+        icontheme = "COLORFUL" if defaulticons in ("Default", "Windows dark theme") else "DARK" if isdark else "LIGHT"
 
         iconames = {
             "LIGHT":  # Videomass icons for light themes

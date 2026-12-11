@@ -6,7 +6,7 @@ Compatibility: Python >= 3.11, wxPython4 Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
 Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Nov.11.2026
+Rev: Dec.11.2026
 Code checker: flake8, pylint, ruff
 
 This file is part of Videomass.
@@ -35,6 +35,7 @@ from pubsub import pub
 
 from videomass.vdms_io import io_tools
 from videomass.vdms_io.make_filelog import make_log_template
+from videomass.vdms_main.state import AppState
 from videomass.vdms_threads.concat_demuxer import ConcatDemuxer
 from videomass.vdms_threads.ffmpeg import FFmpeg
 from videomass.vdms_threads.image_extractor import PicturesFromVideo
@@ -45,77 +46,28 @@ from videomass.vdms_utils.widget_utils import notification_area
 
 def delete_file_source(flist, trashdir):
     """
-    Move whole files list to Videomass Trash folder
-    after encoding process.
-    NOTE: Use `set()` function here because the source
-    files to be moved to the trash may be the same more than twice.
-    It is then important to also evaluate the existence of those files,
-    see `for name ...` loop below.
+    Move processed source files to the Videomass Trash folder.
+    Uses set() because source paths may appear multiple times.
     """
-    filenotfounderror = None
-    if not os.path.exists(trashdir) and not os.path.isdir(trashdir):
-        try:
-            os.mkdir(trashdir, mode=0o777)
-        except FileNotFoundError as err:
-            filenotfounderror = err
+    try:
+        os.makedirs(trashdir, mode=0o777, exist_ok=True)
+    except OSError as err:
+        wx.MessageBox(f"{err}", "Videomass", wx.ICON_ERROR)
+        return
 
-    if filenotfounderror is not None:
-        wx.MessageBox(f"{filenotfounderror}", "Videomass", wx.ICON_ERROR)
-    else:
-        date = time.strftime("%H%M%S-%a_%d_%B_%Y")
-        for name in set(flist):
-            if os.path.exists(name) and os.path.isfile(name):
-                dest = os.path.join(
-                    trashdir, f"{date}_{os.path.basename(name)}"
-                )
-                move(name, dest)
-
-
-def pairwise(iterable):
-    """
-    Return a zip object from iterable.
-    This function is used by the update_display method.
-    ----
-    USE:
-
-    after splitting ffmpeg's progress strings such as:
-    output = "frame= 1178 fps=155 q=29.0 size=    2072kB time=00:00:39.02
-              bitrate= 435.0kbits/s speed=5.15x  "
-    in a list as:
-    iterable = ['frame', '1178', 'fps', '155', 'q', '29.0', 'size', '2072kB',
-                'time', '00:00:39.02', 'bitrate', '435.0kbits/s', speed',
-                '5.15x']
-    1)
-        for x, y in pairwise(iterable):
-            x, y
-    2)
-        dict(pairwise(iterable))
-
-    Return: a zip object pairs from list iterable object.
-
-    <https://stackoverflow.com/questions/5389507/iterating-over-every-
-    two-elements-in-a-list>
-    """
-    itobj = iter(iterable)  # list_iterator object
-    return zip(
-        itobj, itobj, strict=True
-    )  # zip object pairs from list iterable object
-
-
-# ----------------------------------------------------------------------#
+    date = time.strftime("%H%M%S-%a_%d_%B_%Y")
+    for name in set(flist):
+        if os.path.isfile(name):
+            dest = os.path.join(trashdir, f"{date}_{os.path.basename(name)}")
+            move(name, dest)
 
 
 class LogOut(wx.Panel):
     """
-    displays a text control for the output logging, a progress bar
-    and a progressive percentage text label. This panel is used
-    in combination with separated threads for long processing tasks.
-    It also implements stop and close buttons to stop the current
-    process and close the panel at the end.
-
+    Displays a text control for output logging, a progress bar,
+    and progressive percentage labels during long processing tasks.
     """
 
-    # used msg on text
     MSG_done = "[Videomass]: SUCCESS !"
     MSG_failed = "[Videomass]: FAILED !"
     MSG_logread = _(
@@ -129,19 +81,18 @@ class LogOut(wx.Panel):
     MSG_interrupted = _("Interrupted Process !")
     MSG_completed = _("Successfully completed !")
     MSG_unfinished = _("Not everything was successful.")
-    # ------------------------------------------------------------------#
 
-    def __init__(self, parent):
+    def __init__(self, parent: wx.Window, state: AppState):
         """
-        In the 'previous' attribute is stored an ID string used to
+        In the `previous` attribute is stored an ID string used to
         recover the previous panel from which the process is started.
-        The 'logname' attribute is the name_of_panel.log file in which
-        log messages will be written
+        The `logname` attribute is the ``name_of_panel.log`` file in
+        which log messages will be written.
 
         """
-        get = wx.GetApp()  # get data from bootstrap
-        self.appdata = get.appset
-        self.parent = parent  # main frame
+        super().__init__(parent=parent)
+        self.appdata = wx.GetApp().appset
+        self.state = state
         self.thread_type = None  # the instantiated thread
         self.with_eta = True  # create estimated time of arrival (ETA)
         self.abort = False  # if True set to abort current process
@@ -152,15 +103,12 @@ class LogOut(wx.Panel):
         self.count = 0  # keeps track of the counts (see `update_count`)
         self.clr = self.appdata["colorscheme"]
 
-        wx.Panel.__init__(self, parent=parent)
-
         infolbl = _("Encoding Status")
         lbl = wx.StaticText(self, label=infolbl)
         if self.appdata["ostype"] != "Darwin":
             lbl.SetLabelMarkup(f"<b>{infolbl}</b>")
-        self.btn_viewlog = wx.Button(
-            self, wx.ID_ANY, _("Current Log"), size=(-1, -1)
-        )
+
+        self.btn_viewlog = wx.Button(self, wx.ID_ANY, _("Current Log"))
         self.btn_viewlog.Disable()
         self.txtout = wx.TextCtrl(
             self,
@@ -171,6 +119,7 @@ class LogOut(wx.Panel):
         self.barprog = wx.Gauge(self, wx.ID_ANY, range=0)
         self.labprog = wx.StaticText(self, label="")
         self.labffmpeg = wx.StaticText(self, label="")
+
         sizer = wx.BoxSizer(wx.VERTICAL)
         sizer.Add((0, 10))
         sizer.Add(lbl, 0, wx.ALL, 5)
@@ -179,19 +128,16 @@ class LogOut(wx.Panel):
         sizer.Add(self.barprog, 0, wx.EXPAND | wx.ALL, 5)
         sizer.Add(self.labprog, 0, wx.ALL, 5)
         sizer.Add(self.labffmpeg, 0, wx.ALL, 5)
-        line = wx.StaticLine(
-            self,
-            wx.ID_ANY,
-            pos=wx.DefaultPosition,
-            size=wx.DefaultSize,
-            style=wx.LI_HORIZONTAL,
-            name=wx.StaticLineNameStr,
+        sizer.Add(
+            wx.StaticLine(self, wx.ID_ANY, style=wx.LI_HORIZONTAL),
+            0,
+            wx.ALL | wx.EXPAND,
+            5,
         )
-        sizer.Add(line, 0, wx.ALL | wx.EXPAND, 5)
-        # set_properties:
+
         self.txtout.SetBackgroundColour(self.clr["BACKGRD"])
         self.SetSizerAndFit(sizer)
-        # ------------------------------------------
+
         self.Bind(wx.EVT_BUTTON, self.view_log, self.btn_viewlog)
 
         pub.subscribe(self.append_messages, "NOTIFICATIONS_MSG_EVT")
@@ -199,27 +145,21 @@ class LogOut(wx.Panel):
         pub.subscribe(self.update_count, "COUNT_EVT")
         pub.subscribe(self.end_proc, "END_EVT")
 
-    # ----------------------------------------------------------------------
-
     def view_log(self, event):
         """
         Opens the log file corresponding to the last executed process.
         """
         if self.logfile:
             fname = str(self.logfile)
-            if os.path.exists(fname) and os.path.isfile(fname):
+            if os.path.isfile(fname):
                 io_tools.openpath(fname)
-
-    # ----------------------------------------------------------------------
 
     def topic_thread(self, args, data, previous="View", mode="w"):
         """
         This method is resposible to create the Thread instance.
         mode="w" write or "a" append
-
         """
-        self.previous = previous  # stores the panel from which it starts
-
+        self.previous = previous  # stores the panel id string
         if args[0] == "View":
             return
 
@@ -238,23 +178,18 @@ class LogOut(wx.Panel):
         ):
             self.thread_type = FFmpeg(self.logfile, data)
             self.thread_type.start()
-
         elif args[0] == "video_to_sequence":
             self.with_eta = False
             self.thread_type = PicturesFromVideo(self.logfile, **data)
             self.thread_type.start()
-
         elif args[0] == "sequence_to_video":
             self.with_eta = False
             self.thread_type = SlideshowMaker(self.logfile, **data)
             self.thread_type.start()
-
         elif args[0] == "concat_demuxer":
             self.with_eta = False
             self.thread_type = ConcatDemuxer(self.logfile, **data)
             self.thread_type.start()
-
-    # ----------------------------------------------------------------------
 
     def append_messages(self, msg, output):
         """
@@ -264,7 +199,7 @@ class LogOut(wx.Panel):
         if msg == "STOP":
             self.txtout.SetDefaultStyle(wx.TextAttr(self.clr["ABORT"]))
             self.txtout.AppendText(f"\n{LogOut.MSG_stop}")
-            self.parent.statusbar_msg(_("...Interrupted"), None)
+            pub.sendMessage("UPDATE_STATUSBAR", msg=_("...Interrupted"), bcolor=None)
             self.result.append("failed")
         elif msg in ("ERROR", "FAILED"):
             self.txtout.SetDefaultStyle(wx.TextAttr(self.clr["ERR1"]))
@@ -276,8 +211,6 @@ class LogOut(wx.Panel):
             self.txtout.SetDefaultStyle(wx.TextAttr(self.clr["INFO"]))
             self.txtout.AppendText(output)
 
-    # ----------------------------------------------------------------------
-
     def update_display(self, output, duration, status):
         """
         Receive message from thread by pubsub UPDATE_EVT protocol.
@@ -285,59 +218,47 @@ class LogOut(wx.Panel):
         progress value, percentage label and errors management.
         This method can be used even for non-loop threads.
         """
-        if status != 0:
-            return  # must be return here
+        if status != 0 or "time=" not in output:
+            return
 
-        if "time=" in output:  # ...in processing
-            pairs = re.findall(r"(\w+)=\s*([^\s]+)", output)
-            data = dict(pairs)
+        pairs = re.findall(r"(\w+)=\s*([^\s]+)", output)
+        data = dict(pairs)
 
-            t_str = data.get("time")
-            if not t_str:
-                return
+        t_str = data.get("time")
+        if not t_str:
+            return
 
-            try:
-                msec = time_to_integer(t_str)
-            except (ValueError, IndexError):
-                return
+        try:
+            msec = time_to_integer(t_str)
+        except (ValueError, IndexError):
+            return
 
-            if msec > duration:
-                self.barprog.SetValue(duration)
-            elif msec > 0:
-                self.barprog.SetValue(msec)
+        if msec > duration:
+            self.barprog.SetValue(duration)
+        elif msec > 0:
+            self.barprog.SetValue(msec)
 
-            percentage = round(
-                (msec / duration) * 100 if duration != 0 else 100
-            )
-            ffprog = [f"{k}: {v}" for k, v in data.items()]
+        percentage = round((msec / duration) * 100 if duration != 0 else 100)
+        ffprog = [f"{k}: {v}" for k, v in data.items()]
 
-            # ETA
-            eta = ""
-            if self.with_eta:
-                speed_str = data.get("speed", "N/A").replace("x", "").strip()
-
-                if (
-                    speed_str in ("N/A", "0")
-                    or "N/A" in speed_str
-                    or not speed_str
-                ):
-                    eta = "   ETA: N/A"
-                else:
-                    try:
-                        speed_float = float(speed_str)
-                        if speed_float > 0:
-                            rem = (duration - msec) / speed_float
-                            remaining = integer_to_time(round(rem))
-                            eta = f"   ETA: {remaining}"
-                        else:
-                            eta = "   ETA: N/A"
-                    except ValueError:
+        eta = ""
+        if self.with_eta:
+            speed_str = data.get("speed", "N/A").replace("x", "").strip()
+            if speed_str in ("N/A", "0") or "N/A" in speed_str or not speed_str:
+                eta = "   ETA: N/A"
+            else:
+                try:
+                    speed_float = float(speed_str)
+                    if speed_float > 0:
+                        rem = (duration - msec) / speed_float
+                        eta = f"   ETA: {integer_to_time(round(rem))}"
+                    else:
                         eta = "   ETA: N/A"
+                except ValueError:
+                    eta = "   ETA: N/A"
 
-            self.labprog.SetLabel(f"Processing: {int(percentage)}% {eta}")
-            self.labffmpeg.SetLabel(" | ".join(ffprog))
-
-    # ----------------------------------------------------------------------
+        self.labprog.SetLabel(f"Processing: {int(percentage)}% {eta}")
+        self.labffmpeg.SetLabel(" | ".join(ffprog))
 
     def update_count(self, count, duration, end):
         """
@@ -346,8 +267,6 @@ class LogOut(wx.Panel):
         if end == "DONE":
             self.txtout.SetDefaultStyle(wx.TextAttr(self.clr["SUCCESS"]))
             self.txtout.AppendText(f"\n{LogOut.MSG_done}")
-            # self.barprog.SetValue(duration)  # fallback if less than duration
-            # set end values for percentage and ETA
             if self.with_eta:
                 newlab = self.labprog.GetLabel().split()
                 if "Processing:" in newlab:
@@ -363,25 +282,19 @@ class LogOut(wx.Panel):
             self.txtout.SetDefaultStyle(wx.TextAttr(self.clr["ERR1"]))
             self.txtout.AppendText(f"\nERROR: {count}\n")
             self.error = True
-        else:  # when start to process a new file
-            self.barprog.SetRange(duration)  # set overall duration range
-            self.barprog.SetValue(0)  # reset bar progress
+        else:  # starts to process a new file
+            self.barprog.SetRange(duration)
+            self.barprog.SetValue(0)
             self.txtout.SetDefaultStyle(wx.TextAttr(self.clr["TXT3"]))
             self.txtout.AppendText(f"\n{count}\n")
         self.count += 1
 
-    # ----------------------------------------------------------------------
-
     def end_proc(self, filetotrash):
-        """
-        At the end of the process
-        """
+        """At the process end."""
         if self.error:
             self.txtout.SetDefaultStyle(wx.TextAttr(self.clr["TXT0"]))
             self.txtout.AppendText(f"{LogOut.MSG_fatalerror}")
-            notification_area(
-                _("Fatal Error !"), LogOut.MSG_fatalerror, wx.ICON_ERROR
-            )
+            notification_area(_("Fatal Error !"), LogOut.MSG_fatalerror, wx.ICON_ERROR)
         elif self.abort:
             self.txtout.SetDefaultStyle(wx.TextAttr(self.clr["ABORT"]))
             self.txtout.AppendText(f"\n{LogOut.MSG_interrupted}\n")
@@ -394,9 +307,8 @@ class LogOut(wx.Panel):
                     _("Get your files at the destination you specified"),
                     wx.ICON_INFORMATION,
                 )
-                if os.path.basename(self.logfile) == "Queue Processing.log":
+                if self.logfile and os.path.basename(str(self.logfile)) == "Queue Processing.log":
                     pub.sendMessage("QUEUE PROCESS SUCCESSFULLY", msg="Done")
-
             else:
                 if len(self.result) == self.count:
                     endmsg = LogOut.MSG_taskfailed
@@ -412,20 +324,16 @@ class LogOut(wx.Panel):
                     wx.ICON_ERROR,
                 )
 
-            self.parent.statusbar_msg(_("...Finished"), None)
+            pub.sendMessage("UPDATE_STATUSBAR", msg=_("...Finished"), bcolor=None)
             self.txtout.AppendText(f"\n{endmsg}\n")
             self.barprog.SetValue(0)
 
-            if filetotrash and self.parent.movetotrash:
-                # move processed files to Videomass trash folder
-                trashdir = self.appdata["trashdir_loc"]
-                delete_file_source(filetotrash, trashdir)  # filelist, dir
+            if filetotrash and self.state.movetotrash:
+                delete_file_source(filetotrash, self.appdata["trashdir_loc"])
 
         self.txtout.AppendText("\n")
         self.reset_all()
         pub.sendMessage("PROCESS TERMINATED", msg="Terminated")
-
-    # ----------------------------------------------------------------------
 
     def on_stop(self):
         """
@@ -433,9 +341,6 @@ class LogOut(wx.Panel):
         """
         self.thread_type.stop()
         self.abort = True
-        # event.Skip()
-
-    # ----------------------------------------------------------------------
 
     def reset_all(self):
         """
@@ -446,7 +351,5 @@ class LogOut(wx.Panel):
         self.error = False
         self.result.clear()
         self.count = 0
-        self.with_eta = True  # restoring time remaining display
+        self.with_eta = True
         self.btn_viewlog.Enable()
-
-    # ----------------------------------------------------------------------

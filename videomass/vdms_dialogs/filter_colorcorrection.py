@@ -88,13 +88,9 @@ class ColorEQ(wx.Dialog):
         sizerBase = wx.BoxSizer(wx.VERTICAL)
         sizerpanels = wx.FlexGridSizer(2, 2, 2, 2)
         sizerBase.Add(sizerpanels, 0, wx.CENTER, 0)
-        self.panel_img1 = wx.Panel(
-            self, wx.ID_ANY, size=(self.w_ratio, self.h_ratio)
-        )
+        self.panel_img1 = wx.Panel(self, wx.ID_ANY, size=(self.w_ratio, self.h_ratio))
         sizerpanels.Add(self.panel_img1, 0, wx.ALL | wx.CENTER, 5)
-        self.panel_img2 = wx.Panel(
-            self, wx.ID_ANY, size=(self.w_ratio, self.h_ratio)
-        )
+        self.panel_img2 = wx.Panel(self, wx.ID_ANY, size=(self.w_ratio, self.h_ratio))
         sizerpanels.Add(self.panel_img2, 0, wx.ALL | wx.CENTER, 5)
         self.lab_imgsrc = wx.StaticText(
             self,
@@ -260,17 +256,11 @@ class ColorEQ(wx.Dialog):
 
         # ----------------------Properties-----------------------#
         if ColorEQ.OS == "Darwin":
-            self.lab_imgsrc.SetFont(
-                wx.Font(11, wx.SWISS, wx.NORMAL, wx.NORMAL)
-            )
-            self.lab_imgedit.SetFont(
-                wx.Font(11, wx.SWISS, wx.NORMAL, wx.NORMAL)
-            )
+            self.lab_imgsrc.SetFont(wx.Font(11, wx.SWISS, wx.NORMAL, wx.NORMAL))
+            self.lab_imgedit.SetFont(wx.Font(11, wx.SWISS, wx.NORMAL, wx.NORMAL))
         else:
             self.lab_imgsrc.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL))
-            self.lab_imgedit.SetFont(
-                wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL)
-            )
+            self.lab_imgedit.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL))
 
         self.SetTitle(_("Color Correction EQ Tool"))
 
@@ -287,37 +277,25 @@ class ColorEQ(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.on_load_at_time, self.btn_load)
 
         if ColorEQ.OS == "Windows":
-            self.Bind(
-                wx.EVT_SCROLL_THUMBRELEASE, self.on_contrast, self.sld_contrast
-            )
-            self.Bind(
-                wx.EVT_SCROLL_CHANGED, self.on_contrast, self.sld_contrast
-            )
+            self.Bind(wx.EVT_SCROLL_THUMBRELEASE, self.on_contrast, self.sld_contrast)
+            self.Bind(wx.EVT_SCROLL_CHANGED, self.on_contrast, self.sld_contrast)
             self.Bind(
                 wx.EVT_SCROLL_THUMBRELEASE,
                 self.on_brightness,
                 self.sld_brightness,
             )
-            self.Bind(
-                wx.EVT_SCROLL_CHANGED, self.on_brightness, self.sld_brightness
-            )
+            self.Bind(wx.EVT_SCROLL_CHANGED, self.on_brightness, self.sld_brightness)
             self.Bind(
                 wx.EVT_SCROLL_THUMBRELEASE,
                 self.on_saturation,
                 self.sld_saturation,
             )
-            self.Bind(
-                wx.EVT_SCROLL_CHANGED, self.on_saturation, self.sld_saturation
-            )
-            self.Bind(
-                wx.EVT_SCROLL_THUMBRELEASE, self.on_gamma, self.sld_gamma
-            )
+            self.Bind(wx.EVT_SCROLL_CHANGED, self.on_saturation, self.sld_saturation)
+            self.Bind(wx.EVT_SCROLL_THUMBRELEASE, self.on_gamma, self.sld_gamma)
             self.Bind(wx.EVT_SCROLL_CHANGED, self.on_gamma, self.sld_gamma)
 
         if ColorEQ.OS == "Darwin":
-            self.Bind(
-                wx.EVT_SCROLL_THUMBRELEASE, self.on_contrast, self.sld_contrast
-            )
+            self.Bind(wx.EVT_SCROLL_THUMBRELEASE, self.on_contrast, self.sld_contrast)
             self.Bind(
                 wx.EVT_SCROLL_THUMBRELEASE,
                 self.on_brightness,
@@ -328,20 +306,12 @@ class ColorEQ(wx.Dialog):
                 self.on_saturation,
                 self.sld_saturation,
             )
-            self.Bind(
-                wx.EVT_SCROLL_THUMBRELEASE, self.on_gamma, self.sld_gamma
-            )
+            self.Bind(wx.EVT_SCROLL_THUMBRELEASE, self.on_gamma, self.sld_gamma)
 
         else:
-            self.Bind(
-                wx.EVT_SCROLL_CHANGED, self.on_contrast, self.sld_contrast
-            )
-            self.Bind(
-                wx.EVT_SCROLL_CHANGED, self.on_brightness, self.sld_brightness
-            )
-            self.Bind(
-                wx.EVT_SCROLL_CHANGED, self.on_saturation, self.sld_saturation
-            )
+            self.Bind(wx.EVT_SCROLL_CHANGED, self.on_contrast, self.sld_contrast)
+            self.Bind(wx.EVT_SCROLL_CHANGED, self.on_brightness, self.sld_brightness)
+            self.Bind(wx.EVT_SCROLL_CHANGED, self.on_saturation, self.sld_saturation)
             self.Bind(wx.EVT_SCROLL_CHANGED, self.on_gamma, self.sld_gamma)
 
         self.Bind(wx.EVT_BUTTON, self.on_close, self.btn_cancel)
@@ -355,11 +325,7 @@ class ColorEQ(wx.Dialog):
         if colorset:  # previus values
             self.set_default(colorset)
 
-        if (
-            self.process(self.framesrc)
-            or self.loader_initial_source()
-            or self.equalize_image(self.concat_filter())
-        ):
+        if self.process(self.framesrc) or self.loader_initial_source() or self.equalize_image(self.concat_filter()):
             self.lab_imgsrc.SetLabel(_("Preview unavailable"))
             self.lab_imgedit.SetLabel(_("Preview unavailable"))
             return
@@ -406,9 +372,7 @@ class ColorEQ(wx.Dialog):
 
         msg = _("Please wait...\nLoading image.")
         parent = self.GetParent()
-        data = generic_operation_process(
-            args, editor="ColorEQ", msg=msg, parent=parent, showlog=False
-        )
+        data = generic_operation_process(args, editor="ColorEQ", msg=msg, parent=parent, showlog=False)
         if data:
             return True
 

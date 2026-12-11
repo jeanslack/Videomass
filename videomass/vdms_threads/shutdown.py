@@ -50,10 +50,7 @@ def shutdown_system(password=None):
         else:
             # Dynamic detection of systemctl for modern compatibility
             # that does not require root access
-            if shutil.which("systemctl"):
-                cmd = ["systemctl", "poweroff"]
-            else:
-                cmd = ["shutdown", "-h", "now"]
+            cmd = ["systemctl", "poweroff"] if shutil.which("systemctl") else ["shutdown", "-h", "now"]
 
     elif ostype == "Darwin":
         password = f"{password}\n"
