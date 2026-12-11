@@ -144,13 +144,26 @@ TOPIC_TO_KEY: dict[str, str] = {cfg.topic: key for key, cfg in PANEL_CONFIGS.ite
 
 
 class PanelSwitcher:
-    """Coordinates panel transitions, menu states, and toolbar states."""
+    """
+    Coordinates panel transitions, menu states, and toolbar states.
+    """
 
-    def __init__(self, frame: wx.Frame):
+    def __init__(self, frame: wx.Frame) -> None:
+        """Initializes the PanelSwitcher with the parent main frame.
+
+        Args:
+            frame: The main application `wx.Frame` containing the
+            panels and UI controls.
+        """
         self.frame = frame
 
     @property
     def all_panels(self) -> list[wx.Panel]:
+        """Returns a list of all managed panels within the main frame.
+
+        Returns:
+            A list of `wx.Panel` instances controlled by this switcher.
+        """
         f = self.frame
         return [
             f.ChooseTopic,
@@ -164,10 +177,12 @@ class PanelSwitcher:
         ]
 
     def _hide_all(self) -> None:
+        """Hides all managed panels in the main frame."""
         for panel in self.all_panels:
             panel.Hide()
 
     def _disable_edit_items(self) -> None:
+        """Disables file-editing menu items and controls in the main frame."""
         f = self.frame
         f.delfile.Enable(False)
         f.clearall.Enable(False)

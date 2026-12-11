@@ -6,7 +6,7 @@ Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
 Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Oct.31.2026
+Rev: Dec.10.2026
 Code checker: flake8, pylint, ruff
 
 This file is part of Videomass.
@@ -203,7 +203,7 @@ class MainFrame(wx.Frame):
     def _init_panels(self):
         """Instantiate and lay out all main panels and floating timeline."""
         self.ChooseTopic = choose_topic.Choose_Topic(self)
-        self.AVconvPanel = av_conversions.AV_Conv(self)
+        self.AVconvPanel = av_conversions.AV_Conv(self, self.state)
         self.fileDnDTarget = filedrop.FileDnD(self, self.state)
         self.ProcessPanel = LogOut(self)
         self.PrstsPanel = presets_manager.PrstPan(self)
@@ -267,6 +267,8 @@ class MainFrame(wx.Frame):
         self.Bind(wx.EVT_BUTTON, self.on_destpath_setup)
         self.Bind(wx.EVT_CLOSE, self.on_close)
 
+        pub.subscribe(self._on_start_processing, "START_PROCESSING")
+        pub.subscribe(self._on_refresh_presets, "REFRESH_PRESETS")
         pub.subscribe(self._on_timeline_closed, "TIMELINE_CLOSED")
         pub.subscribe(self._on_filedrop_ui_sync, "FILEDROP_UI_SYNC")
         pub.subscribe(self._on_update_statusbar, "UPDATE_STATUSBAR")
@@ -292,6 +294,14 @@ class MainFrame(wx.Frame):
         """Update timeline displays via pubsub."""
         self.menuBar.Check(self.viewtimeline.GetId(), False)
         self.appdata["timeline_window_show"] = False
+
+    def _on_start_processing(self, proc_type: str, logname: str, datalist: list):
+        """Start to processing"""
+        self.switch_to_processing(proc_type, logname, datalist=datalist)
+
+    def _on_refresh_presets(self):
+        """Update presets to refreshing"""
+        self.PrstsPanel.presets_refresh(self)
 
     # ---------------------- UI State Helpers --------------------------#
 
@@ -1001,8 +1011,8 @@ class MainFrame(wx.Frame):
         """
         return self.AVconvPanel.on_media_preview()
 
-    def set_audio_index_timeline(self, event, dataindex):
-        """
-        Set the selected audio index on Timeline attributes
-        """
-        self.TimeLine.on_audio_index(event, dataindex)
+    # def set_audio_index_timeline(self, event, dataindex):
+    #     """
+    #     Set the selected audio index on Timeline attributes
+    #     """
+    #     self.TimeLine.on_audio_index(event, dataindex)

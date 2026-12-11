@@ -309,6 +309,7 @@ class Float_TL(wx.MiniFrame):
         self.set_ui_ctrl(state=False)
         self.panelruler.Refresh()
 
+        pub.subscribe(self.on_audio_index, "TIMELINE_AUDIO_INDEX")
         pub.subscribe(self.set_values, "RESET_ON_CHANGED_LIST")
         pub.subscribe(self.update_counter_thread, "UPDATE_PLAY_COUNTER")
         pub.subscribe(self.end_playback_thread, "END_PLAY")

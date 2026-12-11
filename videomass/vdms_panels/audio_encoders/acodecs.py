@@ -6,7 +6,7 @@ Compatibility: Python >= 3.11, wxPython4 Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
 Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Nov.18.2026
+Rev: Dec.10.2026
 Code checker: flake8, pylint, ruff
 
 This file is part of Videomass.
@@ -30,10 +30,12 @@ from typing import Any, ClassVar
 import wx
 import wx.lib.agw.floatspin as FS
 import wx.lib.scrolledpanel as scrolled
+from pubsub import pub
 
 from videomass.vdms_dialogs.audioproperties import AudioProperties
 from videomass.vdms_dialogs.shownormlist import AudioVolNormal
 from videomass.vdms_io.io_tools import volume_detect_process
+from videomass.vdms_main.state import AppState
 from videomass.vdms_utils.get_bmpfromsvg import get_bmp
 from videomass.vdms_utils.media_stream_utils import extract_audio_streams
 from videomass.vdms_utils.utils import get_volume_data
@@ -41,222 +43,61 @@ from videomass.vdms_utils.widget_utils import NormalTransientPopup
 
 
 class AudioEncoders(scrolled.ScrolledPanel):
-    """
-    This scroll panel implements audio controls
-    for A/V Conversions.
-    """
+    """This scroll panel implements audio controls for A/V Conversions."""
 
     VIOLET = "#D64E93"
     # Namings in the audio codec selection on audio radio box:
     ACODECS: ClassVar[dict[str, Any]] = {
-        ("Auto"): (""),
-        ("PCM"): ("pcm_s16le"),
-        ("FLAC"): ("flac"),
-        ("AAC"): ("aac"),
-        ("ALAC"): ("alac"),
-        ("AC3"): ("ac3"),
-        ("VORBIS"): ("libvorbis"),
-        ("LAME"): ("libmp3lame"),
-        ("OPUS"): ("libopus"),
-        ("Copy"): ("copy"),
-        ("No Audio"): ("-an"),
+        "Auto": "",
+        "PCM": "pcm_s16le",
+        "FLAC": "flac",
+        "AAC": "aac",
+        "ALAC": "alac",
+        "AC3": "ac3",
+        "VORBIS": "libvorbis",
+        "LAME": "libmp3lame",
+        "OPUS": "libopus",
+        "Copy": "copy",
+        "No Audio": "-an",
     }
     # compatibility between video formats and related audio codecs:
     AV_FORMATS: ClassVar[dict[str, Any]] = {
-        ("avi"): (
-            "default",
-            "wav",
-            None,
-            None,
-            None,
-            "ac3",
-            None,
-            "mp3",
-            None,
-            "copy",
-            "mute",
-        ),
-        ("mp4"): (
-            "default",
-            None,
-            None,
-            "aac",
-            None,
-            "ac3",
-            None,
-            "mp3",
-            "opus",
-            "copy",
-            "mute",
-        ),
-        ("m4v"): (
-            "default",
-            None,
-            None,
-            "aac",
-            "alac",
-            None,
-            None,
-            None,
-            None,
-            "copy",
-            "mute",
-        ),
-        ("mkv"): (
-            "default",
-            "wav",
-            "flac",
-            "aac",
-            None,
-            "ac3",
-            "ogg",
-            "mp3",
-            "opus",
-            "copy",
-            "mute",
-        ),
-        ("webm"): (
-            "default",
-            None,
-            None,
-            None,
-            None,
-            None,
-            "ogg",
-            None,
-            "opus",
-            "copy",
-            "mute",
-        ),
-        ("wav"): (
-            None,
-            "wav",
-            None,
-            None,
-            None,
-            None,
-            None,
-            None,
-            None,
-            "copy",
-            None,
-        ),
-        ("mp3"): (
-            None,
-            None,
-            None,
-            None,
-            None,
-            None,
-            None,
-            "mp3",
-            None,
-            "copy",
-            None,
-        ),
-        ("ac3"): (
-            None,
-            None,
-            None,
-            None,
-            None,
-            "ac3",
-            None,
-            None,
-            None,
-            "copy",
-            None,
-        ),
-        ("ogg"): (
-            None,
-            None,
-            None,
-            None,
-            None,
-            None,
-            "ogg",
-            None,
-            "opus",
-            "copy",
-            None,
-        ),
-        ("flac"): (
-            None,
-            None,
-            "flac",
-            None,
-            None,
-            None,
-            None,
-            None,
-            None,
-            "copy",
-            None,
-        ),
-        ("m4a"): (
-            None,
-            None,
-            None,
-            None,
-            "alac",
-            None,
-            None,
-            None,
-            None,
-            "copy",
-            None,
-        ),
-        ("aac"): (
-            None,
-            None,
-            None,
-            "aac",
-            None,
-            None,
-            None,
-            None,
-            None,
-            "copy",
-            None,
-        ),
-        ("opus"): (
-            None,
-            None,
-            None,
-            None,
-            None,
-            None,
-            None,
-            None,
-            "opus",
-            "copy",
-            None,
-        ),
+        "avi": ("default", "wav", None, None, None, "ac3", None, "mp3", None, "copy", "mute"),
+        "mp4": ("default", None, None, "aac", None, "ac3", None, "mp3", "opus", "copy", "mute"),
+        "m4v": ("default", None, None, "aac", "alac", None, None, None, None, "copy", "mute"),
+        "mkv": ("default", "wav", "flac", "aac", None, "ac3", "ogg", "mp3", "opus", "copy", "mute"),
+        "webm": ("default", None, None, None, None, None, "ogg", None, "opus", "copy", "mute"),
+        "wav": (None, "wav", None, None, None, None, None, None, None, "copy", None),
+        "mp3": (None, None, None, None, None, None, None, "mp3", None, "copy", None),
+        "ac3": (None, None, None, None, None, "ac3", None, None, None, "copy", None),
+        "ogg": (None, None, None, None, None, None, "ogg", None, "opus", "copy", None),
+        "flac": (None, None, "flac", None, None, None, None, None, None, "copy", None),
+        "m4a": (None, None, None, None, "alac", None, None, None, None, "copy", None),
+        "aac": (None, None, None, "aac", None, None, None, None, None, "copy", None),
+        "opus": (None, None, None, None, None, None, None, None, "opus", "copy", None),
     }
 
-    def __init__(self, parent, opt, maindata):
+    def __init__(self, parent: wx.Window, opt: dict[str, Any], state: AppState):
         """
         This is a child of `nb_Audio` of `AV_Conv` class-panel (parent)
         """
-        self.parent = parent  # parent is the `nb_Audio` here.
-        self.maindata = maindata  # data on MainFrame
-        self.appdata = self.maindata.appdata
-        self.opt = opt
-        icons = self.maindata.icons
-        COLORSCHEME = self.appdata["colorscheme"]
-        COLOR_INFO = COLORSCHEME["INFO"]
-
-        bmpanalyzes = get_bmp(icons["volanalyze"], ((16, 16)))
-        bmpasettings = get_bmp(icons["settings"], ((16, 16)))
-
-        scrolled.ScrolledPanel.__init__(
-            self,
+        super().__init__(
             parent,
             -1,
             size=(1024, 1024),
             style=wx.TAB_TRAVERSAL | wx.BORDER_NONE,
             name="Audio Codecs scrolledpanel",
         )
+        app = wx.GetApp()
+        self.appdata = app.appset
+        self.state = state  # data state
+        self.opt = opt
+        icons = app.iconset
+        color_info = self.appdata["colorscheme"]["INFO"]
+
+        bmpanalyzes = get_bmp(icons["volanalyze"], (16, 16))
+        bmpasettings = get_bmp(icons["settings"], (16, 16))
+
         sizerbase = wx.BoxSizer(wx.VERTICAL)
         self.labinfo = wx.StaticText(
             self,
@@ -265,106 +106,89 @@ class AudioEncoders(scrolled.ScrolledPanel):
             style=wx.ALIGN_CENTRE_HORIZONTAL,
         )
         sizerbase.Add(self.labinfo, 0, wx.EXPAND | wx.ALL, 2)
-        if self.appdata["ostype"] == "Darwin":
-            self.labinfo.SetFont(wx.Font(14, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-        else:
-            self.labinfo.SetFont(wx.Font(11, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-        # sizerbase.Add((0, 15), 0)
+        title_size = 14 if self.appdata["ostype"] == "Darwin" else 11
+        self.labinfo.SetFont(wx.Font(title_size, wx.DEFAULT, wx.NORMAL, wx.BOLD))
+
         self.rdb_a = wx.RadioBox(
             self,
             wx.ID_ANY,
-            (_("Audio Encoder")),
-            size=(-1, -1),
+            _("Audio Encoder"),
             choices=list(AudioEncoders.ACODECS.keys()),
             majorDimension=0,
             style=wx.RA_SPECIFY_COLS,
         )
-        for n, v in enumerate(AudioEncoders.AV_FORMATS["mkv"]):
-            if not v:  # disable only not compatible with mkv
-                self.rdb_a.EnableItem(n, enable=False)
+        for idx, supported in enumerate(AudioEncoders.AV_FORMATS["mkv"]):
+            if not supported:  # only disable not compatible one with mkv
+                self.rdb_a.EnableItem(idx, enable=False)
 
         sizerbase.Add(self.rdb_a, 0, wx.ALL | wx.CENTRE, 5)
-        self.btn_set = wx.Button(self, wx.ID_ANY, _("Settings"), size=(-1, -1))
+        self.btn_set = wx.Button(self, wx.ID_ANY, _("Settings"))
         self.btn_set.SetBitmap(bmpasettings, wx.LEFT)
         sizerbase.Add(self.btn_set, 0, wx.ALL | wx.CENTRE, 5)
-        line1 = wx.StaticLine(
-            self,
-            wx.ID_ANY,
-            pos=wx.DefaultPosition,
-            size=(-1, -1),
-            style=wx.LI_HORIZONTAL,
-            name=wx.StaticLineNameStr,
+
+        sizerbase.Add(
+            wx.StaticLine(self, wx.ID_ANY, style=wx.LI_HORIZONTAL),
+            0,
+            wx.ALL | wx.EXPAND,
+            15,
         )
-        sizerbase.Add(line1, 0, wx.ALL | wx.EXPAND, 15)
+
         sizproper = wx.BoxSizer(wx.HORIZONTAL)
         sizerbase.Add(sizproper, 0, wx.CENTRE)
-        txtAinmap = wx.StaticText(self, wx.ID_ANY, _("Index Selection:"))
-        sizproper.Add(txtAinmap, 0, wx.LEFT | wx.CENTRE, 20)
+        sizproper.Add(
+            wx.StaticText(self, wx.ID_ANY, _("Index Selection:")),
+            0,
+            wx.LEFT | wx.CENTRE,
+            20,
+        )
         self.cmb_A_inMap = wx.ComboBox(
             self,
             wx.ID_ANY,
-            choices=[
-                "Auto",
-                "1",
-                "2",
-                "3",
-                "4",
-                "5",
-                "6",
-                "7",
-                "8",
-                "9",
-                "10",
-                "11",
-                "12",
-                "13",
-                "14",
-                "15",
-                "16",
-            ],
-            size=(-1, -1),
+            choices=["Auto", *(str(i) for i in range(1, 17))],
             style=wx.CB_DROPDOWN | wx.CB_READONLY,
         )
         sizproper.Add(self.cmb_A_inMap, 0, wx.LEFT | wx.CENTRE, 5)
-        txtAoutmap = wx.StaticText(self, wx.ID_ANY, _("Map:"))
-        sizproper.Add(txtAoutmap, 0, wx.LEFT | wx.CENTRE, 20)
+        sizproper.Add(
+            wx.StaticText(self, wx.ID_ANY, _("Map:")),
+            0,
+            wx.LEFT | wx.CENTRE,
+            20,
+        )
         self.cmb_A_outMap = wx.ComboBox(
             self,
             wx.ID_ANY,
             choices=["Auto", "All", "Index only"],
-            size=(-1, -1),
             style=wx.CB_DROPDOWN | wx.CB_READONLY,
         )
         sizproper.Add(self.cmb_A_outMap, 0, wx.LEFT | wx.CENTRE, 5)
+
         btn_quicktip = wx.Button(self, wx.ID_ANY, _("?"), size=(40, -1))
         font = btn_quicktip.GetFont()
         font.SetWeight(wx.FONTWEIGHT_BOLD)
         btn_quicktip.SetFont(font)
-        btn_quicktip.SetForegroundColour(wx.Colour(COLOR_INFO))
+        btn_quicktip.SetForegroundColour(wx.Colour(color_info))
         sizproper.Add(btn_quicktip, 0, wx.LEFT | wx.CENTRE, 20)
-        line2 = wx.StaticLine(
-            self,
-            wx.ID_ANY,
-            pos=wx.DefaultPosition,
-            size=(-1, -1),
-            style=wx.LI_HORIZONTAL,
-            name=wx.StaticLineNameStr,
+
+        sizerbase.Add(
+            wx.StaticLine(self, wx.ID_ANY, style=wx.LI_HORIZONTAL),
+            0,
+            wx.ALL | wx.EXPAND,
+            15,
         )
-        sizerbase.Add(line2, 0, wx.ALL | wx.EXPAND, 15)
+        # Normalization section
         sizer_a_normaliz = wx.BoxSizer(wx.VERTICAL)
         sizerbase.Add(sizer_a_normaliz, 0, wx.EXPAND)
         normopt = [
-            ("Off"),
-            ("PEAK"),
-            ("RMS"),
-            ("EBU R128 (Worst)"),
-            ("EBU R128 (High-Quality)"),
+            "Off",
+            "PEAK",
+            "RMS",
+            "EBU R128 (Worst)",
+            "EBU R128 (High-Quality)",
         ]
         self.rdbx_normalize = wx.RadioBox(
             self,
             wx.ID_ANY,
-            (_("Normalization")),
-            size=(-1, -1),
+            _("Normalization"),
             choices=normopt,
             majorDimension=1,
             style=wx.RA_SPECIFY_ROWS,
@@ -374,7 +198,7 @@ class AudioEncoders(scrolled.ScrolledPanel):
 
         grid_peak = wx.FlexGridSizer(1, 3, 15, 4)
         sizer_a_normaliz.Add(grid_peak, 0, wx.ALL | wx.CENTRE, 5)
-        self.btn_stat = wx.Button(self, wx.ID_ANY, _("Volume Statistics"), size=(-1, -1))
+        self.btn_stat = wx.Button(self, wx.ID_ANY, _("Volume Statistics"))
         self.btn_stat.SetBitmap(bmpanalyzes, wx.LEFT)
         grid_peak.Add(self.btn_stat, 0, wx.ALIGN_CENTER_VERTICAL, 0)
 
@@ -390,17 +214,18 @@ class AudioEncoders(scrolled.ScrolledPanel):
             agwStyle=FS.FS_LEFT,
             size=(120, -1),
         )
-        self.spin_target.SetFormat("%f"), self.spin_target.SetDigits(1)
+        self.spin_target.SetFormat("%f")
+        self.spin_target.SetDigits(1)
         grid_peak.Add(self.spin_target, 0, wx.LEFT | wx.CENTRE, 2)
 
-        self.lab_help_norm = wx.StaticText(self, wx.ID_ANY, (""), style=wx.ALIGN_CENTRE_HORIZONTAL)
+        self.lab_help_norm = wx.StaticText(self, wx.ID_ANY, "", style=wx.ALIGN_CENTRE_HORIZONTAL)
         sizer_a_normaliz.Add(self.lab_help_norm, 0, wx.ALL | wx.CENTRE, 5)
 
         sizer_a_normaliz.AddSpacer(15)
         grid_ebu = wx.FlexGridSizer(1, 6, 0, 0)
         sizer_a_normaliz.Add(grid_ebu, 0, wx.ALL | wx.CENTRE, 5)
-        lab_i = wx.StaticText(self, wx.ID_ANY, ("IL:"))
-        grid_ebu.Add(lab_i, 0, wx.ALIGN_CENTER_VERTICAL, 0)
+
+        grid_ebu.Add(wx.StaticText(self, wx.ID_ANY, "IL:"), 0, wx.ALIGN_CENTER_VERTICAL, 0)
         self.spin_i = FS.FloatSpin(
             self,
             wx.ID_ANY,
@@ -411,11 +236,16 @@ class AudioEncoders(scrolled.ScrolledPanel):
             agwStyle=FS.FS_LEFT,
             size=(120, -1),
         )
-        self.spin_i.SetFormat("%f"), self.spin_i.SetDigits(1)
+        self.spin_i.SetFormat("%f")
+        self.spin_i.SetDigits(1)
         grid_ebu.Add(self.spin_i, 0, wx.LEFT | wx.CENTRE, 5)
 
-        lab_tp = wx.StaticText(self, wx.ID_ANY, ("TP:"))
-        grid_ebu.Add(lab_tp, 0, wx.LEFT | wx.ALIGN_CENTER_VERTICAL, 20)
+        grid_ebu.Add(
+            wx.StaticText(self, wx.ID_ANY, "TP:"),
+            0,
+            wx.LEFT | wx.ALIGN_CENTER_VERTICAL,
+            20,
+        )
         self.spin_tp = FS.FloatSpin(
             self,
             wx.ID_ANY,
@@ -426,11 +256,16 @@ class AudioEncoders(scrolled.ScrolledPanel):
             agwStyle=FS.FS_LEFT,
             size=(120, -1),
         )
-        self.spin_tp.SetFormat("%f"), self.spin_tp.SetDigits(1)
+        self.spin_tp.SetFormat("%f")
+        self.spin_tp.SetDigits(1)
         grid_ebu.Add(self.spin_tp, 0, wx.LEFT | wx.CENTRE, 5)
 
-        lab_lra = wx.StaticText(self, wx.ID_ANY, ("LRA:"))
-        grid_ebu.Add(lab_lra, 0, wx.LEFT | wx.ALIGN_CENTER_VERTICAL, 20)
+        grid_ebu.Add(
+            wx.StaticText(self, wx.ID_ANY, "LRA:"),
+            0,
+            wx.LEFT | wx.ALIGN_CENTER_VERTICAL,
+            20,
+        )
         self.spin_lra = FS.FloatSpin(
             self,
             wx.ID_ANY,
@@ -441,60 +276,63 @@ class AudioEncoders(scrolled.ScrolledPanel):
             agwStyle=FS.FS_LEFT,
             size=(120, -1),
         )
-        self.spin_lra.SetFormat("%f"), self.spin_lra.SetDigits(1)
+        self.spin_lra.SetFormat("%f")
+        self.spin_lra.SetDigits(1)
         grid_ebu.Add(self.spin_lra, 0, wx.LEFT | wx.CENTRE, 5)
-        self.lab_help_ebu = wx.StaticText(self, wx.ID_ANY, (""), style=wx.ALIGN_CENTRE_HORIZONTAL)
+
+        self.lab_help_ebu = wx.StaticText(self, wx.ID_ANY, "", style=wx.ALIGN_CENTRE_HORIZONTAL)
         sizer_a_normaliz.Add(self.lab_help_ebu, 0, wx.ALL | wx.CENTRE, 5)
 
-        if self.appdata["ostype"] == "Darwin":
-            self.lab_help_norm.SetFont(wx.Font(11, wx.DEFAULT, wx.NORMAL, wx.NORMAL))
-            self.lab_help_ebu.SetFont(wx.Font(11, wx.DEFAULT, wx.NORMAL, wx.NORMAL))
-        else:
-            self.lab_help_norm.SetFont(wx.Font(8, wx.DEFAULT, wx.NORMAL, wx.NORMAL))
-            self.lab_help_ebu.SetFont(wx.Font(8, wx.DEFAULT, wx.NORMAL, wx.NORMAL))
-        self.SetSizer(sizerbase)  # set panel
+        help_size = 11 if self.appdata["ostype"] == "Darwin" else 8
+        help_font = wx.Font(help_size, wx.DEFAULT, wx.NORMAL, wx.NORMAL)
+        self.lab_help_norm.SetFont(help_font)
+        self.lab_help_ebu.SetFont(help_font)
+
+        self.SetSizer(sizerbase)
         self.SetAutoLayout(1)
         self.SetupScrolling()
 
-        tip = _("View statistics for maximum volume (peak level) or average volume (RMS level) in dBFS.")
-        self.btn_stat.SetToolTip(tip)
-        tip = _(
-            "Limiter for the maximum peak level or the mean level "
-            "(when switch to RMS) in dBFS. From -99.0 to +0.0; default "
-            "for PEAK level is -1.0; default for RMS is -20.0"
+        # Tooltips
+        self.btn_stat.SetToolTip(
+            _("View statistics for maximum volume (peak level) or average volume (RMS level) in dBFS.")
         )
-        self.spin_target.SetToolTip(tip)
-        tip = _(
-            '"Auto" lets FFmpeg/FFplay select the audio stream to play or '
-            "process (usually the first audio stream). If the source file(s) "
-            "contain only an audio track, it is recommended to always "
-            'set this control to "Auto".\n\n'
-            '"1-16": if a video file contains more than one audio '
-            'stream, you can select a specific one, e.g., "1" for the '
-            'first available audio stream, "2" for the second audio '
-            "stream, and so on."
+        self.spin_target.SetToolTip(
+            _(
+                "Limiter for the maximum peak level or the mean level "
+                "(when switch to RMS) in dBFS. From -99.0 to +0.0; default "
+                "for PEAK level is -1.0; default for RMS is -20.0"
+            )
         )
-        self.cmb_A_inMap.SetToolTip(tip)
-        tip = _(
-            '"Auto" keeps all audio streams and processes only the one '
-            'selected by the "Index Selection" control.\n\n'
-            '"All" processes all audio streams with the properties '
-            'of the one selected by the "Index Selection" control. '
-            'Don\'t use "All" to export audio files from videos.\n\n'
-            '"Index Only" processes only the audio stream selected by '
-            'the "Index Selection" control and removes all others '
-            "from the output video."
+        self.cmb_A_inMap.SetToolTip(
+            _(
+                '"Auto" lets FFmpeg/FFplay select the audio stream to play or '
+                "process (usually the first audio stream). If the source file(s) "
+                "contain only an audio track, it is recommended to always "
+                'set this control to "Auto".\n\n'
+                '"1-16": if a video file contains more than one audio '
+                'stream, you can select a specific one, e.g., "1" for the '
+                'first available audio stream, "2" for the second audio '
+                "stream, and so on."
+            )
         )
-        self.cmb_A_outMap.SetToolTip(tip)
-        tip = _("Integrated Loudness Target in LUFS. From -70.0 to -5.0, default is -16.0")
-        self.spin_i.SetToolTip(tip)
-        tip = _("Maximum True Peak in dBTP. From -1.5 to +0.0, default is -2.0")
-        self.spin_tp.SetToolTip(tip)
-        tip = _("Loudness Range Target in LUFS. From +1.0 to +20.0, default is +11.0")
-        self.spin_lra.SetToolTip(tip)
-        tip = _("Quick tip")
-        btn_quicktip.SetToolTip(tip)
+        self.cmb_A_outMap.SetToolTip(
+            _(
+                '"Auto" keeps all audio streams and processes only the one '
+                'selected by the "Index Selection" control.\n\n'
+                '"All" processes all audio streams with the properties '
+                'of the one selected by the "Index Selection" control. '
+                'Don\'t use "All" to export audio files from videos.\n\n'
+                '"Index Only" processes only the audio stream selected by '
+                'the "Index Selection" control and removes all others '
+                "from the output video."
+            )
+        )
+        self.spin_i.SetToolTip(_("Integrated Loudness Target in LUFS. From -70.0 to -5.0, default is -16.0"))
+        self.spin_tp.SetToolTip(_("Maximum True Peak in dBTP. From -1.5 to +0.0, default is -2.0"))
+        self.spin_lra.SetToolTip(_("Loudness Range Target in LUFS. From +1.0 to +20.0, default is +11.0"))
+        btn_quicktip.SetToolTip(_("Quick tip"))
 
+        # Bindings
         self.Bind(wx.EVT_RADIOBOX, self.on_getting_acodec, self.rdb_a)
         self.Bind(wx.EVT_BUTTON, self.on_setting_acodec, self.btn_set)
         self.Bind(wx.EVT_COMBOBOX, self.on_audio_index, self.cmb_A_inMap)
@@ -504,45 +342,38 @@ class AudioEncoders(scrolled.ScrolledPanel):
         self.Bind(wx.EVT_BUTTON, self.on_show_vol_statistics, self.btn_stat)
         self.Bind(wx.EVT_BUTTON, self.on_help, btn_quicktip)
 
-    # ------------------------------------------------------------------#
-
     def audio_options(self):
         """
         Get audio parameters method, called by AVConv
         """
-        if self.rdbx_normalize.GetSelection() == 0:
+        sel = self.rdbx_normalize.GetSelection()
+        if sel == 0:
             del self.opt["PEAK"][:]
             del self.opt["RMS"][:]
             self.opt["EBU"] = ["", ""]
-
-        if self.rdbx_normalize.GetSelection() == 1:  # is checked
+        elif sel == 1:
             del self.opt["RMS"][:]
             self.opt["EBU"] = ["", ""]
-
-        elif self.rdbx_normalize.GetSelection() == 2:
+        elif sel == 2:
             del self.opt["PEAK"][:]
             self.opt["EBU"] = ["", ""]
-
-        elif self.rdbx_normalize.GetSelection() == 3:
+        elif sel == 3:
             del self.opt["PEAK"][:]
             del self.opt["RMS"][:]
-            loud = (
-                f"-filter:a: loudnorm=I={(self.spin_i.GetValue())}"
-                f":LRA={(self.spin_lra.GetValue())}"
-                f":TP={(self.spin_tp.GetValue())}"
+            self.opt["EBU"][1] = (
+                f"-filter:a: loudnorm=I={self.spin_i.GetValue()}"
+                f":LRA={self.spin_lra.GetValue()}"
+                f":TP={self.spin_tp.GetValue()}"
             )
-            self.opt["EBU"][1] = loud
-
-        elif self.rdbx_normalize.GetSelection() == 4:
+        elif sel == 4:
             del self.opt["PEAK"][:]
             del self.opt["RMS"][:]
-            loud = (
-                f"loudnorm=I={(self.spin_i.GetValue())}:"
-                f"TP={(self.spin_tp.GetValue())}:"
-                f"LRA={(self.spin_lra.GetValue())}:"
+            self.opt["EBU"][1] = (
+                f"loudnorm=I={self.spin_i.GetValue()}:"
+                f"TP={self.spin_tp.GetValue()}:"
+                f"LRA={self.spin_lra.GetValue()}:"
                 f"print_format=summary"
             )
-            self.opt["EBU"][1] = loud
 
         return (
             f"{self.opt['AudioMap'][0]} "
@@ -553,8 +384,6 @@ class AudioEncoders(scrolled.ScrolledPanel):
             f"{self.opt['AudioChannel'][1]} "
             f"{self.opt['AudioDepth'][1]}"
         )
-
-    # ------------------------------------------------------------------#
 
     def startup_one_time(self):
         """
@@ -568,8 +397,6 @@ class AudioEncoders(scrolled.ScrolledPanel):
         self.opt["RMS"] = []
         self.opt["EBU"] = ["", ""]
         self.audio_default()
-
-    # ------------------------------------------------------------------#
 
     def audio_default(self):
         """
@@ -585,12 +412,9 @@ class AudioEncoders(scrolled.ScrolledPanel):
         self.opt["AudioDepth"] = ["", ""]
         self.btn_set.Disable()
         self.btn_set.SetBackgroundColour(wx.NullColour)
-        # self.rdbx_normalize.Enable()
         self.cmb_A_outMap.SetSelection(0)
         self.cmb_A_inMap.SetSelection(0)
         self.cmb_A_outMap.Disable()
-
-    # -------------------------------------------------------------------#
 
     def normalize_default(self, setoff="all"):
         """
@@ -607,30 +431,33 @@ class AudioEncoders(scrolled.ScrolledPanel):
 
         if setoff == "all":
             self.rdbx_normalize.SetSelection(0)
-            self.spin_i.Disable(), self.spin_lra.Disable()
+            self.spin_i.Disable()
+            self.spin_lra.Disable()
             self.spin_tp.Disable()
-            self.spin_target.Disable(), self.btn_stat.Disable()
+            self.spin_target.Disable()
+            self.btn_stat.Disable()
             self.spin_target.SetValue(-1.0)
-
         elif setoff == "ebu":
             self.spin_target.Disable()
-            self.btn_stat.Disable(), self.spin_i.Enable()
-            self.spin_lra.Enable(), self.spin_tp.Enable()
+            self.btn_stat.Disable()
+            self.spin_i.Enable()
+            self.spin_lra.Enable()
+            self.spin_tp.Enable()
             self.opt["EBU"][0] = self.rdbx_normalize.GetStringSelection()
-
         elif setoff == "rms":
-            self.spin_i.Disable(), self.spin_lra.Disable()
+            self.spin_i.Disable()
+            self.spin_lra.Disable()
             self.spin_tp.Disable()
-            self.spin_target.Enable(), self.btn_stat.Enable()
+            self.spin_target.Enable()
+            self.btn_stat.Enable()
             self.spin_target.SetValue(-20.0)
-
         elif setoff == "peak":
-            self.spin_i.Disable(), self.spin_lra.Disable()
+            self.spin_i.Disable()
+            self.spin_lra.Disable()
             self.spin_tp.Disable()
-            self.spin_target.Enable(), self.btn_stat.Enable()
+            self.spin_target.Enable()
+            self.btn_stat.Enable()
             self.spin_target.SetValue(-1.0)
-
-    # ------------------------------------------------------------------#
 
     def on_audio_preview(self, fileget):
         """
@@ -640,40 +467,27 @@ class AudioEncoders(scrolled.ScrolledPanel):
         Returns False if an error occurs.
 
         """
-        idx = ""
-        afilter = ""
-
-        def _undetect():
-            if self.on_analyzes():
-                return True
-
         idx = "" if self.cmb_A_inMap.GetValue() == "Auto" else f"-ast a:{int(self.cmb_A_inMap.GetValue()) - 1}"
 
-        if self.rdbx_normalize.GetSelection() == 0:
+        sel = self.rdbx_normalize.GetSelection()
+        if sel == 0:
             afilter = ""
-
-        elif self.rdbx_normalize.GetSelection() == 1:
-            if not self.opt["PEAK"] and _undetect():
+        elif sel == 1:
+            if not self.opt["PEAK"] and self.on_analyzes():
                 return False
             afilter = f"-af {self.opt['PEAK'][fileget[0]][5].split()[1]}"
-
-        elif self.rdbx_normalize.GetSelection() == 2:
-            if not self.opt["RMS"] and _undetect():
+        elif sel == 2:
+            if not self.opt["RMS"] and self.on_analyzes():
                 return False
             afilter = f"-af {self.opt['RMS'][fileget[0]][5].split()[1]}"
-
-        elif self.rdbx_normalize.GetSelection() in (3, 4):
+        elif sel in (3, 4):
             afilter = (
-                f"-af loudnorm=I={(self.spin_i.GetValue())}"
-                f":LRA={(self.spin_lra.GetValue())}"
-                f":TP={(self.spin_tp.GetValue())}"
+                f"-af loudnorm=I={self.spin_i.GetValue()}:LRA={self.spin_lra.GetValue()}:TP={self.spin_tp.GetValue()}"
             )
         else:
             afilter = ""
 
         return f"{afilter} {idx}".strip()
-
-    # ------------------------------------------------------------------#
 
     def file_selection(self):
         """
@@ -681,7 +495,7 @@ class AudioEncoders(scrolled.ScrolledPanel):
         of type list [int(index)), (str('selected file name')].
         Returns None type if no file is selected.
         """
-        selected = self.maindata.filedropselected
+        selected = self.state.filedropselected
         if not selected:
             wx.MessageBox(
                 _("Have to select an item in the file list first"),
@@ -691,10 +505,7 @@ class AudioEncoders(scrolled.ScrolledPanel):
             )
             return None
 
-        index = self.maindata.file_src.index(selected)
-        return (index, selected)
-
-    # ------------------------------------------------------------------#
+        return (self.state.file_src.index(selected), selected)
 
     def get_audio_stream(self):
         """
@@ -706,19 +517,17 @@ class AudioEncoders(scrolled.ScrolledPanel):
         Return a list of audio indexes otherwise.
         Called by `on_audio_index()` and Normalization methods
         """
-
         fileselected = self.file_selection()
         if not fileselected:
             return None
 
-        file_data = self.maindata.data_files[fileselected[0]]
+        file_data = self.state.data_files[fileselected[0]]
         audio_streams = extract_audio_streams(file_data)
         idx = self.cmb_A_inMap.GetValue()
 
         if audio_streams:
             streamindexes = [x.get("index") for x in audio_streams]
-            # e.g user has selected an index (1-16)
-            if idx.isdigit() and not (1 <= int(idx) <= len(streamindexes)):
+            if idx.isdigit() and not 1 <= int(idx) <= len(streamindexes):
                 wx.MessageBox(
                     _('Audio index ({0}) does not exist in the selected source file:\n"{1}"').format(
                         int(idx), fileselected[1]
@@ -728,7 +537,7 @@ class AudioEncoders(scrolled.ScrolledPanel):
                     self,
                 )
                 return None
-            return streamindexes  # e.g user has selected 'Auto'
+            return streamindexes
 
         wx.MessageBox(
             _('The source file does not contain any audio stream:\n"{}"').format(fileselected[1]),
@@ -738,40 +547,31 @@ class AudioEncoders(scrolled.ScrolledPanel):
         )
         return None
 
-    # ------------------------------------------------------------------#
-
     def set_audio_radiobox(self, event):
         """
         Container combobox sets compatible audio codecs
         for the selected format. See AV_FORMATS dict
 
         """
+        fmt = self.opt["OutputFormat"]
         if self.opt["Media"] == "Video":
-            if not self.opt["OutputFormat"]:  # Copy, enable all audio enc
+            if not fmt:  # Copy, enable all audio enc
                 for n in range(self.rdb_a.GetCount()):
                     self.rdb_a.EnableItem(n, enable=True)
             else:
-                for n, v in enumerate(AudioEncoders.AV_FORMATS[self.opt["OutputFormat"]]):
-                    if v:
-                        self.rdb_a.EnableItem(n, enable=True)
-                    else:
-                        self.rdb_a.EnableItem(n, enable=False)
+                for n, v in enumerate(AudioEncoders.AV_FORMATS[fmt]):
+                    self.rdb_a.EnableItem(n, enable=bool(v))
             self.rdb_a.SetSelection(0)
+            return
 
         if self.opt["Media"] == "Audio":
-            for n, v in enumerate(AudioEncoders.AV_FORMATS[self.opt["OutputFormat"]]):
-                if v:
-                    self.rdb_a.EnableItem(n, enable=True)
-                    # self.rdb_a.SetSelection(n)
-                else:
-                    self.rdb_a.EnableItem(n, enable=False)
+            for n, v in enumerate(AudioEncoders.AV_FORMATS[fmt]):
+                self.rdb_a.EnableItem(n, enable=bool(v))
             for x in range(self.rdb_a.GetCount()):
                 if self.rdb_a.IsItemEnabled(x):
                     self.rdb_a.SetSelection(x)
                     break
             self.on_getting_acodec(self)
-
-    # ------------------------------------------------------------------#
 
     def on_getting_acodec(self, event):
         """
@@ -782,51 +582,38 @@ class AudioEncoders(scrolled.ScrolledPanel):
         """
         audiocodec = self.rdb_a.GetStringSelection()
 
-        def _param(enablenormalization, enablebuttonparameters):
+        def _param(enable_norm: bool, enable_btn: bool) -> None:
+            """Helper function"""
             self.opt["AudioBitrate"] = ["", ""]
             self.opt["AudioChannel"] = ["", ""]
             self.opt["AudioRate"] = ["", ""]
             self.opt["AudioDepth"] = ["", ""]
+            self.rdbx_normalize.Enable(enable_norm)
+            self.btn_set.Enable(enable_btn)
+            self.btn_set.SetBackgroundColour(wx.NullColour)
 
-            if enablenormalization:
-                self.rdbx_normalize.Enable()
-            else:
-                self.rdbx_normalize.Disable()
-            if enablebuttonparameters:
-                self.btn_set.Enable()
-                self.btn_set.SetBackgroundColour(wx.NullColour)
-            else:
-                self.btn_set.Disable()
-                self.btn_set.SetBackgroundColour(wx.NullColour)
+        codec_val = AudioEncoders.ACODECS.get(audiocodec, "")
+        if audiocodec == "Auto":
+            self.audio_default()
+            self.rdbx_normalize.Enable()
+            self.opt["AudioCodec"] = ["", ""]
+        elif audiocodec == "Copy":
+            self.rdbx_normalize.SetSelection(0)
+            self.on_normalize(self)
+            _param(False, False)
+            self.opt["AudioCodec"] = [f"-c:a:{self.opt['AudioMap'][1]}", codec_val]
+        elif audiocodec == "No Audio":
+            self.rdbx_normalize.SetSelection(0)
+            self.on_normalize(self)
+            self.opt["AudioCodec"] = ["", codec_val]
+            _param(False, False)
+        else:
+            _param(True, True)
+            self.opt["AudioCodec"] = [f"-c:a:{self.opt['AudioMap'][1]}", codec_val]
 
-        for k, v in AudioEncoders.ACODECS.items():
-            if audiocodec in k:
-                if audiocodec == "Auto":
-                    self.audio_default()
-                    self.rdbx_normalize.Enable()
-                    self.opt["AudioCodec"] = ["", ""]
+        self.opt["AudioCodStr"] = audiocodec
 
-                elif audiocodec == "Copy":
-                    self.rdbx_normalize.SetSelection(0)
-                    self.on_normalize(self)
-                    _param(False, False)
-                    amap = f"-c:a:{self.opt['AudioMap'][1]}"
-                    self.opt["AudioCodec"] = [amap, v]
-
-                elif audiocodec == "No Audio":
-                    self.rdbx_normalize.SetSelection(0)
-                    self.on_normalize(self)
-                    self.opt["AudioCodec"] = ["", v]
-                    _param(False, False)
-                    # break
-                else:
-                    _param(True, True)
-                    amap = f"-c:a:{self.opt['AudioMap'][1]}"
-                    self.opt["AudioCodec"] = [amap, v]
-
-                self.opt["AudioCodStr"] = audiocodec
-
-        if audiocodec == "No Audio":  # audio Mapping disable
+        if audiocodec == "No Audio":
             self.cmb_A_inMap.Disable()
             self.cmb_A_outMap.Disable()
             self.opt["AudioMap"] = ["", ""]
@@ -835,27 +622,15 @@ class AudioEncoders(scrolled.ScrolledPanel):
             self.cmb_A_inMap.Enable()
             self.on_audio_index(self, normalize=False)
 
-    # -------------------------------------------------------------------#
-
     def on_setting_acodec(self, event):
         """
         Event by Audio options button. Set audio codec string and audio
         command string and pass it to audio_dialogs method.
         """
-        pcm = ["pcm_s16le", "pcm_s24le", "pcm_s32le"]
-
-        if self.opt["AudioCodec"][1] in pcm:
-            self.audio_dialog(
-                self.opt["AudioCodStr"],
-                f"{self.opt['AudioCodStr']} Audio Settings",
-            )
-        else:
-            self.audio_dialog(
-                self.opt["AudioCodStr"],
-                f"{self.opt['AudioCodStr']} Audio Settings",
-            )
-
-    # -------------------------------------------------------------------#
+        self.audio_dialog(
+            self.opt["AudioCodStr"],
+            f"{self.opt['AudioCodStr']} Audio Settings",
+        )
 
     def audio_dialog(self, codecname, caption):
         """
@@ -872,71 +647,60 @@ class AudioEncoders(scrolled.ScrolledPanel):
             self.opt["AudioBitrate"],
             self.opt["AudioChannel"],
         ) as properties:
-            if properties.ShowModal() == wx.ID_OK:
-                aparam = properties.getvalue()
-            else:
+            if properties.ShowModal() != wx.ID_OK:
                 return
+            aparam = properties.getvalue()
 
         self.opt["AudioChannel"] = aparam[0]
         self.opt["AudioRate"] = aparam[1]
         self.opt["AudioBitrate"] = aparam[2]
-        if codecname == "PCM":  # wav, aiff, etc
+        if codecname == "PCM":
             amap = f"-c:a:{self.opt['AudioMap'][1]}"
-            if "Auto" in aparam[3][0]:  # [3] bit depth tuple
-                self.opt["AudioCodec"] = [amap, "pcm_s16le"]
-            else:
-                self.opt["AudioCodec"] = [amap, aparam[3][1]]
-            self.opt["AudioDepth"] = (f"{aparam[3][0]}", "")  # none
-        else:  # all, except PCM
+            codec = "pcm_s16le" if "Auto" in aparam[3][0] else aparam[3][1]
+            self.opt["AudioCodec"] = [amap, codec]
+            self.opt["AudioDepth"] = (f"{aparam[3][0]}", "")
+        else:
             self.opt["AudioDepth"] = aparam[3]
 
-        count = 0
-        for descr in (
-            self.opt["AudioRate"],
-            aparam[3],
-            self.opt["AudioBitrate"],
-            self.opt["AudioChannel"],
-        ):
-            if descr[1]:
-                count += 1
-
-        if count == 0:
-            self.btn_set.SetBackgroundColour(wx.NullColour)
-        else:
-            self.btn_set.SetBackgroundColour(wx.Colour(AudioEncoders.VIOLET))
-        return
-
-    # ------------------------------------------------------------------#
+        has_params = any(
+            descr[1]
+            for descr in (
+                self.opt["AudioRate"],
+                aparam[3],
+                self.opt["AudioBitrate"],
+                self.opt["AudioChannel"],
+            )
+        )
+        color = wx.Colour(AudioEncoders.VIOLET) if has_params else wx.NullColour
+        self.btn_set.SetBackgroundColour(color)
 
     def on_audio_index(self, event, normalize=True):
         """
         Set a specific index from audio streams.
         See: <http://ffmpeg.org/ffmpeg.html#Advanced-options>
         """
-
         cmb_val = self.cmb_A_inMap.GetValue()
         audio_streams = self.get_audio_stream()
 
         if not audio_streams:
             self.cmb_A_inMap.SetValue("Auto")
             self.cmb_A_outMap.Disable()
-
         elif cmb_val == "Auto":
             self.cmb_A_outMap.Disable()
             self.opt["AudioIndex"] = ""
         else:
             self.cmb_A_outMap.Enable()
-            idx = int(cmb_val) - 1
-            self.opt["AudioIndex"] = f"-map 0:a:{idx}"
+            self.opt["AudioIndex"] = f"-map 0:a:{int(cmb_val) - 1}"
 
-        if self.rdbx_normalize.GetSelection() in [1, 2] and audio_streams:
-            normalize and self.on_analyzes()
+        if self.rdbx_normalize.GetSelection() in (1, 2) and audio_streams and normalize:
+            self.on_analyzes()
 
         self.on_audio_mapping(None)
-        intindex = self.cmb_A_inMap.GetSelection()
-        self.maindata.set_audio_index_timeline(event, intindex)
-
-    # ------------------------------------------------------------------#
+        pub.sendMessage(
+            "TIMELINE_AUDIO_INDEX",
+            event=event,
+            dataindex=self.cmb_A_inMap.GetSelection(),
+        )
 
     def on_audio_mapping(self, event):
         """
@@ -949,20 +713,15 @@ class AudioEncoders(scrolled.ScrolledPanel):
         if sel == "Auto":
             if self.opt["Media"] == "Video":
                 self.opt["AudioMap"] = ["-map 0:a:?", idx]
-
             elif self.opt["Media"] == "Audio":
                 self.opt["AudioMap"] = [f"-map 0:a:{idx}?", ""]
-
         elif sel == "All":
             self.opt["AudioMap"] = ["-map 0:a:?", ""]
-
         elif sel == "Index only":
             self.opt["AudioMap"] = [f"-map 0:a:{idx}?", ""]
 
         if self.opt["AudioCodec"][0]:
             self.opt["AudioCodec"][0] = f"-c:a:{self.opt['AudioMap'][1]}"
-
-    # ------------------------------------------------------------------#
 
     def on_normalize(self, event):
         """
@@ -975,57 +734,51 @@ class AudioEncoders(scrolled.ScrolledPanel):
 
         msg_1 = _("PEAK level normalization, which will produce a maximum peak level equal to the set target level.")
         msg_2 = _(
-            "RMS-based normalization, which according to "
-            "mean volume calculates the amount of gain to reach same "
-            "average power signal."
+            "RMS-based normalization, which according to mean volume "
+            "calculates the amount of gain to reach same average power signal."
         )
         msg_3 = _(
-            "Loudnorm normalization. Normalizes "
-            'the perceived loudness using the "loudnorm" filter, '
-            "which implements the EBU R128 algorithm.\n"
-            "Ideal for live normalization. It produces worse results "
-            "than the High-quality two-pass Loudnorm normalization, "
+            "Loudnorm normalization. Normalizes the perceived loudness "
+            'using the "loudnorm" filter, which implements the EBU R128 '
+            "algorithm.\nIdeal for live normalization. It produces worse "
+            "results than the High-quality two-pass Loudnorm normalization, "
             "but is faster."
         )
         msg_4 = _(
-            "High-quality two-pass Loudnorm normalization. "
-            "Normalizes the perceived loudness using the "
-            '"loudnorm" filter, which implements\nthe EBU R128 '
-            "algorithm. Ideal for postprocessing."
+            "High-quality two-pass Loudnorm normalization. Normalizes the "
+            'perceived loudness using the "loudnorm" filter, which implements\n'
+            "the EBU R128 algorithm. Ideal for postprocessing."
         )
-        if self.rdbx_normalize.GetSelection() == 0:
+
+        if selection == 0:
             self.normalize_default("all")
-            self.lab_help_norm.SetLabel(""), self.lab_help_ebu.SetLabel("")
-
-        if self.rdbx_normalize.GetSelection() == 1:  # is checked
+            self.lab_help_norm.SetLabel("")
+            self.lab_help_ebu.SetLabel("")
+        elif selection == 1:
             self.normalize_default("peak")
-            self.lab_help_norm.SetLabel(msg_1), self.lab_help_ebu.SetLabel("")
-
-        elif self.rdbx_normalize.GetSelection() == 2:
+            self.lab_help_norm.SetLabel(msg_1)
+            self.lab_help_ebu.SetLabel("")
+        elif selection == 2:
             self.normalize_default("rms")
-            self.lab_help_norm.SetLabel(msg_2), self.lab_help_ebu.SetLabel("")
-
-        elif self.rdbx_normalize.GetSelection() == 3:
-            self.lab_help_ebu.SetLabel(msg_3), self.lab_help_norm.SetLabel("")
+            self.lab_help_norm.SetLabel(msg_2)
+            self.lab_help_ebu.SetLabel("")
+        elif selection == 3:
+            self.lab_help_ebu.SetLabel(msg_3)
+            self.lab_help_norm.SetLabel("")
             self.normalize_default("ebu")
-
-        elif self.rdbx_normalize.GetSelection() == 4:
-            self.lab_help_ebu.SetLabel(msg_4), self.lab_help_norm.SetLabel("")
+        elif selection == 4:
+            self.lab_help_ebu.SetLabel(msg_4)
+            self.lab_help_norm.SetLabel("")
             self.normalize_default("ebu")
         self.Layout()
 
-    # ------------------------------------------------------------------#
-
     def on_enter_gain(self, event):
         """
-        when spin_amplitude is changed enable 'Volumedetect' to
-        update new incomming
-
+        when spin_amplitude is changed, enables 'Volumedetect'
+        to update new incomming
         """
         del self.opt["PEAK"][:]
         del self.opt["RMS"][:]
-
-    # ------------------------------------------------------------------#
 
     def on_analyzes(self):
         """
@@ -1038,26 +791,27 @@ class AudioEncoders(scrolled.ScrolledPanel):
         using-ffmpeg?utm_medium=organic>
         """
         data = volume_detect_process(
-            self.maindata.file_src,
-            self.maindata.time_seq,  # from -ss to -t
+            self.state.file_src,
+            self.state.time_seq,  # from -ss to -t
             self.opt["AudioIndex"],
             parent=self.GetParent(),
         )
         if data[1]:  # see `volume_detect_process` in `io_tools`
             return True
 
-        if self.rdbx_normalize.GetSelection() == 1:  # PEAK
+        sel = self.rdbx_normalize.GetSelection()
+        if sel == 1:
             target = "PEAK"
-        elif self.rdbx_normalize.GetSelection() == 2:  # RMS
+        elif sel == 2:
             target = "RMS"
         else:
-            return
+            return None
 
         del self.opt["PEAK"][:]
         del self.opt["RMS"][:]
 
         gain = self.spin_target.GetValue()
-        for filename, vol in zip(self.maindata.file_src, data[0], strict=True):
+        for filename, vol in zip(self.state.file_src, data[0], strict=True):
             dataref = get_volume_data(
                 filename,
                 vol,
@@ -1066,16 +820,14 @@ class AudioEncoders(scrolled.ScrolledPanel):
                 audiomap=self.opt["AudioMap"][1],
             )
             self.opt[target].append(dataref)
-
-    # ------------------------------------------------------------------#
+        return None
 
     def on_show_vol_statistics(self, event):
         """
-        Button event on clicking "Volume Statistic".
+        Button event on clicking "Volume Statistics".
         Show a dialog of audio volume data.
         """
         selection = self.rdbx_normalize.GetSelection()
-
         if selection == 1:
             title = _("PEAK-based volume statistics")
             target = self.opt["PEAK"]
@@ -1088,15 +840,9 @@ class AudioEncoders(scrolled.ScrolledPanel):
         if not target and self.on_analyzes():
             return
 
-        self.maindata.audivolnormalize = AudioVolNormal(
-            self,
-            title,
-            target,
-            self.appdata["ostype"],
-        )
-        self.maindata.audivolnormalize.ShowModal()
+        with AudioVolNormal(self, title, target, self.appdata["ostype"]) as dlg:
+            dlg.ShowModal()
 
-    # ------------------------------------------------------------------#
     def on_help(self, event):
         """
         Event clicking on button Quick Tip.
@@ -1112,16 +858,7 @@ class AudioEncoders(scrolled.ScrolledPanel):
             "standalone audio files from your collection before "
             "starting the conversion."
         )
-
         win = NormalTransientPopup(self, wx.SIMPLE_BORDER, msg, wrap=500)
-
-        # Show the popup right below or above the button
-        # depending on available screen space...
         btn = event.GetEventObject()
-        pos = btn.ClientToScreen((0, 0))
-        sz = btn.GetSize()
-        win.Position(pos, (0, sz[1]))
-
+        win.Position(btn.ClientToScreen((0, 0)), (0, btn.GetSize()[1]))
         win.Popup()
-
-    # --------------------------------------------------------------#

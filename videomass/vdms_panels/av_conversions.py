@@ -6,7 +6,7 @@ Compatibility: Python >= 3.11, wxPython4 Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
 Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Nov.26.2026
+Rev: Dec.10.2026
 Code checker: flake8, pylint, ruff
 
 This file is part of Videomass.
@@ -44,6 +44,7 @@ from videomass.vdms_dialogs.filter_stab import VidstabSet
 from videomass.vdms_dialogs.filter_transpose import Transpose
 from videomass.vdms_dialogs.singlechoicedlg import SingleChoice
 from videomass.vdms_io.checkup import check_files
+from videomass.vdms_main.state import AppState
 from videomass.vdms_threads.ffmpeg import get_raw_cmdline_args
 from videomass.vdms_utils.get_bmpfromsvg import get_bmp
 from videomass.vdms_utils.media_stream_utils import extract_video_stream
@@ -54,6 +55,7 @@ from videomass.vdms_utils.utils import (
 )
 from videomass.vdms_utils.widget_utils import NormalTransientPopup
 
+from . import av_cmd_builder
 from .audio_encoders.acodecs import AudioEncoders
 from .miscellaneous.miscell import Miscellaneous
 from .video_encoders.av1_aom import AV1_Aom
@@ -67,33 +69,9 @@ from .video_encoders.vp9_webm import Vp9_WebM
 
 
 class AV_Conv(wx.Panel):
-    """
-    Panel GUI for audio and video conversions
-    """
+    """Panel GUI for audio and video conversions."""
 
-    # colour rappresentetion in html
-    AZURE = "#15a6a6"
-    YELLOW = "#bd9f00"
-    RED = "#ea312d"
-    ORANGE = "#f28924"
-    GREENOLIVE = "#6aaf23"
-    GREEN = "#268826"
-    CYAN = "#61ccc7"  # rgb form (wx.Colour(97, 204, 199)
     VIOLET = "#D64E93"
-    LIMEGREEN = "#87A615"
-    TROPGREEN = "#15A660"
-    WHITE = "#fbf4f4"
-    BLACK = "#060505"
-
-    # MUXERS dictionary:
-    MUXERS: ClassVar[dict[str, Any]] = {
-        "mkv": "matroska",
-        "avi": "avi",
-        "mp4": "mp4",
-        "m4v": "null",
-        "ogg": "ogg",
-        "webm": "webm",
-    }
     # Namings in the video container selection combo box:
     VCODECS: ClassVar[dict[str, Any]] = {
         "MPEG-4": {"-c:v mpeg4": ["avi"]},
@@ -117,32 +95,28 @@ class AV_Conv(wx.Panel):
         "medium": "-x 854 -y 480",
         "small": "-x 640 -y 360",
     }
-    # ------------------------------------------------------------------#
 
-    def __init__(self, parent):
-        """
-        Collects all the values of the
-        GUI controls used in this panel
-        """
-        self.parent = parent  # parent is the MainFrame
-        get = wx.GetApp()  # get data from bootstrap
+    def __init__(self, parent: wx.Window, state: AppState):
+        """Initializing definitions"""
+        super().__init__(parent, -1)
+        get = wx.GetApp()
         self.appdata = get.appset
+        self.state = state
         icons = get.iconset
         self.videopanel = None
 
-        COLORSCHEME = get.appset["colorscheme"]
-        COLOR_INFO = COLORSCHEME["INFO"]
+        color_info = self.appdata["colorscheme"]["INFO"]
 
-        self.bmpreset = get_bmp(icons["clear"], ((16, 16)))
-        bmpresize = get_bmp(icons["scale"], ((16, 16)))
-        bmpcrop = get_bmp(icons["crop"], ((16, 16)))
-        bmprotate = get_bmp(icons["rotate"], ((16, 16)))
-        bmpdeinterlace = get_bmp(icons["deinterlace"], ((16, 16)))
-        bmpdenoiser = get_bmp(icons["denoiser"], ((16, 16)))
-        bmpstab = get_bmp(icons["stabilizer"], ((16, 16)))
-        bmpsaveprf = get_bmp(icons["addtoprst"], ((16, 16)))
-        bmpcoloreq = get_bmp(icons["coloreq"], ((16, 16)))
-        bmpcmd = get_bmp(icons["cmdshow"], ((16, 16)))
+        self.bmpreset = get_bmp(icons["clear"], (16, 16))
+        bmpresize = get_bmp(icons["scale"], (16, 16))
+        bmpcrop = get_bmp(icons["crop"], (16, 16))
+        bmprotate = get_bmp(icons["rotate"], (16, 16))
+        bmpdeinterlace = get_bmp(icons["deinterlace"], (16, 16))
+        bmpdenoiser = get_bmp(icons["denoiser"], (16, 16))
+        bmpstab = get_bmp(icons["stabilizer"], (16, 16))
+        bmpsaveprf = get_bmp(icons["addtoprst"], (16, 16))
+        bmpcoloreq = get_bmp(icons["coloreq"], (16, 16))
+        bmpcmd = get_bmp(icons["cmdshow"], (16, 16))
 
         # Default keys:values dictionary definition in this class
         self.opt = {
@@ -176,16 +150,17 @@ class AV_Conv(wx.Panel):
             "CmdAudioParams": "",
             "VideoMap": "-map 0:v?",
         }
-        wx.Panel.__init__(self, parent, -1)
-        # ------------ widgets
+
         sizer_base = wx.BoxSizer(wx.VERTICAL)
-        # ------------------ BEGIN BOX top
         sizer_base.Add(10, 10)
-        msg = _("Target")
-        box1 = wx.StaticBox(self, wx.ID_ANY, msg)
+        box1 = wx.StaticBox(self, wx.ID_ANY, _("Target"))
         sizer_convin = wx.BoxSizer(wx.HORIZONTAL)
-        txtmedia = wx.StaticText(box1, wx.ID_ANY, _("Media:"))
-        sizer_convin.Add(txtmedia, 0, wx.LEFT | wx.CENTRE, 5)
+        sizer_convin.Add(
+            wx.StaticText(box1, wx.ID_ANY, _("Media:")),
+            0,
+            wx.LEFT | wx.CENTRE,
+            5,
+        )
         self.cmb_Media = wx.ComboBox(
             box1,
             wx.ID_ANY,
@@ -194,8 +169,12 @@ class AV_Conv(wx.Panel):
             style=wx.CB_DROPDOWN | wx.CB_READONLY,
         )
         sizer_convin.Add(self.cmb_Media, 0, wx.LEFT | wx.CENTRE, 5)
-        txtVcod = wx.StaticText(box1, wx.ID_ANY, "Video Encoder:")
-        sizer_convin.Add(txtVcod, 0, wx.LEFT | wx.CENTRE, 20)
+        sizer_convin.Add(
+            wx.StaticText(box1, wx.ID_ANY, "Video Encoder:"),
+            0,
+            wx.LEFT | wx.CENTRE,
+            20,
+        )
         self.cmb_vencoder = wx.ComboBox(
             box1,
             wx.ID_ANY,
@@ -204,8 +183,12 @@ class AV_Conv(wx.Panel):
             style=wx.CB_DROPDOWN | wx.CB_READONLY,
         )
         sizer_convin.Add(self.cmb_vencoder, 0, wx.LEFT | wx.CENTRE, 5)
-        txtFormat = wx.StaticText(box1, wx.ID_ANY, _("Container:"))
-        sizer_convin.Add(txtFormat, 0, wx.LEFT | wx.CENTRE, 20)
+        sizer_convin.Add(
+            wx.StaticText(box1, wx.ID_ANY, _("Container:")),
+            0,
+            wx.LEFT | wx.CENTRE,
+            20,
+        )
         choices = next(iter(AV_Conv.VCODECS["H.264"].values()))
         self.cmb_cont = wx.ComboBox(
             box1,
@@ -225,20 +208,18 @@ class AV_Conv(wx.Panel):
         box_convin = wx.StaticBoxSizer(box1, wx.HORIZONTAL)
         box_convin.Add(sizer_convin, 0, wx.ALL | wx.CENTRE, 5)
         sizer_base.Add(box_convin, 0, wx.BOTTOM | wx.CENTRE, 5)
-        # END BOX top Media and Format
 
-        # ------------------ BEGIN NOTEBOOK CONSTRUCTOR
+        # Notebook
         self.notebook = wx.Notebook(self, wx.ID_ANY, style=wx.NB_NOPAGETHEME | wx.NB_TOP)
         sizer_base.Add(self.notebook, 1, wx.ALL | wx.EXPAND, 5)
-        # -------------- BEGIN NOTEBOOK PANEL 1
+
+        # Notebook Page 1: Video
         self.nb_Video = wx.Panel(self.notebook, wx.ID_ANY)
         sizer_nbVideo = wx.BoxSizer(wx.HORIZONTAL)
-        # VIDEO BOX video encoders central box
         box3 = wx.StaticBox(self.nb_Video, wx.ID_ANY, "")
         box_opt = wx.StaticBoxSizer(box3, wx.VERTICAL)
         sizer_nbVideo.Add(box_opt, 1, wx.ALL | wx.EXPAND, 5)
-
-        # Inizializing VIDEO panels
+        # Inizializing VIDEO panels:
         self.mpeg4panel = Mpeg_4(box3, self.opt)
         self.aompanel = AV1_Aom(box3, self.opt)
         self.svtpanel = AV1_Svt(box3, self.opt)
@@ -259,15 +240,12 @@ class AV_Conv(wx.Panel):
             self.disablevidpanels,
         ):
             box_opt.Add(vpan, 0, wx.ALL | wx.EXPAND, 5)
+            vpan.Hide()
 
-        self.vp9panel.Hide(), self.h265panel.Hide()
-        self.aompanel.Hide(), self.svtpanel.Hide()
-        self.vcopypanel.Hide(), self.mpeg4panel.Hide()
-        self.disablevidpanels.Hide()
         self.videopanel = self.h264panel
         self.videopanel.Show()
 
-        # BOX Video filters
+        # Video filters box
         box4 = wx.StaticBox(self.nb_Video, wx.ID_ANY, "")
         box_Vfilters = wx.StaticBoxSizer(box4, wx.VERTICAL)
         sizer_nbVideo.Add(box_Vfilters, 0, wx.ALL | wx.EXPAND, 5)
@@ -284,66 +262,57 @@ class AV_Conv(wx.Panel):
         font = btn_quicktip.GetFont()
         font.SetWeight(wx.FONTWEIGHT_BOLD)
         btn_quicktip.SetFont(font)
-        btn_quicktip.SetForegroundColour(wx.Colour(COLOR_INFO))
+        btn_quicktip.SetForegroundColour(wx.Colour(color_info))
         sizer_Vfilter.Add(btn_quicktip, 0, wx.ALL | wx.CENTRE, 5)
+
         self.btn_reset = wx.Button(self.filterVpanel, wx.ID_ANY, "", size=(40, -1))
         self.btn_reset.SetBitmap(self.bmpreset, wx.LEFT)
         sizer_Vfilter.Add(self.btn_reset, 0, wx.ALL | wx.CENTRE, 5)
         self.btn_reset.Disable()
-        lineflt = wx.StaticLine(
-            self.filterVpanel,
-            wx.ID_ANY,
-            pos=wx.DefaultPosition,
-            size=wx.DefaultSize,
-            style=wx.LI_HORIZONTAL,
-            name=wx.StaticLineNameStr,
+
+        sizer_Vfilter.Add(
+            wx.StaticLine(self.filterVpanel, wx.ID_ANY, style=wx.LI_HORIZONTAL),
+            0,
+            wx.ALL | wx.EXPAND,
+            10,
         )
-        sizer_Vfilter.Add(lineflt, 0, wx.ALL | wx.EXPAND, 10)
-        self.btn_videosize = wx.Button(self.filterVpanel, wx.ID_ANY, "", size=(40, -1))
-        self.btn_videosize.SetBitmap(bmpresize, wx.LEFT)
-        sizer_Vfilter.Add(self.btn_videosize, 0, wx.ALL | wx.CENTRE, 5)
-        self.btn_crop = wx.Button(self.filterVpanel, wx.ID_ANY, "", size=(40, -1))
-        self.btn_crop.SetBitmap(bmpcrop, wx.LEFT)
-        sizer_Vfilter.Add(self.btn_crop, 0, wx.ALL | wx.CENTRE, 5)
-        self.btn_rotate = wx.Button(self.filterVpanel, wx.ID_ANY, "", size=(40, -1))
-        self.btn_rotate.SetBitmap(bmprotate, wx.LEFT)
 
-        sizer_Vfilter.Add(self.btn_rotate, 0, wx.ALL | wx.CENTRE, 5)
-        self.btn_lacing = wx.Button(self.filterVpanel, wx.ID_ANY, "", size=(40, -1))
-        self.btn_lacing.SetBitmap(bmpdeinterlace, wx.LEFT)
-        sizer_Vfilter.Add(self.btn_lacing, 0, wx.ALL | wx.CENTRE, 5)
-        self.btn_denois = wx.Button(self.filterVpanel, wx.ID_ANY, "", size=(40, -1))
-        self.btn_denois.SetBitmap(bmpdenoiser, wx.LEFT)
-        sizer_Vfilter.Add(self.btn_denois, 0, wx.ALL | wx.CENTRE, 5)
-        self.btn_vidstab = wx.Button(self.filterVpanel, wx.ID_ANY, "", size=(40, -1))
-        self.btn_vidstab.SetBitmap(bmpstab, wx.LEFT)
-        sizer_Vfilter.Add(self.btn_vidstab, 0, wx.ALL | wx.CENTRE, 5)
-
-        self.btn_coloreq = wx.Button(self.filterVpanel, wx.ID_ANY, "", size=(40, -1))
-        self.btn_coloreq.SetBitmap(bmpcoloreq, wx.LEFT)
-        sizer_Vfilter.Add(self.btn_coloreq, 0, wx.ALL | wx.CENTRE, 5)
+        filter_buttons = [
+            ("btn_videosize", bmpresize, _("Resize"), self.on_Set_scale),
+            ("btn_crop", bmpcrop, _("Crop"), self.on_Set_crop),
+            ("btn_rotate", bmprotate, _("Transpose"), self.on_Set_transpose),
+            ("btn_lacing", bmpdeinterlace, _("Deinterlace"), self.on_Set_deinterlace),
+            ("btn_denois", bmpdenoiser, _("Denoise"), self.on_Set_denoiser),
+            ("btn_vidstab", bmpstab, _("Stabilize"), self.on_Set_stabilizer),
+            ("btn_coloreq", bmpcoloreq, _("Equalize"), self.on_Set_coloreq),
+        ]
+        for attr_name, bmp, tip, handler in filter_buttons:
+            btn = wx.Button(self.filterVpanel, wx.ID_ANY, "", size=(40, -1))
+            btn.SetBitmap(bmp, wx.LEFT)
+            btn.SetToolTip(tip)
+            sizer_Vfilter.Add(btn, 0, wx.ALL | wx.CENTRE, 5)
+            setattr(self, attr_name, btn)
+            self.Bind(wx.EVT_BUTTON, handler, btn)
 
         box_Vfilters.Add(self.filterVpanel, 1, wx.EXPAND)
-        self.filterVpanel.SetSizer(sizer_Vfilter)  # set panel
+        self.filterVpanel.SetSizer(sizer_Vfilter)
         self.filterVpanel.SetAutoLayout(1)
-
         self.nb_Video.SetSizer(sizer_nbVideo)
         self.notebook.AddPage(self.nb_Video, _("Video"))
         self.filterVpanel.SetupScrolling()
-        #  END NOTEBOOK PANEL 1 Video
 
-        # -------------- BEGIN NOTEBOOK PANEL 2 Audio:
+        # Notebook Page 2: Audio
         self.nb_Audio = wx.Panel(self.notebook, wx.ID_ANY)
         sizer_nbAudio = wx.BoxSizer(wx.HORIZONTAL)
         box5 = wx.StaticBox(self.nb_Audio, wx.ID_ANY, "")
         box_audio = wx.StaticBoxSizer(box5, wx.VERTICAL)
         sizer_nbAudio.Add(box_audio, 1, wx.ALL | wx.EXPAND, 5)
-        self.audioenc = AudioEncoders(box5, self.opt, self.parent)
+        self.audioenc = AudioEncoders(box5, self.opt, self.state)
         box_audio.Add(self.audioenc, 1, wx.ALL | wx.EXPAND, 5)
         self.nb_Audio.SetSizer(sizer_nbAudio)
         self.notebook.AddPage(self.nb_Audio, _("Audio"))
 
-        # -------------- BEGIN NOTEBOOK PANEL 3 Miscellaneous:
+        # Notebook Page 3: Miscellaneous
         self.nb_misc = wx.Panel(self.notebook, wx.ID_ANY)
         sizer_nbmisc = wx.BoxSizer(wx.HORIZONTAL)
         box6 = wx.StaticBox(self.nb_misc, wx.ID_ANY, "")
@@ -354,82 +323,65 @@ class AV_Conv(wx.Panel):
         self.nb_misc.SetSizer(sizer_nbmisc)
         self.notebook.AddPage(self.nb_misc, _("Miscellaneous"))
 
-        # ------------------ set layout
         self.SetSizer(sizer_base)
         self.Fit()
         self.Layout()
-        # ---------------------- Tooltips
-        tip = _("Save as a new profile of the Presets Manager.")
-        self.btn_saveprst.SetToolTip(tip)
-        tip = _("Displays the RAW commands for the selected file.")
-        self.btn_cmd.SetToolTip(tip)
-        tip = _(
-            'Available video encoders. "Copy" means that the video '
-            "stream will not be re-encoded and will allow you (depending "
-            "on the encoder) to change the container, audio codec and a "
-            "few other parameters."
+
+        # Tooltips
+        self.btn_saveprst.SetToolTip(_("Save as a new profile of the Presets Manager."))
+        self.btn_cmd.SetToolTip(_("Displays the RAW commands for the selected file."))
+        self.cmb_vencoder.SetToolTip(
+            _(
+                'Available video encoders. "Copy" means that the video '
+                "stream will not be re-encoded and will allow you (depending "
+                "on the encoder) to change the container, audio codec and a "
+                "few other parameters."
+            )
         )
-        self.cmb_vencoder.SetToolTip(tip)
-        tip = _(
-            "Container format. It is usually represented by the file "
-            "extension (output format).\n\nIf the Media target is set "
-            'to "Video" and the Video Encoder to "Copy", optionally you '
-            'can set this control to "Copy" the same container as '
-            'source file.\n\nIf the media target is set to "Audio", you '
-            "can extract only the audio streams from videos, or simply "
-            "convert audio source files."
+        self.cmb_cont.SetToolTip(
+            _(
+                "Container format. It is usually represented by the file "
+                "extension (output format).\n\nIf the Media target is set "
+                'to "Video" and the Video Encoder to "Copy", optionally you '
+                'can set this control to "Copy" the same container as '
+                'source file.\n\nIf the media target is set to "Audio", you '
+                "can extract only the audio streams from videos, or simply "
+                "convert audio source files."
+            )
         )
-        self.cmb_cont.SetToolTip(tip)
-        tip = _(
-            'Set output files target: "Video" to save output files as '
-            'video files; "Audio" to save files using an audio encoder '
-            'and format.\n\nNote that by using "Audio" as the target, '
-            "you will still be able to work on the video source files "
-            "but you will only be able to extract the audio streams, "
-            "convert them and apply audio filters such as "
-            "normalization."
+        self.cmb_Media.SetToolTip(
+            _(
+                'Set output files target: "Video" to save output files as '
+                'video files; "Audio" to save files using an audio encoder '
+                'and format.\n\nNote that by using "Audio" as the target, '
+                "you will still be able to work on the video source files "
+                "but you will only be able to extract the audio streams, "
+                "convert them and apply audio filters such as "
+                "normalization."
+            )
         )
-        self.cmb_Media.SetToolTip(tip)
         btn_quicktip.SetToolTip(_("Quick tip"))
         self.btn_reset.SetToolTip(_("Disable active filters"))
-        self.btn_videosize.SetToolTip(_("Resize"))
-        self.btn_crop.SetToolTip(_("Crop"))
-        self.btn_rotate.SetToolTip(_("Transpose"))
-        self.btn_lacing.SetToolTip(_("Deinterlace"))
-        self.btn_denois.SetToolTip(_("Denoise"))
-        self.btn_vidstab.SetToolTip(_("Stabilize"))
-        self.btn_coloreq.SetToolTip(_("Equalize"))
 
-        # ----------------------Binding (EVT)----------------------#
-
-        # Note: wx.EVT_TEXT_ENTER é diverso da wx.EVT_TEXT: Il primo
-        # é responsivo agli input di tastiera, il secondo é responsivo
-        # agli input di tastiera ma anche agli "append"
-
+        # Bindings
         self.Bind(wx.EVT_COMBOBOX, self.videoCodec, self.cmb_vencoder)
         self.Bind(wx.EVT_COMBOBOX, self.on_Container, self.cmb_cont)
         self.Bind(wx.EVT_COMBOBOX, self.on_Media, self.cmb_Media)
         self.Bind(wx.EVT_BUTTON, self.on_saveprst, self.btn_saveprst)
         self.Bind(wx.EVT_BUTTON, self.on_help, btn_quicktip)
-        self.Bind(wx.EVT_BUTTON, self.on_Set_scale, self.btn_videosize)
-        self.Bind(wx.EVT_BUTTON, self.on_Set_crop, self.btn_crop)
-        self.Bind(wx.EVT_BUTTON, self.on_Set_transpose, self.btn_rotate)
-        self.Bind(wx.EVT_BUTTON, self.on_Set_deinterlace, self.btn_lacing)
-        self.Bind(wx.EVT_BUTTON, self.on_Set_denoiser, self.btn_denois)
-        self.Bind(wx.EVT_BUTTON, self.on_Set_stabilizer, self.btn_vidstab)
-        self.Bind(wx.EVT_BUTTON, self.on_Set_coloreq, self.btn_coloreq)
         self.Bind(wx.EVT_BUTTON, self.on_vfilters_clear, self.btn_reset)
         self.Bind(wx.EVT_BUTTON, self.on_cmd_line, self.btn_cmd)
 
-        #  initialize default layout:
+        # Initialize default layout
         self.cmb_vencoder.SetSelection(2)
-        self.cmb_Media.SetSelection(0), self.cmb_cont.SetSelection(0)
+        self.cmb_Media.SetSelection(0)
+        self.cmb_cont.SetSelection(0)
         self.vencoder_panel_set(default=True)
-        self.audioenc.startup_one_time(), self.audioenc.normalize_default()
+        self.audioenc.startup_one_time()
+        self.audioenc.normalize_default()
+
         pub.subscribe(self.reset_on_changed_data, "RESET_ON_CHANGED_LIST")
         pub.subscribe(self.reset_on_timeline_change, "TIMELINE_TRIM_CHANGED")
-
-    # -------------------------------------------------------------------#
 
     def reset_on_changed_data(self, msg):
         """
@@ -438,9 +390,7 @@ class AV_Conv(wx.Panel):
         above to allow the `AudioEncoders` class to set the
         required objects, e.g. some `opt` dictionary keys.
         """
-        # if self.opt["PEAK"] or self.opt["RMS"]:
         self.audioenc.normalize_default()
-        # if self.opt["VFilters"]:
         self.on_vfilters_clear(self)
 
     def reset_on_timeline_change(self):
@@ -452,8 +402,6 @@ class AV_Conv(wx.Panel):
         del self.opt["PEAK"][:]
         del self.opt["RMS"][:]
 
-    # -------------------------------------------------------------------#
-
     def vencoder_panel_set(self, default=False):
         """
         Show/Hide and Reset the correspondig panel of the specified
@@ -461,53 +409,48 @@ class AV_Conv(wx.Panel):
         `default=True` argument to this method.
         """
         if self.cmb_Media.GetValue() == "Audio":
-            self.videopanel.default(), self.videopanel.Hide()
-            self.filterVpanel.Disable(), self.on_vfilters_clear(self)
-            self.videopanel = self.disablevidpanels
-            self.videopanel.Show(), self.videopanel.default()
-            self.opt["CmdVideoParams"] = ""
-
-        elif self.opt["VideoCodec"] == "-c:v libx264":  # default
-            if not default:
-                self.filterVpanel.Enable(), self.videopanel.Hide()
-                self.videopanel = self.h264panel
-                self.videopanel.Show()
             self.videopanel.default()
-
-        elif self.opt["VideoCodec"] == "-c:v libx265":
-            self.filterVpanel.Enable(), self.videopanel.Hide()
-            self.videopanel = self.h265panel
-            self.videopanel.Show(), self.videopanel.default()
-
-        elif self.opt["VideoCodec"] == "-c:v libvpx-vp9":
-            self.filterVpanel.Enable(), self.videopanel.Hide()
-            self.videopanel = self.vp9panel
-            self.videopanel.Show(), self.videopanel.on_reset_args(None)
-
-        elif self.opt["VideoCodec"] == "-c:v libaom-av1":
-            self.filterVpanel.Enable(), self.videopanel.Hide()
-            self.videopanel = self.aompanel
-            self.videopanel.Show(), self.videopanel.default()
-
-        elif self.opt["VideoCodec"] == "-c:v libsvtav1":
-            self.filterVpanel.Enable(), self.videopanel.Hide()
-            self.videopanel = self.svtpanel
-            self.videopanel.Show(), self.videopanel.on_reset_args(None)
-
-        elif self.opt["VideoCodec"] in ("-c:v mpeg4", "-c:v libxvid"):
-            self.filterVpanel.Enable(), self.videopanel.Hide()
-            self.videopanel = self.mpeg4panel
-            self.videopanel.Show(), self.videopanel.default()
-
-        elif self.opt["VideoCodec"] == "-c:v copy":
-            self.filterVpanel.Disable(), self.on_vfilters_clear(self)
             self.videopanel.Hide()
-            self.videopanel = self.vcopypanel
-            self.videopanel.Show(), self.videopanel.default()
+            self.filterVpanel.Disable()
+            self.on_vfilters_clear(self)
+            self.videopanel = self.disablevidpanels
+            self.videopanel.Show()
+            self.videopanel.default()
+            self.opt["CmdVideoParams"] = ""
+            self.nb_Video.Layout()
+            return
 
-        self.nb_Video.Layout()  # force Layout
+        codec_panels = {
+            "-c:v libx264": (self.h264panel, "default"),
+            "-c:v libx265": (self.h265panel, "default"),
+            "-c:v libvpx-vp9": (self.vp9panel, "reset"),
+            "-c:v libaom-av1": (self.aompanel, "default"),
+            "-c:v libsvtav1": (self.svtpanel, "reset"),
+            "-c:v mpeg4": (self.mpeg4panel, "default"),
+            "-c:v libxvid": (self.mpeg4panel, "default"),
+            "-c:v copy": (self.vcopypanel, "default"),
+        }
+        entry = codec_panels.get(self.opt["VideoCodec"])
+        if entry:
+            target_panel, reset_mode = entry
+            if self.opt["VideoCodec"] == "-c:v copy":
+                self.filterVpanel.Disable()
+                self.on_vfilters_clear(self)
+                self.videopanel.Hide()
+                self.videopanel = target_panel
+                self.videopanel.Show()
+            elif not default:
+                self.filterVpanel.Enable()
+                self.videopanel.Hide()
+                self.videopanel = target_panel
+                self.videopanel.Show()
 
-        # ------------------------------------------------------------------#
+            if reset_mode == "reset":
+                self.videopanel.on_reset_args(None)
+            else:
+                self.videopanel.default()
+
+        self.nb_Video.Layout()
 
     def on_media_preview(self):
         """
@@ -517,9 +460,9 @@ class AV_Conv(wx.Panel):
         """
         fget = self.file_selection()
         if not fget:
-            return
+            return None
 
-        filesel = self.parent.file_src[fget[0]]
+        filesel = self.state.file_src[fget[0]]
         vfilters = self.opt["VFilters"]  # has `-vf` flag
         raw_flt = split_args(vfilters)[1] if vfilters else ""
 
@@ -528,13 +471,13 @@ class AV_Conv(wx.Panel):
         flt = ",".join(f for f in raw_flt.split(",") if f and f not in excluded)
         vf = flt
 
-        if self.parent.checktimestamp:
+        if self.state.checktimestamp:
             ts = self.appdata["ffplaytstamp"]
             vf = ",".join(f for f in (flt, ts) if f)
 
         audiodata = self.audioenc.on_audio_preview(fget)
         if audiodata is False:
-            return
+            return None
         af = "" if audiodata is None else audiodata
         # audioindex = 0 if audiodata is None else audiodata[1]  NON pIU USATO
 
@@ -542,17 +485,15 @@ class AV_Conv(wx.Panel):
             self.appdata["ffplay_cmd"],
             *split_args(self.appdata["ffplay-default-args"]),
             *split_args(self.appdata["ffplay_loglevel"]),
-            "-autoexit" if self.parent.autoexit else "-nostats",
+            "-autoexit" if self.state.autoexit else "-nostats",
             *split_args(AV_Conv.FFPLAY_DIM[self.appdata["ffplay_win_dim"]]),
             "-i",
             filesel,
-            *split_args(self.parent.time_seq),
+            *split_args(self.state.time_seq),
             *split_args(af),
             *opt_arg("-vf", vf),
         ]
         return cmdlist
-
-    # ----------------------Event handler (callback)----------------------#
 
     def on_help(self, event):
         """
@@ -566,19 +507,10 @@ class AV_Conv(wx.Panel):
             "Timeline; instead, you can run a quick test render directly "
             "inside its filter window to check the result."
         )
-
         win = NormalTransientPopup(self, wx.SIMPLE_BORDER, msg, wrap=500)
-
-        # Show the popup right below or above the button
-        # depending on available screen space...
         btn = event.GetEventObject()
-        pos = btn.ClientToScreen((0, 0))
-        sz = btn.GetSize()
-        win.Position(pos, (0, sz[1]))
-
+        win.Position(btn.ClientToScreen((0, 0)), (0, btn.GetSize()[1]))
         win.Popup()
-
-    # --------------------------------------------------------------#
 
     def videoCodec(self, event):
         """
@@ -588,9 +520,7 @@ class AV_Conv(wx.Panel):
         libcodec = next(iter(selected.keys()))
         self.cmb_cont.Clear()
         for f in selected.values():
-            self.cmb_cont.Append(
-                (f),
-            )
+            self.cmb_cont.Append(f)
         self.cmb_cont.SetSelection(0)
         self.opt["VideoCodec"] = libcodec
         self.opt["VidCmbxStr"] = self.cmb_vencoder.GetValue()
@@ -599,8 +529,6 @@ class AV_Conv(wx.Panel):
         self.audioenc.audio_default()
         self.audioenc.set_audio_radiobox(None)
         self.miscfunc.set_subt_radiobox()
-
-    # ------------------------------------------------------------------#
 
     def on_Media(self, event):
         """
@@ -614,9 +542,7 @@ class AV_Conv(wx.Panel):
             self.audioenc.audio_default()
             self.cmb_cont.Clear()
             for f in AV_Conv.A_FORMATS:
-                self.cmb_cont.Append(
-                    (f),
-                )
+                self.cmb_cont.Append(f)
             self.cmb_cont.SetSelection(0)
             self.opt["OutputFormat"] = self.cmb_cont.GetValue()
             self.vencoder_panel_set()
@@ -630,20 +556,13 @@ class AV_Conv(wx.Panel):
             self.videoCodec(self)
             self.miscfunc.set_subt_radiobox()
 
-    # ------------------------------------------------------------------#
-
     def on_Container(self, event):
         """
         Appends on container combobox according to audio and video formats
         """
-        if self.cmb_cont.GetValue() == "Copy":
-            self.opt["OutputFormat"] = ""
-        else:
-            self.opt["OutputFormat"] = self.cmb_cont.GetValue()
+        self.opt["OutputFormat"] = "" if self.cmb_cont.GetValue() == "Copy" else self.cmb_cont.GetValue()
         self.audioenc.set_audio_radiobox(None)
         self.miscfunc.set_subt_radiobox()
-
-    # ------------------------------------------------------------------#
 
     def on_vfilters_clear(self, event):
         """
@@ -659,28 +578,28 @@ class AV_Conv(wx.Panel):
             self.opt["Vidstabdetect"], self.opt["Makeduo"] = "", False
             self.opt["VFilters"], self.opt["ColorEQ"] = "", ""
 
-            self.btn_videosize.SetBackgroundColour(wx.NullColour)
-            self.btn_crop.SetBackgroundColour(wx.NullColour)
-            self.btn_denois.SetBackgroundColour(wx.NullColour)
-            self.btn_lacing.SetBackgroundColour(wx.NullColour)
-            self.btn_rotate.SetBackgroundColour(wx.NullColour)
-            self.btn_vidstab.SetBackgroundColour(wx.NullColour)
-            self.btn_coloreq.SetBackgroundColour(wx.NullColour)
+            for btn in (
+                self.btn_videosize,
+                self.btn_crop,
+                self.btn_denois,
+                self.btn_lacing,
+                self.btn_rotate,
+                self.btn_vidstab,
+                self.btn_coloreq,
+            ):
+                btn.SetBackgroundColour(wx.NullColour)
             self.btn_reset.Disable()
-
-    # ------------------------------------------------------------------#
 
     def file_selection(self):
         """
         Gets the selected file on files list and returns an object
         of type list [int(index)), (str('selected file name')].
-        Returns None if no files are selected.
-
+        Returns `None` if no files are selected.
         """
-        if len(self.parent.file_src) == 1:
-            return (0, self.parent.file_src[0])
+        if len(self.state.file_src) == 1:
+            return (0, self.state.file_src[0])
 
-        if not self.parent.filedropselected:
+        if not self.state.filedropselected:
             wx.MessageBox(
                 _("Have to select an item in the file list first"),
                 "Videomass",
@@ -689,11 +608,8 @@ class AV_Conv(wx.Panel):
             )
             return None
 
-        selected = self.parent.filedropselected
-        index = self.parent.file_src.index(selected)
-        return (index, selected)
-
-    # ------------------------------------------------------------------#
+        selected = self.state.filedropselected
+        return (self.state.file_src.index(selected), selected)
 
     def get_video_stream(self):
         """
@@ -704,8 +620,7 @@ class AV_Conv(wx.Panel):
         if not selected:
             return None
 
-        itemdata = self.parent.data_files[selected[0]]
-        streaminfo = extract_video_stream(itemdata)
+        streaminfo = extract_video_stream(self.state.data_files[selected[0]])
         if not streaminfo:
             wx.MessageBox(
                 _("The selected file is not a frame or a video file"),
@@ -717,8 +632,6 @@ class AV_Conv(wx.Panel):
             return None
 
         return streaminfo
-
-    # ------------------------------------------------------------------#
 
     def chain_all_video_filters(self):
         """
@@ -738,14 +651,10 @@ class AV_Conv(wx.Panel):
             self.opt["Orientation"][0],
             self.opt["ColorEQ"],
         )  # do not change the order of the filters on this tuple
-        filters = "".join([f"{x}," for x in orderf if x])[:-1]
-
+        filters = ",".join(x for x in orderf if x)
+        self.opt["VFilters"] = f"-vf {filters}" if filters else ""
         if filters:
-            self.opt["VFilters"] = f"-vf {filters}"
-        else:
-            self.opt["VFilters"] = ""
-
-    # ------------------------------------------------------------------#
+            self.btn_reset.Enable()
 
     def on_Set_scale(self, event):
         """
@@ -764,20 +673,15 @@ class AV_Conv(wx.Panel):
         ) as sizing:
             if sizing.ShowModal() == wx.ID_OK:
                 data = sizing.getvalue()
-                if not [x for x in data.values() if x]:
+                if not any(data.values()):
                     self.btn_videosize.SetBackgroundColour(wx.NullColour)
-                    self.opt["Setdar"] = ""
-                    self.opt["Setsar"] = ""
-                    self.opt["Scale"] = ""
+                    self.opt["Scale"] = self.opt["Setdar"] = self.opt["Setsar"] = ""
                 else:
-                    self.btn_videosize.SetBackgroundColour(wx.Colour(AV_Conv.VIOLET))
+                    self.btn_videosize.SetBackgroundColour(wx.Colour(self.VIOLET))
                     self.opt["Scale"] = data["scale"]
                     self.opt["Setdar"] = data["setdar"]
                     self.opt["Setsar"] = data["setsar"]
-
                 self.chain_all_video_filters()
-
-    # -----------------------------------------------------------------#
 
     def on_Set_transpose(self, event):
         """
@@ -795,15 +699,10 @@ class AV_Conv(wx.Panel):
         ) as rotate:
             if rotate.ShowModal() == wx.ID_OK:
                 data = rotate.getvalue()
-                self.opt["Orientation"][0] = data[0]  # cmd option
-                self.opt["Orientation"][1] = data[1]  # msg
-                if not data[0]:
-                    self.btn_rotate.SetBackgroundColour(wx.NullColour)
-                else:
-                    self.btn_rotate.SetBackgroundColour(wx.Colour(AV_Conv.VIOLET))
+                self.opt["Orientation"] = [data[0], data[1]]
+                color = wx.Colour(self.VIOLET) if data[0] else wx.NullColour
+                self.btn_rotate.SetBackgroundColour(color)
                 self.chain_all_video_filters()
-
-    # ------------------------------------------------------------------#
 
     def on_Set_crop(self, event):
         """
@@ -817,47 +716,31 @@ class AV_Conv(wx.Panel):
                 data = crop.getvalue()
                 if not data:
                     self.btn_crop.SetBackgroundColour(wx.NullColour)
-                    self.opt["Crop"] = ""
-                    self.opt["CropColor"] = ""
+                    self.opt["Crop"] = self.opt["CropColor"] = ""
                 else:
-                    self.btn_crop.SetBackgroundColour(wx.Colour(AV_Conv.VIOLET))
+                    self.btn_crop.SetBackgroundColour(wx.Colour(self.VIOLET))
                     self.opt["Crop"] = f"crop={data[0]}"
                     self.opt["CropColor"] = data[1]
                 self.chain_all_video_filters()
-
-    # ------------------------------------------------------------------#
 
     def on_Set_deinterlace(self, event):
         """
         Enable or disable filter for deinterlacing
         (w3fdif and yadif) and interlace filter.
         """
-        sdf = self.get_video_stream()
-        if not sdf:
+        if not self.get_video_stream():
             return
-        with Deinterlace(
-            self,
-            self.opt["Deinterlace"],
-            self.opt["Interlace"],
-            self.bmpreset,
-        ) as lacing:
+        with Deinterlace(self, self.opt["Deinterlace"], self.opt["Interlace"], self.bmpreset) as lacing:
             if lacing.ShowModal() == wx.ID_OK:
                 data = lacing.getvalue()
                 if not data:
                     self.btn_lacing.SetBackgroundColour(wx.NullColour)
-                    self.opt["Deinterlace"] = ""
-                    self.opt["Interlace"] = ""
+                    self.opt["Deinterlace"] = self.opt["Interlace"] = ""
                 else:
-                    self.btn_lacing.SetBackgroundColour(wx.Colour(AV_Conv.VIOLET))
-                    if "deinterlace" in data:
-                        self.opt["Deinterlace"] = data["deinterlace"]
-                        self.opt["Interlace"] = ""
-                    elif "interlace" in data:
-                        self.opt["Interlace"] = data["interlace"]
-                        self.opt["Deinterlace"] = ""
+                    self.btn_lacing.SetBackgroundColour(wx.Colour(self.VIOLET))
+                    self.opt["Deinterlace"] = data.get("deinterlace", "")
+                    self.opt["Interlace"] = data.get("interlace", "")
                 self.chain_all_video_filters()
-
-    # ------------------------------------------------------------------#
 
     def on_Set_denoiser(self, event):
         """
@@ -866,21 +749,15 @@ class AV_Conv(wx.Panel):
         <https://askubuntu.com/questions/866186/how-to-get-good-quality-when-
         converting-digital-video>
         """
-        sdf = self.get_video_stream()
-        if not sdf:
+        if not self.get_video_stream():
             return
         with Denoisers(self, self.opt["Denoiser"], self.bmpreset) as den:
             if den.ShowModal() == wx.ID_OK:
                 data = den.getvalue()
-                if not data:
-                    self.btn_denois.SetBackgroundColour(wx.NullColour)
-                    self.opt["Denoiser"] = ""
-                else:
-                    self.btn_denois.SetBackgroundColour(wx.Colour(AV_Conv.VIOLET))
-                    self.opt["Denoiser"] = data
+                self.opt["Denoiser"] = data or ""
+                color = wx.Colour(self.VIOLET) if data else wx.NullColour
+                self.btn_denois.SetBackgroundColour(color)
                 self.chain_all_video_filters()
-
-    # ------------------------------------------------------------------#
 
     def on_Set_stabilizer(self, event):
         """
@@ -909,14 +786,12 @@ class AV_Conv(wx.Panel):
                     self.opt["Unsharp"] = ""
                     self.opt["Makeduo"] = False
                 else:
-                    self.btn_vidstab.SetBackgroundColour(wx.Colour(AV_Conv.VIOLET))
+                    self.btn_vidstab.SetBackgroundColour(wx.Colour(self.VIOLET))
                     self.opt["Vidstabdetect"] = data[0]
                     self.opt["Vidstabtransform"] = data[1]
                     self.opt["Unsharp"] = data[2]
                     self.opt["Makeduo"] = data[3]
                 self.chain_all_video_filters()
-
-    # ------------------------------------------------------------------#
 
     def on_Set_coloreq(self, event):
         """
@@ -926,23 +801,13 @@ class AV_Conv(wx.Panel):
         kwa = self.get_video_stream()
         if not kwa:
             return
-        with ColorEQ(
-            self,
-            self.opt["ColorEQ"],
-            self.bmpreset,
-            **kwa,
-        ) as coloreq:
+        with ColorEQ(self, self.opt["ColorEQ"], self.bmpreset, **kwa) as coloreq:
             if coloreq.ShowModal() == wx.ID_OK:
                 data = coloreq.getvalue()
-                if not data:
-                    self.btn_coloreq.SetBackgroundColour(wx.NullColour)
-                    self.opt["ColorEQ"] = ""
-                else:
-                    self.btn_coloreq.SetBackgroundColour(wx.Colour(AV_Conv.VIOLET))
-                    self.opt["ColorEQ"] = data
+                self.opt["ColorEQ"] = data or ""
+                color = wx.Colour(self.VIOLET) if data else wx.NullColour
+                self.btn_coloreq.SetBackgroundColour(color)
                 self.chain_all_video_filters()
-
-    # ------------------------------------------------------------------#
 
     def get_codec_args(self):
         """
@@ -951,35 +816,27 @@ class AV_Conv(wx.Panel):
         """
         self.opt["CmdVideoParams"] = self.videopanel.video_options()
         self.opt["CmdAudioParams"] = self.audioenc.audio_options()
+        is_ebu = self.opt["EBU"][0] == "EBU R128 (High-Quality)"
 
         if self.opt["Media"] == "Video":
             if self.opt["Vidstabdetect"]:
-                kwargs = self.video_stabilizer()
+                return av_cmd_builder.build_video_stabilizer(self.opt)
+            if is_ebu:
+                return av_cmd_builder.build_video_ebu(self.opt, self.cmb_vencoder.GetValue() == "Copy")
+            return av_cmd_builder.build_video_std(self.opt, self.cmb_vencoder.GetValue() == "Copy")
 
-            elif self.opt["EBU"][0] == "EBU R128 (High-Quality)":
-                kwargs = self.video_ebu()
-            else:
-                kwargs = self.video_std()
-
-            return kwargs
-
-        # self.opt["Media"] == 'Audio':
-        kwargs = self.audio_ebu() if self.opt["EBU"][0] == "EBU R128 (High-Quality)" else self.audio_std()
-
-        return kwargs
-
-    # ------------------------------------------------------------------#
+        return av_cmd_builder.build_audio_ebu(self.opt) if is_ebu else av_cmd_builder.build_audio_std(self.opt)
 
     def check_options(self, index=None, checkexists=True):
         """
         Update entries and file check.
         """
         if index is not None:
-            infile = [self.parent.file_src[index]]
-            outfilenames = [self.parent.outputnames[index]]
+            infile = [self.state.file_src[index]]
+            outfilenames = [self.state.outputnames[index]]
         else:
-            infile = self.parent.file_src
-            outfilenames = self.parent.outputnames
+            infile = self.state.file_src
+            outfilenames = self.state.outputnames
 
         filecheck = check_files(
             infile,
@@ -990,328 +847,91 @@ class AV_Conv(wx.Panel):
             outfilenames,
             checkexists=checkexists,
         )
-        if not filecheck:  # User changing idea or not such files exist
+        if not filecheck:
             return None
 
         norm_sel = self.audioenc.rdbx_normalize.GetSelection()
         needs_vol = (norm_sel == 1 and not self.opt["PEAK"]) or (norm_sel == 2 and not self.opt["RMS"])
         if needs_vol and self.audioenc.on_analyzes():
-            return
+            return None
 
         return filecheck
 
-    # ------------------------------------------------------------------#
-
-    def queue_mode(self):
+    def _build_single_item_payload(
+        self, index: int, checkexists: bool = True, logname: str = ""
+    ) -> dict[str, Any] | None:
         """
-        build queue mode arguments. This method is
-        called by `parent.on_add_to_queue`.
+        Private method, build queue mode arguments and
         Return a dictionary of data.
         """
-        logname = "Queue Processing.log"
-        index = self.parent.file_src.index(self.parent.filedropselected)
-
-        check = self.check_options(index)
+        check = self.check_options(index=index, checkexists=checkexists)
         if not check:
             return None
 
         f_src, f_dest = check[0][0], check[1][0]
         kwargs = self.get_codec_args()
-        dur, ss, et = update_timeseq_duration(self.parent.time_seq, self.parent.duration)
+        dur, ss, et = update_timeseq_duration(self.state.time_seq, self.state.duration)
         kwargs["extension"] = self.opt["OutputFormat"]
-        kwargs["pre-input-1"], kwargs["pre-input-2"] = "", ""
-        kwargs["logname"] = logname
+        kwargs["pre-input-1"] = kwargs["pre-input-2"] = ""
+        if logname:
+            kwargs["logname"] = logname
         kwargs["source"] = f_src
         kwargs["destination"] = f_dest
         kwargs["duration"] = dur[index]
         kwargs["start-time"], kwargs["end-time"] = ss, et
-        if kwargs.get("volume"):
-            kwargs["volume"] = kwargs["volume"][index]
-        else:
-            kwargs["volume"] = ""
-
+        kwargs["volume"] = kwargs["volume"][index] if kwargs.get("volume") else ""
         return kwargs
 
-    # ------------------------------------------------------------------#
+    def queue_mode(self):
+        """
+        This method is called by `main_frame.on_add_to_queue`.
+        """
+        index = self.state.file_src.index(self.state.filedropselected)
+        return self._build_single_item_payload(index, checkexists=True, logname="Queue Processing.log")
 
     def batch_mode(self):
         """
         build batch mode arguments. This method is called
-        by `parent.click_start`
+        by `main_frame.click_start`
         """
         logname = "AV Conversions.log"
-
         check = self.check_options()
         if not check:
             return
 
         f_src, f_dest = check
         kwargs = self.get_codec_args()
-        dur, ss, et = update_timeseq_duration(self.parent.time_seq, self.parent.duration)
+        dur, ss, et = update_timeseq_duration(self.state.time_seq, self.state.duration)
         kwargs["extension"] = self.opt["OutputFormat"]
-        kwargs["pre-input-1"], kwargs["pre-input-2"] = "", ""
+        kwargs["pre-input-1"] = kwargs["pre-input-2"] = ""
         kwargs["logname"] = logname
         kwargs["start-time"], kwargs["end-time"] = ss, et
+
         batchlist = []
-        for index in enumerate(self.parent.file_src):
+        for idx, _ in enumerate(self.state.file_src):
             kw = kwargs.copy()
-            kw["source"] = f_src[index[0]]
-            kw["destination"] = f_dest[index[0]]
-            kw["duration"] = dur[index[0]]
-            if kw.get("volume"):
-                kw["volume"] = kw["volume"][index[0]]
-            else:
-                kw["volume"] = ""
+            kw["source"] = f_src[idx]
+            kw["destination"] = f_dest[idx]
+            kw["duration"] = dur[idx]
+            kw["volume"] = kw["volume"][idx] if kw.get("volume") else ""
             batchlist.append(kw)
 
         keyval = self.update_dict(len(f_src), **kwargs)
-        ending = Formula(
+        with Formula(
             self,
             (700, 250),
-            self.parent.movetotrash,
-            self.parent.emptylist,
+            self.state.movetotrash,
+            self.state.emptylist,
             **keyval,
-        )
-        if ending.ShowModal() == wx.ID_OK:
-            (self.parent.movetotrash, self.parent.emptylist) = ending.getvalue()
-            self.parent.switch_to_processing(kwargs["type"], logname, datalist=batchlist)
-        return
-
-    # ------------------------------------------------------------------#
-
-    def video_stabilizer(self):
-        """
-        Build ffmpeg command strings for two pass
-        video stabilizations process.
-
-        """
-        if self.opt["EBU"][0] == "EBU R128 (High-Quality)":
-            if self.opt["Passes"] == "2":
-                cmd1 = (
-                    f"{self.opt['CmdVideoParams']} "
-                    f"-filter:v {self.opt['Vidstabdetect']} "
-                    f"{self.opt['passlogfile1']} {self.opt['AudioIndex']} "
-                    f"-filter:a: {self.opt['EBU'][1]} -sn -dn "
-                    f"-f {AV_Conv.MUXERS[self.opt['OutputFormat']]}"
+        ) as ending:
+            if ending.ShowModal() == wx.ID_OK:
+                self.state.movetotrash, self.state.emptylist = ending.getvalue()
+                pub.sendMessage(
+                    "START_PROCESSING",
+                    proc_type=kwargs["type"],
+                    logname=logname,
+                    datalist=batchlist,
                 )
-                cmd2 = (
-                    f"{self.opt['CmdVideoParams']} {self.opt['VFilters']} "
-                    f"{self.opt['passlogfile2']} "
-                    f"{self.opt['CmdAudioParams']} "
-                    f"{self.opt['SubtitleEnc']} {self.opt['SubtitleMap']} "
-                    f"{self.opt['Chapters']} {self.opt['MetaData']}"
-                )
-            else:  # single pass
-                cmd1 = (
-                    f"-filter:v {self.opt['Vidstabdetect']} "
-                    f"{self.opt['AudioIndex']} "
-                    f"-filter:a: {self.opt['EBU'][1]} -sn -dn -f null"
-                )
-                cmd2 = (
-                    f"{self.opt['CmdVideoParams']} "
-                    f"{self.opt['VFilters']} {self.opt['CmdAudioParams']} "
-                    f"{self.opt['SubtitleEnc']} {self.opt['SubtitleMap']} "
-                    f"{self.opt['Chapters']} {self.opt['MetaData']}"
-                )
-            pass1, pass2 = " ".join(cmd1.split()), " ".join(cmd2.split())
-            kwargs = {
-                "type": "Two pass EBU",
-                "args": [pass1, pass2],
-                "EBU": self.opt["EBU"][1],
-                "audiomap": self.opt["AudioMap"],
-                "preset name": "A/V Conversions - Video VIDSTAB/EBU Norm.",
-            }
-        else:
-            audnorm = self.opt["RMS"] if not self.opt["PEAK"] else self.opt["PEAK"]
-
-            cmd1 = f"-filter:v {self.opt['Vidstabdetect']} -an -sn -dn -f null"
-            cmd2 = (
-                f"{self.opt['CmdVideoParams']} {self.opt['VFilters']} "
-                f"{self.opt['CmdAudioParams']} {self.opt['EBU'][1]} "
-                f"{self.opt['SubtitleEnc']} {self.opt['SubtitleMap']} "
-                f"{self.opt['Chapters']} {self.opt['MetaData']}"
-            )
-            pass1, pass2 = " ".join(cmd1.split()), " ".join(cmd2.split())
-            kwargs = {
-                "type": "Two pass VIDSTAB",
-                "args": [pass1, pass2],
-                "volume": [vol[5] for vol in audnorm],
-                "preset name": "A/V Conversions - Video VIDSTAB.",
-            }
-        return kwargs
-        # ------------------------------------------------------------------#
-
-    def video_std(self):
-        """
-        Build the ffmpeg args strings for standard
-        video conversions.
-        """
-        audnorm = self.opt["RMS"] if not self.opt["PEAK"] else self.opt["PEAK"]
-
-        if self.cmb_vencoder.GetValue() == "Copy":
-            args = (
-                f"{self.opt['CmdVideoParams']} "
-                f"{self.opt['CmdAudioParams']} {self.opt['EBU'][1]} "
-                f"{self.opt['SubtitleEnc']} {self.opt['SubtitleMap']} "
-                f"{self.opt['Chapters']} {self.opt['MetaData']}"
-            )
-            pass1, pass2 = " ".join(args.split()), ""
-            kwargs = {
-                "type": "One pass",
-                "args": [pass1, pass2],
-                "volume": [vol[5] for vol in audnorm],
-                "preset name": "A/V Conversions - Video standard",
-            }
-        elif self.opt["Passes"] == "2":
-            cmd1 = (
-                f"{self.opt['CmdVideoParams']} {self.opt['VFilters']} "
-                f"{self.opt['passlogfile1']} -an -sn -dn -f rawvideo"
-            )
-            cmd2 = (
-                f"{self.opt['CmdVideoParams']} {self.opt['VFilters']} "
-                f"{self.opt['passlogfile2']} {self.opt['CmdAudioParams']} "
-                f"{self.opt['EBU'][1]} {self.opt['SubtitleEnc']} "
-                f"{self.opt['SubtitleMap']} {self.opt['Chapters']} "
-                f"{self.opt['MetaData']}"
-            )
-            pass1, pass2 = " ".join(cmd1.split()), " ".join(cmd2.split())
-            kwargs = {
-                "type": "Two pass",
-                "args": [pass1, pass2],
-                "volume": [vol[5] for vol in audnorm],
-                "preset name": "A/V Conversions - Video standard.",
-            }
-        elif self.opt["Passes"] == "Auto":
-            args = (
-                f"{self.opt['CmdVideoParams']} {self.opt['VFilters']} "
-                f"{self.opt['CmdAudioParams']} {self.opt['EBU'][1]} "
-                f"{self.opt['SubtitleEnc']} {self.opt['SubtitleMap']} "
-                f"{self.opt['Chapters']} {self.opt['MetaData']}"
-            )
-            pass1, pass2 = " ".join(args.split()), ""
-            kwargs = {
-                "type": "One pass",
-                "args": [pass1, pass2],
-                "volume": [vol[5] for vol in audnorm],
-                "preset name": "A/V Conversions - Video standard",
-            }
-        else:
-            return None
-        return kwargs
-
-    # ------------------------------------------------------------------#
-
-    def video_ebu(self):
-        """
-        Build the ffmpeg args strings for video conversions
-        with two-pass EBU.
-        NOTE If you want leave same indexes and process a selected Input Audio
-             Index use same Output Audio Index on Audio Streams Mapping box
-
-        """
-        if self.cmb_vencoder.GetValue() == "Copy":
-            cmd_1 = f"{self.opt['AudioIndex']} -filter:a: {self.opt['EBU'][1]} -vn -sn -dn  -f null"
-            cmd_2 = (
-                f"{self.opt['CmdVideoParams']} {self.opt['VFilters']} "
-                f"{self.opt['CmdAudioParams']} {self.opt['SubtitleEnc']} "
-                f"{self.opt['SubtitleMap']} {self.opt['Chapters']} "
-                f"{self.opt['MetaData']}"
-            )
-            pass1 = " ".join(cmd_1.split())
-            pass2 = " ".join(cmd_2.split())
-            kwargs = {
-                "type": "Two pass EBU",
-                "args": [pass1, pass2],
-                "EBU": self.opt["EBU"][1],
-                "audiomap": self.opt["AudioMap"],
-                "preset name": "A/V Conversions - copy Video/EBU Norm.",
-            }
-        elif self.opt["Passes"] == "2":
-            cmd_1 = (
-                f"{self.opt['CmdVideoParams']} {self.opt['VFilters']} "
-                f"{self.opt['passlogfile1']} {self.opt['AudioIndex']} "
-                f"-filter:a: {self.opt['EBU'][1]} "
-                f"-sn -dn -f {AV_Conv.MUXERS[self.opt['OutputFormat']]}"
-            )
-            cmd_2 = (
-                f"{self.opt['CmdVideoParams']} {self.opt['VFilters']} "
-                f"{self.opt['passlogfile2']} "
-                f"{self.opt['CmdAudioParams']} {self.opt['SubtitleEnc']} "
-                f"{self.opt['SubtitleMap']} {self.opt['Chapters']} "
-                f"{self.opt['MetaData']}"
-            )
-            pass1 = " ".join(cmd_1.split())
-            pass2 = " ".join(cmd_2.split())
-            kwargs = {
-                "type": "Two pass EBU",
-                "args": [pass1, pass2],
-                "EBU": self.opt["EBU"][1],
-                "audiomap": self.opt["AudioMap"],
-                "preset name": "A/V Conversions - Video/EBU Norm.",
-            }
-        else:
-            cmd_1 = f"{self.opt['AudioIndex']} -filter:a: {self.opt['EBU'][1]} -vn -sn -dn -f null"
-            cmd_2 = (
-                f"{self.opt['CmdVideoParams']} {self.opt['VFilters']} "
-                f"{self.opt['CmdAudioParams']} {self.opt['SubtitleEnc']} "
-                f"{self.opt['SubtitleMap']} {self.opt['Chapters']} "
-                f"{self.opt['MetaData']}"
-            )
-            pass1 = " ".join(cmd_1.split())
-            pass2 = " ".join(cmd_2.split())
-            kwargs = {
-                "type": "Two pass EBU",
-                "args": [pass1, pass2],
-                "EBU": self.opt["EBU"][1],
-                "audiomap": self.opt["AudioMap"],
-                "preset name": "A/V Conversions - Video/EBU Norm.",
-            }
-        return kwargs
-
-    # ------------------------------------------------------------------#
-
-    def audio_std(self):
-        """
-        Build the ffmpeg args strings for standard
-        audio conversions.
-
-        """
-        audnorm = self.opt["RMS"] if not self.opt["PEAK"] else self.opt["PEAK"]
-
-        args = f"{self.opt['CmdAudioParams']} {self.opt['EBU'][1]} -vn -sn {self.opt['MetaData']}"
-        pass1, pass2 = " ".join(args.split()), ""
-        kwargs = {
-            "type": "One pass",
-            "args": [pass1, pass2],
-            "volume": [vol[5] for vol in audnorm],
-            "preset name": "A/V Conversions - Audio standard",
-        }
-        return kwargs
-
-    # ------------------------------------------------------------------#
-
-    def audio_ebu(self):
-        """
-        Build the ffmpeg args strings for audio conversions
-        and EBU R128 normalization.
-        WARNING do not map output audio file index on filter:a: , -c:a:
-        and not send self.opt["AudioMap"] to process because the files
-        audio has not indexes
-        """
-        cmd_1 = f"{self.opt['AudioMap'][0]} -filter:a: {self.opt['EBU'][1]} -vn -sn -dn -f null"
-        cmd_2 = f"{self.opt['CmdAudioParams']} -vn -sn {self.opt['MetaData']}"
-        pass1 = " ".join(cmd_1.split())
-        pass2 = " ".join(cmd_2.split())
-        kwargs = {
-            "type": "Two pass EBU",
-            "args": [pass1, pass2],
-            "EBU": self.opt["EBU"][1],
-            "audiomap": self.opt["AudioMap"],
-            "preset name": "A/V Conversions - Audio/EBU Norm.",
-        }
-        return kwargs
-
-    # ------------------------------------------------------------------#
 
     def update_dict(self, countmax, **kwa):
         """
@@ -1327,16 +947,17 @@ class AV_Conv(wx.Panel):
             normalize = _("Off")
 
         outputformat = "Copy" if self.cmb_cont.GetValue() == "Copy" else self.opt["OutputFormat"]
-
-        if not self.parent.time_seq:
-            sst, endt = _("Same as source"), _("Same as source")
+        if not self.state.time_seq:
+            sst = endt = _("Same as source")
         else:
             sst = kwa["start-time"].split()[1]
             endt = kwa["end-time"].split()[1]
-        if self.appdata["outputdir_asinput"]:
-            dest = _("Same destination paths as source files")
-        else:
-            dest = self.appdata["outputdir"]
+
+        dest = (
+            _("Same destination paths as source files")
+            if self.appdata["outputdir_asinput"]
+            else self.appdata["outputdir"]
+        )
 
         if self.opt["Media"] == "Audio":
             subtitles = _("Disabled")
@@ -1348,7 +969,6 @@ class AV_Conv(wx.Panel):
             subtitles = self.opt["SubtitleEnc"].split()[1]
 
         passes = "1" if kwa["args"][1] == "" else "2"
-
         keys = _(
             "Batch processing items\nDestination\nAutomation/Preset"
             "\nEncoding passes\nOutput Format\nVideo Codec"
@@ -1357,29 +977,19 @@ class AV_Conv(wx.Panel):
             "\nClip duration"
         )
         vals = (
-            f"{countmax}\n"
-            f"{dest}\n"
-            f"{kwa['preset name']}\n"
-            f"{passes}\n"
-            f"{outputformat}\n"
-            f"{self.opt['VidCmbxStr']}\n"
-            f"{subtitles}\n"
-            f"{self.opt['AudioCodStr']}\n"
-            f"{normalize}\n"
-            f"{self.opt['Media']}\n"
-            f"{sst}\n"
-            f"{endt}"
+            f"{countmax}\n{dest}\n{kwa['preset name']}\n{passes}\n"
+            f"{outputformat}\n{self.opt['VidCmbxStr']}\n{subtitles}\n"
+            f"{self.opt['AudioCodStr']}\n{normalize}\n{self.opt['Media']}\n"
+            f"{sst}\n{endt}"
         )
         return {"key": keys, "val": vals}
-
-    # ------------------------------------------------------------------#
 
     def on_cmd_line(self, event):
         """
         Displays the raw command line output.
         """
         try:
-            index = self.parent.file_src.index(self.parent.filedropselected)
+            index = self.state.file_src.index(self.state.filedropselected)
         except ValueError:
             wx.MessageBox(
                 _("Have to select an item in the file list first"),
@@ -1389,71 +999,30 @@ class AV_Conv(wx.Panel):
             )
             return
 
-        check = self.check_options(index=index, checkexists=False)
-        if not check:
+        kwargs = self._build_single_item_payload(index, checkexists=False)
+        if not kwargs:
             return
-        f_src, f_dest = check[0][0], check[1][0]
-        kwargs = self.get_codec_args()
-        dur, ss, et = update_timeseq_duration(self.parent.time_seq, self.parent.duration)
-        kwargs["extension"] = self.opt["OutputFormat"]
-        kwargs["pre-input-1"], kwargs["pre-input-2"] = "", ""
-        kwargs["source"] = f_src
-        kwargs["destination"] = f_dest
-        kwargs["duration"] = dur[index]
-        kwargs["start-time"], kwargs["end-time"] = ss, et
-        if kwargs.get("volume"):
-            kwargs["volume"] = kwargs["volume"][index]
-        else:
-            kwargs["volume"] = ""
 
         cmd = get_raw_cmdline_args(**kwargs)
-
-        displaycmd = Raw_Cmd_Line(self, *cmd)
-        displaycmd.ShowModal()
-
-        return
-
-    # ------------------------------------------------------------------#
+        with Raw_Cmd_Line(self, *cmd) as displaycmd:
+            displaycmd.ShowModal()
 
     def save_to_preset(self, presetname):
         """
         Save the current profile in the Preset Manager
         """
-        if self.cmb_Media.GetValue() == "Video":
-            self.opt["CmdVideoParams"] = self.videopanel.video_options()
-            self.opt["CmdAudioParams"] = self.audioenc.audio_options()
-
-            if self.opt["Vidstabdetect"]:
-                kwargs = self.video_stabilizer()
-            elif self.opt["EBU"][0] == "EBU R128 (High-Quality)":
-                kwargs = self.video_ebu()
-            else:
-                kwargs = self.video_std()
-
-        else:  # self.cmb_Media.GetValue() == 'Audio'
-            self.opt["CmdAudioParams"] = self.audioenc.audio_options()
-            kwargs = self.audio_ebu() if self.opt["EBU"][0] == "EBU R128 (High-Quality)" else self.audio_std()
-
+        kwargs = self.get_codec_args()
         fname = os.path.basename(presetname)
         title = _("Write profile on «{0}»").format(fname)
         args = kwargs["args"][0], kwargs["args"][1], self.opt["OutputFormat"]
-        with setting_profiles.SettingProfile(
-            self,
-            "addprofile",
-            presetname,
-            args,
-            title,
-        ) as prstdialog:
+        with setting_profiles.SettingProfile(self, "addprofile", presetname, args, title) as prstdialog:
             if prstdialog.ShowModal() == wx.ID_CANCEL:
                 return
-        self.parent.PrstsPanel.presets_refresh(self)
-        return
-
-    # ------------------------------------------------------------------#
+        pub.sendMessage("REFRESH_PRESETS")
 
     def preset_name(self, action):
         """
-        Return the preset name
+        Writes the new preset/profile
         """
         defaultdir = os.path.join(self.appdata["confdir"], "presets")
         if action == 0:
@@ -1496,8 +1065,6 @@ class AV_Conv(wx.Panel):
 
         return filename
 
-    # ------------------------------------------------------------------#
-
     def on_saveprst(self, event):
         """
         Asks to the user where add the new profile
@@ -1509,11 +1076,8 @@ class AV_Conv(wx.Panel):
             _("Save the profile to an existing preset"),
         )
         with SingleChoice(self, caption, message, choices, 0) as dlg:
-            if dlg.ShowModal() == wx.ID_OK:
-                presetname = self.preset_name(dlg.getvalue())
-            else:
+            if dlg.ShowModal() != wx.ID_OK:
                 return
-        if not presetname:
-            return
-
-        self.save_to_preset(presetname)
+            presetname = self.preset_name(dlg.getvalue())
+            if presetname:
+                self.save_to_preset(presetname)
