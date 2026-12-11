@@ -194,7 +194,7 @@ class PanelSwitcher:
         f = self.frame
         cfg = PANEL_CONFIGS[key]
 
-        f.topicname = cfg.topic
+        f.state.topicname = cfg.topic
         self._hide_all()
         getattr(f, cfg.panel_attr).Show()
 
@@ -206,7 +206,7 @@ class PanelSwitcher:
             f.loadqueue.Enable(True)
 
         f.toolbar.set_enabled_tools(cfg.enabled_tools, cfg.disabled_tools)
-        if f.queuelist and key != "home":
+        if f.state.queuelist and key != "home":
             f.toolbar.EnableTool(ToolID.PROC_QUEUE, True)
 
         if key == "home":
@@ -227,13 +227,13 @@ class PanelSwitcher:
         f = self.frame
         self._hide_all()
         f.fileDnDTarget.Show()
-        pub.sendMessage("SET_DRAG_AND_DROP_TOPIC", topic=f.topicname)
+        pub.sendMessage("SET_DRAG_AND_DROP_TOPIC", topic=f.state.topicname)
 
         f.menu_go_items((1, 1, 1, 1, 1, 1, 1))
-        if f.filedropselected:
+        if f.state.filedropselected:
             f.delfile.Enable(True)
             f.rename.Enable(True)
-        if len(f.outputnames) > 1:
+        if len(f.state.outputnames) > 1:
             f.clearall.Enable(True)
             f.rename_batch.Enable(True)
 
@@ -242,7 +242,7 @@ class PanelSwitcher:
             (ToolID.BACK, ToolID.FORWARD, ToolID.HOME, ToolID.PROPERTIES),
             (ToolID.RUN, ToolID.STOP, ToolID.ADD_QUEUE),
         )
-        if f.queuelist:
+        if f.state.queuelist:
             f.toolbar.EnableTool(ToolID.PROC_QUEUE, True)
 
         f.toolbar.Realize()
@@ -281,5 +281,5 @@ class PanelSwitcher:
                 (ToolID.FORWARD, ToolID.STOP, ToolID.ADD_QUEUE),
             )
 
-        f.ProcessPanel.topic_thread(args, datalist, f.topicname)
+        f.ProcessPanel.topic_thread(args, datalist, f.state.topicname)
         f.Layout()

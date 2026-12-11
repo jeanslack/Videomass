@@ -7,7 +7,7 @@ License: GPL3
 Change Log:
 
 +------------------------------------+
-Tue, 08 December 2026 v6.1.31
+Fri, 11 December 2026 v6.1.31
 
   * Icon themes automatically set the appropriate color scheme based on whether
     the system theme is light or dark. #451
@@ -52,8 +52,9 @@ Tue, 08 December 2026 v6.1.31
     #456
   * [Codebase] Updated Ruff rules and subsequent code refactoring. #457
   * Update translation strings. #458
-
-
+  * Update Italian language, thanks to @bovirus. #461
+  * [Codebase] refactor(ui): modularize MainFrame and decoupled panels (complete
+    AppState migration across all panels) #460
 
 +------------------------------------+
 Fri, 27 November 2026 v6.1.30
@@ -188,8 +189,6 @@ Fri, 27 November 2026 v6.1.30
     immediately closing the FFplay window with files without duration (e.g.
     static images), the progress bar and the duration counter will be disabled
     (-nostats).
-
-
 
 +------------------------------------+
 Tue, 06 October 2026 v6.1.22

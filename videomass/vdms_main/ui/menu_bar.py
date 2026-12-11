@@ -243,7 +243,7 @@ class MainMenuBar(wx.MenuBar):
         )
         p.viewtimeline.Check(check=p.appdata["timeline_window_show"])
         self.Append(menu, _("View"))
-        self.Check(p.exitplayback.GetId(), p.autoexit)
+        self.Check(p.exitplayback.GetId(), p.state.autoexit)
         self.Check(p.viewtimestamp.GetId(), True)
 
         p.Bind(wx.EVT_MENU, p.get_ffmpeg_conf, checkconf)

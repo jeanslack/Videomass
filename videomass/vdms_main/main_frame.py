@@ -84,104 +84,6 @@ class MainFrame(wx.Frame):
     DARK_BROWN = theme.DARK_BROWN
     WHITE = theme.WHITE
     BLACK = theme.BLACK
-
-    # State bridge properties for child panels compatibility
-    @property
-    def data_files(self):
-        return self.state.data_files
-
-    @property
-    def outputnames(self):
-        return self.state.outputnames
-
-    @property
-    def file_src(self):
-        return self.state.file_src
-
-    @property
-    def duration(self):
-        return self.state.duration
-
-    @property
-    def filedropselected(self):
-        return self.state.filedropselected
-
-    @filedropselected.setter
-    def filedropselected(self, value):
-        self.state.filedropselected = value
-
-    @property
-    def time_seq(self):
-        return self.state.time_seq
-
-    @time_seq.setter
-    def time_seq(self, value):
-        self.state.time_seq = value
-
-    @property
-    def topicname(self):
-        return self.state.topicname
-
-    @topicname.setter
-    def topicname(self, value):
-        self.state.topicname = value
-
-    @property
-    def checktimestamp(self):
-        return self.state.checktimestamp
-
-    @checktimestamp.setter
-    def checktimestamp(self, value):
-        self.state.checktimestamp = value
-
-    @property
-    def autoexit(self):
-        return self.state.autoexit
-
-    @autoexit.setter
-    def autoexit(self, value):
-        self.state.autoexit = value
-
-    @property
-    def movetotrash(self):
-        return self.state.movetotrash
-
-    @movetotrash.setter
-    def movetotrash(self, value):
-        self.state.movetotrash = value
-
-    @property
-    def emptylist(self):
-        return self.state.emptylist
-
-    @emptylist.setter
-    def emptylist(self, value):
-        self.state.emptylist = value
-
-    @property
-    def queuelist(self):
-        return self.state.queuelist
-
-    @queuelist.setter
-    def queuelist(self, value):
-        self.state.queuelist = value
-
-    @property
-    def removequeue(self):
-        return self.state.removequeue
-
-    @removequeue.setter
-    def removequeue(self, value):
-        self.state.removequeue = value
-
-    @property
-    def timestampfilter(self):
-        return self.state.timestampfilter
-
-    @timestampfilter.setter
-    def timestampfilter(self, value):
-        self.state.timestampfilter = value
-
     # ------------------------------------------------------------------#
 
     def __init__(self, appdata):
@@ -197,7 +99,7 @@ class MainFrame(wx.Frame):
 
         restored = restore_backup_queue(self, self.appdata)
         if restored:
-            self.queuelist = restored
+            self.state.queuelist = restored
             self.queue_tool_counter()
 
     def _init_panels(self):
@@ -205,11 +107,11 @@ class MainFrame(wx.Frame):
         self.ChooseTopic = choose_topic.Choose_Topic(self)
         self.AVconvPanel = av_conversions.AV_Conv(self, self.state)
         self.fileDnDTarget = filedrop.FileDnD(self, self.state)
-        self.ProcessPanel = LogOut(self)
-        self.PrstsPanel = presets_manager.PrstPan(self)
-        self.ConcatDemuxer = concatenate.Conc_Demuxer(self)
-        self.toPictures = video_to_sequence.VideoToSequence(self)
-        self.toSlideshow = sequence_to_video.SequenceToVideo(self)
+        self.ProcessPanel = LogOut(self, self.state)
+        self.PrstsPanel = presets_manager.PrstPan(self, self.state)
+        self.ConcatDemuxer = concatenate.Conc_Demuxer(self, self.state)
+        self.toPictures = video_to_sequence.VideoToSequence(self, self.state)
+        self.toSlideshow = sequence_to_video.SequenceToVideo(self, self.state)
 
         self.TimeLine = timeline.Float_TL(
             parent=wx.GetTopLevelParent(self), state=self.state, get_preview_args=self.get_preview_args
@@ -267,8 +169,8 @@ class MainFrame(wx.Frame):
         self.Bind(wx.EVT_BUTTON, self.on_destpath_setup)
         self.Bind(wx.EVT_CLOSE, self.on_close)
 
+        pub.subscribe(self._on_select_topic, "SELECT_TOPIC")
         pub.subscribe(self._on_start_processing, "START_PROCESSING")
-        pub.subscribe(self._on_refresh_presets, "REFRESH_PRESETS")
         pub.subscribe(self._on_timeline_closed, "TIMELINE_CLOSED")
         pub.subscribe(self._on_filedrop_ui_sync, "FILEDROP_UI_SYNC")
         pub.subscribe(self._on_update_statusbar, "UPDATE_STATUSBAR")
@@ -277,6 +179,12 @@ class MainFrame(wx.Frame):
         pub.subscribe(self.end_queue_processing, "QUEUE PROCESS SUCCESSFULLY")
 
     # --------------------- File drop handler --------------------------#
+    def _on_select_topic(self, topic: str):
+        """Topic selection via pubsub: "SELECT_TOPIC", topic=topic)
+        to MainFrame."""
+        self.state.topicname = topic
+        self.switch_file_import(self)
+
     def _on_filedrop_ui_sync(self, rename: bool, batch: bool, clear: bool, destroy_orphans: bool = False):
         """Sync Edit menu items and orphaned windows when file list changes."""
         if destroy_orphans:
@@ -299,14 +207,10 @@ class MainFrame(wx.Frame):
         """Start to processing"""
         self.switch_to_processing(proc_type, logname, datalist=datalist)
 
-    def _on_refresh_presets(self):
-        """Update presets to refreshing"""
-        self.PrstsPanel.presets_refresh(self)
-
     # ---------------------- UI State Helpers --------------------------#
 
     def queue_tool_counter(self):
-        self.toolbar.update_queue_counter(self.queuelist)
+        self.toolbar.update_queue_counter(self.state.queuelist)
 
     def menu_go_items(self, enablelist: tuple[int, ...] | None = None):
         self.menuBar.set_go_items(enablelist)
@@ -678,7 +582,7 @@ class MainFrame(wx.Frame):
         """
         Enable drawtext filter on FFplay window.
         """
-        self.checktimestamp = self.viewtimestamp.IsChecked()
+        self.state.checktimestamp = self.viewtimestamp.IsChecked()
 
     def timestampCustomize(self, event):
         """
@@ -694,10 +598,10 @@ class MainFrame(wx.Frame):
 
     def autoexitFFplay(self, event):
         """
-        Set boolean value to self.autoexit attribute to allow
+        Set boolean value to self.state.autoexit attribute to allow
         autoexit at the end of ffplay playback.
         """
-        self.autoexit = self.exitplayback.IsChecked()
+        self.state.autoexit = self.exitplayback.IsChecked()
 
     def on_ffplay_dim(self, event):
         """
@@ -798,8 +702,8 @@ class MainFrame(wx.Frame):
         if "MediaStreams" in self.state.modeless_windows:
             self.state.modeless_windows["MediaStreams"].Raise()
             return
-        indx = self.file_src.index(self.filedropselected) if self.filedropselected else 0
-        win = MediaStreams(self.data_files, selindx=indx)
+        indx = self.state.file_src.index(self.state.filedropselected) if self.state.filedropselected else 0
+        win = MediaStreams(self.state.data_files, selindx=indx)
         self.state.modeless_windows["MediaStreams"] = win
         win.Show()
 
@@ -815,7 +719,7 @@ class MainFrame(wx.Frame):
     def on_Forward(self, event):
         """Go forward (switch to...)"""
         if self.fileDnDTarget.IsShown():
-            self.switcher.show_by_topic(self.topicname)
+            self.switcher.show_by_topic(self.state.topicname)
         else:
             self.switch_to_processing("View")
 
@@ -868,7 +772,7 @@ class MainFrame(wx.Frame):
         """
         Load a previously saved json queue file
         """
-        self.queuelist = merge_loaded_queue(self, self.queuelist)
+        self.state.queuelist = merge_loaded_queue(self, self.state.queuelist)
         self.queue_tool_counter()
 
     def on_process_queue(self, event):
@@ -877,22 +781,22 @@ class MainFrame(wx.Frame):
         """
         with QueueManager(
             self,
-            self.queuelist,
-            self.movetotrash,
-            self.emptylist,
-            self.removequeue,
+            self.state.queuelist,
+            self.state.movetotrash,
+            self.state.emptylist,
+            self.state.removequeue,
         ) as queman:
             if queman.ShowModal() == wx.ID_OK:
                 data = queman.getvalue()
-                self.queuelist = data[0]
-                self.movetotrash = data[1]
-                self.emptylist = data[2]
-                self.removequeue = data[3]
-                if not self.queuelist:
+                self.state.queuelist = data[0]
+                self.state.movetotrash = data[1]
+                self.state.emptylist = data[2]
+                self.state.removequeue = data[3]
+                if not self.state.queuelist:
                     self.toolbar.EnableTool(ToolID.PROC_QUEUE, False)
                     return
-                self.switch_to_processing("Queue Processing", "Queue Processing.log", datalist=self.queuelist)
-            elif not self.queuelist:
+                self.switch_to_processing("Queue Processing", "Queue Processing.log", datalist=self.state.queuelist)
+            elif not self.state.queuelist:
                 self.toolbar.EnableTool(ToolID.PROC_QUEUE, False)
 
     # ------------------------------------------------------------------#
@@ -902,12 +806,12 @@ class MainFrame(wx.Frame):
         QUEUE PROCESS SUCCESSFULLY. This method is called using
         pub/sub protocol. see `long_processing_task.end_proc()`)
         """
-        if self.removequeue and msg == "Done":
+        if self.state.removequeue and msg == "Done":
             queuef = os.path.join(self.appdata["confdir"], "queue.backup")
             if os.path.exists(queuef):
                 os.remove(queuef)
-            if self.queuelist:
-                self.queuelist.clear()
+            if self.state.queuelist:
+                self.state.queuelist.clear()
                 self.toolbar.EnableTool(ToolID.PROC_QUEUE, False)
                 self.queue_tool_counter()
         else:
@@ -919,7 +823,7 @@ class MainFrame(wx.Frame):
         """
         Append data of selected file to queue
         """
-        if not self.data_files or not self.filedropselected:
+        if not self.state.data_files or not self.state.filedropselected:
             wx.MessageBox(
                 _("Have to select an item in the file list first"),
                 "Videomass",
@@ -934,9 +838,9 @@ class MainFrame(wx.Frame):
             kwargs = self.PrstsPanel.queue_mode()
         if not kwargs:
             return
-        self.queuelist = append_to_queue(
+        self.state.queuelist = append_to_queue(
             self,
-            self.queuelist,
+            self.state.queuelist,
             kwargs,
             self.appdata["max_queue_items"],
         )
@@ -948,10 +852,10 @@ class MainFrame(wx.Frame):
         of the corresponding class panel shown, which calls the
         'switch_to_processing' method above.
         """
-        if not self.topicname:
+        if not self.state.topicname:
             self.startPanel(None)
             return
-        if not self.data_files:
+        if not self.state.data_files:
             self.switch_file_import(None)
             return
         if self.AVconvPanel.IsShown():
@@ -965,7 +869,7 @@ class MainFrame(wx.Frame):
         elif self.toSlideshow.IsShown():
             self.toSlideshow.on_start()
         elif self.ProcessPanel.IsShown():
-            self.panelShown(self.topicname)
+            self.panelShown(self.state.topicname)
 
     def click_stop(self, event):
         """
@@ -993,11 +897,11 @@ class MainFrame(wx.Frame):
             (ToolID.BACK, ToolID.HOME, ToolID.RUN),
             (ToolID.STOP,),
         )
-        if self.emptylist:
+        if self.state.emptylist:
             self.fileDnDTarget.delete_all(self)
-        if self.filedropselected is not None:
+        if self.state.filedropselected is not None:
             self.rename.Enable(True)
-        if self.file_src:
+        if self.state.file_src:
             self.rename_batch.Enable(True)
         if self.appdata["shutdown"]:
             self.auto_shutdown()
@@ -1010,9 +914,3 @@ class MainFrame(wx.Frame):
         Get ffplay command arguments for playback on Timeline.
         """
         return self.AVconvPanel.on_media_preview()
-
-    # def set_audio_index_timeline(self, event, dataindex):
-    #     """
-    #     Set the selected audio index on Timeline attributes
-    #     """
-    #     self.TimeLine.on_audio_index(event, dataindex)

@@ -37,7 +37,7 @@ class MediaStreams(wx.Dialog):
     def __init__(self, data, selindx: int = 0):
         """
         list(data):
-            contains ffprobe data from `MainFrame.self.data_files`.
+            contains ffprobe data from `MainFrame.self.state.data_files`.
         """
         self.data = data
         get = wx.GetApp()  # get data from bootstrap
