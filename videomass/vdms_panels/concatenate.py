@@ -6,7 +6,7 @@ Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
 Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Nov.21.2026
+Rev: Dec.11.2026
 Code checker: flake8, pylint, ruff
 
 This file is part of Videomass.
@@ -29,21 +29,20 @@ import os
 
 import wx
 import wx.lib.agw.hyperlink as hpl
+from pubsub import pub
 
 from videomass.vdms_dialogs.epilogue import Formula
 from videomass.vdms_io.checkup import check_files
+from videomass.vdms_main.state import AppState
 from videomass.vdms_utils.utils import integer_to_time
 from videomass.vdms_utils.widget_utils import NormalTransientPopup
 
 
 def compare_media_param(data):
     """
-    This function expects json data from FFprobe to checks
-    that the indexed streams of each item in the list have
-    the same codec, video size and audio sample rate in order
-    to ensure correct file concatenation.
-    Returns an error message if any error found,
-    Returns None otherwise.
+    Validate FFprobe JSON data to ensure all items in the list share
+    the same codec, video dimensions, and audio sample rate before
+    concatenating.
     """
     if len(data) == 1:
         return (
@@ -74,26 +73,24 @@ def compare_media_param(data):
             codec_name = items.get("codec_name")
             mediatype.append(codec_type)
 
-            if codec_type == "video" and codec_name in image_codecs:
-                return (
-                    "info",
-                    _(
-                        "Image formats (static or animated) cannot be "
-                        "concatenated with stream copy."
-                    ),
-                )
-                # if items.get("codec_type") == "video":
-                com[name][items.get("index")] = [codec_name]
+            if codec_type == "video":
+                if codec_name in image_codecs:
+                    return (
+                        "info",
+                        _("Image formats (static or animated) cannot be concatenated with stream copy."),
+                    )
                 size = f"{items.get('width')}x{items.get('height')}"
-                com[name][items.get("index")].append(size)
-            if codec_type == "audio":
-                com[name][items.get("index")] = [codec_name]
-                com[name][items.get("index")].append(items.get("sample_rate"))
-    if not com:
+                com[name][items.get("index")] = [codec_name, size]
+            elif codec_type == "audio":
+                com[name][items.get("index")] = [
+                    codec_name,
+                    items.get("sample_rate"),
+                ]
+
+    if not com or not mediatype:
         return ("error", _("Invalid data found"))
 
     totest = next(iter(com.values()))
-
     if not all(val == totest for val in com.values()):
         return (
             "info",
@@ -106,34 +103,20 @@ def compare_media_param(data):
     return None, mediatype[0]
 
 
-# -------------------------------------------------------------------------
-
-
 class Conc_Demuxer(wx.Panel):
-    """
-    A simple concat demuxer UI to set media files
-    concatenation using concat demuxer,
-    see <https://ffmpeg.org/ffmpeg-formats.html#concat>
+    """Concat demuxer UI to concatenate media files without re-encoding."""
 
-    """
-
-    # ----------------------------------------------------------------#
-
-    def __init__(self, parent):
-        """
-        This is a panel impemented on MainFrame
-        """
-        get = wx.GetApp()  # get data from bootstrap
-        COLOR_INFO = get.appset["colorscheme"]["INFO"]
-        self.appdata = get.appset
+    def __init__(self, parent: wx.Window, state: AppState):
+        super().__init__(parent, -1, style=wx.BORDER_THEME)
+        self.appdata = wx.GetApp().appset
+        self.state = state
         self.cachedir = self.appdata["cachedir"]
-        self.parent = parent  # parent is the MainFrame
+        color_info = self.appdata["colorscheme"]["INFO"]
+
         self.args = ""
         self.duration = None
         self.ext = None
         self.mediatype = None
-
-        wx.Panel.__init__(self, parent, -1, style=wx.BORDER_THEME)
 
         sizer = wx.BoxSizer(wx.VERTICAL)
         sizer.Add((20, 20))
@@ -141,48 +124,37 @@ class Conc_Demuxer(wx.Panel):
         font = btn_quicktip.GetFont()
         font.SetWeight(wx.FONTWEIGHT_BOLD)
         btn_quicktip.SetFont(font)
-        btn_quicktip.SetForegroundColour(wx.Colour(COLOR_INFO))
+        btn_quicktip.SetForegroundColour(wx.Colour(color_info))
         sizer.Add(btn_quicktip, 0, wx.ALL, 5)
         sizer.Add((20, 20))
+
         sizer_link2 = wx.BoxSizer(wx.HORIZONTAL)
         sizer.Add(sizer_link2)
-        self.lbl_msg3 = wx.StaticText(
-            self, wx.ID_ANY, label=_("Videomass Documentation:")
-        )
-        page = (
-            "https://jeanslack.github.io/Videomass/User-guide/"
-            "User_Interface_Overview_en.pdf"
-        )
-        link2 = hpl.HyperLinkCtrl(
-            self, -1, ("User Interface Overview"), URL=page
-        )
+        self.lbl_msg3 = wx.StaticText(self, wx.ID_ANY, label=_("Videomass Documentation:"))
+        page = "https://github.ioUser_Interface_Overview_en.pdf"
+        link2 = hpl.HyperLinkCtrl(self, -1, "User Interface Overview", URL=page)
         sizer_link2.Add(self.lbl_msg3, 0, wx.ALL | wx.EXPAND, 5)
         sizer_link2.Add(link2)
+
         sizer_link1 = wx.BoxSizer(wx.HORIZONTAL)
         sizer.Add(sizer_link1)
-        self.lbl_msg2 = wx.StaticText(
-            self, wx.ID_ANY, label=_("Official FFmpeg documentation:")
-        )
+        self.lbl_msg2 = wx.StaticText(self, wx.ID_ANY, label=_("Official FFmpeg documentation:"))
         link1 = hpl.HyperLinkCtrl(
             self,
             -1,
             "Concat",
-            URL="https://ffmpeg.org/ffmpeg-formats.html#concat",
+            URL="https://ffmpeg.org",
         )
         sizer_link1.Add(self.lbl_msg2, 0, wx.ALL | wx.EXPAND, 5)
         sizer_link1.Add(link1)
         self.SetSizer(sizer)
 
-        if self.appdata["ostype"] == "Darwin":
-            self.lbl_msg2.SetFont(wx.Font(11, wx.SWISS, wx.NORMAL, wx.NORMAL))
-            self.lbl_msg3.SetFont(wx.Font(11, wx.SWISS, wx.NORMAL, wx.NORMAL))
-        else:
-            self.lbl_msg2.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL))
-            self.lbl_msg3.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL))
+        font_size = 11 if self.appdata["ostype"] == "Darwin" else 8
+        link_font = wx.Font(font_size, wx.SWISS, wx.NORMAL, wx.NORMAL)
+        self.lbl_msg2.SetFont(link_font)
+        self.lbl_msg3.SetFont(link_font)
 
         self.Bind(wx.EVT_BUTTON, self.on_help, btn_quicktip)
-
-    # ---------------------------------------------------------
 
     def on_help(self, event):
         """
@@ -204,27 +176,18 @@ class Conc_Demuxer(wx.Panel):
             "the same codecs, and an equal sample rate."
         )
         win = NormalTransientPopup(self, wx.SIMPLE_BORDER, msg, wrap=500)
-
-        # Show the popup right below or above the button
-        # depending on available screen space...
         btn = event.GetEventObject()
-        pos = btn.ClientToScreen((0, 0))
-        sz = btn.GetSize()
-        win.Position(pos, (0, sz[1]))
-
+        win.Position(btn.ClientToScreen((0, 0)), (0, btn.GetSize()[1]))
         win.Popup()
-
-    # ---------------------------------------------------------
 
     def on_start(self):
         """
         Builds FFmpeg command arguments
-
         """
-        fsource = self.parent.file_src
+        fsource = self.state.file_src
         ftext = os.path.join(self.cachedir, "tmp", "flist.txt")
 
-        diff = compare_media_param(self.parent.data_files)
+        diff = compare_media_param(self.state.data_files)
         if diff[0] == "error":
             wx.MessageBox(diff[1], "Videomass", wx.ICON_ERROR, self)
             return
@@ -233,18 +196,13 @@ class Conc_Demuxer(wx.Panel):
             return
 
         self.mediatype = diff[1]
-        textstr = []
-        self.ext = os.path.splitext(self.parent.file_src[0])[1].split(".")[1]
-        self.duration = sum(self.parent.duration)
-        for f in self.parent.file_src:
-            escaped = f.replace(r"'", r"'\''")  # need escaping some chars
-            textstr.append(f"file '{escaped}'")
+        self.ext = os.path.splitext(fsource[0])[1].lstrip(".")
+        self.duration = sum(self.state.duration)
+        # need escaping some chars on textstr
+        textstr = [f"file '{f.replace(chr(39), chr(39) + chr(92) + chr(39) + chr(39))}'" for f in fsource]
         self.args = (
             ftext,
-            (
-                "-map 0:v? -map_chapters 0 "
-                "-map 0:s? -map 0:a? -map_metadata 0 -c copy"
-            ),
+            "-map 0:v? -map_chapters 0 -map 0:s? -map 0:a? -map_metadata 0 -c copy",
         )
         with open(ftext, "w", encoding="utf-8") as txt:
             txt.write("\n".join(textstr))
@@ -255,23 +213,18 @@ class Conc_Demuxer(wx.Panel):
             self.appdata["outputdir_asinput"],
             self.appdata["filesuffix"],
             self.ext,
-            self.parent.outputnames,
+            self.state.outputnames,
         )
-        if not checking:  # User changing idea or not such files exist
+        if not checking:
             return
-        newfile = checking[1]
 
-        self.build_args(self.parent.file_src, newfile[0])
-
-    # -----------------------------------------------------------
+        self.build_args(fsource, checking[1][0])
 
     def build_args(self, filesrc, newfile):
         """
         Redirect to processing
-
         """
         logname = "Concatenate Media File.log"
-
         kwargs = {
             "logname": logname,
             "type": "concat_demuxer",
@@ -284,37 +237,29 @@ class Conc_Demuxer(wx.Panel):
             "end-time": "",
             "preset name": "Concatenate media files",
         }
-        keyval = self.update_dict(newfile, os.path.dirname(newfile))
-        ending = Formula(
+        keyval = self.update_dict(newfile)
+        with Formula(
             self,
             (700, 170),
-            self.parent.movetotrash,
-            self.parent.emptylist,
+            self.state.movetotrash,
+            self.state.emptylist,
             **keyval,
-        )
-        if ending.ShowModal() == wx.ID_OK:
-            (self.parent.movetotrash, self.parent.emptylist) = (
-                ending.getvalue()
-            )
-            self.parent.switch_to_processing(
-                kwargs["type"], logname, datalist=kwargs
-            )
+        ) as ending:
+            if ending.ShowModal() == wx.ID_OK:
+                self.state.movetotrash, self.state.emptylist = ending.getvalue()
+                pub.sendMessage(
+                    "START_PROCESSING",
+                    proc_type=kwargs["type"],
+                    logname=logname,
+                    datalist=kwargs,
+                )
 
-    # -----------------------------------------------------------
-
-    def update_dict(self, newfile, destdir):
+    def update_dict(self, dest_path):
         """
         Update information before send to epilogue
-
         """
-        lenfile = len(self.parent.file_src)
+        lenfile = len(self.state.file_src)
         dur = integer_to_time(self.duration)
-        dest = os.path.join(destdir, newfile)
-
-        keys = _(
-            "Items to concatenate\nFile destination\nOutput Format"
-            "\nOutput multimedia type\nDuration"
-        )
-        vals = f"{lenfile}\n{dest}\n{self.ext}\n{self.mediatype}\n{dur}"
-
+        keys = _("Items to concatenate\nFile destination\nOutput Format\nOutput multimedia type\nDuration")
+        vals = f"{lenfile}\n{dest_path}\n{self.ext}\n{self.mediatype}\n{dur}"
         return {"key": keys, "val": vals}

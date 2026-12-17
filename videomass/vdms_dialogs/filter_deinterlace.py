@@ -55,15 +55,11 @@ class Deinterlace(wx.Dialog):
 
         wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE)
 
-        self.enable_opt = wx.ToggleButton(
-            self, wx.ID_ANY, _("Advanced Options")
-        )
+        self.enable_opt = wx.ToggleButton(self, wx.ID_ANY, _("Advanced Options"))
         box0 = wx.StaticBox(self, wx.ID_ANY, (_("Deinterlace")))
         zone1 = wx.StaticBoxSizer(box0, wx.VERTICAL)
 
-        self.ckbx_deintW3fdif = wx.CheckBox(
-            box0, wx.ID_ANY, (_("Deinterlaces with w3fdif filter"))
-        )
+        self.ckbx_deintW3fdif = wx.CheckBox(box0, wx.ID_ANY, (_("Deinterlaces with w3fdif filter")))
         self.rdbx_w3fdif = wx.RadioBox(
             box0,
             wx.ID_ANY,
@@ -80,9 +76,7 @@ class Deinterlace(wx.Dialog):
             majorDimension=0,
             style=wx.RA_SPECIFY_ROWS,
         )
-        self.ckbx_deintYadif = wx.CheckBox(
-            box0, wx.ID_ANY, (_("Deinterlaces with yadif filter"))
-        )
+        self.ckbx_deintYadif = wx.CheckBox(box0, wx.ID_ANY, (_("Deinterlaces with yadif filter")))
         yadif = [
             ("0, send_frame"),
             ("1, send_field"),
@@ -115,9 +109,7 @@ class Deinterlace(wx.Dialog):
         )
         box1 = wx.StaticBox(self, wx.ID_ANY, (_("Interlace")))
         zone2 = wx.StaticBoxSizer(box1, wx.VERTICAL)
-        self.ckbx_interlace = wx.CheckBox(
-            box1, wx.ID_ANY, (_("Interlaces with interlace filter"))
-        )
+        self.ckbx_interlace = wx.CheckBox(box1, wx.ID_ANY, (_("Interlaces with interlace filter")))
         self.rdbx_inter_scan = wx.RadioBox(
             box1,
             wx.ID_ANY,
@@ -161,34 +153,16 @@ class Deinterlace(wx.Dialog):
         self.rdbx_inter_scan.Disable()
         self.rdbx_inter_lowpass.Disable()
 
-        self.ckbx_deintW3fdif.SetToolTip(
-            _("Deinterlace the input video with `w3fdif` filter")
-        )
-        self.rdbx_w3fdif.SetToolTip(
-            _("Set the interlacing filter coefficients.")
-        )
-        self.rdbx_w3fdif_d.SetToolTip(
-            _("Specify which frames to deinterlace.")
-        )
-        toolt = _(
-            "Deinterlace the input video with `yadif` filter. "
-            "Using FFmpeg, this is the best and fastest choice"
-        )
+        self.ckbx_deintW3fdif.SetToolTip(_("Deinterlace the input video with `w3fdif` filter"))
+        self.rdbx_w3fdif.SetToolTip(_("Set the interlacing filter coefficients."))
+        self.rdbx_w3fdif_d.SetToolTip(_("Specify which frames to deinterlace."))
+        toolt = _("Deinterlace the input video with `yadif` filter. Using FFmpeg, this is the best and fastest choice")
         self.ckbx_deintYadif.SetToolTip(toolt)
-        self.rdbx_Yadif_mode.SetToolTip(
-            _("mode\nThe interlacing mode to adopt.")
-        )
-        toolt = _(
-            "parity\nThe picture field parity assumed for the "
-            "input interlaced video."
-        )
+        self.rdbx_Yadif_mode.SetToolTip(_("mode\nThe interlacing mode to adopt."))
+        toolt = _("parity\nThe picture field parity assumed for the input interlaced video.")
         self.rdbx_Yadif_parity.SetToolTip(toolt)
-        self.rdbx_Yadif_deint.SetToolTip(
-            _("Specify which frames to deinterlace.")
-        )
-        self.ckbx_interlace.SetToolTip(
-            _("Simple interlacing filter from progressive contents.")
-        )
+        self.rdbx_Yadif_deint.SetToolTip(_("Specify which frames to deinterlace."))
+        self.ckbx_interlace.SetToolTip(_("Simple interlacing filter from progressive contents."))
         toolt = _(
             "scan:\ndetermines whether the interlaced frame is "
             "taken from the even (tff - default) or odd (bff) "
@@ -362,10 +336,7 @@ class Deinterlace(wx.Dialog):
         radiobox control for setting the additional parameter
         to `simple` or `complex`, default is `complex`.
         """
-        val = (
-            f"w3fdif=filter={self.rdbx_w3fdif.GetStringSelection()}:"
-            f"deint={self.rdbx_w3fdif_d.GetStringSelection()}"
-        )
+        val = f"w3fdif=filter={self.rdbx_w3fdif.GetStringSelection()}:deint={self.rdbx_w3fdif_d.GetStringSelection()}"
         self.cmd_opt["deinterlace"] = val
 
     # ------------------------------------------------------------------#
@@ -376,10 +347,7 @@ class Deinterlace(wx.Dialog):
         radiobox control for setting the additional parameters
         to `all` or `interlaced`, default is `all`.
         """
-        val = (
-            f"w3fdif=filter={self.rdbx_w3fdif.GetStringSelection()}:"
-            f"deint={self.rdbx_w3fdif_d.GetStringSelection()}"
-        )
+        val = f"w3fdif=filter={self.rdbx_w3fdif.GetStringSelection()}:deint={self.rdbx_w3fdif_d.GetStringSelection()}"
         self.cmd_opt["deinterlace"] = val
 
     # ------------------------------------------------------------------#
@@ -474,10 +442,7 @@ class Deinterlace(wx.Dialog):
         When `interlace` is enabled, even enables the `Scanning mode`
         radiobox control for setting additional parameters.
         """
-        val = (
-            f"interlace={self.rdbx_inter_scan.GetStringSelection()}:"
-            f"{self.rdbx_inter_lowpass.GetStringSelection()}"
-        )
+        val = f"interlace={self.rdbx_inter_scan.GetStringSelection()}:{self.rdbx_inter_lowpass.GetStringSelection()}"
         self.cmd_opt["interlace"] = val
 
     # ------------------------------------------------------------------#
@@ -488,10 +453,7 @@ class Deinterlace(wx.Dialog):
         `Set vertical low-pass filter` radiobox control
         for setting additional parameters.
         """
-        val = (
-            f"interlace={self.rdbx_inter_scan.GetStringSelection()}:"
-            f"{self.rdbx_inter_lowpass.GetStringSelection()}"
-        )
+        val = f"interlace={self.rdbx_inter_scan.GetStringSelection()}:{self.rdbx_inter_lowpass.GetStringSelection()}"
         self.cmd_opt["interlace"] = val
 
     # ------------------------------------------------------------------#

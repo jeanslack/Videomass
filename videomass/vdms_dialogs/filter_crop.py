@@ -85,9 +85,7 @@ class Actor(wx.lib.statbmp.GenStaticBitmap):
         self.startpos = 0, 0  # start x,y axis on initial clicked
         self.bc = wx.Colour(255, 0, 0, 255)  # background color
 
-        wx.lib.statbmp.GenStaticBitmap.__init__(
-            self, parent, -1, bitmap, **kwargs
-        )
+        wx.lib.statbmp.GenStaticBitmap.__init__(self, parent, -1, bitmap, **kwargs)
         self.bitmap = bitmap
 
         if self.ostype == "Windows":
@@ -165,9 +163,7 @@ class Actor(wx.lib.statbmp.GenStaticBitmap):
         if self.rect.IsEmpty() is False:
             dc.SetPen(wx.Pen(self.bc, 1, wx.PENSTYLE_SOLID))
             # Fill color with 20% transparency (alpha = 51 out of 255)
-            bcolor = wx.Colour(
-                self.bc.Red(), self.bc.Green(), self.bc.Blue(), 51
-            )
+            bcolor = wx.Colour(self.bc.Red(), self.bc.Green(), self.bc.Blue(), 51)
             dc.SetBrush(wx.Brush(bcolor))
             dc.DrawRectangle(self.rect)
 
@@ -245,15 +241,11 @@ class Crop(wx.Dialog):
         self.mills = tcheck["millis"]
         wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE)
         sizerBase = wx.BoxSizer(wx.VERTICAL)
-        self.panelrect = wx.Panel(
-            self, wx.ID_ANY, size=(self.w_scaled, self.h_scaled)
-        )
+        self.panelrect = wx.Panel(self, wx.ID_ANY, size=(self.w_scaled, self.h_scaled))
         sizerBase.Add(self.panelrect, 0, wx.ALL | wx.CENTER, 5)
         sizersize = wx.BoxSizer(wx.VERTICAL)
         sizerBase.Add(sizersize, 0, wx.ALL | wx.CENTER, 5)
-        msg = _("Source size: {0} x {1} pixels").format(
-            self.width, self.height
-        )
+        msg = _("Source size: {0} x {1} pixels").format(self.width, self.height)
         self.label1 = wx.StaticText(
             self,
             wx.ID_ANY,
@@ -261,9 +253,7 @@ class Crop(wx.Dialog):
             style=wx.ST_NO_AUTORESIZE | wx.ALIGN_CENTRE_HORIZONTAL,
         )
         sizersize.Add(self.label1, 0, wx.CENTER | wx.EXPAND)
-        self.btn_color = csel.ColourSelect(
-            self, -1, _("Crop color"), self.pencolor
-        )
+        self.btn_color = csel.ColourSelect(self, -1, _("Crop color"), self.pencolor)
         sizersize.Add(self.btn_color, 0, wx.CENTER | wx.ALL, 5)
         msg = _("Search for a specific frame")
         sbox0 = wx.StaticBox(self, wx.ID_ANY, (msg))
@@ -318,9 +308,7 @@ class Crop(wx.Dialog):
         grid_sizerBase.Add(self.spin_x, 0, wx.ALL | wx.CENTRE, 5)
 
         self.btn_centre = wx.Button(sbox1, wx.ID_ANY, _("Center"))
-        grid_sizerBase.Add(
-            self.btn_centre, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5
-        )
+        grid_sizerBase.Add(self.btn_centre, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
         self.spin_w = wx.SpinCtrl(
             sbox1,
             wx.ID_ANY,
@@ -333,9 +321,7 @@ class Crop(wx.Dialog):
         grid_sizerBase.Add(self.spin_w, 0, wx.ALL | wx.CENTRE, 5)
 
         label_width = wx.StaticText(sbox1, wx.ID_ANY, (_("Width")))
-        grid_sizerBase.Add(
-            label_width, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 5
-        )
+        grid_sizerBase.Add(label_width, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 5)
         self.spin_y = wx.SpinCtrl(
             sbox1,
             wx.ID_ANY,
@@ -387,16 +373,10 @@ class Crop(wx.Dialog):
             self.label1.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL))
 
         self.SetTitle(_("Crop Tool"))
-        self.btn_color.SetToolTip(
-            _("Choose the color to draw the cropping area")
-        )
+        self.btn_color.SetToolTip(_("Choose the color to draw the cropping area"))
         self.spin_w.SetToolTip(_("Crop to width"))
-        self.spin_y.SetToolTip(
-            _("Move vertically (set to -1 to center the vertical axis)")
-        )
-        self.spin_x.SetToolTip(
-            _("Move horizontally (set to -1 to center the horizontal axis)")
-        )
+        self.spin_y.SetToolTip(_("Move vertically (set to -1 to center the vertical axis)"))
+        self.spin_x.SetToolTip(_("Move horizontally (set to -1 to center the horizontal axis)"))
         self.spin_h.SetToolTip(_("Crop to height"))
 
         # ----- Set layout
@@ -502,9 +482,7 @@ class Crop(wx.Dialog):
 
         msg = _("Please wait...\nLoading image.")
         parent = self.GetParent()
-        data = generic_operation_process(
-            args, editor="Crop", msg=msg, parent=parent, showlog=False
-        )
+        data = generic_operation_process(args, editor="Crop", msg=msg, parent=parent, showlog=False)
         if data:
             self._set_controls_enabled(False)
             self.label1.SetLabel(_("Preview unavailable"))

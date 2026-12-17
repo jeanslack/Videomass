@@ -122,9 +122,7 @@ def open_default_application(pathname):
 # ------------------------------------------------------------------------
 
 
-def get_volume_data(
-    filename, detect: list, gain="-1.0", target="PEAK", audiomap=""
-) -> tuple:
+def get_volume_data(filename, detect: list, gain="-1.0", target="PEAK", audiomap="") -> tuple:
     """
     Given a filename, a detect object from `VolumeDetectThread`
     and a target level, it returns a volumedata object with
@@ -145,10 +143,7 @@ def get_volume_data(
         volumedata.append(str(offset))
         result = float(maxvol) - float(offset)
         volumedata.append(str(result))
-        if float(maxvol) == float(gain):
-            volume = "  "
-        else:
-            volume = f"-filter:a:{audiomap} volume={-offset:f}dB"
+        volume = "  " if float(maxvol) == float(gain) else f"-filter:a:{audiomap} volume={-offset:f}dB"
         volumedata.append(volume)
 
     elif target == "RMS":
@@ -160,10 +155,7 @@ def get_volume_data(
         volumedata.append(str(offset))
         result = float(maxvol) - offset
         volumedata.append(str(result))
-        if offset == 0.0:
-            volume = "  "
-        else:
-            volume = f"-filter:a:{audiomap} volume={-offset:f}dB"
+        volume = "  " if offset == 0.0 else f"-filter:a:{audiomap} volume={-offset:f}dB"
         volumedata.append(volume)
 
     return tuple(volumedata)
@@ -253,9 +245,7 @@ def to_bytes(string):
 # ------------------------------------------------------------------------
 
 
-def time_to_integer(
-    timef: str = "0", sec: bool = False, rnd: bool = False
-) -> int:
+def time_to_integer(timef: str = "0", sec: bool = False, rnd: bool = False) -> int:
     """
     Converts strings representing the 24-hour clock format
     (00:00:00 to 23:59:59.999...) to an integer equivalent
@@ -312,9 +302,7 @@ def time_to_integer(
         return 0
 
     if rnd:
-        rounded_sec = int(
-            total_seconds.quantize(Decimal(1), rounding=ROUND_HALF_UP)
-        )
+        rounded_sec = int(total_seconds.quantize(Decimal(1), rounding=ROUND_HALF_UP))
         return rounded_sec if sec else rounded_sec * 1000
 
     return int(total_seconds) if sec else int(total_seconds * 1000)
@@ -323,9 +311,7 @@ def time_to_integer(
 # ------------------------------------------------------------------------
 
 
-def integer_to_time(
-    integer: int = 0, mills: bool = True, rnd: bool = False
-) -> str:
+def integer_to_time(integer: int = 0, mills: bool = True, rnd: bool = False) -> str:
     """
     Converts integers to 24-hour clock format calculating in
     sexagesimal format. Accept an `int` object, such as 2998.
@@ -359,11 +345,7 @@ def integer_to_time(
     # truncates; otherwise, it adds one full second.
     if not mills and rnd:
         remainder = integer % 1000
-        integer = (
-            (integer + 1000 - remainder)
-            if remainder >= 500
-            else (integer - remainder)
-        )
+        integer = (integer + 1000 - remainder) if remainder >= 500 else (integer - remainder)
 
     # The sexagesimal division should never produce ":60"
     minutes, sec_remainder = divmod(integer, 60000)
@@ -434,10 +416,7 @@ def copydir_recursively(srcdir, destdir, extraname=None):
     as the final name.
 
     """
-    if extraname:
-        dest = os.path.join(destdir, extraname)
-    else:
-        dest = os.path.join(destdir, os.path.basename(srcdir))
+    dest = os.path.join(destdir, extraname) if extraname else os.path.join(destdir, os.path.basename(srcdir))
     try:
         shutil.copytree(str(srcdir), str(dest))
 
@@ -561,9 +540,7 @@ def trailing_name_with_prog_digit(destpath, argname) -> str:
 
     if alreadynumbered:
         prog = max(alreadynumbered) + 1
-        newdirname = os.path.join(
-            destpath, f"{name} - {str(prog).zfill(2)}" + ext
-        )
+        newdirname = os.path.join(destpath, f"{name} - {str(prog).zfill(2)}" + ext)
     else:
         newdirname = os.path.join(destpath, f"{name} - 01" + ext)
 
@@ -608,9 +585,7 @@ def leading_name_with_prog_digit(destpath, argname) -> str:
 
     if alreadynumbered:
         prog = max(alreadynumbered) + 1
-        newdirname = os.path.join(
-            destpath, f"{str(prog).zfill(2)} - {name}" + ext
-        )
+        newdirname = os.path.join(destpath, f"{str(prog).zfill(2)} - {name}" + ext)
     else:
         newdirname = os.path.join(destpath, f"01 - {name}" + ext)
 

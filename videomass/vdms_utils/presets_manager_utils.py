@@ -45,9 +45,7 @@ def supported_formats(supp, file_sources):
         for src in file_sources:
             if os.path.splitext(src)[1].split(".")[1] not in items:
                 ext = os.path.splitext(src)[1].split(".")[1]
-                errors[f'"{src}"'] = _(
-                    "Supports ({0}) formats only, not ({1})"
-                ).format(supp, ext)
+                errors[f'"{src}"'] = _("Supports ({0}) formats only, not ({1})").format(supp, ext)
         if errors:
             msg = _("File formats not supported by the selected profile")
             with ListWarning(

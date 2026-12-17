@@ -96,10 +96,7 @@ def load_json_file_queue(newincoming=None):
     for ck in newdata:
         for key in keys:
             if key not in ck:
-                msg = _(
-                    "ERROR: Keys mismatched for requested data.\n"
-                    "Invalid file: «{0}»"
-                ).format(newincoming)
+                msg = _("ERROR: Keys mismatched for requested data.\nInvalid file: «{0}»").format(newincoming)
                 wx.MessageBox(
                     msg,
                     "Videomass",
@@ -152,10 +149,7 @@ def extend_data_queue(parent, currentqueue: list, newqueue: list) -> list:
         choices = (
             _("Replace occurrences with items from the imported queue."),
             _("Add only the currently missing items to the queue."),
-            _(
-                "Remove the current queue and replace it with the imported "
-                "one."
-            ),
+            _("Remove the current queue and replace it with the imported one."),
         )
         selected = None
         with SingleChoice(
@@ -169,18 +163,10 @@ def extend_data_queue(parent, currentqueue: list, newqueue: list) -> list:
                 selected = dlg.getvalue()
 
         if selected == 0:
-            currentqueue[:] = [
-                item
-                for item in currentqueue
-                if item["destination"] not in new_dests
-            ]
+            currentqueue[:] = [item for item in currentqueue if item["destination"] not in new_dests]
             currentqueue.extend(newqueue)
         elif selected == 1:
-            currentqueue.extend(
-                item
-                for item in newqueue
-                if item["destination"] not in orig_dests
-            )
+            currentqueue.extend(item for item in newqueue if item["destination"] not in orig_dests)
         elif selected == 2:
             currentqueue[:] = newqueue
         else:

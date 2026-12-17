@@ -56,9 +56,7 @@ class AudioProperties(wx.Dialog):
         self.bitrate = audiodata.bitrate
         self.bitdepth = audiodata.bitdepth
 
-        wx.Dialog.__init__(
-            self, parent, -1, title=args[1], style=wx.DEFAULT_DIALOG_STYLE
-        )
+        wx.Dialog.__init__(self, parent, -1, title=args[1], style=wx.DEFAULT_DIALOG_STYLE)
         sizerbase = wx.BoxSizer(wx.VERTICAL)
         boxctrls = wx.BoxSizer(wx.HORIZONTAL)
         sizerbase.Add(boxctrls, 0, wx.ALL | wx.CENTRE, 0)

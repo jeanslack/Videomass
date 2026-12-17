@@ -276,9 +276,7 @@ class Vp9_WebM(scrolled.ScrolledPanel):
         boxcrf = wx.BoxSizer(wx.HORIZONTAL)
         labqtz = wx.StaticText(self, wx.ID_ANY, "CRF:")
         boxcrf.Add(labqtz, 0, wx.ALIGN_CENTER, 2)
-        self.slider_crf = wx.Slider(
-            self, wx.ID_ANY, 30, -1, 63, size=(250, -1), style=wx.SL_HORIZONTAL
-        )
+        self.slider_crf = wx.Slider(self, wx.ID_ANY, 30, -1, 63, size=(250, -1), style=wx.SL_HORIZONTAL)
         boxcrf.Add(self.slider_crf, 0, wx.LEFT | wx.ALIGN_CENTER, 2)
         self.labqtzmt = wx.StaticText(self, wx.ID_ANY, "")
         boxcrf.Add(self.labqtzmt, 0, wx.LEFT | wx.ALIGN_CENTER, 2)
@@ -471,10 +469,7 @@ class Vp9_WebM(scrolled.ScrolledPanel):
         self.SetAutoLayout(1)
         self.SetupScrolling()
 
-        tip = _(
-            "Reloads the selected video encoder settings. "
-            "Changes will be discarded."
-        )
+        tip = _("Reloads the selected video encoder settings. Changes will be discarded.")
         self.btn_reset.SetToolTip(tip)
         tip = _(
             "Constant rate factor. Lower values correspond to higher "
@@ -484,14 +479,9 @@ class Vp9_WebM(scrolled.ScrolledPanel):
         self.slider_crf.SetToolTip(tip)
         tip = _("Number of tile rows to use, default changes per resolution")
         self.cmb_trows.SetToolTip(tip)
-        tip = _(
-            "Number of tile columns to use, default changes per resolution"
-        )
+        tip = _("Number of tile columns to use, default changes per resolution")
         self.cmb_tcols.SetToolTip(tip)
-        tip = _(
-            "Set the Group Of Picture (GOP). Set to -1 to disable "
-            "this control."
-        )
+        tip = _("Set the Group Of Picture (GOP). Set to -1 to disable this control.")
         self.spin_gop.SetToolTip(tip)
         tip = _("It can reduce the file size, but takes longer.")
         self.ckbx_pass.SetToolTip(tip)
@@ -501,10 +491,7 @@ class Vp9_WebM(scrolled.ScrolledPanel):
             "disable this control."
         )
         self.spin_minr.SetToolTip(tip)
-        tip = _(
-            "Specifies a maximum tolerance. Requires bufsize to be set. "
-            "Set to -1 to disable this control."
-        )
+        tip = _("Specifies a maximum tolerance. Requires bufsize to be set. Set to -1 to disable this control.")
         self.spin_maxr.SetToolTip(tip)
         tip = _(
             "Set ratecontrol buffer size, which determines the "

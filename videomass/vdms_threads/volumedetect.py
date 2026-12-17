@@ -34,11 +34,11 @@ import wx
 from pubsub import pub
 
 from videomass.vdms_io.make_filelog import tolog
-from videomass.vdms_utils.thread_utils import BaseVideomassThread
+from videomass.vdms_threads.base_ffmpeg_thr import BaseFFmpegThread
 from videomass.vdms_utils.utils import split_args
 
 
-class VolumeDetectThread(BaseVideomassThread):
+class VolumeDetectThread(BaseFFmpegThread):
     """
     Run FFmpeg subprocess as a separate thread to get
     audio volume peak level data required for audio normalization
@@ -106,11 +106,7 @@ class VolumeDetectThread(BaseVideomassThread):
             *split_args("-af volumedetect -vn -sn -dn -f null "),
             nul,
         ]
-        cmd_log = (
-            subprocess.list2cmdline(cmd)
-            if self.appdata["ostype"] == "Windows"
-            else shlex.join(cmd)
-        )
+        cmd_log = subprocess.list2cmdline(cmd) if self.appdata["ostype"] == "Windows" else shlex.join(cmd)
 
         tolog(
             f"INFO: VIDEOMASS COMMAND: {cmd_log}",

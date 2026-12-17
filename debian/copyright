@@ -1,16 +1,22 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: videomass
-Upstream-Contact: Gianluca Pernigotto jeanlucperni@gmail.com
+Upstream-Contact: Gianluca Pernigotto <jeanlucperni@gmail.com>
 Source: https://github.com/jeanslack/Videomass
-#
-# Please double check copyright with the licensecheck(1) command.
 
-Files:     *
-Copyright: 2026 Gianluca Pernigotto
-License:   FSFAP
- All files are part of Videomass.
- .
- Videomass is free software: you can redistribute it and/or modify
+Files: *
+Copyright: 2015-2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+License: GPL-3+
+
+Files: debian/*
+Copyright: 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+License: GPL-3+
+
+Files: xdg/io.github.jeanslack.videomass.appdata.xml
+Copyright: 2015-2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+License: CC0-1.0
+
+License: GPL-3+
+ Videomass is free software; you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
  the Free Software Foundation, either version 3 of the License, or
  (at your option) any later version.
@@ -21,17 +27,11 @@ License:   FSFAP
  GNU General Public License for more details.
  .
  You should have received a copy of the GNU General Public License
- along with Videomass.  If not, see <http://www.gnu.org/licenses/>.
+ along with Videomass.  If not, see <https://gnu.org>.
  .
  On Debian systems, the complete text of the GNU General Public License
  Version 3 can be found in `/usr/share/common-licenses/GPL-3'.
 
-
-#----------------------------------------------------------------------------
-# xml and html files (skipped):
-#
-#         xdg/io.github.jeanslack.videomass.appdata.xml
-
-#----------------------------------------------------------------------------
-# Files marked as NO_LICENSE_TEXT_FOUND may be covered by the following
-# license/copyright files.
+License: CC0-1.0
+ On Debian systems, the complete text of the CC0 1.0 Universal license
+ can be found in `/usr/share/common-licenses/CC0-1.0'.

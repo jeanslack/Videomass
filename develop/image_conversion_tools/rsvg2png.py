@@ -67,9 +67,7 @@ def svg2png(delete, paths, parameters, outputdir, recursive: bool = False):
             cmd.append(str(val))
 
     for path in paths:
-        for files in glob.iglob(
-            os.path.join(path, recurs, "*.svg"), recursive=recursive
-        ):
+        for files in glob.iglob(os.path.join(path, recurs, "*.svg"), recursive=recursive):
             out = outputdir if outputdir else os.path.dirname(files)
             basename = os.path.splitext(os.path.basename(files))
             saveto = os.path.join(out, f"{basename[0]}.{outext}")
@@ -160,11 +158,7 @@ def main():
         "--recursive",
         action="store_true",
         required=False,
-        help=(
-            "Recursive use (please be careful "
-            "when used with "
-            "the `-r` argument)"
-        ),
+        help=("Recursive use (please be careful when used with the `-r` argument)"),
     )
     parser.add_argument(
         "-o",
@@ -177,20 +171,14 @@ def main():
 
     for pth in args.paths:
         if not os.path.isdir(pth):
-            raise NotADirectoryError(
-                f"Invalid or inexistent pathname for inputdir '{pth}'"
-            )
+            raise NotADirectoryError(f"Invalid or inexistent pathname for inputdir '{pth}'")
 
     if args.output and not os.path.isdir(args.output):
-        raise NotADirectoryError(
-            f"Invalid or inexistent pathname for outputdir '{args.output}'"
-        )
+        raise NotADirectoryError(f"Invalid or inexistent pathname for outputdir '{args.output}'")
 
     if args.format == "svg" and not args.output:
         raise FileExistsError(
-            "Could not overwrite the SVG files themselves. "
-            "You must provide an output pathname using the "
-            "`-o` argument."
+            "Could not overwrite the SVG files themselves. You must provide an output pathname using the `-o` argument."
         )
 
     adds = {

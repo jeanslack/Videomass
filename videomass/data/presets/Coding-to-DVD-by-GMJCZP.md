@@ -223,17 +223,28 @@ E_INTER=16,20,24,28,36,42,46,52,20,24,28,36,42,46,52,58,24,28,36,42,46,52,58,62,
 #---------------------------------------------------------------
 if [ "$SOURCEFILE" == "" ] && [ "$TARGETFILE" == "" ]; then
     echo ''
-    echo -pass 1 -vcodec mpeg2video -maxrate $VBV_MBR -bufsize $VBV_MBS -g $E_MIK -bf $E_MBF -bidir_refine 0 -b_strategy $E_ABF -brd_scale $E_SBF -b_sensitivity $E_DBF -dc $E_DC -q:v $E_FQ -intra_vlc true -intra_matrix $E_INTRA -inter_matrix $E_INTER -an -f mpeg2video
+    echo -pass 1 -vcodec mpeg2video -maxrate $VBV_MBR -bufsize $VBV_MBS -g $E_MIK -bf $E_MBF -bidir_refine 0 -b_strategy $E_ABF -brd_scale $E_SBF \
+-b_sensitivity $E_DBF -dc $E_DC -q:v $E_FQ -intra_vlc true -intra_matrix $E_INTRA -inter_matrix $E_INTER -an -f mpeg2video
 
     echo ''
-    echo -pass 2 -vcodec mpeg2video -b:v $E_BR -maxrate $VBV_MBR -bufsize $VBV_MBS -g $E_MIK -bf $E_MBF -bidir_refine 0 -sc_threshold $E_TSD -b_sensitivity $E_DBF -me_range $E_RME -mpv_flags mv0+naq -mv0_threshold 0 -mbd $E_RDO -mbcmp $E_CMB -precmp $E_CMP -subcmp $E_CMP -cmp $E_CMP -skip_cmp $E_CMS -dia_size $E_DIA -pre_dia_size $E_DIA -last_pred $E_AMP -dc $E_DC -lmin $E_MLM -mblmin $E_MBL -qmin $E_MQ -qcomp $E_VQ -intra_vlc true -intra_matrix $E_INTRA -inter_matrix $E_INTER -f mpeg2video -color_primaries 5 -color_trc 5 -colorspace 5 -color_range 1 -aspect $E_DAR -s $E_SZE
+    echo -pass 2 -vcodec mpeg2video -b:v $E_BR -maxrate $VBV_MBR -bufsize $VBV_MBS -g $E_MIK -bf $E_MBF -bidir_refine 0 -sc_threshold $E_TSD \
+-b_sensitivity $E_DBF -me_range $E_RME -mpv_flags mv0+naq -mv0_threshold 0 -mbd $E_RDO -mbcmp $E_CMB -precmp $E_CMP -subcmp $E_CMP \
+-cmp $E_CMP -skip_cmp $E_CMS -dia_size $E_DIA -pre_dia_size $E_DIA -last_pred $E_AMP -dc $E_DC -lmin $E_MLM -mblmin $E_MBL -qmin $E_MQ \
+-qcomp $E_VQ -intra_vlc true -intra_matrix $E_INTRA -inter_matrix $E_INTER -f mpeg2video -color_primaries 5 -color_trc 5 -colorspace 5 \
+-color_range 1 -aspect $E_DAR -s $E_SZE
 
 else
     # First pass
-    ffmpeg -hide_banner -i "${SOURCEFILE}" -pass 1 -vcodec mpeg2video -maxrate $VBV_MBR -bufsize $VBV_MBS -g $E_MIK -bf $E_MBF -bidir_refine 0 -b_strategy $E_ABF -brd_scale $E_SBF -b_sensitivity $E_DBF -dc $E_DC -q:v $E_FQ -intra_vlc true -intra_matrix $E_INTRA -inter_matrix $E_INTER -an -f mpeg2video -y /dev/null
+    ffmpeg -hide_banner -i "${SOURCEFILE}" -pass 1 -vcodec mpeg2video -maxrate $VBV_MBR -bufsize $VBV_MBS -g $E_MIK -bf $E_MBF -bidir_refine 0 \
+-b_strategy $E_ABF -brd_scale $E_SBF -b_sensitivity $E_DBF -dc $E_DC -q:v $E_FQ -intra_vlc true -intra_matrix $E_INTRA -inter_matrix $E_INTER -an \
+-f mpeg2video -y /dev/null
 
     # Second pass
-    ffmpeg -hide_banner -i "${SOURCEFILE}" -pass 2 -vcodec mpeg2video -b:v $E_BR -maxrate $VBV_MBR -bufsize $VBV_MBS -g $E_MIK -bf $E_MBF -bidir_refine 0 -sc_threshold $E_TSD -b_sensitivity $E_DBF -me_range $E_RME -mpv_flags mv0+naq -mv0_threshold 0 -mbd $E_RDO -mbcmp $E_CMB -precmp $E_CMP -subcmp $E_CMP -cmp $E_CMP -skip_cmp $E_CMS -dia_size $E_DIA -pre_dia_size $E_DIA -last_pred $E_AMP -dc $E_DC -lmin $E_MLM -mblmin $E_MBL -qmin $E_MQ -qcomp $E_VQ -intra_vlc true -intra_matrix $E_INTRA -inter_matrix $E_INTER -f mpeg2video -color_primaries 5 -color_trc 5 -colorspace 5 -color_range 1 -aspect $E_DAR -s $E_SZE -y "${TARGETFILE}"
+    ffmpeg -hide_banner -i "${SOURCEFILE}" -pass 2 -vcodec mpeg2video -b:v $E_BR -maxrate $VBV_MBR -bufsize $VBV_MBS -g $E_MIK -bf $E_MBF \
+-bidir_refine 0 -sc_threshold $E_TSD -b_sensitivity $E_DBF -me_range $E_RME -mpv_flags mv0+naq -mv0_threshold 0 -mbd $E_RDO -mbcmp $E_CMB \
+-precmp $E_CMP -subcmp $E_CMP -cmp $E_CMP -skip_cmp $E_CMS -dia_size $E_DIA -pre_dia_size $E_DIA -last_pred $E_AMP -dc $E_DC -lmin $E_MLM \
+-mblmin $E_MBL -qmin $E_MQ -qcomp $E_VQ -intra_vlc true -intra_matrix $E_INTRA -inter_matrix $E_INTER -f mpeg2video -color_primaries 5 \
+-color_trc 5 -colorspace 5 -color_range 1 -aspect $E_DAR -s $E_SZE -y "${TARGETFILE}"
 fi
 
 ```

@@ -44,9 +44,7 @@ def resolve_suffix(raw_suffix):
         return ""
 
     now = datetime.now()
-    safe_user = "".join(
-        c for c in getpass.getuser() if c.isalnum() or c in ("_", "-")
-    )
+    safe_user = "".join(c for c in getpass.getuser() if c.isalnum() or c in ("_", "-"))
 
     resolved = raw_suffix
     resolved = resolved.replace("{datetime}", now.strftime("%Y%m%d_%H%M%S"))
@@ -156,20 +154,14 @@ def check_files(*args, checkexists=True):
         return None
 
     app = wx.GetApp()
-    always_suffix = getattr(app, "appset", {}).get(
-        "always_apply_suffix", False
-    )
+    always_suffix = getattr(app, "appset", {}).get("always_apply_suffix", False)
     active_suffix = suffix if (always_suffix or same_destin) else ""
 
     file_dest = []  # output path names (not files)
 
     for path, fname in zip(file_sources, outputnames, strict=True):
         out_dir = os.path.dirname(path) if same_destin else dir_destin
-        out_ext = (
-            os.path.splitext(os.path.basename(path))[1]
-            if not extout
-            else f".{extout}"
-        )
+        out_ext = os.path.splitext(os.path.basename(path))[1] if not extout else f".{extout}"
         resolved_suf = resolve_suffix(active_suffix)
         pathname = os.path.join(out_dir, f"{fname}{resolved_suf}{out_ext}")
         file_dest.append(pathname)

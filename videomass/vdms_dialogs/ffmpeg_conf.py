@@ -54,9 +54,7 @@ class FFmpegConf(wx.Dialog):
         wx.Dialog.__init__(
             self,
             None,
-            style=wx.DEFAULT_DIALOG_STYLE
-            | wx.RESIZE_BORDER
-            | wx.DIALOG_NO_PARENT,
+            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER | wx.DIALOG_NO_PARENT,
         )
         # add panel
         self.panel = wx.Panel(
@@ -160,10 +158,7 @@ class FFmpegConf(wx.Dialog):
         # create lists by out:
         info, others, enable, disable = out
         # ---------
-        if OS == "Windows":
-            biname = ["ffmpeg.exe", "ffprobe.exe", "ffplay.exe"]
-        else:
-            biname = ["ffmpeg", "ffprobe", "ffplay"]
+        biname = ["ffmpeg.exe", "ffprobe.exe", "ffplay.exe"] if OS == "Windows" else ["ffmpeg", "ffprobe", "ffplay"]
         # ---------
         if which(biname[0]):
             ffmpeg = f"FFmpeg:  {FFMPEG_LINK}"
@@ -174,18 +169,12 @@ class FFmpegConf(wx.Dialog):
         if which(biname[1]):
             ffprobe = f"FFprobe:  {FFPROBE_LINK}"
         else:
-            if os.path.exists(FFPROBE_LINK):
-                ffprobe = f"FFprobe:  {FFPROBE_LINK}"
-            else:
-                ffprobe = _("FFprobe   ...not found !")
+            ffprobe = f"FFprobe:  {FFPROBE_LINK}" if os.path.exists(FFPROBE_LINK) else _("FFprobe   ...not found !")
 
         if which(biname[2]):
             ffplay = f"FFplay:  {FFPLAY_LINK}"
         else:
-            if os.path.exists(FFPLAY_LINK):
-                ffplay = f"FFplay:  {FFPLAY_LINK}"
-            else:
-                ffplay = _("FFplay   ...not found !")
+            ffplay = f"FFplay:  {FFPLAY_LINK}" if os.path.exists(FFPLAY_LINK) else _("FFplay   ...not found !")
 
         # populate txtinfo TextCtrl output:
         txtinfo.SetLabel(

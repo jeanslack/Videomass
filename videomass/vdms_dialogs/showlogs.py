@@ -62,9 +62,7 @@ class ShowLogs(wx.Dialog):
         wx.Dialog.__init__(
             self,
             None,
-            style=wx.DEFAULT_DIALOG_STYLE
-            | wx.RESIZE_BORDER
-            | wx.DIALOG_NO_PARENT,
+            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER | wx.DIALOG_NO_PARENT,
         )
         # ----------------------Layout----------------------#
         sizer_base = wx.BoxSizer(wx.VERTICAL)
@@ -97,9 +95,7 @@ class ShowLogs(wx.Dialog):
         # ----- confirm buttons section
         grdBtn = wx.GridSizer(1, 2, 0, 0)
         grid_funcbtn = wx.BoxSizer(wx.HORIZONTAL)
-        button_update = wx.Button(
-            self, wx.ID_REFRESH, _("Refresh log messages")
-        )
+        button_update = wx.Button(self, wx.ID_REFRESH, _("Refresh log messages"))
         grid_funcbtn.Add(button_update, 0)
         button_clear = wx.Button(self, wx.ID_CLEAR, _("Clear log messages"))
         grid_funcbtn.Add(button_clear, 0, wx.LEFT, 5)
@@ -129,9 +125,7 @@ class ShowLogs(wx.Dialog):
 
         # ----------------------Binding (EVT)----------------------#
         self.Bind(wx.EVT_LIST_ITEM_SELECTED, self.on_select, self.log_select)
-        self.Bind(
-            wx.EVT_LIST_ITEM_DESELECTED, self.on_deselect, self.log_select
-        )
+        self.Bind(wx.EVT_LIST_ITEM_DESELECTED, self.on_deselect, self.log_select)
         self.Bind(wx.EVT_BUTTON, self.on_update, button_update)
         self.Bind(wx.EVT_BUTTON, self.on_clear, button_clear)
         self.Bind(wx.EVT_BUTTON, self.on_close, button_close)
@@ -163,9 +157,7 @@ class ShowLogs(wx.Dialog):
 
         """
         if not self.selected:
-            wx.MessageBox(
-                _("Select a log file"), "Videomass", wx.ICON_INFORMATION
-            )
+            wx.MessageBox(_("Select a log file"), "Videomass", wx.ICON_INFORMATION)
             return
 
         index = self.log_select.GetFocusedItem()
@@ -182,9 +174,7 @@ class ShowLogs(wx.Dialog):
         ):
             return
 
-        with open(
-            os.path.join(self.dirlog, name), "w", encoding="utf-8"
-        ) as log:
+        with open(os.path.join(self.dirlog, name), "w", encoding="utf-8") as log:
             log.write("")
 
         self.on_update(self)
@@ -204,9 +194,7 @@ class ShowLogs(wx.Dialog):
         index = 0
         for f in os.listdir(self.dirlog):
             if os.path.basename(f) in self.applognames:  # append listed only
-                with open(
-                    os.path.join(self.dirlog, f), "r", encoding="utf-8"
-                ) as log:
+                with open(os.path.join(self.dirlog, f), "r", encoding="utf-8") as log:
                     self.logdata[f] = log.read()  # set value
                     self.log_select.InsertItem(index, f)
                 index += 1

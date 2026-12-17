@@ -124,9 +124,7 @@ class Miscellaneous(wx.Panel):
             name="Miscellaneous panel",
         )
         sizerbase = wx.BoxSizer(wx.VERTICAL)
-        labsub = wx.StaticText(
-            self, wx.ID_ANY, label="", style=wx.ALIGN_CENTRE_HORIZONTAL
-        )
+        labsub = wx.StaticText(self, wx.ID_ANY, label="", style=wx.ALIGN_CENTRE_HORIZONTAL)
         sizerbase.Add(labsub, 0, wx.EXPAND | wx.ALL, 2)
         if self.appdata["ostype"] == "Darwin":
             labsub.SetFont(wx.Font(14, wx.DEFAULT, wx.NORMAL, wx.BOLD))
@@ -196,9 +194,7 @@ class Miscellaneous(wx.Panel):
         )
         sizerbase.Add(line2, 0, wx.ALL | wx.EXPAND, 15)
         sizerbase.Add((0, 25), 0)
-        labdata = wx.StaticText(
-            self, wx.ID_ANY, label="", style=wx.ALIGN_CENTRE_HORIZONTAL
-        )
+        labdata = wx.StaticText(self, wx.ID_ANY, label="", style=wx.ALIGN_CENTRE_HORIZONTAL)
         sizerbase.Add(labdata, 0, wx.EXPAND | wx.ALL, 2)
         if self.appdata["ostype"] == "Darwin":
             labdata.SetFont(wx.Font(14, wx.DEFAULT, wx.NORMAL, wx.BOLD))
@@ -224,8 +220,7 @@ class Miscellaneous(wx.Panel):
         tip = _("Copy the chapter markers as is from source file.")
         self.ckbx_chap.SetToolTip(tip)
         tip = _(
-            "Copy all incoming metadata from source file, such as "
-            "audio/video tags, titles, unique marks, and so on."
+            "Copy all incoming metadata from source file, such as audio/video tags, titles, unique marks, and so on."
         )
         self.ckbx_metad.SetToolTip(tip)
 
@@ -273,14 +268,10 @@ class Miscellaneous(wx.Panel):
             self.opt["SubtitleEnc"] = ""
             return
 
-        if not [
-            k for k in Miscellaneous.S_FORMATS if self.opt["OutputFormat"] == k
-        ]:
+        if not [k for k in Miscellaneous.S_FORMATS if self.opt["OutputFormat"] == k]:
             return
 
-        for n, v in enumerate(
-            Miscellaneous.S_FORMATS[self.opt["OutputFormat"]]
-        ):
+        for n, v in enumerate(Miscellaneous.S_FORMATS[self.opt["OutputFormat"]]):
             if v:
                 self.rdb_s.EnableItem(n, enable=True)
             else:

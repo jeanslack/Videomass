@@ -39,7 +39,18 @@
 #
 #   - Instead, to make a .deb file (aka binary package) type:
 #
-#       $ debuild -b (you could add the -sa option to digitally sign)
+#       Verifica rapida prima della build, puoi controllare la sintassi del
+#       Makefile senza compilare nulla eseguendo nella root dei sorgenti:
+#           $ make -n -f debian/rules binary
+#       Se non restituisce errori di sintassi (missing separator), il file è
+#       pronto per dpkg-buildpackage.
+#
+#       $ debuild -b (you could add the -sa option to digitally sign) Or $ dpkg-buildpackage (digitally sign by default)
+#           - Ispezionare o metadati reali generati da dh_python3:
+#               $ dpkg-deb -I ../*.deb
+#           - controllare usando lintian:
+#               $ lintian -EviIL +pedantic ../*amd64.changes
+#
 #
 # Resources:
 #
@@ -48,3 +59,4 @@
 #     https://wiki.debian.org/SimplePackagingTutorial
 #     https://wiki.debian.org/CreatePackageFromPPA#Install_the_Debian_SDK
 #     https://wiki.debian.org/Python/LibraryStyleGuide
+#

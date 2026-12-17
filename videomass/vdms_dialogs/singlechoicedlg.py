@@ -56,9 +56,7 @@ class SingleChoice(wx.Dialog):
         setsel: Sets the index of the initially selected item (int)
 
         """
-        wx.Dialog.__init__(
-            self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER
-        )
+        wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
 
         # ------ Add widget controls
         sizbase = wx.BoxSizer(wx.VERTICAL)
@@ -86,9 +84,7 @@ class SingleChoice(wx.Dialog):
 
         # ------ Properties
         icon = wx.Icon()
-        icon.CopyFromBitmap(
-            wx.Bitmap(SingleChoice.APPICON, wx.BITMAP_TYPE_ANY)
-        )
+        icon.CopyFromBitmap(wx.Bitmap(SingleChoice.APPICON, wx.BITMAP_TYPE_ANY))
         self.SetIcon(icon)
         self.SetTitle(caption)
         self.SetMinSize((620, 270))

@@ -34,11 +34,11 @@ import wx
 from pubsub import pub
 
 from videomass.vdms_io.make_filelog import tolog
-from videomass.vdms_utils.thread_utils import BaseVideomassThread
+from videomass.vdms_threads.base_ffmpeg_thr import BaseFFmpegThread
 from videomass.vdms_utils.utils import split_args
 
 
-class ConcatDemuxer(BaseVideomassThread):
+class ConcatDemuxer(BaseFFmpegThread):
     """
     This class represents a separate thread for running processes,
     which need to read the stdout/stderr in real time.
@@ -82,11 +82,7 @@ class ConcatDemuxer(BaseVideomassThread):
             *split_args(self.kwa["args"][1]),
             self.kwa["destination"],
         ]
-        cmd_log = (
-            subprocess.list2cmdline(cmd)
-            if sys.platform == "win32"
-            else shlex.join(cmd)
-        )
+        cmd_log = subprocess.list2cmdline(cmd) if sys.platform == "win32" else shlex.join(cmd)
         count = (
             f"{self.kwa['nmax']} Items in progress...\nSource: "
             f'"{self.kwa["source"]}"\nDestination: '
@@ -164,8 +160,6 @@ class ConcatDemuxer(BaseVideomassThread):
                                 output=stopstr,
                             )
                             logfile.write(f"{out}\n{stopstr}")
-
-                            time.sleep(0.5)
                             wx.CallAfter(
                                 pub.sendMessage,
                                 "END_EVT",
@@ -175,10 +169,7 @@ class ConcatDemuxer(BaseVideomassThread):
 
                     exit_code = self.process.wait()
                     if exit_code != 0:  # ffmpeg error
-                        errstr = (
-                            f"[VIDEOMASS]: Failed! Error "
-                            f"Exit Code: {exit_code}"
-                        )
+                        errstr = f"[VIDEOMASS]: Failed! Error Exit Code: {exit_code}"
                         logfile.write(errstr)
                         wx.CallAfter(
                             pub.sendMessage,
@@ -186,7 +177,6 @@ class ConcatDemuxer(BaseVideomassThread):
                             msg="FAILED",
                             output=errstr,
                         )
-                        time.sleep(1)
                     else:
                         filedone = self.kwa["source"]
                         wx.CallAfter(
@@ -206,5 +196,4 @@ class ConcatDemuxer(BaseVideomassThread):
                 )
                 logfile.write(f"[PYTHON]: error: {err}")
 
-        time.sleep(0.5)
         wx.CallAfter(pub.sendMessage, "END_EVT", filetotrash=filedone)

@@ -116,9 +116,7 @@ class Set_Timestamp(wx.Dialog):
         )
         self.cmbx_shadowcolor.SetSelection(colours.index(self.shadowcolor))
         grid1.Add(self.cmbx_shadowcolor, 0, wx.ALL, 5)
-        self.check_enablebox = wx.CheckBox(
-            sbox, wx.ID_ANY, (_("Show text box"))
-        )
+        self.check_enablebox = wx.CheckBox(sbox, wx.ID_ANY, (_("Show text box")))
         grid1.Add(self.check_enablebox, 0, wx.ALL, 5)
         grid1.Add((5, 5))
         self.stboxcolor = wx.StaticText(sbox, label=_("Box Color"))
@@ -238,10 +236,7 @@ class Set_Timestamp(wx.Dialog):
 
         elif self.appdata["ostype"] == "Windows":
             win_font = r"C:\Windows\Fonts\arial.ttf"
-            if os.path.exists(win_font):
-                tsfont = r"fontfile='C\:/Windows/Fonts/arial.ttf'"
-            else:
-                tsfont = "font='Arial'"
+            tsfont = r"fontfile='C\:/Windows/Fonts/arial.ttf'" if os.path.exists(win_font) else "font='Arial'"
 
         else:
             tsfont = "font='Sans'"

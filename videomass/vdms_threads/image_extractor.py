@@ -27,17 +27,16 @@ This file is part of Videomass.
 
 import shlex
 import subprocess
-import time
 
 import wx
 from pubsub import pub
 
 from videomass.vdms_io.make_filelog import tolog
-from videomass.vdms_utils.thread_utils import BaseVideomassThread
+from videomass.vdms_threads.base_ffmpeg_thr import BaseFFmpegThread
 from videomass.vdms_utils.utils import split_args
 
 
-class PicturesFromVideo(BaseVideomassThread):
+class PicturesFromVideo(BaseFFmpegThread):
     """
     This class represents a separate thread for running simple
     single processes to save video sequences as pictures.
@@ -88,15 +87,8 @@ class PicturesFromVideo(BaseVideomassThread):
             *split_args(self.args[0]),
             self.args[1],  # dest files
         ]
-        cmd_log = (
-            subprocess.list2cmdline(cmd)
-            if self.appdata["ostype"] == "Windows"
-            else shlex.join(cmd)
-        )
-        count1 = (
-            f'File 1/1\nSource: "{self.fname}"\n'
-            f'Destination: "{self.outputdir}"'
-        )
+        cmd_log = subprocess.list2cmdline(cmd) if self.appdata["ostype"] == "Windows" else shlex.join(cmd)
+        count1 = f'File 1/1\nSource: "{self.fname}"\nDestination: "{self.outputdir}"'
         com = f"{count1}\n\n[COMMAND]:\n{cmd_log}"
         tolog(com, logf, sep=True, wdate=True, openf=False)
 
@@ -150,7 +142,6 @@ class PicturesFromVideo(BaseVideomassThread):
                             )
                             logfile.write(f"{out}\n{stopstr}")
 
-                            time.sleep(0.5)
                             wx.CallAfter(
                                 pub.sendMessage,
                                 "END_EVT",
@@ -160,10 +151,7 @@ class PicturesFromVideo(BaseVideomassThread):
 
                     exit_code = self.process.wait()
                     if exit_code != 0:  # ffmpeg error
-                        errstr = (
-                            f"[VIDEOMASS]: Failed! Error "
-                            f"Exit Code: {exit_code}"
-                        )
+                        errstr = f"[VIDEOMASS]: Failed! Error Exit Code: {exit_code}"
                         logfile.write(errstr)
                         wx.CallAfter(
                             pub.sendMessage,
@@ -171,7 +159,6 @@ class PicturesFromVideo(BaseVideomassThread):
                             msg="FAILED",
                             output=errstr,
                         )
-                        time.sleep(1)
                     else:
                         filedone.append(self.fname)
                         wx.CallAfter(
@@ -191,5 +178,4 @@ class PicturesFromVideo(BaseVideomassThread):
                 )
                 logfile.write(f"[PYTHON]: error: {err}")
 
-        time.sleep(0.5)
         wx.CallAfter(pub.sendMessage, "END_EVT", filetotrash=filedone)

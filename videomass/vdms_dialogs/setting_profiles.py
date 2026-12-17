@@ -41,20 +41,10 @@ class SettingProfile(wx.Dialog):
 
     """
 
-    PASS_1 = _(
-        "One-Pass, Do not start with `ffmpeg "
-        "-i filename`; do not end with "
-        "`output-filename`"
-    )
-    PASS_2 = _(
-        "Two-Pass (optional), Do not start with "
-        "`ffmpeg -i filename`; do not end with "
-        "`output-filename`"
-    )
+    PASS_1 = _("One-Pass, Do not start with `ffmpeg -i filename`; do not end with `output-filename`")
+    PASS_2 = _("Two-Pass (optional), Do not start with `ffmpeg -i filename`; do not end with `output-filename`")
     SUPFORMAT = _("Supported Formats list (optional). Do not include the `.`")
-    OUTFORMAT = _(
-        "Output Format. Empty to copy format and codec. Do not include the `.`"
-    )
+    OUTFORMAT = _("Output Format. Empty to copy format and codec. Do not include the `.`")
     # ------------------------------------------------------------------
 
     def __init__(self, parent, arg, filename, array, title):
@@ -87,21 +77,15 @@ class SettingProfile(wx.Dialog):
         size_base.Add(self.txt_name, 0, wx.ALL | wx.EXPAND, 5)
         labdescr = wx.StaticText(self, wx.ID_ANY, _("Description"))
         size_base.Add(labdescr, 0, wx.ALL | wx.EXPAND, 5)
-        self.txt_descript = wx.TextCtrl(
-            self, wx.ID_ANY, "", size=(-1, 80), style=wx.TE_MULTILINE
-        )
+        self.txt_descript = wx.TextCtrl(self, wx.ID_ANY, "", size=(-1, 80), style=wx.TE_MULTILINE)
         size_base.Add(self.txt_descript, 0, wx.ALL | wx.EXPAND, 5)
         labpass1 = wx.StaticText(self, wx.ID_ANY, SettingProfile.PASS_1)
         size_base.Add(labpass1, 0, wx.ALL | wx.EXPAND, 5)
-        self.pass_1_cmd = wx.TextCtrl(
-            self, wx.ID_ANY, "", style=wx.TE_MULTILINE
-        )
+        self.pass_1_cmd = wx.TextCtrl(self, wx.ID_ANY, "", style=wx.TE_MULTILINE)
         size_base.Add(self.pass_1_cmd, 1, wx.ALL | wx.EXPAND, 5)
         labpass2 = wx.StaticText(self, wx.ID_ANY, SettingProfile.PASS_2)
         size_base.Add(labpass2, 0, wx.ALL | wx.EXPAND, 5)
-        self.pass_2_cmd = wx.TextCtrl(
-            self, wx.ID_ANY, "", style=wx.TE_MULTILINE
-        )
+        self.pass_2_cmd = wx.TextCtrl(self, wx.ID_ANY, "", style=wx.TE_MULTILINE)
         size_base.Add(self.pass_2_cmd, 1, wx.ALL | wx.EXPAND, 5)
         boxpre1 = wx.BoxSizer(wx.VERTICAL)
         msg = _("Pre-input arguments for One-Pass (optional)")
@@ -150,32 +134,17 @@ class SettingProfile(wx.Dialog):
         # ----- set_properties:
         fontsize = 10 if self.appdata["ostype"] == "Darwin" else 8
 
-        self.pass_1_cmd.SetFont(
-            wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL)
-        )
-        self.pass_2_cmd.SetFont(
-            wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL)
-        )
-        self.pass_1_pre.SetFont(
-            wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL)
-        )
-        self.pass_2_pre.SetFont(
-            wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL)
-        )
+        self.pass_1_cmd.SetFont(wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
+        self.pass_2_cmd.SetFont(wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
+        self.pass_1_pre.SetFont(wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
+        self.pass_2_pre.SetFont(wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
 
         self.txt_name.SetToolTip(_("A short profile name"))
         self.txt_descript.SetToolTip(_("A long description of the profile"))
         self.pass_1_cmd.SetToolTip(_("FFmpeg arguments for one-pass encoding"))
         self.pass_2_cmd.SetToolTip(_("FFmpeg arguments for two-pass encoding"))
-        self.txt_supp.SetToolTip(
-            _(
-                "One or more comma-separated format names "
-                "compatible with this profile"
-            )
-        )
-        self.txt_ext.SetToolTip(
-            _("Output format extension. Leave empty to copy codec and format")
-        )
+        self.txt_supp.SetToolTip(_("One or more comma-separated format names compatible with this profile"))
+        self.txt_ext.SetToolTip(_("Output format extension. Leave empty to copy codec and format"))
 
         tip = _(
             "Any optional arguments to add before input file on the "
@@ -248,10 +217,7 @@ class SettingProfile(wx.Dialog):
         Open default web browser via Python Web-browser controller.
         see <https://docs.python.org/3.8/library/webbrowser.html>
         """
-        page = (
-            "https://jeanslack.github.io/Videomass/User-guide/"
-            "Presets_Manager_en.pdf"
-        )
+        page = "https://jeanslack.github.io/Videomass/User-guide/Presets_Manager_en.pdf"
 
         webbrowser.open(page)
 
@@ -318,10 +284,7 @@ class SettingProfile(wx.Dialog):
                 Preinput_2=preinput2,
             )
             if writenewprf == "invalid JSON file":
-                msg = _(
-                    "ERROR: Keys mismatched for requested data.\n"
-                    "Invalid file: «{0}»"
-                ).format(self.filename)
+                msg = _("ERROR: Keys mismatched for requested data.\nInvalid file: «{0}»").format(self.filename)
                 wx.MessageBox(
                     msg,
                     "Videomass",

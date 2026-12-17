@@ -85,9 +85,7 @@ class VidstabSet(wx.Dialog):
         sizerBase.Add(boxenable, 0, wx.CENTER, 5)
         self.ckbx_enable = wx.CheckBox(self, wx.ID_ANY, _("Enable stabilizer"))
         boxenable.Add(self.ckbx_enable, 0, wx.ALL | wx.CENTER, 2)
-        self.ckbx_duo = wx.CheckBox(
-            self, wx.ID_ANY, _("Create a side-by-side comparison video")
-        )
+        self.ckbx_duo = wx.CheckBox(self, wx.ID_ANY, _("Create a side-by-side comparison video"))
         boxenable.Add(self.ckbx_duo, 0, wx.ALL | wx.CENTER, 2)
         # preview
         sizerBase.Add((5, 5), 0)
@@ -114,9 +112,7 @@ class VidstabSet(wx.Dialog):
         self.btn_snap = wx.Button(stboxtime, wx.ID_ANY, _("Preview"))
         self.btn_snap.Disable()
         boxtime.Add(self.btn_snap, 0, wx.LEFT | wx.CENTER, 20)
-        self.lab_dur = wx.StaticText(
-            stboxtime, wx.ID_ANY, _("Duration seconds:")
-        )
+        self.lab_dur = wx.StaticText(stboxtime, wx.ID_ANY, _("Duration seconds:"))
         boxtime.Add(self.lab_dur, 0, wx.LEFT | wx.CENTER, 20)
         self.spin_dur = wx.SpinCtrl(
             stboxtime,
@@ -134,9 +130,7 @@ class VidstabSet(wx.Dialog):
         Flex_detect1 = wx.FlexGridSizer(1, 6, 0, 0)
         box_detect.Add(Flex_detect1, 0, wx.ALL, 5)
         self.lab_shake = wx.StaticText(sbox0, wx.ID_ANY, ("Shakiness:"))
-        Flex_detect1.Add(
-            self.lab_shake, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 2
-        )
+        Flex_detect1.Add(self.lab_shake, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 2)
         self.spin_shake = wx.SpinCtrl(
             sbox0,
             wx.ID_ANY,
@@ -145,13 +139,9 @@ class VidstabSet(wx.Dialog):
             max=10,
             style=wx.TE_PROCESS_ENTER | wx.SP_ARROW_KEYS,
         )
-        Flex_detect1.Add(
-            self.spin_shake, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 15
-        )
+        Flex_detect1.Add(self.spin_shake, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 15)
         self.lab_accuracy = wx.StaticText(sbox0, wx.ID_ANY, ("Accuracy:"))
-        Flex_detect1.Add(
-            self.lab_accuracy, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 2
-        )
+        Flex_detect1.Add(self.lab_accuracy, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 2)
         self.spin_accuracy = wx.SpinCtrl(
             sbox0,
             wx.ID_ANY,
@@ -160,13 +150,9 @@ class VidstabSet(wx.Dialog):
             max=15,
             style=wx.TE_PROCESS_ENTER | wx.SP_ARROW_KEYS,
         )
-        Flex_detect1.Add(
-            self.spin_accuracy, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 15
-        )
+        Flex_detect1.Add(self.spin_accuracy, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 15)
         self.lab_stepsize = wx.StaticText(sbox0, wx.ID_ANY, ("Stepsize:"))
-        Flex_detect1.Add(
-            self.lab_stepsize, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 2
-        )
+        Flex_detect1.Add(self.lab_stepsize, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 2)
         self.spin_stepsize = wx.SpinCtrl(
             sbox0,
             wx.ID_ANY,
@@ -175,15 +161,11 @@ class VidstabSet(wx.Dialog):
             max=10000,
             style=wx.TE_PROCESS_ENTER | wx.SP_ARROW_KEYS,
         )
-        Flex_detect1.Add(
-            self.spin_stepsize, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 15
-        )
+        Flex_detect1.Add(self.spin_stepsize, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 15)
         Flex_detect2 = wx.FlexGridSizer(1, 4, 0, 0)
         box_detect.Add(Flex_detect2, 0, wx.ALL, 5)
         self.lab_mincontr = wx.StaticText(sbox0, wx.ID_ANY, ("Mincontrast:"))
-        Flex_detect2.Add(
-            self.lab_mincontr, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 2
-        )
+        Flex_detect2.Add(self.lab_mincontr, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 2)
         self.spin_mincontr = FS.FloatSpin(
             sbox0,
             wx.ID_ANY,
@@ -196,15 +178,11 @@ class VidstabSet(wx.Dialog):
         )
         self.spin_mincontr.SetFormat("%f")
         self.spin_mincontr.SetDigits(2)
-        Flex_detect2.Add(
-            self.spin_mincontr, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 15
-        )
+        Flex_detect2.Add(self.spin_mincontr, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 15)
         Flex_detect2.Add((15, 0), 0, wx.ALL, 5)
         lab = _("[TRIPOD] Enable tripod mode if checked")
         self.ckbx_tripod1 = wx.CheckBox(sbox0, wx.ID_ANY, lab)
-        Flex_detect2.Add(
-            self.ckbx_tripod1, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5
-        )
+        Flex_detect2.Add(self.ckbx_tripod1, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
         # Box transform
         sizerBase.Add((15, 0), 0, wx.ALL, 5)
         sbox1 = wx.StaticBox(self, wx.ID_ANY, (_("Video transform")))
@@ -213,9 +191,7 @@ class VidstabSet(wx.Dialog):
         flex_trans1 = wx.FlexGridSizer(1, 5, 0, 0)
         box_trans.Add(flex_trans1, 0, wx.ALL, 5)
         self.lab_smooth = wx.StaticText(sbox1, wx.ID_ANY, ("Smoothing:"))
-        flex_trans1.Add(
-            self.lab_smooth, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 2
-        )
+        flex_trans1.Add(self.lab_smooth, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 2)
         self.spin_smooth = wx.SpinCtrl(
             sbox1,
             wx.ID_ANY,
@@ -225,9 +201,7 @@ class VidstabSet(wx.Dialog):
             style=wx.TE_PROCESS_ENTER | wx.SP_ARROW_KEYS,
             size=(-1, -1),
         )
-        flex_trans1.Add(
-            self.spin_smooth, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 15
-        )
+        flex_trans1.Add(self.spin_smooth, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 15)
         self.rdb_optalgo = wx.RadioBox(
             sbox1,
             wx.ID_ANY,
@@ -236,13 +210,9 @@ class VidstabSet(wx.Dialog):
             majorDimension=1,
             style=wx.RA_SPECIFY_ROWS,
         )
-        flex_trans1.Add(
-            self.rdb_optalgo, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 15
-        )
+        flex_trans1.Add(self.rdb_optalgo, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 15)
         self.lab_maxangle = wx.StaticText(sbox1, wx.ID_ANY, ("Maxangle:"))
-        flex_trans1.Add(
-            self.lab_maxangle, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 2
-        )
+        flex_trans1.Add(self.lab_maxangle, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 2)
         self.spin_maxangle = wx.SpinCtrl(
             sbox1,
             wx.ID_ANY,
@@ -252,18 +222,11 @@ class VidstabSet(wx.Dialog):
             style=wx.TE_PROCESS_ENTER | wx.SP_ARROW_KEYS,
             size=(-1, -1),
         )
-        flex_trans1.Add(
-            self.spin_maxangle, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 5
-        )
+        flex_trans1.Add(self.spin_maxangle, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 5)
         self.rdb_crop = wx.RadioBox(
             sbox1,
             wx.ID_ANY,
-            (
-                _(
-                    "[CROP] Specify how to deal with "
-                    "borders at movement compensation"
-                )
-            ),
+            (_("[CROP] Specify how to deal with borders at movement compensation")),
             choices=[("keep"), ("black")],
             majorDimension=1,
             style=wx.RA_SPECIFY_ROWS,
@@ -272,18 +235,13 @@ class VidstabSet(wx.Dialog):
         lab = _("[INVERT] Invert transforms if checked")
         self.ckbx_invert = wx.CheckBox(sbox1, wx.ID_ANY, lab)
         box_trans.Add(self.ckbx_invert, 0, wx.ALL, 5)
-        lab = _(
-            "[RELATIVE] Consider transforms as relative to previous "
-            "frame if checked, absolute if unchecked"
-        )
+        lab = _("[RELATIVE] Consider transforms as relative to previous frame if checked, absolute if unchecked")
         self.ckbx_relative = wx.CheckBox(sbox1, wx.ID_ANY, lab)
         box_trans.Add(self.ckbx_relative, 0, wx.ALL, 5)
         flex_trans2 = wx.FlexGridSizer(1, 6, 0, 0)
         box_trans.Add(flex_trans2, 0, wx.ALL, 5)
         self.lab_zoom = wx.StaticText(sbox1, wx.ID_ANY, ("Zoom:"))
-        flex_trans2.Add(
-            self.lab_zoom, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 2
-        )
+        flex_trans2.Add(self.lab_zoom, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 2)
         self.spin_zoom = wx.SpinCtrl(
             sbox1,
             wx.ID_ANY,
@@ -293,13 +251,9 @@ class VidstabSet(wx.Dialog):
             style=wx.TE_PROCESS_ENTER | wx.SP_ARROW_KEYS,
             size=(-1, -1),
         )
-        flex_trans2.Add(
-            self.spin_zoom, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 15
-        )
+        flex_trans2.Add(self.spin_zoom, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 15)
         self.lab_optzoom = wx.StaticText(sbox1, wx.ID_ANY, ("OptZoom:"))
-        flex_trans2.Add(
-            self.lab_optzoom, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 2
-        )
+        flex_trans2.Add(self.lab_optzoom, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 2)
         self.spin_optzoom = wx.SpinCtrl(
             sbox1,
             wx.ID_ANY,
@@ -309,13 +263,9 @@ class VidstabSet(wx.Dialog):
             style=wx.TE_PROCESS_ENTER | wx.SP_ARROW_KEYS,
             size=(-1, -1),
         )
-        flex_trans2.Add(
-            self.spin_optzoom, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 15
-        )
+        flex_trans2.Add(self.spin_optzoom, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 15)
         self.lab_zoomspeed = wx.StaticText(sbox1, wx.ID_ANY, ("Zoom speed:"))
-        flex_trans2.Add(
-            self.lab_zoomspeed, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 2
-        )
+        flex_trans2.Add(self.lab_zoomspeed, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 2)
         self.spin_zoomspeed = FS.FloatSpin(
             sbox1,
             wx.ID_ANY,
@@ -339,29 +289,20 @@ class VidstabSet(wx.Dialog):
         )
         self.rdb_interpol.SetSelection(2)
         box_trans.Add(self.rdb_interpol, 0, wx.ALL, 5)
-        lab = _(
-            "[TRIPOD2] virtual tripod mode, equivalent to "
-            "relative=unchecked:smoothing=0"
-        )
+        lab = _("[TRIPOD2] virtual tripod mode, equivalent to relative=unchecked:smoothing=0")
         self.ckbx_tripod2 = wx.CheckBox(sbox1, wx.ID_ANY, lab)
         box_trans.Add(self.ckbx_tripod2, 0, wx.ALL, 5)
         flex_trans3 = wx.FlexGridSizer(1, 2, 0, 0)
         box_trans.Add(flex_trans3, 0, wx.ALL, 5)
-        self.lab_unsharp = wx.StaticText(
-            sbox1, wx.ID_ANY, (_("Unsharp filter:"))
-        )
-        flex_trans3.Add(
-            self.lab_unsharp, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 2
-        )
+        self.lab_unsharp = wx.StaticText(sbox1, wx.ID_ANY, (_("Unsharp filter:")))
+        flex_trans3.Add(self.lab_unsharp, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 2)
         self.txt_unsharp = wx.TextCtrl(
             sbox1,
             wx.ID_ANY,
             value="unsharp=5:5:0.8:3:3:0.4",
             size=(500, -1),
         )
-        flex_trans3.Add(
-            self.txt_unsharp, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 5
-        )
+        flex_trans3.Add(self.txt_unsharp, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 5)
         # ----- confirm buttons section
         gridbtns = wx.GridSizer(1, 2, 0, 0)
         gridhelp = wx.GridSizer(1, 1, 0, 0)
@@ -384,10 +325,7 @@ class VidstabSet(wx.Dialog):
         self.sld_time.SetToolTip(tip)
         tip = _("Make a snapshot of the video with the settings made.")
         self.btn_snap.SetToolTip(tip)
-        tip = _(
-            "Set the snapshot duration from 3 to 15 seconds from "
-            "the seek position, default is 5 seconds."
-        )
+        tip = _("Set the snapshot duration from 3 to 15 seconds from the seek position, default is 5 seconds.")
         self.spin_dur.SetToolTip(tip)
         # vidstabdetect
         tip = _(
@@ -440,10 +378,7 @@ class VidstabSet(wx.Dialog):
             "(default), and `avg`: averaging on transformations"
         )
         self.rdb_optalgo.SetToolTip(tip)
-        tip = _(
-            "Set maximal angle in radians (degree*PI/180) to rotate "
-            "frames. Default value is -1, meaning no limit."
-        )
+        tip = _("Set maximal angle in radians (degree*PI/180) to rotate frames. Default value is -1, meaning no limit.")
         self.spin_maxangle.SetToolTip(tip)
         tip = _(
             "Specify how to deal with borders that may be visible due to "
@@ -455,8 +390,7 @@ class VidstabSet(wx.Dialog):
         tip = _("Invert transforms if checked. Default is unchecked.")
         self.ckbx_invert.SetToolTip(tip)
         tip = _(
-            "Consider transforms as relative to previous frame if "
-            "checked, absolute if unchecked. Default is checked."
+            "Consider transforms as relative to previous frame if checked, absolute if unchecked. Default is checked."
         )
         self.ckbx_relative.SetToolTip(tip)
         tip = _(
@@ -494,10 +428,7 @@ class VidstabSet(wx.Dialog):
         )
         self.ckbx_tripod2.SetToolTip(tip)
         # unsharp filter
-        tip = _(
-            "Sharpen or blur the input video. Note the use of the "
-            "unsharp filter which is always recommended."
-        )
+        tip = _("Sharpen or blur the input video. Note the use of the unsharp filter which is always recommended.")
         self.txt_unsharp.SetToolTip(tip)
 
         self.SetTitle(_("Video Stabilizer Tool"))
@@ -634,11 +565,7 @@ class VidstabSet(wx.Dialog):
             "-i",
         ]
         if mode == "detect":
-            nul = (
-                "NUL"
-                if VidstabSet.appdata["ostype"] == "Windows"
-                else "/dev/null"
-            )
+            nul = "NUL" if VidstabSet.appdata["ostype"] == "Windows" else "/dev/null"
             cmdlist.append(self.filename)
             cmdlist.extend(split_args(tseg))
             cmdlist.extend(split_args(args))
@@ -675,9 +602,7 @@ class VidstabSet(wx.Dialog):
 
         msg = _("Please wait,\nThis process will take a few seconds.")
         parent = self.GetParent()
-        data = generic_operation_process(
-            cmdlist, editor=mode, msg=msg, parent=parent, showlog=False
-        )
+        data = generic_operation_process(cmdlist, editor=mode, msg=msg, parent=parent, showlog=False)
         if data:
             return data
         return None
@@ -724,10 +649,7 @@ class VidstabSet(wx.Dialog):
         set values previously confirmed
 
         """
-        k_v_detect = dict(
-            i.split("=")
-            for i in self.vidstabdetect.split("vidstabdetect=")[1].split(":")
-        )
+        k_v_detect = dict(i.split("=") for i in self.vidstabdetect.split("vidstabdetect=")[1].split(":"))
 
         self.spin_shake.SetValue(k_v_detect["shakiness"])
         self.spin_accuracy.SetValue(k_v_detect["accuracy"])
@@ -742,12 +664,7 @@ class VidstabSet(wx.Dialog):
             self.ckbx_tripod2.SetValue(False)
             self.ckbx_tripod2.Disable()
 
-        k_v_transf = dict(
-            i.split("=")
-            for i in self.vidstabtransform.split("vidstabtransform=")[1].split(
-                ":"
-            )
-        )
+        k_v_transf = dict(i.split("=") for i in self.vidstabtransform.split("vidstabtransform=")[1].split(":"))
 
         self.spin_smooth.SetValue(k_v_transf["smoothing"])
         if k_v_transf["optalgo"] == "gauss":

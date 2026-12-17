@@ -1,7 +1,7 @@
 # -*- coding: UTF-8 -*-
 """
 Name: thread_utils.py
-Purpose: Encapsulate inheritable code to the subclasses
+Purpose: Encapsulate inheritable code to the FFmprg subclasses
 Compatibility: Python >= 3.11, wxPython4 Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
 Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
@@ -36,7 +36,7 @@ from pubsub import pub
 from videomass.vdms_io.make_filelog import tolog
 
 
-class BaseVideomassThread(threading.Thread):
+class BaseFFmpegThread(threading.Thread):
     """
     This class encapsulates inheritable code for extending
     functionality common to multiple family members.
@@ -54,9 +54,7 @@ class BaseVideomassThread(threading.Thread):
         self.stop_work_thread = False  # set stop ffmpeg
         self.fatal = None  # fatal error I/O flag before `communicate`
 
-        self.creationflags = (
-            subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
-        )
+        self.creationflags = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
 
     def stop(self):
         """

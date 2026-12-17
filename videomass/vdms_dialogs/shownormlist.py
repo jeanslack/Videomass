@@ -90,9 +90,7 @@ class AudioVolNormal(wx.Dialog):
         normlist.InsertColumn(4, _("Result dBFS"), width=120)
         sizer = wx.BoxSizer(wx.VERTICAL)
         sizer.Add(normlist, 1, wx.EXPAND | wx.ALL, 5)
-        descript = wx.StaticText(
-            self.panel, wx.ID_ANY, (_("Post-normalization references:"))
-        )
+        descript = wx.StaticText(self.panel, wx.ID_ANY, (_("Post-normalization references:")))
         sizer.Add(descript, 0, wx.ALL, 10)
         grid_list = wx.FlexGridSizer(1, 6, 0, 0)
         sizer.Add(grid_list, 0, wx.ALL, 5)
@@ -257,10 +255,7 @@ class AudioVolNormal(wx.Dialog):
         """
         event on button blue
         """
-        msg = _(
-            "...It means the resulting audio will not change,\n"
-            "because it's equal to the source."
-        )
+        msg = _("...It means the resulting audio will not change,\nbecause it's equal to the source.")
 
         win = NormalTransientPopup(
             self,
@@ -285,10 +280,7 @@ class AudioVolNormal(wx.Dialog):
         """
         event on button yellow
         """
-        msg = _(
-            "...It means an audio signal will be produced with\n"
-            "a lower volume than the source."
-        )
+        msg = _("...It means an audio signal will be produced with\na lower volume than the source.")
 
         win = NormalTransientPopup(
             self,

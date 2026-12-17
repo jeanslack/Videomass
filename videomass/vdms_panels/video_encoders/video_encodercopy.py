@@ -116,14 +116,10 @@ class Copy_Vcodec(scrolled.ScrolledPanel):
         sizerbase.Add(self.labsubinfo, 0, wx.ALL | wx.CENTER, 2)
         if self.appdata["ostype"] == "Darwin":
             self.labinfo.SetFont(wx.Font(14, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            self.labsubinfo.SetFont(
-                wx.Font(11, wx.DEFAULT, wx.NORMAL, wx.NORMAL)
-            )
+            self.labsubinfo.SetFont(wx.Font(11, wx.DEFAULT, wx.NORMAL, wx.NORMAL))
         else:
             self.labinfo.SetFont(wx.Font(11, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            self.labsubinfo.SetFont(
-                wx.Font(8, wx.DEFAULT, wx.NORMAL, wx.NORMAL)
-            )
+            self.labsubinfo.SetFont(wx.Font(8, wx.DEFAULT, wx.NORMAL, wx.NORMAL))
 
         sizerbase.Add((0, 60), 0)
         sizpix = wx.BoxSizer(wx.HORIZONTAL)

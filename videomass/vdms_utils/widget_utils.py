@@ -94,9 +94,7 @@ def notification_area(title, message, flag, timeout=5):
     notify.SetMessage("It's a message!")
     notify.SetParent(self)
     """
-    notify = wx.adv.NotificationMessage(
-        title=title, message=message, parent=None, flags=flag
-    )
+    notify = wx.adv.NotificationMessage(title=title, message=message, parent=None, flags=flag)
     notify.Show(timeout=timeout)  # 1 for short timeout, 100 for long timeout
     # notify.Close()       # Hides the notification.
 
@@ -125,9 +123,7 @@ class PopupDialog(wx.Dialog):
         thread=None,
     ):
         # Create a dialog
-        wx.Dialog.__init__(
-            self, parent, -1, caption, size=(350, 150), style=wx.CAPTION
-        )
+        wx.Dialog.__init__(self, parent, -1, caption, size=(350, 150), style=wx.CAPTION)
         # Add sizers
         self.thread = thread
         boxv = wx.BoxSizer(wx.VERTICAL)
@@ -144,9 +140,7 @@ class PopupDialog(wx.Dialog):
         boxv.Add(boxh, 0, wx.EXPAND)
         # Add an Info graphic
         bitmap = wx.Bitmap(48, 48)
-        bitmap = wx.ArtProvider.GetBitmap(
-            wx.ART_INFORMATION, wx.ART_MESSAGE_BOX, (48, 48)
-        )
+        bitmap = wx.ArtProvider.GetBitmap(wx.ART_INFORMATION, wx.ART_MESSAGE_BOX, (48, 48))
         graphic = wx.StaticBitmap(self, -1, bitmap)
         boxh.Add(graphic, 0, wx.TOP | wx.ALL, 10)
 
@@ -254,9 +248,7 @@ class CountDownDlg(wx.Dialog):
         sizbase.Add(sizbott, 0, wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT, border=5)
         # ------ Properties
         icon = wx.Icon()
-        icon.CopyFromBitmap(
-            wx.Bitmap(CountDownDlg.APPICON, wx.BITMAP_TYPE_ANY)
-        )
+        icon.CopyFromBitmap(wx.Bitmap(CountDownDlg.APPICON, wx.BITMAP_TYPE_ANY))
         self.SetIcon(icon)
         self.SetTitle(caption)
         self.SetMinSize((400, 150))

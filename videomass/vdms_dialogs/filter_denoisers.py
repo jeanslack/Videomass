@@ -59,9 +59,7 @@ class Denoisers(wx.Dialog):
         sbox = wx.StaticBox(self, wx.ID_ANY, (_("Denoiser Filters")))
         zone = wx.StaticBoxSizer(sbox, wx.VERTICAL)
         sizer_base.Add(zone, 1, wx.ALL | wx.EXPAND, 5)
-        self.ckbx_nlmeans = wx.CheckBox(
-            sbox, wx.ID_ANY, (_("Enable nlmeans denoiser"))
-        )
+        self.ckbx_nlmeans = wx.CheckBox(sbox, wx.ID_ANY, (_("Enable nlmeans denoiser")))
         grid_den = wx.FlexGridSizer(2, 2, 0, 0)
         zone.Add(grid_den)
         grid_den.Add(
@@ -90,9 +88,7 @@ class Denoisers(wx.Dialog):
             wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.ALIGN_CENTER_HORIZONTAL,
             5,
         )
-        self.ckbx_hqdn3d = wx.CheckBox(
-            sbox, wx.ID_ANY, (_("Enable hqdn3d denoiser"))
-        )
+        self.ckbx_hqdn3d = wx.CheckBox(sbox, wx.ID_ANY, (_("Enable hqdn3d denoiser")))
         grid_den.Add(
             self.ckbx_hqdn3d,
             0,

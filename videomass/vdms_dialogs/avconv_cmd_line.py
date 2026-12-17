@@ -69,9 +69,7 @@ class Raw_Cmd_Line(wx.Dialog):
         font = btn_quicktip.GetFont()
         font.SetWeight(wx.FONTWEIGHT_BOLD)
         btn_quicktip.SetFont(font)
-        btn_quicktip.SetForegroundColour(
-            wx.Colour(Raw_Cmd_Line.COLORSCHEME["INFO"])
-        )
+        btn_quicktip.SetForegroundColour(wx.Colour(Raw_Cmd_Line.COLORSCHEME["INFO"]))
         boxshow.Add(
             btn_quicktip,
             0,
@@ -104,9 +102,7 @@ class Raw_Cmd_Line(wx.Dialog):
         btn_close = wx.Button(self, wx.ID_CLOSE, "")
         btngrid = wx.FlexGridSizer(1, 1, 0, 0)
         btngrid.Add(btn_close, 0, wx.LEFT, 5)
-        size_base.Add(
-            btngrid, flag=wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT, border=5
-        )
+        size_base.Add(btngrid, flag=wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT, border=5)
         # ------ Set Layout
         self.SetMinSize(minsize)
         self.SetSizer(size_base)
@@ -131,16 +127,8 @@ class Raw_Cmd_Line(wx.Dialog):
         else:
             self.charsize = 10
 
-        self.pass_1_cmd.SetFont(
-            wx.Font(
-                self.charsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL
-            )
-        )
-        self.pass_2_cmd.SetFont(
-            wx.Font(
-                self.charsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL
-            )
-        )
+        self.pass_1_cmd.SetFont(wx.Font(self.charsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
+        self.pass_2_cmd.SetFont(wx.Font(self.charsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
         backgrnd = Raw_Cmd_Line.COLORSCHEME["BACKGRD"]
         foregrnd = Raw_Cmd_Line.COLORSCHEME["TXT0"]
 
@@ -162,9 +150,7 @@ class Raw_Cmd_Line(wx.Dialog):
         """
         event on button help
         """
-        bold = wx.Font(
-            self.charsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.BOLD
-        )
+        bold = wx.Font(self.charsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.BOLD)
 
         colours = {
             "green": wx.TextAttr("37ac37", font=bold),
@@ -236,9 +222,7 @@ class Raw_Cmd_Line(wx.Dialog):
                 " warning ",
             ): colours["yellow"],
             (" -aspect", " -r", " -movflags", " debug "): colours["blue"],
-            (" -y ", " -stats ", " -hide_banner ", " -loglevel "): colours[
-                "DEBUG"
-            ],
+            (" -y ", " -stats ", " -hide_banner ", " -loglevel "): colours["DEBUG"],
             (r"\<\?\>", " error "): colours["red"],
         }
         for key in keyflags:
@@ -247,13 +231,9 @@ class Raw_Cmd_Line(wx.Dialog):
                 matches2 = re.finditer(flag, self.cmd2)  # iterator
 
                 for idx in matches1:
-                    self.pass_1_cmd.SetStyle(
-                        idx.start(), idx.end(), keyflags.get(key)
-                    )
+                    self.pass_1_cmd.SetStyle(idx.start(), idx.end(), keyflags.get(key))
                 for idx in matches2:
-                    self.pass_2_cmd.SetStyle(
-                        idx.start(), idx.end(), keyflags.get(key)
-                    )
+                    self.pass_2_cmd.SetStyle(idx.start(), idx.end(), keyflags.get(key))
 
     # ---------------------Callbacks (event handler)--------------------#
 

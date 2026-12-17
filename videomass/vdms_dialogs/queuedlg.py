@@ -58,30 +58,20 @@ class QueueManager(wx.Dialog):
         self.emptylist = emptylist
         self.delqueuefile = removequeue
         self.parent = parent
-        wx.Dialog.__init__(
-            self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER
-        )
+        wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
 
         sizerbase = wx.BoxSizer(wx.HORIZONTAL)
         sizerbtn = wx.BoxSizer(wx.VERTICAL)
         sizerbase.Add(sizerbtn, 0)
         self.btn_edit = wx.Button(self, wx.ID_ANY, _("Edit"), size=(-1, -1))
         sizerbtn.Add(self.btn_edit, 0, wx.ALL | wx.EXPAND, 5)
-        self.btn_remove = wx.Button(
-            self, wx.ID_ANY, _("Remove"), size=(-1, -1)
-        )
+        self.btn_remove = wx.Button(self, wx.ID_ANY, _("Remove"), size=(-1, -1))
         sizerbtn.Add(self.btn_remove, 0, wx.ALL | wx.EXPAND, 5)
-        self.btn_remall = wx.Button(
-            self, wx.ID_ANY, _("Remove all"), size=(-1, -1)
-        )
+        self.btn_remall = wx.Button(self, wx.ID_ANY, _("Remove all"), size=(-1, -1))
         sizerbtn.Add(self.btn_remall, 0, wx.ALL | wx.EXPAND, 5)
-        self.btn_expqueue = wx.Button(
-            self, wx.ID_ANY, _("Export\nqueue file"), size=(-1, -1)
-        )
+        self.btn_expqueue = wx.Button(self, wx.ID_ANY, _("Export\nqueue file"), size=(-1, -1))
         sizerbtn.Add(self.btn_expqueue, 0, wx.ALL | wx.EXPAND, 5)
-        self.btn_impqueue = wx.Button(
-            self, wx.ID_ANY, _("Import\nqueue file"), size=(-1, -1)
-        )
+        self.btn_impqueue = wx.Button(self, wx.ID_ANY, _("Import\nqueue file"), size=(-1, -1))
         sizerbtn.Add(self.btn_impqueue, 0, wx.ALL | wx.EXPAND, 5)
 
         self.quelist = wx.ListCtrl(self, style=wx.LC_REPORT | wx.LC_SINGLE_SEL)
@@ -127,10 +117,7 @@ class QueueManager(wx.Dialog):
         panelscroll.SetAutoLayout(1)
         panelscroll.SetupScrolling()
 
-        lab = _(
-            "When finished, once the operations "
-            "have been completed successfully:"
-        )
+        lab = _("When finished, once the operations have been completed successfully:")
         lbl = wx.StaticText(self, label=lab)
         sizervert.Add(lbl, 0, wx.LEFT | wx.TOP, 5)
         sizeropt = wx.BoxSizer(wx.HORIZONTAL)
@@ -155,9 +142,7 @@ class QueueManager(wx.Dialog):
         btngrid = wx.FlexGridSizer(1, 2, 0, 0)
         btngrid.Add(btncancel, 0)
         btngrid.Add(btnok, 0, wx.LEFT, 5)
-        sizervert.Add(
-            btngrid, flag=wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT, border=5
-        )
+        sizervert.Add(btngrid, flag=wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT, border=5)
         # ----------------------Properties----------------------#
         self.SetTitle(_("Videomass - Queue"))
         self.SetMinSize((820, 550))
@@ -261,9 +246,7 @@ class QueueManager(wx.Dialog):
 
         item, indexes = -1, []
         while 1:
-            item = self.quelist.GetNextItem(
-                item, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED
-            )
+            item = self.quelist.GetNextItem(item, wx.LIST_NEXT_ALL, wx.LIST_STATE_SELECTED)
             indexes.append(item)
             if item == -1:
                 indexes.remove(-1)

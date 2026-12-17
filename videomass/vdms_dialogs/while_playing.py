@@ -74,9 +74,7 @@ class WhilePlaying(wx.Dialog):
         colorscheme = get.appset["colorscheme"]
         vidicon = get.iconset["videomass"]
 
-        wx.Dialog.__init__(
-            self, None, style=wx.DEFAULT_DIALOG_STYLE | wx.DIALOG_NO_PARENT
-        )
+        wx.Dialog.__init__(self, None, style=wx.DEFAULT_DIALOG_STYLE | wx.DIALOG_NO_PARENT)
         # -------------------- widget --------------------------#
         panel_base = wx.Panel(
             self,

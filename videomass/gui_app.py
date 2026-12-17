@@ -154,8 +154,7 @@ class Videomass(wx.App):
         # Threshold set in MB
         if trash_mb >= limit_mb:
             msg = _(
-                "The Videomass trash folder has reached {0:.0f} MB.\n"
-                "You can empty it from the menu when needed."
+                "The Videomass trash folder has reached {0:.0f} MB.\nYou can empty it from the menu when needed."
             ).format(trash_mb)
 
             wx.MessageBox(
@@ -273,9 +272,7 @@ class Videomass(wx.App):
                     if failed_logf:
                         errors_str = "\n".join(failed_logf)
                         wx.MessageBox(
-                            _("Could not clear some log files.\n\n{0}").format(
-                                errors_str
-                            ),
+                            _("Could not clear some log files.\n\n{0}").format(errors_str),
                             "Videomass",
                             wx.ICON_WARNING,
                         )
@@ -286,9 +283,7 @@ class Videomass(wx.App):
                 return True
             except OSError as err:  # executable not found or failed
                 wx.MessageBox(
-                    _("Failed to auto-restart the application:\n\n{0}").format(
-                        err
-                    ),
+                    _("Failed to auto-restart the application:\n\n{0}").format(err),
                     "Videomass",
                     wx.ICON_ERROR,
                 )
@@ -306,32 +301,21 @@ def auto_restart(apptype, portmode):
     if not sys.argv or sys.argv[0].startswith("-"):
         sys.exit()
 
-    if apptype == "pyinstaller":
-        cmd_list = [sys.executable]  # (videomass.exe)
-    else:  # source
-        cmd_list = [sys.executable, sys.argv[0]]
+    cmd_list = [sys.executable] if apptype == "pyinstaller" else [sys.executable, sys.argv[0]]
 
     if portmode:
         cmd_list.extend(["--make-portable", str(portmode)])
 
     for arg in sys.argv[1:]:
-        if (
-            arg not in cmd_list
-            and arg != portmode
-            and arg != "--make-portable"
-        ):
+        if arg not in cmd_list and arg != portmode and arg != "--make-portable":
             cmd_list.append(arg)
     try:
         # do not use EXEC_SYNC here, use EXEC_ASYNC instead !
-        wx.Execute(
-            " ".join(f'"{arg}"' for arg in cmd_list), flags=wx.EXEC_ASYNC
-        )
+        wx.Execute(" ".join(f'"{arg}"' for arg in cmd_list), flags=wx.EXEC_ASYNC)
 
     except OSError as err:
         # Raise the OSError exception so that OnExit can catch it
-        raise OSError(
-            f"Unable to initiate the restart process: {err}"
-        ) from None
+        raise OSError(f"Unable to initiate the restart process: {err}") from None
 
 
 def main():

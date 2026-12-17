@@ -124,9 +124,7 @@ class FFmpegHelp(wx.Dialog):
         wx.Dialog.__init__(
             self,
             None,
-            style=wx.DEFAULT_DIALOG_STYLE
-            | wx.RESIZE_BORDER
-            | wx.DIALOG_NO_PARENT,
+            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER | wx.DIALOG_NO_PARENT,
         )
         self._search_timer = wx.Timer(self)
         sizer = wx.BoxSizer(wx.VERTICAL)
@@ -144,11 +142,7 @@ class FFmpegHelp(wx.Dialog):
         else:
             self.textlist.SetFont(wx.Font(9, wx.MODERN, wx.NORMAL, wx.NORMAL))
 
-        self.textlist.AppendText(
-            FFmpegHelp.HELPTOPICTOP
-            + FFmpegHelp.EXAMPLES
-            + FFmpegHelp.HELPTOPICBOTTOM
-        )
+        self.textlist.AppendText(FFmpegHelp.HELPTOPICTOP + FFmpegHelp.EXAMPLES + FFmpegHelp.HELPTOPICBOTTOM)
         self.textlist.SetInsertionPoint(0)
         sizer.Add(self.textlist, 1, wx.EXPAND | wx.ALL, 5)
         self.cmbx_main = wx.ComboBox(
@@ -181,12 +175,7 @@ class FFmpegHelp(wx.Dialog):
             size=(160, -1),
             style=wx.CB_DROPDOWN | wx.TE_PROCESS_ENTER,
         )
-        self.text_topic.SetToolTip(
-            _(
-                "Type the argument here and confirm "
-                "with the enter key on your keyboard"
-            )
-        )
+        self.text_topic.SetToolTip(_("Type the argument here and confirm with the enter key on your keyboard"))
         sizerselect.Add(self.text_topic, 0, wx.ALL, 5)
         boxsearch = wx.BoxSizer(wx.HORIZONTAL)
         self.search_str = wx.SearchCtrl(
@@ -195,20 +184,10 @@ class FFmpegHelp(wx.Dialog):
             size=(400, 30),
             style=wx.TE_PROCESS_ENTER,
         )
-        self.search_str.SetToolTip(
-            _(
-                "The search function allows you to find "
-                "entries in the current topic"
-            )
-        )
+        self.search_str.SetToolTip(_("The search function allows you to find entries in the current topic"))
         boxsearch.Add(self.search_str, 0, wx.ALL, 0)
         self.case = wx.CheckBox(self, wx.ID_ANY, (_("Ignore case")))
-        self.case.SetToolTip(
-            _(
-                "Ignore case distinctions: characters with "
-                "different case will match."
-            )
-        )
+        self.case.SetToolTip(_("Ignore case distinctions: characters with different case will match."))
         boxsearch.Add(self.case, 0, wx.LEFT | wx.ALIGN_CENTER_VERTICAL, 5)
         sizer.Add(boxsearch, 0, wx.ALL, 5)
 
@@ -302,11 +281,7 @@ class FFmpegHelp(wx.Dialog):
         """
         if not self.text_topic.GetValue().strip():
             FFmpegHelp.ARGS_OPT[_("Help topic")] = ["--help", ""]
-            self.append_text(
-                FFmpegHelp.HELPTOPICTOP
-                + FFmpegHelp.EXAMPLES
-                + FFmpegHelp.HELPTOPICBOTTOM
-            )
+            self.append_text(FFmpegHelp.HELPTOPICTOP + FFmpegHelp.EXAMPLES + FFmpegHelp.HELPTOPICBOTTOM)
 
     # --------------------------------------------------------------#
 
@@ -344,11 +319,7 @@ class FFmpegHelp(wx.Dialog):
             self.text_topic.Enable()
             self.cmbx_arg.Enable()
             if not self.text_topic.GetValue().strip():
-                self.append_text(
-                    FFmpegHelp.HELPTOPICTOP
-                    + FFmpegHelp.EXAMPLES
-                    + FFmpegHelp.HELPTOPICBOTTOM
-                )
+                self.append_text(FFmpegHelp.HELPTOPICTOP + FFmpegHelp.EXAMPLES + FFmpegHelp.HELPTOPICBOTTOM)
             else:
                 self.on_type_enter_key(self)
             return
@@ -404,9 +375,7 @@ class FFmpegHelp(wx.Dialog):
             return
 
         self.cmbx_main.Enable()
-        is_help_topic = (
-            FFmpegHelp.ARGS_OPT[self.cmbx_main.GetValue()][0] == "--help"
-        )
+        is_help_topic = FFmpegHelp.ARGS_OPT[self.cmbx_main.GetValue()][0] == "--help"
         self.cmbx_arg.Enable(is_help_topic)
         self.text_topic.Enable(is_help_topic)
         if is_help_topic:
@@ -437,10 +406,7 @@ class FFmpegHelp(wx.Dialog):
         is_string = self.search_str.GetValue()
 
         # ---> only cmbx_choice selection 0
-        if (
-            self.cmbx_main.GetSelection() == 0
-            and not self.text_topic.GetValue().split()
-        ):
+        if self.cmbx_main.GetSelection() == 0 and not self.text_topic.GetValue().split():
             if not is_string:
                 self.on_type_topic(self)
                 return
@@ -454,17 +420,9 @@ class FFmpegHelp(wx.Dialog):
 
         if self.row and is_string:
             if self.case.GetValue():
-                find = [
-                    f"{line}\n"
-                    for line in self.row.split("\n")
-                    if re.search(is_string, line, re.IGNORECASE)
-                ]
+                find = [f"{line}\n" for line in self.row.split("\n") if re.search(is_string, line, re.IGNORECASE)]
             else:
-                find = [
-                    f"{line}\n"
-                    for line in self.row.split("\n")
-                    if is_string in line
-                ]
+                find = [f"{line}\n" for line in self.row.split("\n") if is_string in line]
 
             if not find:
                 self.append_text(_("\n  ..Not found"))

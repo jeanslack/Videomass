@@ -102,18 +102,14 @@ def show_msg_notify(
 # ----------------------------------------------------------------#
 
 
-def generic_operation_process(
-    args, editor="", msg="", parent=None, showlog=True, delay_ms=600
-):
+def generic_operation_process(args, editor="", msg="", parent=None, showlog=True, delay_ms=600):
     """
     Run FFmpegGenericTask and return its exit status (`None`, `"STOP"`, or
     an error string). Shows `PopupDialog` only if the task takes longer
     than `delay_ms` milliseconds, avoiding dialog flicker on fast operations.
     """
     get = wx.GetApp()
-    logfile = make_log_template(
-        "generic_task.log", get.appset["logdir"], mode="w"
-    )
+    logfile = make_log_template("generic_task.log", get.appset["logdir"], mode="w")
 
     thread = FFmpegGenericTask(args, editor, logfile)
     state = {"done": False, "show_popup": False}
@@ -156,9 +152,7 @@ def generic_operation_process(
 
     status = thread.status
     if status and status != "STOP":
-        show_msg_notify(
-            parent, logname="generic_task.log", showlogdialog=showlog
-        )
+        show_msg_notify(parent, logname="generic_task.log", showlogdialog=showlog)
     return status
 
 
@@ -199,9 +193,7 @@ def volume_detect_process(filelist, timeseq, audiomap, parent=None):
     showing a pop-up message dialog.
     """
     get = wx.GetApp()
-    logfile = make_log_template(
-        "volumedetected.log", get.appset["logdir"], mode="w"
-    )
+    logfile = make_log_template("volumedetected.log", get.appset["logdir"], mode="w")
 
     if timeseq:
         splseq = timeseq.split()

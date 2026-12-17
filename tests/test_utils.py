@@ -92,18 +92,10 @@ class TestTimeHuman(unittest.TestCase):
     """Test case for the time_human function"""
 
     def test_to_human(self):
-        self.assertEqual(
-            integer_to_time(round(0.0 * 1000), mills=False), "00:00:00"
-        )
-        self.assertEqual(
-            integer_to_time(round(55.0 * 1000), mills=False), "00:00:55"
-        )
-        self.assertEqual(
-            integer_to_time(round(3023.0 * 1000), mills=False), "00:50:23"
-        )
-        self.assertEqual(
-            integer_to_time(round(9050.0 * 1000), mills=False), "02:30:50"
-        )
+        self.assertEqual(integer_to_time(round(0.0 * 1000), mills=False), "00:00:00")
+        self.assertEqual(integer_to_time(round(55.0 * 1000), mills=False), "00:00:55")
+        self.assertEqual(integer_to_time(round(3023.0 * 1000), mills=False), "00:50:23")
+        self.assertEqual(integer_to_time(round(9050.0 * 1000), mills=False), "02:30:50")
 
 
 def main():
