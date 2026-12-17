@@ -28,6 +28,8 @@ On some Wayland-based Linux desktop environments, tooltips or some interface ele
 
 `GDK_BACKEND=x11 videomass` or `GDK_BACKEND=x11 python3 launcher.py`
 
+See the [Linux Wayland problems and solutions](https://github.com/jeanslack/Videomass/wiki/Linux-Wayland-problems-and-solutions) wiki page for more details and instructions.
+
 # Help translate the program into other languages
 DISCLAIMER: By sending a translation you agree to publish your work under the GPL3 license!
 - [Localization_Guidelines](https://jeanslack.github.io/Videomass/Pages/Localization_Guidelines)

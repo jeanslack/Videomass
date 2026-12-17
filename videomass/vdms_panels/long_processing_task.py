@@ -37,6 +37,7 @@ from videomass.vdms_io import io_tools
 from videomass.vdms_io.make_filelog import make_log_template
 from videomass.vdms_main.state import AppState
 from videomass.vdms_threads.concat_demuxer import ConcatDemuxer
+from videomass.vdms_threads.cue_splitter import CueSplitterThread
 from videomass.vdms_threads.ffmpeg import FFmpeg
 from videomass.vdms_threads.image_extractor import PicturesFromVideo
 from videomass.vdms_threads.slideshow import SlideshowMaker
@@ -189,6 +190,10 @@ class LogOut(wx.Panel):
         elif args[0] == "concat_demuxer":
             self.with_eta = False
             self.thread_type = ConcatDemuxer(self.logfile, **data)
+            self.thread_type.start()
+        elif args[0] == "audio_cue":
+            self.with_eta = False
+            self.thread_type = CueSplitterThread(self.logfile, **data)
             self.thread_type.start()
 
     def append_messages(self, msg, output):

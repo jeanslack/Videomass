@@ -27,6 +27,8 @@ This file is part of Videomass.
 
 import wx
 
+from videomass.vdms_panels.audiocuesplit import HAS_FFCUESPLITTER
+
 
 class MainMenuBar(wx.MenuBar):
     """Main application menu bar."""
@@ -294,6 +296,11 @@ class MainMenuBar(wx.MenuBar):
             _("From Movie to Pictures\tCtrl+Shift+S"),
             _("Go to the «From Movie to Pictures» panel"),
         )
+        p.toacue = menu.Append(
+            wx.ID_ANY,
+            _("Audio CUE splitter\tCtrl+Shift+C"),
+            _("Go to the «Audio CUE splitter» panel"),
+        )
         menu.AppendSeparator()
         p.logpan = menu.Append(
             wx.ID_ANY,
@@ -309,6 +316,7 @@ class MainMenuBar(wx.MenuBar):
             p.concpan,
             p.slides,
             p.toseq,
+            p.toacue,
             p.logpan,
         ]
 
@@ -318,6 +326,8 @@ class MainMenuBar(wx.MenuBar):
         p.Bind(wx.EVT_MENU, p.switch_concat_demuxer, p.concpan)
         p.Bind(wx.EVT_MENU, p.switch_slideshow_maker, p.slides)
         p.Bind(wx.EVT_MENU, p.switch_video_to_pictures, p.toseq)
+        if HAS_FFCUESPLITTER:
+            p.Bind(wx.EVT_MENU, p.switch_audio_cue, p.toacue)
         p.Bind(wx.EVT_MENU, p.logPan, p.logpan)
 
     def _build_help_menu(self) -> None:

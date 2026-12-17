@@ -77,5 +77,6 @@ this videomass Debian package.
         PEAK and RMS volume analysis reporting.
         Ability to select specified audio streams in videos to apply volume
         normalization.
+    - Audio CUE splittings via ffcuesplitter library (same author/developper).
 
  -- Gianluca Pernigotto <jeanlucperni@gmail.com>  Sun, 29 Jun 2025 10:09:27 +0200

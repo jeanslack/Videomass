@@ -52,7 +52,7 @@ PANEL_CONFIGS: dict[str, PanelConfig] = {
         panel_attr="ChooseTopic",
         title="Videomass",
         topic=None,
-        go_items=(0, 1, 1, 1, 1, 1, 1),
+        go_items=(0, 1, 1, 1, 1, 1, 1, 1),
         enabled_tools=(),
         disabled_tools=(
             ToolID.BACK,
@@ -70,7 +70,7 @@ PANEL_CONFIGS: dict[str, PanelConfig] = {
         panel_attr="AVconvPanel",
         title=_("Videomass - AV Conversions"),
         topic="Audio/Video Conversions",
-        go_items=(1, 1, 0, 1, 1, 1, 1),
+        go_items=(1, 1, 0, 1, 1, 1, 1, 1),
         enabled_tools=(
             ToolID.BACK,
             ToolID.FORWARD,
@@ -85,7 +85,7 @@ PANEL_CONFIGS: dict[str, PanelConfig] = {
         panel_attr="PrstsPanel",
         title=_("Videomass - Presets Manager"),
         topic="Presets Manager",
-        go_items=(1, 0, 1, 1, 1, 1, 1),
+        go_items=(1, 0, 1, 1, 1, 1, 1, 1),
         enabled_tools=(
             ToolID.BACK,
             ToolID.FORWARD,
@@ -100,7 +100,7 @@ PANEL_CONFIGS: dict[str, PanelConfig] = {
         panel_attr="ConcatDemuxer",
         title=_("Videomass - Concatenate Demuxer"),
         topic="Concatenate Demuxer",
-        go_items=(1, 1, 1, 0, 1, 1, 1),
+        go_items=(1, 1, 1, 0, 1, 1, 1, 1),
         enabled_tools=(
             ToolID.BACK,
             ToolID.FORWARD,
@@ -114,7 +114,7 @@ PANEL_CONFIGS: dict[str, PanelConfig] = {
         panel_attr="toPictures",
         title=_("Videomass - From Movie to Pictures"),
         topic="Video to Pictures",
-        go_items=(1, 1, 1, 1, 1, 0, 1),
+        go_items=(1, 1, 1, 1, 1, 0, 1, 1),
         enabled_tools=(
             ToolID.BACK,
             ToolID.FORWARD,
@@ -128,7 +128,7 @@ PANEL_CONFIGS: dict[str, PanelConfig] = {
         panel_attr="toSlideshow",
         title=_("Videomass - Still Image Maker"),
         topic="Image Sequence to Video",
-        go_items=(1, 1, 1, 1, 0, 1, 1),
+        go_items=(1, 1, 1, 1, 0, 1, 1, 1),
         enabled_tools=(
             ToolID.BACK,
             ToolID.FORWARD,
@@ -137,6 +137,25 @@ PANEL_CONFIGS: dict[str, PanelConfig] = {
             ToolID.RUN,
         ),
         disabled_tools=(ToolID.STOP, ToolID.ADD_QUEUE),
+    ),
+    "audio_cue": PanelConfig(
+        panel_attr="AudioCueSplitter",
+        title=_("Videomass - Audio CUE Splitter"),
+        topic="Audio CUE Splitter",
+        go_items=(1, 1, 1, 1, 1, 1, 0, 1),
+        enabled_tools=(
+            ToolID.FORWARD,
+            ToolID.HOME,
+            ToolID.RUN,
+        ),
+        disabled_tools=(
+            ToolID.PROPERTIES,
+            ToolID.BACK,
+            ToolID.STOP,
+            ToolID.ADD_QUEUE,
+        ),
+        openmedia=False,
+        loadqueue=False,
     ),
 }
 
@@ -174,6 +193,7 @@ class PanelSwitcher:
             f.ConcatDemuxer,
             f.toPictures,
             f.toSlideshow,
+            f.AudioCueSplitter,
         ]
 
     def _hide_all(self) -> None:
@@ -229,7 +249,7 @@ class PanelSwitcher:
         f.fileDnDTarget.Show()
         pub.sendMessage("SET_DRAG_AND_DROP_TOPIC", topic=f.state.topicname)
 
-        f.menu_go_items((1, 1, 1, 1, 1, 1, 1))
+        f.menu_go_items((1, 1, 1, 1, 1, 1, 1, 1))
         if f.state.filedropselected:
             f.delfile.Enable(True)
             f.rename.Enable(True)
@@ -259,7 +279,7 @@ class PanelSwitcher:
         self._disable_edit_items()
 
         if args[0] != "View":
-            f.menu_go_items((0, 0, 0, 0, 0, 0, 0))
+            f.menu_go_items((0, 0, 0, 0, 0, 0, 0, 0))
             f.openmedia.Enable(False)
             f.loadqueue.Enable(False)
             f.setupItem.Enable(False)
@@ -275,7 +295,7 @@ class PanelSwitcher:
                 ),
             )
         else:
-            f.menu_go_items((1, 1, 1, 1, 1, 1, 0))
+            f.menu_go_items((1, 1, 1, 1, 1, 1, 1, 0))
             f.toolbar.set_enabled_tools(
                 (ToolID.BACK, ToolID.HOME, ToolID.PROPERTIES, ToolID.RUN),
                 (ToolID.FORWARD, ToolID.STOP, ToolID.ADD_QUEUE),

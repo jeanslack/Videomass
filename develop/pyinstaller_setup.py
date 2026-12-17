@@ -6,7 +6,7 @@ Platform: Gnu-Linux, MacOs, MS-Windows
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
 Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Nov.02.2026
+Rev: Dec.16.2026
 
 This file is part of Videomass.
 
@@ -372,14 +372,15 @@ def make_portable():
         return False
 
     idx = None
-    row_target = 'kwargs = {"make_portable": None}'
+    row_target = 'kwargs = {"make_portable": None} if not sys.argv[1:] else arguments()'
     code = (
+        "    if not sys.argv[1:]:\n"
         "        data = os.path.join(os.path.dirname(sys.executable), "
         '"portable_data")\n        kwargs = {"make_portable": data}\n'
+        "    else:\n        kwargs = arguments()\n\n"
     )
 
     filename = os.path.join("videomass", "gui_app.py")
-
     with open(filename, "r", encoding="utf-8") as gui_app:
         data = gui_app.readlines()
 
@@ -387,7 +388,6 @@ def make_portable():
             if line.strip() == row_target:
                 idx = i
                 break
-
         if idx is not None:
             data[idx] = code
             with open(filename, "w", encoding="utf-8") as gui_app:

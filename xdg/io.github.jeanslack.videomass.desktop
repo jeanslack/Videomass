@@ -16,6 +16,7 @@ Comment[pt]=Interface gráfica para FFmpeg
 Comment[ru]=Графический интерфейс для FFmpeg
 Comment[zh]=FFmpeg 的图形用户界面
 Categories=AudioVideo;
+Keywords=ffmpeg;converter;audio;video;multimedia;transcode;
 Icon=videomass
 StartupNotify=true
 StartupWMClass=videomass

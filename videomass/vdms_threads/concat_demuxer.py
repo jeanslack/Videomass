@@ -34,11 +34,11 @@ import wx
 from pubsub import pub
 
 from videomass.vdms_io.make_filelog import tolog
-from videomass.vdms_utils.thread_utils import BaseVideomassThread
+from videomass.vdms_threads.base_ffmpeg_thr import BaseFFmpegThread
 from videomass.vdms_utils.utils import split_args
 
 
-class ConcatDemuxer(BaseVideomassThread):
+class ConcatDemuxer(BaseFFmpegThread):
     """
     This class represents a separate thread for running processes,
     which need to read the stdout/stderr in real time.
@@ -160,8 +160,6 @@ class ConcatDemuxer(BaseVideomassThread):
                                 output=stopstr,
                             )
                             logfile.write(f"{out}\n{stopstr}")
-
-                            time.sleep(0.5)
                             wx.CallAfter(
                                 pub.sendMessage,
                                 "END_EVT",
@@ -179,7 +177,6 @@ class ConcatDemuxer(BaseVideomassThread):
                             msg="FAILED",
                             output=errstr,
                         )
-                        time.sleep(1)
                     else:
                         filedone = self.kwa["source"]
                         wx.CallAfter(
@@ -199,5 +196,4 @@ class ConcatDemuxer(BaseVideomassThread):
                 )
                 logfile.write(f"[PYTHON]: error: {err}")
 
-        time.sleep(0.5)
         wx.CallAfter(pub.sendMessage, "END_EVT", filetotrash=filedone)

@@ -422,16 +422,17 @@ class DataSource:
             "auto-restart-app": False,
             "make_portable": self.makeportable,
             "applognames": (
-                "volumedetected.log",
+                "Audio CUE Splitter.log",
                 "AV Conversions.log",
-                "Presets Manager.log",
-                "ffplay.log",
+                "volumedetected.log",
                 "Concatenate Media File.log",
+                "ffplay.log",
                 "From Movie to Pictures.log",
-                "Still Image Maker.log",
                 "generic_task.log",
-                "Queue Processing.log",
+                "Presets Manager.log",
                 "Shutdown.log",
+                "Still Image Maker.log",
+                "Queue Processing.log",
             ),
             **userconf,
         }
@@ -492,6 +493,9 @@ class DataSource:
             "waveform",
             "paypaldon",
             "playstop",
+            "audiocue",
+            "open_cue",
+            "CDinfo",
         )  # order must match with items on `iconset` tuple, see following
 
         icodir = self.dataloc["icodir"]
@@ -567,6 +571,9 @@ class DataSource:
             f"{choose.get('x16')}/waveform.{ext}",
             f"{choose.get('x48')}/paypaldon.{ext}",
             f"{choose.get('x16')}/playstop.{ext}",
+            f"{choose.get('x48')}/audiocue.{ext}",
+            f"{choose.get('x16')}/open_cue.{ext}",
+            f"{choose.get('x16')}/CDinfo.{ext}",
         )
         values = (os.path.join(norm) for norm in iconset)  # normalize pathns
 

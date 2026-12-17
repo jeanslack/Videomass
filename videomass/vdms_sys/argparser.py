@@ -31,15 +31,23 @@ import platform
 import sys
 from shutil import which
 
-from videomass.vdms_sys.about_app import RELNAME, RELSTATE, VERSION
+from videomass.vdms_panels.audiocuesplit import HAS_FFCUESPLITTER
+from videomass.vdms_sys import about_app
 
+
+if HAS_FFCUESPLITTER:
+    from ffcuesplitter import about
+
+    MSGFFCUE = f"{about.VERSION} (released on {about.RELEASE})"
+else:
+    MSGFFCUE = "Optional ffcuesplitter library is NOT installed!"
 
 try:
     import wx
 
     MSGWX = f"{wx.version()}"
 except ModuleNotFoundError as errwx:
-    MSGWX = f"not installed! ({errwx})"
+    MSGWX = f"NOT installed! ({errwx})"
 
 
 def info_this_platform():
@@ -58,7 +66,8 @@ def info_this_platform():
         f"Release: {osys[1]}\n"
         f"Architecture: {platform.architecture()}\n"
         f"Python: {sys.version}\n"
-        f"wxPython: {MSGWX}"
+        f"wxPython: {MSGWX}\n"
+        f"FFcuesplitter: {MSGFFCUE}"
     )
     return thisplat
 
@@ -122,7 +131,7 @@ def arguments():
         parser.exit(status=0, message=None)
 
     elif argmts.version:
-        print(f"{RELNAME}: {VERSION} ({RELSTATE})")
+        print(f"{about_app.RELNAME}: {about_app.VERSION} ({about_app.RELSTATE})")
         print(info_this_platform())
         parser.exit(status=0, message=None)
 

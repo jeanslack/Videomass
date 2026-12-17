@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
   <id>io.github.jeanslack.videomass</id>
-  <metadata_license>FSFAP</metadata_license>
-  <project_license>GPL-3.0-only</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
   <name>Videomass</name>
   <summary>GUI for FFmpeg</summary>
-  <icon type="remote">https://raw.githubusercontent.com/jeanslack/Videomass/master/videomass/data/hicolor/scalable/apps/videomass.svg</icon>
+  <icon type="stock">videomass</icon>
   <categories>
     <category>AudioVideo</category>
   </categories>

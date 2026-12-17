@@ -29,6 +29,7 @@ import wx
 from pubsub import pub
 
 from videomass.vdms_main.controllers import services_ctrl
+from videomass.vdms_panels.audiocuesplit import HAS_FFCUESPLITTER
 from videomass.vdms_sys.about_app import VERSION
 from videomass.vdms_utils.get_bmpfromsvg import get_bmp
 
@@ -47,6 +48,7 @@ class Choose_Topic(wx.Panel):
         bmp_avconv = get_bmp(icons["A/V-Conv"], (48, 48))
         bmp_prstmng = get_bmp(icons["presets_manager"], (48, 48))
         bmp_concat = get_bmp(icons["concatenate"], (48, 48))
+        bmp_acue = get_bmp(icons["audiocue"], (48, 48))
         bmp_slideshow = get_bmp(icons["slideshow"], (48, 48))
         bmp_topictures = get_bmp(icons["videotopictures"], (48, 48))
         bmp_paypal = get_bmp(icons["paypaldon"], (48, 48))
@@ -127,11 +129,33 @@ class Choose_Topic(wx.Panel):
         grid_btntop = wx.FlexGridSizer(1, 2, 20, 20)
         grid_btntop.AddMany([(presets_mng, 0, wx.EXPAND), (avconv, 0, wx.EXPAND)])
 
-        grid_btnbot = wx.FlexGridSizer(2, 2, 20, 20)
-        grid_btnbot.AddMany([(slideshow, 0, wx.EXPAND), (videotoimages, 0, wx.EXPAND)])
+        grid_btnmed = wx.FlexGridSizer(2, 2, 20, 20)
+        grid_btnmed.AddMany([(conc, 0, wx.EXPAND), (slideshow, 0, wx.EXPAND)])
+
+        grid_btnbot = wx.FlexGridSizer(3, 2, 20, 20)
+        grid_btnbot.Add(videotoimages, 0, wx.EXPAND)
+
+        label = _("Audio CUE Splitter")
+        btn_cue = wx.Button(self, wx.ID_ANY, label, size=(300, -1), style=btn_style)
+        btn_cue.SetBitmap(bmp_acue, wx.LEFT)
+        tip = _(
+            "Split single audio tracks (FLAC, WAV, APE, MP3, etc.) into "
+            "individual tracks using an associated CUE sheet."
+        )
+        btn_cue.SetToolTip(tip)
+        grid_btnbot.Add(btn_cue, 0, wx.EXPAND)
+
+        self.Bind(
+            wx.EVT_BUTTON,
+            lambda event: pub.sendMessage("OPEN_PANEL_DIRECT", panel_key="audio_cue"),
+            btn_cue,
+        )
+        if not HAS_FFCUESPLITTER:
+            btn_cue.Disable()
+            btn_cue.SetToolTip(_("FFcuesplitter library is not installed on your system."))
 
         sizer_base.Add(grid_btntop, 0, wx.ALIGN_CENTER | wx.TOP, 20)
-        sizer_base.Add(conc, 0, wx.ALIGN_CENTER | wx.TOP | wx.BOTTOM, 20)
+        sizer_base.Add(grid_btnmed, 0, wx.ALIGN_CENTER | wx.TOP | wx.BOTTOM, 20)
         sizer_base.Add(grid_btnbot, 0, wx.ALIGN_CENTER | wx.BOTTOM, 30)
 
         sizer_base.AddStretchSpacer(1)

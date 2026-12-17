@@ -34,7 +34,7 @@ import wx
 from pubsub import pub
 
 from videomass.vdms_io.make_filelog import tolog
-from videomass.vdms_utils.thread_utils import BaseVideomassThread
+from videomass.vdms_threads.base_ffmpeg_thr import BaseFFmpegThread
 from videomass.vdms_utils.utils import split_args
 
 
@@ -332,7 +332,7 @@ def two_pass_ebu(*args, **kwa):
 # ----------------------------------------------------------------------
 
 
-class FFmpeg(BaseVideomassThread):
+class FFmpeg(BaseFFmpegThread):
     """
     This class performs a long processing task in a separate thread.
     It is able to pipe up to two FFmpeg subprocesses to execute

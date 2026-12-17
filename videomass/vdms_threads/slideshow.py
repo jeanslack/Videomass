@@ -36,7 +36,7 @@ import wx
 from pubsub import pub
 
 from videomass.vdms_io.make_filelog import tolog
-from videomass.vdms_utils.thread_utils import BaseVideomassThread
+from videomass.vdms_threads.base_ffmpeg_thr import BaseFFmpegThread
 from videomass.vdms_utils.utils import split_args
 
 
@@ -123,7 +123,6 @@ def convert_images(*varargs, **kwargs):
                 logf.write(f"[PYTHON]: error: {err}")
                 return f"[PYTHON]: error: {err}"
 
-    time.sleep(0.5)
     wx.CallAfter(pub.sendMessage, "COUNT_EVT", count="", duration=0, end="DONE")
     return None
 
@@ -213,12 +212,11 @@ def resizing_process(*varargs, **kwargs):
         tolog(f"[PYTHON]: error: {err}", logfile)
         return f"[PYTHON]: error: {err}"
 
-    time.sleep(0.5)
     wx.CallAfter(pub.sendMessage, "COUNT_EVT", count="", duration=0, end="DONE")
     return None
 
 
-class SlideshowMaker(BaseVideomassThread):
+class SlideshowMaker(BaseFFmpegThread):
     """
     Represents the ffmpeg subprocess to produce a video in
     mkv format from a sequence of images already converted
@@ -425,5 +423,4 @@ class SlideshowMaker(BaseVideomassThread):
         """
         The process is finished
         """
-        time.sleep(0.5)
         wx.CallAfter(pub.sendMessage, "END_EVT", filetotrash=filedone)

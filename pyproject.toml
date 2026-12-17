@@ -60,7 +60,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-cli = []
+cli = [
+    "ffcuesplitter>=1.2.0",
+]
 build = [
     "build",
     "hatchling",
@@ -144,7 +146,7 @@ Issues = "https://github.com/jeanslack/Videomass/issues"
 [project.gui-scripts]
 videomass = "videomass.gui_app:main"
 
-# ---------------------------------------- Pylint linter configuration
+# ---- Pylint linter configuration (Pylint is used for pure python files only)
 
 [tool.pylint.master]
 # Carica l'estensione per il controllo dei moduli C/C++ generati a runtime
@@ -173,7 +175,7 @@ disable = [
 # (molto utile per le lunghe righe di configurazione dei widget grafici)
 max-line-length = 120
 
-# --------------------------------------- Ruff linter configuration
+# ---- Ruff linter configuration
 [tool.ruff]
 # Ignores F821 Undefined name '_'
 builtins = ["_"]

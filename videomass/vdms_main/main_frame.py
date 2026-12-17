@@ -54,6 +54,7 @@ from videomass.vdms_main.ui.panel_switcher import PanelSwitcher
 from videomass.vdms_main.ui.tool_bar import MainToolBar, ToolID
 from videomass.vdms_miniframes import timeline
 from videomass.vdms_panels import (
+    audiocuesplit,
     av_conversions,
     choose_topic,
     concatenate,
@@ -110,6 +111,7 @@ class MainFrame(wx.Frame):
         self.ProcessPanel = LogOut(self, self.state)
         self.PrstsPanel = presets_manager.PrstPan(self, self.state)
         self.ConcatDemuxer = concatenate.Conc_Demuxer(self, self.state)
+        self.AudioCueSplitter = audiocuesplit.CueSplitterGui(self, self.state)
         self.toPictures = video_to_sequence.VideoToSequence(self, self.state)
         self.toSlideshow = sequence_to_video.SequenceToVideo(self, self.state)
 
@@ -158,7 +160,7 @@ class MainFrame(wx.Frame):
                 ToolID.PROC_QUEUE,
             ),
         )
-        self.menu_go_items((0, 1, 1, 1, 1, 1, 1))
+        self.menu_go_items((0, 1, 1, 1, 1, 1, 1, 1))
         self.Layout()
 
         self.SetSize(tuple(self.appdata["main_window_size"]))
@@ -169,6 +171,8 @@ class MainFrame(wx.Frame):
         self.Bind(wx.EVT_BUTTON, self.on_destpath_setup)
         self.Bind(wx.EVT_CLOSE, self.on_close)
 
+        pub.subscribe(self.on_destpath_setup, "REQUEST_OUTPUT_DIR")
+        pub.subscribe(self.switch_audio_cue, "OPEN_PANEL_DIRECT")
         pub.subscribe(self._on_select_topic, "SELECT_TOPIC")
         pub.subscribe(self._on_start_processing, "START_PROCESSING")
         pub.subscribe(self._on_timeline_closed, "TIMELINE_CLOSED")
@@ -554,7 +558,7 @@ class MainFrame(wx.Frame):
         """
         self.switch_to_processing("View")
 
-    def on_destpath_setup(self, event):
+    def on_destpath_setup(self, event=None):
         """
         This is a menu event and a filedrop button event.
         It sets a new file destination path for conversions.
@@ -571,6 +575,7 @@ class MainFrame(wx.Frame):
             self.appdata["outputdir_asinput"] = False
             self.appdata["outputdir"] = getpath
             self.fileDnDTarget.on_file_save(getpath)
+            pub.sendMessage("OUTPUT_DIR_CHANGED", path=getpath)
 
             confmanager = ConfigManager(self.appdata["fileconfpath"])
             sett = confmanager.read_options()
@@ -637,6 +642,7 @@ class MainFrame(wx.Frame):
             if set_up.ShowModal() == wx.ID_OK:
                 changes = set_up.getvalue()
                 self.fileDnDTarget.on_file_save(self.appdata["outputdir"])
+                self.AudioCueSplitter.on_file_save(self.appdata["outputdir"])
 
                 if stored != (
                     self.appdata["ffmpeg_cmd"],
@@ -742,6 +748,11 @@ class MainFrame(wx.Frame):
     def switch_concat_demuxer(self, event):
         """Go to concatenate panel"""
         self.switcher.show_panel("concat_demuxer")
+
+    def switch_audio_cue(self, event=None, panel_key: str = "audio_cue"):
+        """Go to Audio CUE Splitter panel"""
+        key = event if isinstance(event, str) else panel_key
+        self.switcher.show_panel(key)
 
     def switch_video_to_pictures(self, event):
         """Go to video to pictures panel"""
@@ -852,6 +863,12 @@ class MainFrame(wx.Frame):
         of the corresponding class panel shown, which calls the
         'switch_to_processing' method above.
         """
+        if self.AudioCueSplitter.IsShown():
+            self.AudioCueSplitter.on_start()
+            return
+        if self.ProcessPanel.IsShown():
+            self.panelShown(self.ProcessPanel.previous)
+            return
         if not self.state.topicname:
             self.startPanel(None)
             return
@@ -868,8 +885,8 @@ class MainFrame(wx.Frame):
             self.toPictures.on_start()
         elif self.toSlideshow.IsShown():
             self.toSlideshow.on_start()
-        elif self.ProcessPanel.IsShown():
-            self.panelShown(self.state.topicname)
+        # elif self.ProcessPanel.IsShown():
+        #     self.panelShown(self.state.topicname)
 
     def click_stop(self, event):
         """
@@ -889,7 +906,7 @@ class MainFrame(wx.Frame):
         Process report terminated. This method is called using
         pub/sub protocol. see `long_processing_task.end_proc()`)
         """
-        self.menu_go_items((1, 1, 1, 1, 1, 1, 0))
+        self.menu_go_items((1, 1, 1, 1, 1, 1, 1, 0))
         self.openmedia.Enable(False)
         self.loadqueue.Enable(False)
         self.setupItem.Enable(True)

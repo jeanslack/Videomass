@@ -35,8 +35,24 @@ from videomass.vdms_dialogs.list_warning import ListWarning
 from videomass.vdms_dialogs.renamer import Renamer
 from videomass.vdms_main import theme
 from videomass.vdms_main.state import AppState
-from videomass.vdms_threads.probe_worker import ProbeWorker
+from videomass.vdms_threads.ffprobe import ffprobe
+from videomass.vdms_threads.probe_worker import GenericTaskWorker
 from videomass.vdms_utils.utils import time_to_integer, to_bytes
+
+
+def _probe_batch(items, appdata):
+    """Helper function for thread target"""
+    results = []
+    for path, newname in items:
+        probe = ffprobe(
+            path,
+            cmd=appdata["ffprobe_cmd"],
+            txtenc=appdata["encoding"],
+            hide_banner=None,
+            pretty=None,
+        )
+        results.append((path, newname, probe))
+    return results
 
 
 def get_primary_codec_type(index):
@@ -206,7 +222,12 @@ class MyListCtrl(wx.ListCtrl):
         if not wx.IsBusy():
             wx.BeginBusyCursor()
 
-        worker = ProbeWorker(to_probe, self.appdata, self._on_probe_done)
+        worker = GenericTaskWorker(
+            target=_probe_batch,
+            callback=self._on_probe_done,
+            items=to_probe,
+            appdata=self.appdata,
+        )
         worker.start()
 
     def insert_probe_item(self, data_probe, newname=None):
@@ -248,7 +269,7 @@ class MyListCtrl(wx.ListCtrl):
         self.state.file_src.append(path)
         self.state.duration.append(fmt["duration"])
 
-    def _on_probe_done(self, results):
+    def _on_probe_done(self, results, _):
         """
         Populate wx.ListCtrl safely on the main thread when probing finishes.
         """
@@ -509,7 +530,7 @@ class FileDnD(wx.Panel):
         self._notify_ui_sync(destroy_orphans=True)
 
         selitem = None
-        if setfocus:
+        if setfocus and self.flCtrl.GetItemCount() > 0:
             sel = self.flCtrl.GetFocusedItem()
             selitem = sel if sel != -1 else 0
             self.flCtrl.Focus(selitem)

@@ -8,7 +8,7 @@ Platform: all platforms
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
 Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Nov.18.2026
+Rev: Dec.13.2026
 Code checker: flake8, pylint, ruff
 
 This file is part of Videomass.
@@ -28,33 +28,38 @@ This file is part of Videomass.
 """
 
 import threading
+from collections.abc import Callable
+from typing import Any
 
 import wx
 
-from videomass.vdms_threads.ffprobe import ffprobe
 
-
-class ProbeWorker(threading.Thread):
+class GenericTaskWorker(threading.Thread):
     """
-    Background worker to run ffprobe on a batch of (path, newname) tuples.
+    Lightweight background worker that runs a single callable
+    (function or method) and delivers (result, error) to the wx
+    main thread via wx.CallAfter.
     """
 
-    def __init__(self, items, appdata, callback):
+    def __init__(
+        self,
+        target: Callable[..., Any],
+        callback: Callable[[Any, Exception | None], None],
+        *args: Any,
+        **kwargs: Any,
+    ) -> None:
         super().__init__(daemon=True)
-        self.items = items
-        self.appdata = appdata
+        self.target = target
         self.callback = callback
+        self.args = args
+        self.kwargs = kwargs
 
-    def run(self):
-        results = []
-        for path, newname in self.items:
-            probe = ffprobe(
-                path,
-                cmd=self.appdata["ffprobe_cmd"],
-                txtenc=self.appdata["encoding"],
-                hide_banner=None,
-                pretty=None,
-            )
-            results.append((path, newname, probe))
+    def run(self) -> None:
+        result: Any = None
+        error: Exception | None = None
+        try:
+            result = self.target(*self.args, **self.kwargs)
+        except Exception as exc:
+            error = exc
 
-        wx.CallAfter(self.callback, results)
+        wx.CallAfter(self.callback, result, error)

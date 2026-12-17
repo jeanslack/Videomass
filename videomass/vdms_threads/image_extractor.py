@@ -27,17 +27,16 @@ This file is part of Videomass.
 
 import shlex
 import subprocess
-import time
 
 import wx
 from pubsub import pub
 
 from videomass.vdms_io.make_filelog import tolog
-from videomass.vdms_utils.thread_utils import BaseVideomassThread
+from videomass.vdms_threads.base_ffmpeg_thr import BaseFFmpegThread
 from videomass.vdms_utils.utils import split_args
 
 
-class PicturesFromVideo(BaseVideomassThread):
+class PicturesFromVideo(BaseFFmpegThread):
     """
     This class represents a separate thread for running simple
     single processes to save video sequences as pictures.
@@ -143,7 +142,6 @@ class PicturesFromVideo(BaseVideomassThread):
                             )
                             logfile.write(f"{out}\n{stopstr}")
 
-                            time.sleep(0.5)
                             wx.CallAfter(
                                 pub.sendMessage,
                                 "END_EVT",
@@ -161,7 +159,6 @@ class PicturesFromVideo(BaseVideomassThread):
                             msg="FAILED",
                             output=errstr,
                         )
-                        time.sleep(1)
                     else:
                         filedone.append(self.fname)
                         wx.CallAfter(
@@ -181,5 +178,4 @@ class PicturesFromVideo(BaseVideomassThread):
                 )
                 logfile.write(f"[PYTHON]: error: {err}")
 
-        time.sleep(0.5)
         wx.CallAfter(pub.sendMessage, "END_EVT", filetotrash=filedone)

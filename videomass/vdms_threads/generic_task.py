@@ -35,10 +35,10 @@ import wx
 from pubsub import pub
 
 from videomass.vdms_io.make_filelog import tolog
-from videomass.vdms_utils.thread_utils import BaseVideomassThread
+from videomass.vdms_threads.base_ffmpeg_thr import BaseFFmpegThread
 
 
-class FFmpegGenericTaskOutLines(BaseVideomassThread):
+class FFmpegGenericTaskOutLines(BaseFFmpegThread):
     """
     Run a generic task using FFmpeg sub-process as a separate thread.
     Unlike FFmpegGenericTask, this class also provides a control
