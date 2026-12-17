@@ -26,26 +26,22 @@ Depends: python3-pubsub,
 #Recommends:
 Suggests: python3-ffcuesplitter (>= 1.2.0)
 Description: Cross-platform GUI for FFmpeg
- Videomass is a powerful, multitasking and cross-platform graphical user
- interface for FFmpeg. Videomass is written in Python3 using the
- wxPython-Phoenix GUI toolkit.
+ Videomass is a cross-platform graphical user interface written in wxPython
+ designed for FFmpeg enthusiasts who need to manage custom profiles to
+ automate audio/video conversion, editing, and batch processing workflows.
  .
- It offers a wide range of features and functions, making it a comprehensive
- software solution.
+ It features a panel-based interface (with panels that can communicate with
+ one another), designed for specific purposes and workflows, while offering
+ full transparency over the underlying FFmpeg commands without hiding details.
  .
- It features file concatenation, batch-mode, queue management, time trimmer,
- ability to create thumbnails, tiled mosaics, animated GIFs from movies,
- audio CUE splittings; it has sophisticated GUIs for video filters and
- previews like resizing, cropping, transposing, color equalization.
- It features PEAK, RMS and EBU audio normalization with streams indexing
- capabilities, audio volume analyzer, audio preview and many more interesting
- features…
- For the people that are familiar with FFmpeg, it has a highly customizable
- preset manager with the possibility to easily make your own presets. For less
- experienced people there are also ready-to-use presets.
- It offers out-of-the-box all possible
- file formats like MP4, M4V, M4A, MKV, AVI, OGV, WEBM, MP3, AC-3, WAV, OPUS,
- FLAC, OGG and encoders like MPEG-4, H.264/AVC, H.265/HEVC, VP8, VP9,
- LIBAOM-AVI, VORBIS, PCM, LAME, ALAC, etc. Also you can copy audio or video
- streams (lossless mode) without re-encoding, or extract audio from videos and
- much more!
+ Main features include:
+  * Presets management with ready-to-use and customizable profiles
+  * Visual timeline for cutting and trimming
+  * Audio normalization (Peak, RMS, EBU-R128) and volume analysis with stream
+    indexing capabilities and quick audio previews
+  * Batch mode, batch processing queues, and real-time FFmpeg log inspection
+  * File concatenation and creation of thumbnails, tiled mosaics, and animated
+    GIFs from movies
+  * Interfaces and real-time previews for video filters such as resizing,
+    cropping, transposing, color equalization, video stabilization, rotation,
+    deinterlacing, and denoising

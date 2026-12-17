@@ -1,0 +1,49 @@
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+From: Gianluca Pernigotto <jeanlucperni@gmail.com>
+To: Debian Bug Tracking System <submit@bugs.debian.org>
+Subject: ITP: videomass -- cross-platform graphical user interface for FFmpeg
+Bcc: Gianluca Pernigotto <jeanlucperni@gmail.com>
+Message-ID: <179753057547.156616.7132783637798968817.reportbug@debianProgrammazione.org>
+X-Mailer: reportbug 13.2.0
+Date: Thu, 17 Dec 2026 19:02:55 +0100
+
+Package: wnpp
+Severity: wishlist
+Owner: Gianluca Pernigotto <jeanlucperni@gmail.com>
+X-Debbugs-Cc: debian-devel@lists.debian.org
+
+* Package name    : videomass
+  Version         : 6.1.40
+  Upstream Contact: Name Gianluca Pernigotto <jeanlucperni@gmail.com>
+* URL             : https://jeanslack.github.io/Videomass/
+* License         : GPL-3+
+  Programming Lang: Python
+  Description     : Videomass is a free, open source and cross-platform GUI for FFmpeg
+
+ Videomass is a cross-platform graphical user interface written in wxPython
+ designed for FFmpeg enthusiasts who need to manage custom profiles to
+ automate audio/video conversion, editing, and batch processing workflows.
+ .
+ It features a panel-based interface (with panels that can communicate with 
+ one another), designed for specific purposes and workflows, while offering
+ full transparency over the underlying FFmpeg commands without hiding details.
+ .
+ Main features include:
+  * Presets management with ready-to-use and customizable profiles
+  * Visual timeline for cutting and trimming
+  * Audio normalization (Peak, RMS, EBU-R128) and volume analysis with stream 
+    indexing capabilities and quick audio previews
+  * Batch mode, batch processing queues, and real-time FFmpeg log inspection
+  * File concatenation and creation of thumbnails, tiled mosaics, and 
+    animated GIFs from movies
+  * Interfaces and real-time previews for video filters such as resizing,
+    cropping, transposing, color equalization, video stabilization, 
+    rotation, deinterlacing, and denoising
+     
+I am the upstream author of Videomass and intend to maintain the package
+in Debian (potentially within the Debian Python Team or Debian Multimedia
+Team) and will be looking for a sponsor for uploading it. I use Videomass
+regularly and aim to provide a streamlined interface that serves both
+experienced FFmpeg users and beginners looking for ready-to-use presets.

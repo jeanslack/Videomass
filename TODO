@@ -42,7 +42,7 @@ URGENCY: high
 URGENCY: medium
 ----------------
 
-- main_frame.py need refactoring.
+- [DONE] main_frame.py need refactoring.
 
 -------------
 URGENCY: low

@@ -48,6 +48,8 @@ Base application dependencies
         - PyPubSub >=4.0.3
         - requests
         - FFmpeg (included ffplay and ffprobe) >=5.1 (build with fontconfig)
+    Optionals:
+        - ffcuesplitter (or python3-ffcuesplitter)
 
 
 =========================
