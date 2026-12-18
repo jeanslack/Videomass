@@ -239,7 +239,7 @@ msgid ""
 "Each argument consists of the type and a type-specific name (confirm by pressing the Enter key).\n"
 "\n"
 "Some examples selecting 'Help topic':"
-msgstr ""
+msgstr "追加のテキストフィールドに入力した引数に基づくコンテキストヘルプです。\n各引数はタイプとタイプ固有の名前で構成されます (Enter キーで確定します)。\n\n「ヘルプトピック」を選択した場合の例:"
 
 #: videomass/vdms_dialogs/ffmpeg_help.py:65
 msgid ""
@@ -252,7 +252,7 @@ msgid ""
 "\tView -> FFmpeg -> Encoders\n"
 "\tView -> FFmpeg -> Decoders\n"
 "\tView -> FFmpeg -> Muxers and Demuxers"
-msgstr ""
+msgstr "\n\nさらに詳しくは、お使いの FFmpeg のビルド構成の一覧を参照してください。\nメニューバーの次の項目から表示できます:\n\n\t表示 -> FFmpeg -> 構成を表示\n\t表示 -> FFmpeg -> エンコーダー\n\t表示 -> FFmpeg -> デコーダー\n\t表示 -> FFmpeg -> マルチプレクサーとデマルチプレクサー"
 
 #: videomass/vdms_dialogs/ffmpeg_help.py:73 videomass/vdms_dialogs/ffmpeg_help.py:116 videomass/vdms_dialogs/ffmpeg_help.py:283 videomass/vdms_dialogs/ffmpeg_help.py:306
 msgid "Help topic"
@@ -965,7 +965,7 @@ msgstr "保存先ファイル名に任意のサフィックスを付ける:"
 
 #: videomass/vdms_dialogs/preferences.py:116
 msgid "Always apply the optional suffix to all output files"
-msgstr ""
+msgstr "任意のサフィックスを常にすべての出力ファイルに付ける"
 
 #: videomass/vdms_dialogs/preferences.py:120
 msgid "File removal preferences"
@@ -1158,7 +1158,7 @@ msgid ""
 "  {time} - HHMMSS\n"
 "  {uuid} - 8-char unique ID\n"
 "  {username} - current system user"
-msgstr ""
+msgstr "使用できる動的トークン:\n  {datetime} - YYYYMMDD_HHMMSS\n  {date} - YYYY-MM-DD\n  {time} - HHMMSS\n  {uuid} - 8 文字の一意な ID\n  {username} - 現在のシステムユーザー"
 
 #: videomass/vdms_dialogs/preferences.py:460
 msgid "Type sudo password here, only for Unix-like operating systems, not for MS Windows"
@@ -1173,9 +1173,8 @@ msgid "Choose Destination"
 msgstr "保存先を選択"
 
 #: videomass/vdms_dialogs/preferences.py:702
-#, fuzzy
 msgid "Incorrect assignment suffix"
-msgstr "プロファイルの割り当てが不完全です"
+msgstr "サフィックスの指定が正しくありません"
 
 #: videomass/vdms_dialogs/preferences.py:704
 #, python-brace-format
@@ -1185,7 +1184,7 @@ msgid ""
 "For example: '_codec_H264-{datetime}-{uuid}_'\n"
 "\n"
 "Note that any spaces and tabs will silently ignored."
-msgstr ""
+msgstr "英数字、ハイフン ('-')、アンダースコア ('_')、または有効なトークン ({datetime}, {date}, {time}, {uuid}, {username}) のみを入力してください。\n\n例: '_codec_H264-{datetime}-{uuid}_'\n\nスペースとタブは自動的に無視されます。"
 
 #: videomass/vdms_dialogs/preferences.py:809 videomass/vdms_dialogs/preferences.py:852 videomass/vdms_dialogs/preferences.py:895 videomass/vdms_dialogs/wizard_dlg.py:421 videomass/vdms_dialogs/wizard_dlg.py:442 videomass/vdms_dialogs/wizard_dlg.py:463
 #, python-brace-format
@@ -1667,88 +1666,78 @@ msgid "Finish"
 msgstr "完了"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:56
-#, fuzzy
 msgid "Audio CD Informations"
-msgstr "情報"
+msgstr "オーディオ CD の情報"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:56
-#, fuzzy
 msgid "No track selected (?)"
-msgstr "選択したプリセットをバックアップ"
+msgstr "トラックが選択されていません (?)"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:58
 #, python-brace-format
 msgid "Edit tag on track {}"
-msgstr ""
+msgstr "トラック {} のタグを編集"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:73 videomass/vdms_panels/audiocuesplit.py:306
-#, fuzzy
 msgid "Author"
-msgstr "自動"
+msgstr "アーティスト"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:78
-#, fuzzy
 msgid "Album Name"
-msgstr "ファイル名"
+msgstr "アルバム名"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:88 videomass/vdms_panels/audiocuesplit.py:307
-#, fuzzy
 msgid "Title"
-msgstr "字幕"
+msgstr "タイトル"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:93
 msgid "Genre"
-msgstr ""
+msgstr "ジャンル"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:102
-#, fuzzy
 msgid "Date"
-msgstr "後"
+msgstr "日付"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:107
 msgid "Disc ID"
-msgstr ""
+msgstr "ディスク ID"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:113
-#, fuzzy
 msgid "Comment"
-msgstr "中央"
+msgstr "コメント"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:119
 msgid "Apply album-level tags globally to all tracks"
-msgstr ""
+msgstr "アルバム単位のタグをすべてのトラックに一括で適用"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:133 videomass/vdms_panels/audiocuesplit.py:210
 msgid "Apply"
-msgstr ""
+msgstr "適用"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:198
 #, python-brace-format
 msgid "Edit tag on track {} (EDITED)*"
-msgstr ""
+msgstr "トラック {} のタグを編集 (編集済み)*"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:203
 msgid "Not yet implemented"
-msgstr ""
+msgstr "まだ実装されていません"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:204
-#, fuzzy
 msgid "Videomass - Information"
-msgstr "Videomass - 終了中!"
+msgstr "Videomass - 情報"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:212
 msgid "Do you really want to retag the entire album?"
-msgstr ""
+msgstr "アルバム全体のタグを付け直してもよろしいですか?"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:214
-#, fuzzy
 msgid "Do you really want to retag the selected audio track?"
-msgstr "選択したログファイルを消去してもよろしいですか?"
+msgstr "選択したオーディオトラックのタグを付け直してもよろしいですか?"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:218
-#, fuzzy
 msgid "Videomass - Confirm"
-msgstr "Videomass - AV 変換"
+msgstr "Videomass - 確認"
 
 #: videomass/vdms_io/checkup.py:78
 msgid "Not found"
@@ -1777,12 +1766,11 @@ msgstr ""
 msgid ""
 "The output file cannot overwrite the source file.\n"
 "Please set a suffix in preferences or choose a different output folder."
-msgstr ""
+msgstr "出力ファイルで元のファイルを上書きすることはできません。\n設定でサフィックスを指定するか、別の出力フォルダーを選択してください。"
 
 #: videomass/vdms_io/checkup.py:111
-#, fuzzy
 msgid "Same as input"
-msgstr "元のファイルと同じ"
+msgstr "入力と同じ"
 
 #: videomass/vdms_io/checkup.py:126
 msgid "Files already exist, do you want to overwrite them?"
@@ -1843,12 +1831,11 @@ msgid "Import files"
 msgstr "ファイルをインポート"
 
 #: videomass/vdms_main/main_frame.py:640
-#, fuzzy
 msgid ""
 "Some changes require restarting the application.\n"
 "\n"
 "Do you want to restart the application now?"
-msgstr "一部の変更を反映するには、アプリケーションの再起動が必要です。"
+msgstr "一部の変更を反映するには、アプリケーションの再起動が必要です。\n\n今すぐアプリケーションを再起動しますか?"
 
 #: videomass/vdms_main/main_frame.py:658
 msgid "Restart Videomass?"
@@ -1919,12 +1906,11 @@ msgstr "ごみ箱フォルダーを空にしてもよろしいですか?"
 
 #: videomass/vdms_main/controllers/services_ctrl.py:148 videomass/vdms_main/controllers/services_ctrl.py:175 videomass/vdms_main/controllers/services_ctrl.py:209
 msgid "Please wait, retrieving information..."
-msgstr ""
+msgstr "情報を取得しています。お待ちください..."
 
 #: videomass/vdms_main/controllers/services_ctrl.py:149 videomass/vdms_main/controllers/services_ctrl.py:210
-#, fuzzy
 msgid "Videomass - Checking for updates"
-msgstr "Videomass - 終了中!"
+msgstr "Videomass - 更新の確認"
 
 #: videomass/vdms_main/controllers/services_ctrl.py:159
 #, python-brace-format
@@ -1937,9 +1923,8 @@ msgid "Installed release v{0}. No new updates found."
 msgstr "インストール済みのリリースは v{0} です。新しい更新は見つかりませんでした。"
 
 #: videomass/vdms_main/controllers/services_ctrl.py:176
-#, fuzzy
 msgid "Videomass - Checking the latest news"
-msgstr "Videomass - ファイルリスト"
+msgstr "Videomass - 最新ニュースの確認"
 
 #: videomass/vdms_main/controllers/services_ctrl.py:188
 msgid ""
@@ -2251,14 +2236,12 @@ msgid "Go to the «From Movie to Pictures» panel"
 msgstr "«動画から画像へ» パネルに移動します"
 
 #: videomass/vdms_main/ui/menu_bar.py:301
-#, fuzzy
 msgid "Audio CUE splitter\tCtrl+Shift+C"
-msgstr "ホームパネル\tCtrl+Shift+H"
+msgstr "オーディオ CUE 分割\tCtrl+Shift+C"
 
 #: videomass/vdms_main/ui/menu_bar.py:302
-#, fuzzy
 msgid "Go to the «Audio CUE splitter» panel"
-msgstr "«ホーム» パネルに移動します"
+msgstr "«オーディオ CUE 分割» パネルに移動します"
 
 #: videomass/vdms_main/ui/menu_bar.py:307
 msgid "Output monitor\tCtrl+Shift+O"
@@ -2357,9 +2340,8 @@ msgid "Videomass - Still Image Maker"
 msgstr "Videomass - 静止画メーカー"
 
 #: videomass/vdms_main/ui/panel_switcher.py:143
-#, fuzzy
 msgid "Videomass - Audio CUE Splitter"
-msgstr "Videomass - ファイルリスト"
+msgstr "Videomass - オーディオ CUE 分割"
 
 #: videomass/vdms_main/ui/panel_switcher.py:271
 msgid "Videomass - File List"
@@ -2586,133 +2568,121 @@ msgid "End"
 msgstr "終了"
 
 #: videomass/vdms_panels/audiocuesplit.py:159
-#, fuzzy
 msgid "CUE Sheet Source"
-msgstr "元のファイルと同じ"
+msgstr "CUE シートのソース"
 
 #: videomass/vdms_panels/audiocuesplit.py:172
 msgid "Select a .cue file to inspect tracks..."
-msgstr ""
+msgstr ".cue ファイルを選択してトラックを確認..."
 
 #: videomass/vdms_panels/audiocuesplit.py:176
-#, fuzzy
 msgid "Import a CUE sheet file"
-msgstr "キューファイルをインポート"
+msgstr "CUE シートファイルをインポート"
 
 #: videomass/vdms_panels/audiocuesplit.py:182
-#, fuzzy
 msgid "Audio CD informations"
-msgstr "情報"
+msgstr "オーディオ CD の情報"
 
 #: videomass/vdms_panels/audiocuesplit.py:189
-#, fuzzy
 msgid "Custom character encoding:"
-msgstr "文字エンコード :"
+msgstr "カスタム文字エンコード :"
 
 #: videomass/vdms_panels/audiocuesplit.py:203
 msgid ""
 "If invalid, type in this text field the correct encoding of the corresponding CUE file, for example:\n"
 "utf-8, ascii, iso-8859-15, cp1257, etc."
-msgstr ""
+msgstr "正しくない場合は、対応する CUE ファイルの正しいエンコードをこのテキストフィールドに入力してください。例:\nutf-8, ascii, iso-8859-15, cp1257 など"
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:125 videomass/vdms_panels/audiocuesplit.py:219
 msgid "Settings"
 msgstr "設定"
 
 #: videomass/vdms_panels/audiocuesplit.py:232
-#, fuzzy
 msgid "Audio format:"
-msgstr "出力形式 :"
+msgstr "オーディオ形式 :"
 
 #: videomass/vdms_panels/audiocuesplit.py:243
 msgid "Quality/Bitrate:"
-msgstr ""
+msgstr "品質/ビットレート :"
 
 #: videomass/vdms_panels/audiocuesplit.py:255
 msgid ""
 "Copy codec and format\n"
 "(very fast)"
-msgstr ""
+msgstr "コーデックと形式をコピー\n(非常に高速)"
 
 #: videomass/vdms_panels/audiocuesplit.py:264
-#, fuzzy
 msgid "Destination folder:"
-msgstr "保存先フォルダーを開く"
+msgstr "保存先フォルダー :"
 
 #: videomass/vdms_panels/audiocuesplit.py:279
 msgid ""
 "Create collection folders\n"
 "(Author/Album)"
-msgstr ""
+msgstr "コレクションフォルダーを作成\n(アーティスト/アルバム)"
 
 #: videomass/vdms_panels/audiocuesplit.py:288
-#, fuzzy
 msgid "Edit tags"
-msgstr "編集"
+msgstr "タグを編集"
 
 #: videomass/vdms_panels/audiocuesplit.py:295
-#, fuzzy
 msgid "CUE Tracklist"
-msgstr "課題トラッカー"
+msgstr "CUE トラックリスト"
 
 #: videomass/vdms_panels/audiocuesplit.py:305
-#, fuzzy
 msgid "Track"
-msgstr "戻る"
+msgstr "トラック"
 
 #: videomass/vdms_panels/audiocuesplit.py:308
 msgid "Length"
-msgstr ""
+msgstr "長さ"
 
 #: videomass/vdms_panels/audiocuesplit.py:309
 msgid "Album"
-msgstr ""
+msgstr "アルバム"
 
 #: videomass/vdms_panels/audiocuesplit.py:390
-#, fuzzy
 msgid "Warning list"
-msgstr "警告"
+msgstr "警告リスト"
 
 #: videomass/vdms_panels/audiocuesplit.py:391
-#, fuzzy
 msgid "Skipped tracks or warnings"
-msgstr "ごみ箱フォルダーの警告"
+msgstr "スキップしたトラックまたは警告"
 
 #: videomass/vdms_panels/audiocuesplit.py:451
-#, fuzzy
 msgid "Open a CUE sheet"
-msgstr "ごみ箱を開く"
+msgstr "CUE シートを開く"
 
 #: videomass/vdms_panels/audiocuesplit.py:587
 msgid ""
 "Due to a known issue in FFmpeg with cutting FLAC files, Copy Codec and Format may lead to unexpected results.\n"
 "This issue appears to affect only the FLAC format, so we advise against proceeding."
-msgstr ""
+msgstr "FFmpeg で FLAC ファイルを切り出す際の既知の問題により、「コーデックと形式をコピー」では予期しない結果になる場合があります。\nこの問題は FLAC 形式にのみ影響するようなので、続行しないことをお勧めします。"
 
 #: videomass/vdms_panels/audiocuesplit.py:618
 msgid "Please load a valid CUE file first."
-msgstr ""
+msgstr "先に有効な CUE ファイルを読み込んでください。"
 
 #: videomass/vdms_panels/audiocuesplit.py:627
 msgid "The character encoding of the CUE file has not been applied yet. Please click the Apply button before proceeding."
-msgstr ""
+msgstr "CUE ファイルの文字エンコードはまだ適用されていません。続行する前に「適用」ボタンをクリックしてください。"
 
 #: videomass/vdms_panels/audiocuesplit.py:643
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "One or more destination files already exist in:\n"
 "«{0}»\n"
 "\n"
 "Do you want to overwrite them?"
-msgstr "ファイルがすでに存在します。上書きしますか?"
+msgstr "次の場所に保存先ファイルが 1 つ以上既に存在します:\n«{0}»\n\n上書きしますか?"
 
 #: videomass/vdms_panels/audiocuesplit.py:661
 msgid "Yes"
-msgstr ""
+msgstr "はい"
 
 #: videomass/vdms_panels/audiocuesplit.py:661
 msgid "No"
-msgstr ""
+msgstr "いいえ"
 
 #: videomass/vdms_panels/audiocuesplit.py:701
 msgid ""
@@ -2723,7 +2693,7 @@ msgid ""
 "Output Format\n"
 "Quality / Bitrate\n"
 "Collection folders (Author/Album)"
-msgstr ""
+msgstr "CUE ファイル\n抽出するトラック\nアーティスト / アルバム\n保存先\n出力形式\n品質 / ビットレート\nコレクションフォルダー (アーティスト/アルバム)"
 
 #: videomass/vdms_panels/av_conversions.py:156
 msgid "Target"
@@ -2952,15 +2922,15 @@ msgstr "動画から画像(フレーム)を JPG、PNG、BMP、GIF 形式で抽�
 
 #: videomass/vdms_panels/choose_topic.py:138
 msgid "Audio CUE Splitter"
-msgstr ""
+msgstr "オーディオ CUE 分割"
 
 #: videomass/vdms_panels/choose_topic.py:142
 msgid "Split single audio tracks (FLAC, WAV, APE, MP3, etc.) into individual tracks using an associated CUE sheet."
-msgstr ""
+msgstr "対応する CUE シートを使って、単一のオーディオトラック (FLAC、WAV、APE、MP3 など) を個別のトラックに分割します。"
 
 #: videomass/vdms_panels/choose_topic.py:155
 msgid "FFcuesplitter library is not installed on your system."
-msgstr ""
+msgstr "FFcuesplitter ライブラリがシステムにインストールされていません。"
 
 #: videomass/vdms_panels/choose_topic.py:163
 msgid "Click here to make a donation to the Videomass project."
@@ -4203,4 +4173,3 @@ msgstr "現在不足している項目のみをキューに追加します。"
 #: videomass/vdms_utils/queue_utils.py:152
 msgid "Remove the current queue and replace it with the imported one."
 msgstr "現在のキューを削除し、インポートしたキューで置き換えます。"
-
