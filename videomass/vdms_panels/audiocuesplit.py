@@ -591,7 +591,7 @@ class CueSplitterGui(wx.Panel):
                 )
                 wx.MessageBox(msg, "Videomass - Information", wx.ICON_INFORMATION, self)
             self.data.kwargs["outputformat"] = src_ext.lstrip(".").lower()
-            self.data.kwargs["ffmpeg_add_params"] = "-c copy"
+            self.data.kwargs["ffmpeg_add_params"] = "-c copy -avoid_negative_ts make_zero"
         else:
             fmt = self.cmbx_formats.GetValue()
             items = get_codec_quality_items(fmt)

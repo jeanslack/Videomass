@@ -57,9 +57,9 @@ Fri, 18 December 2026 v6.1.40
     AppState migration across all panels) #460
   * NEW: Added the `Audio CUE Splitter` panel to the features. It is now also
     possible to use FFmpeg to split audio tracks based on CUE files. #460
-  * Added FFcuesplitter as a new optional dependency (for now).If installed, it
+  * Added FFcuesplitter as a new optional dependency (for now). If installed, it
     will enable features for splitting audio based on CUE files. #460
-  * [codebase] Fixed `pyinstaller_setup.py` #460
+  * [codebase] Fixed `pyinstaller_setup.py` to work with the new code #460
   * Spanish (es_ES) translation updated, thanks to @mountaa #463
   * French translation updated, thanks to @mountaa #462
   * Spanish (es_MX) translation updated, thanks to @mountaa #464
