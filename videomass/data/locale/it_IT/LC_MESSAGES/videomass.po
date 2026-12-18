@@ -5,10 +5,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Videomass - IT - 10.12.2026\n"
+"Project-Id-Version: Videomass - IT - 18.12.2026\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-12-17 20:59+0100\n"
-"PO-Revision-Date: 2026-12-10 19:27+0100\n"
+"PO-Revision-Date: 2026-12-18 18:18+0100\n"
 "Last-Translator: bovirus <bovirus@gmail.com>\n"
 "Language: it_IT\n"
 "Language-Team: bovirus (bovirus@gmail.com)\n"
@@ -1697,88 +1697,78 @@ msgid "Finish"
 msgstr "Fine"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:56
-#, fuzzy
 msgid "Audio CD Informations"
-msgstr "Informazioni"
+msgstr "Info  audio CD"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:56
-#, fuzzy
 msgid "No track selected (?)"
-msgstr "Effettua il backup della pre-impostazione selezionata"
+msgstr "Nessuna traccia selezionata (?)"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:58
 #, python-brace-format
 msgid "Edit tag on track {}"
-msgstr ""
+msgstr "Modifica tag nella traccia {}"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:73 videomass/vdms_panels/audiocuesplit.py:306
-#, fuzzy
 msgid "Author"
-msgstr "Automatico"
+msgstr "Autore"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:78
-#, fuzzy
 msgid "Album Name"
-msgstr "Nome file"
+msgstr "Nome album"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:88 videomass/vdms_panels/audiocuesplit.py:307
-#, fuzzy
 msgid "Title"
-msgstr "Sottotitolo"
+msgstr "Titolo"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:93
 msgid "Genre"
-msgstr ""
+msgstr "Genere"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:102
-#, fuzzy
 msgid "Date"
-msgstr "Dopo"
+msgstr "Data"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:107
 msgid "Disc ID"
-msgstr ""
+msgstr "ID disco"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:113
-#, fuzzy
 msgid "Comment"
-msgstr "Centro"
+msgstr "Commento"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:119
 msgid "Apply album-level tags globally to all tracks"
-msgstr ""
+msgstr "Applica tag livello di album a livello globale a tutte le tracce"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:133 videomass/vdms_panels/audiocuesplit.py:210
 msgid "Apply"
-msgstr ""
+msgstr "Applica"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:198
 #, python-brace-format
 msgid "Edit tag on track {} (EDITED)*"
-msgstr ""
+msgstr "Modifica tag nella traccia {} (MODIFICATO)*"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:203
 msgid "Not yet implemented"
-msgstr ""
+msgstr "Non ancora implementato"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:204
-#, fuzzy
 msgid "Videomass - Information"
-msgstr "Videomass - Uscita dall'applicazione!"
+msgstr "Videomass - Informaizoni"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:212
 msgid "Do you really want to retag the entire album?"
-msgstr ""
+msgstr "Vuoi davvero ritaggare l'intero album?"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:214
-#, fuzzy
 msgid "Do you really want to retag the selected audio track?"
-msgstr "Sei sicuro di voler eliminare il file registro selezionato?"
+msgstr "Vuoi davvero ritaggare la traccia audio selezionata?"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:218
-#, fuzzy
 msgid "Videomass - Confirm"
-msgstr "Videomass - Conversioni AV"
+msgstr "Videomass - Conferma"
 
 #: videomass/vdms_io/checkup.py:78
 msgid "Not found"
@@ -2289,14 +2279,12 @@ msgid "Go to the «From Movie to Pictures» panel"
 msgstr "Vai al pannello 'Converti filmato in immagini'"
 
 #: videomass/vdms_main/ui/menu_bar.py:301
-#, fuzzy
 msgid "Audio CUE splitter\tCtrl+Shift+C"
-msgstr "Pannello principale\tCtrl+Shift+H"
+msgstr "Divisore CUE audio\tCtrl+Maiusc+C"
 
 #: videomass/vdms_main/ui/menu_bar.py:302
-#, fuzzy
 msgid "Go to the «Audio CUE splitter» panel"
-msgstr "Vai al pannello 'Home'"
+msgstr "Vai al pannello 'Divisore CUE audio'"
 
 #: videomass/vdms_main/ui/menu_bar.py:307
 msgid "Output monitor\tCtrl+Shift+O"
@@ -2395,9 +2383,8 @@ msgid "Videomass - Still Image Maker"
 msgstr "Videomass - Crea presentazioni"
 
 #: videomass/vdms_main/ui/panel_switcher.py:143
-#, fuzzy
 msgid "Videomass - Audio CUE Splitter"
-msgstr "Videomass - Elenco file"
+msgstr "Videomass - Divisore CUE audio"
 
 #: videomass/vdms_main/ui/panel_switcher.py:271
 msgid "Videomass - File List"
@@ -2625,133 +2612,133 @@ msgid "End"
 msgstr "Fine"
 
 #: videomass/vdms_panels/audiocuesplit.py:159
-#, fuzzy
 msgid "CUE Sheet Source"
-msgstr "Uguale all'origine"
+msgstr "Sorgente CUE sheet"
 
 #: videomass/vdms_panels/audiocuesplit.py:172
 msgid "Select a .cue file to inspect tracks..."
-msgstr ""
+msgstr "Per ispezionare le tracce seleziona un file .cue..."
 
 #: videomass/vdms_panels/audiocuesplit.py:176
-#, fuzzy
 msgid "Import a CUE sheet file"
-msgstr "Importa file della coda"
+msgstr "Importa un file CUE sheet"
 
 #: videomass/vdms_panels/audiocuesplit.py:182
-#, fuzzy
 msgid "Audio CD informations"
-msgstr "Informazioni"
+msgstr "Info CD audio"
 
 #: videomass/vdms_panels/audiocuesplit.py:189
-#, fuzzy
 msgid "Custom character encoding:"
-msgstr "Codifica caratteri:"
+msgstr "Codifica caratteri personalizzata:"
 
 #: videomass/vdms_panels/audiocuesplit.py:203
 msgid ""
 "If invalid, type in this text field the correct encoding of the corresponding CUE file, for example:\n"
 "utf-8, ascii, iso-8859-15, cp1257, etc."
 msgstr ""
+"Se non valida, digitare in questo campo di testo la codifica corretta del file CUE corrispondente, ad esempio:\n"
+"utf-8, ascii, iso-8859-15, cp1257, ecc."
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:125 videomass/vdms_panels/audiocuesplit.py:219
 msgid "Settings"
 msgstr "Impostazioni"
 
 #: videomass/vdms_panels/audiocuesplit.py:232
-#, fuzzy
 msgid "Audio format:"
-msgstr "Formato in uscita:"
+msgstr "Formato audio:"
 
 #: videomass/vdms_panels/audiocuesplit.py:243
 msgid "Quality/Bitrate:"
-msgstr ""
+msgstr "Qualità/bitrate:"
 
 #: videomass/vdms_panels/audiocuesplit.py:255
 msgid ""
 "Copy codec and format\n"
 "(very fast)"
 msgstr ""
+"Copia codec e formato\n"
+"(molto veloce)"
 
 #: videomass/vdms_panels/audiocuesplit.py:264
-#, fuzzy
 msgid "Destination folder:"
-msgstr "Apri una cartella di destinazione"
+msgstr "Cartella destinazione:"
 
 #: videomass/vdms_panels/audiocuesplit.py:279
 msgid ""
 "Create collection folders\n"
 "(Author/Album)"
 msgstr ""
+"Crea cartelle collezione\n"
+"(autore/album)"
 
 #: videomass/vdms_panels/audiocuesplit.py:288
-#, fuzzy
 msgid "Edit tags"
-msgstr "Modifica"
+msgstr "Modifica tag"
 
 #: videomass/vdms_panels/audiocuesplit.py:295
-#, fuzzy
 msgid "CUE Tracklist"
-msgstr "Segnala problema"
+msgstr "Elenco traccia CUE"
 
 #: videomass/vdms_panels/audiocuesplit.py:305
-#, fuzzy
 msgid "Track"
-msgstr "Indietro"
+msgstr "Traccia"
 
 #: videomass/vdms_panels/audiocuesplit.py:308
 msgid "Length"
-msgstr ""
+msgstr "Durata"
 
 #: videomass/vdms_panels/audiocuesplit.py:309
 msgid "Album"
-msgstr ""
+msgstr "Album"
 
 #: videomass/vdms_panels/audiocuesplit.py:390
-#, fuzzy
 msgid "Warning list"
-msgstr "Avvertimento"
+msgstr "Elenco avvisi"
 
 #: videomass/vdms_panels/audiocuesplit.py:391
-#, fuzzy
 msgid "Skipped tracks or warnings"
-msgstr "Avviso cartella cestino"
+msgstr "Tracce o avvisi saltati"
 
 #: videomass/vdms_panels/audiocuesplit.py:451
-#, fuzzy
 msgid "Open a CUE sheet"
-msgstr "Apri cestino"
+msgstr "Apri un CUE sheet"
 
 #: videomass/vdms_panels/audiocuesplit.py:587
 msgid ""
 "Due to a known issue in FFmpeg with cutting FLAC files, Copy Codec and Format may lead to unexpected results.\n"
 "This issue appears to affect only the FLAC format, so we advise against proceeding."
 msgstr ""
+"A causa di un problema noto in FFmpeg relativo al taglio dei file FLAC, 'Copia codec e formato' potrebbe portare a risultati imprevisti.\n"
+"Questo problema sembra riguardare solo il formato FLAC, quindi sconsigliamo di procedere."
 
 #: videomass/vdms_panels/audiocuesplit.py:618
 msgid "Please load a valid CUE file first."
-msgstr ""
+msgstr "Prima carica un file CUE valido."
 
 #: videomass/vdms_panels/audiocuesplit.py:627
 msgid "The character encoding of the CUE file has not been applied yet. Please click the Apply button before proceeding."
-msgstr ""
+msgstr "La codifica dei caratteri del file CUE non è stata ancora applicata. Prima di procedere seleziona 'Applica'."
 
 #: videomass/vdms_panels/audiocuesplit.py:643
-#, fuzzy, python-brace-format
+# python-brace-format
 msgid ""
 "One or more destination files already exist in:\n"
 "«{0}»\n"
 "\n"
 "Do you want to overwrite them?"
-msgstr "File già esistenti, vuoi sovrascriverli?"
+msgstr ""
+"Uno o più file destinazione esistono già in:\n"
+"'{0}'\n"
+"\n"
+"Vuoi sovrascriverli?"
 
 #: videomass/vdms_panels/audiocuesplit.py:661
 msgid "Yes"
-msgstr ""
+msgstr "Sì"
 
 #: videomass/vdms_panels/audiocuesplit.py:661
 msgid "No"
-msgstr ""
+msgstr "No"
 
 #: videomass/vdms_panels/audiocuesplit.py:701
 msgid ""
@@ -2763,6 +2750,13 @@ msgid ""
 "Quality / Bitrate\n"
 "Collection folders (Author/Album)"
 msgstr ""
+"File CUE\n"
+"Tracce da estrarre\n"
+"Autore/album\n"
+"Destinazione\n"
+"Formato destinazione\n"
+"Qualità/bitrate\n"
+"Cartelle collezione (autore/album)"
 
 #: videomass/vdms_panels/av_conversions.py:156
 msgid "Target"
@@ -2993,19 +2987,19 @@ msgstr "Estrai immagini (fotogrammi) dai filmati e salvali in formato JPG, PNG, 
 
 #: videomass/vdms_panels/choose_topic.py:138
 msgid "Audio CUE Splitter"
-msgstr ""
+msgstr "Divisore CUE audio"
 
 #: videomass/vdms_panels/choose_topic.py:142
 msgid "Split single audio tracks (FLAC, WAV, APE, MP3, etc.) into individual tracks using an associated CUE sheet."
-msgstr ""
+msgstr "Divide singole tracce audio (FLAC, WAV, APE, MP3, ecc.) in tracce individuali usando un CUE sheet associato."
 
 #: videomass/vdms_panels/choose_topic.py:155
 msgid "FFcuesplitter library is not installed on your system."
-msgstr ""
+msgstr "In questo sistema non è installata la libreria FFcuesplitter."
 
 #: videomass/vdms_panels/choose_topic.py:163
 msgid "Click here to make a donation to the Videomass project."
-msgstr "Cliccami per fare una donazione al progetto Videomass."
+msgstr "Clic per fare una donazione al progetto Videomass."
 
 #: videomass/vdms_panels/choose_topic.py:167
 msgid "This is free and open-source software. If you find it useful, please consider making a donation to support its development. Thank you ❤️"
