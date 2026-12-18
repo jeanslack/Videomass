@@ -5,10 +5,10 @@
 # license: GPL3
 # Rev: Nov.02.2026
 #
-# PORPOSE: Update all *.po files using pybabel cmd line.
+# PURPOSE: Update all *.po files using pybabel cmd line.
 #
 # USAGE: ~$ cd /Videomass/source/directory
-#        ~$ develop/localization_tools/using-pybabel//update_po-files_babel.sh
+#        ~$ develop/localization_tools/using-pybabel/update_po-files_babel.sh
 
 echo "Do you want to delete obsolete messages from po files? [Y/y - N/n] "
 read obsolete

@@ -36,6 +36,8 @@ Required dependencies for building:
   - To generate a debian source package type:
 
       ~$ debuild -S (you could add the -sa option to digitally sign)
+      or
+      ~$ dpkg-buildpackage -S -sa
 
   - Instead, to make a .deb file (aka binary package) type:
 

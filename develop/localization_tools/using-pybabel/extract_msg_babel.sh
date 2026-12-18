@@ -5,10 +5,10 @@
 # license: GPL3
 # Rev: Nov.02.2026
 #
-# PORPOSE: Extract all messages and update the .*pot file using pybabel cmd line.
+# PURPOSE: Extract all messages and update the .*pot file using pybabel cmd line.
 #
 # USAGE: ~$ cd /Videomass/source/directory
-#        ~$ develop/localization_tools/using-pybabel//extract_msg_babel.sh
+#        ~$ develop/localization_tools/using-pybabel/extract_msg_babel.sh
 
 echo "Type the version of Videomass you intend to work with, (i.e 6.1.22): "
 read version

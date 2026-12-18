@@ -56,10 +56,12 @@ Wed, 16 December 2026 v6.1.40
   * [Codebase] refactor(ui): modularize MainFrame and decoupled panels (complete
     AppState migration across all panels) #460
   * NEW: Added the `Audio CUE Splitter` panel to the features. It is now also
-    possible to use FFmpeg to split audio tracks based on CUE files. #462
+    possible to use FFmpeg to split audio tracks based on CUE files. #460
   * Added FFcuesplitter as a new optional dependency (for now).If installed, it
-    will enable features for splitting audio based on CUE files. #462
-  * [codebase] Fixed `pyinstaller_setup.py` #462
+    will enable features for splitting audio based on CUE files. #460
+  * [codebase] Fixed `pyinstaller_setup.py` #460
+  * Update Spanish language translation, thanks to @mountaa #461
+  * Update French language translation, thanks to @mountaa #462
 
 +------------------------------------+
 Fri, 27 November 2026 v6.1.30
