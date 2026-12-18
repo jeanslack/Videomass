@@ -243,7 +243,7 @@ msgid ""
 "\tView -> FFmpeg -> Encoders\n"
 "\tView -> FFmpeg -> Decoders\n"
 "\tView -> FFmpeg -> Muxers and Demuxers"
-msgstr "\n\nلمزيد من المساعدة، راجع قوائم إعدادات بناء FFmpeg لديك\nالمتاحة في شريط القوائم:\n\n\tعرض -> FFmpeg -> إظهار الإعدادات\n\tعرض -> FFmpeg -> المرمِّزات\n\tعرض -> FFmpeg -> مفكّكات الترميز\n\tعرض -> FFmpeg -> المُدمِجات والفاصلات"
+msgstr "\n\nلمزيد من المساعدة، راجع قوائم إعدادات بناء FFmpeg لديك\nالمتاحة في شريط القوائم:\n\n\tعرض -> FFmpeg -> إظهار الإعدادات\n\tعرض -> FFmpeg -> المرمِّزات\n\tعرض -> FFmpeg -> مفكِّكات الترميز\n\tعرض -> FFmpeg -> أدوات الدمج والفصل"
 
 #: videomass/vdms_dialogs/ffmpeg_help.py:73 videomass/vdms_dialogs/ffmpeg_help.py:116 videomass/vdms_dialogs/ffmpeg_help.py:283 videomass/vdms_dialogs/ffmpeg_help.py:306
 msgid "Help topic"
