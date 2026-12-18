@@ -7,7 +7,7 @@ License: GPL3
 Change Log:
 
 +------------------------------------+
-Wed, 16 December 2026 v6.1.40
+Fri, 18 December 2026 v6.1.40
 
   * Icon themes automatically set the appropriate color scheme based on whether
     the system theme is light or dark. #451
@@ -51,8 +51,8 @@ Wed, 16 December 2026 v6.1.40
   * Open information windows are invalidated if FFmpeg executable paths change.
     #456
   * [Codebase] Updated Ruff rules and subsequent code refactoring. #457
-  * Update translation strings. #458
-  * Update Italian language, thanks to @bovirus. #461
+  * Translation strings updated. #458
+  * Italian translation updated, thanks to @bovirus. #461
   * [Codebase] refactor(ui): modularize MainFrame and decoupled panels (complete
     AppState migration across all panels) #460
   * NEW: Added the `Audio CUE Splitter` panel to the features. It is now also
@@ -60,8 +60,10 @@ Wed, 16 December 2026 v6.1.40
   * Added FFcuesplitter as a new optional dependency (for now).If installed, it
     will enable features for splitting audio based on CUE files. #460
   * [codebase] Fixed `pyinstaller_setup.py` #460
-  * Update Spanish language translation, thanks to @mountaa #461
-  * Update French language translation, thanks to @mountaa #462
+  * Spanish (es_ES) translation updated, thanks to @mountaa #463
+  * French translation updated, thanks to @mountaa #462
+  * Spanish (es_MX) translation updated, thanks to @mountaa #464
+  * Spanish (es_CU) translation updated, thanks to @mountaa #464
 
 +------------------------------------+
 Fri, 27 November 2026 v6.1.30
