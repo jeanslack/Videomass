@@ -6,8 +6,8 @@ Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
 Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Dec.11.2026
-Code checker: flake8, pylint, ruff
+Rev: Dec.19.2026
+Code checker: ruff
 
 This file is part of Videomass.
 
@@ -35,6 +35,7 @@ from videomass.vdms_dialogs.epilogue import Formula
 from videomass.vdms_dialogs.filter_scale import Scale
 from videomass.vdms_main.state import AppState
 from videomass.vdms_threads.ffprobe import ffprobe
+from videomass.vdms_threads.probe_worker import GenericTaskWorker
 from videomass.vdms_utils.get_bmpfromsvg import get_bmp
 from videomass.vdms_utils.media_stream_utils import extract_video_stream
 from videomass.vdms_utils.utils import (
@@ -60,6 +61,17 @@ def compare_video_dimension(flist):
     return len(sizes) > 1
 
 
+def _probe_singlefile(filename, appdata):
+    """Helper function for thread target"""
+    probe = ffprobe(
+        filename,
+        cmd=appdata["ffprobe_cmd"],
+        txtenc=appdata["encoding"],
+        hide_banner=None,
+    )
+    return filename, probe
+
+
 class SequenceToVideo(wx.Panel):
     """GUI panel to create slideshows and static videos from images."""
 
@@ -78,7 +90,6 @@ class SequenceToVideo(wx.Panel):
         self.state = state
         icons = app.iconset
         color_info = self.appdata["colorscheme"]["INFO"]
-        self.ffprobe_cmd = self.appdata["ffprobe_cmd"]
 
         self.opt = {
             "Scale": "",
@@ -411,6 +422,60 @@ class SequenceToVideo(wx.Panel):
             self.opt["ADuration"] = 0
             self.opt["Shortest"] = ["", "Disabled"]
 
+    def _on_probe_done(self, results, threaderr):
+        """Callback probe data"""
+
+        if wx.IsBusy():
+            wx.EndBusyCursor()
+        if not self:  # it returns False as soon as the underlying C++ object is destroyed.
+            return
+
+        def _showerror(filename):
+            """MessageBox display helper"""
+            wx.MessageBox(
+                _("Invalid file: '{}'\n\nIt doesn't appear to be an audio file.").format(filename),
+                "Videomass",
+                wx.ICON_ERROR,
+                self,
+            )
+
+        if threaderr:
+            wx.MessageBox(str(threaderr), "Videomass", wx.ICON_ERROR, self)
+            return
+
+        filename = results[0]
+        probe_data, probe_err = results[1]
+
+        if probe_err:
+            wx.MessageBox(
+                _("Invalid file: '{}'\n\n{}").format(filename, probe_err),
+                "Videomass",
+                wx.ICON_ERROR,
+                self,
+            )
+            return
+
+        streams = probe_data.get("streams", [])
+        if not any(s.get("codec_type") == "audio" for s in streams):
+            _showerror(filename)
+            return
+
+        try:
+            duration_sec = float(probe_data.get("format", {}).get("duration", 0))
+            if duration_sec <= 0:
+                raise ValueError  # even handles exception below
+        except (TypeError, ValueError):
+            _showerror(filename)
+            return
+
+        self.btn_openaudio.SetBackgroundColour(wx.Colour(self.VIOLET))
+        ext = os.path.splitext(filename)[1].lstrip(".").upper() or "AUDIO"
+        self.btn_openaudio.SetLabel(ext)
+        self.txt_apath.SetValue(filename)
+        self.opt["AudioMerging"] = f'-i "{filename}"'
+        self.opt["Map"] = "-map 0:v:0 -map 1:a:0"
+        self.opt["ADuration"] = round(duration_sec * 1000)
+
     def on_addaudio_track(self, event):
         """
         Add audio track to video.
@@ -426,34 +491,18 @@ class SequenceToVideo(wx.Panel):
         ) as fdlg:
             if fdlg.ShowModal() == wx.ID_CANCEL:
                 return
-            pathname = fdlg.GetPath()
+            filename = fdlg.GetPath()
 
-        probe = ffprobe(pathname, self.ffprobe_cmd, hide_banner=None)
-        if probe[1]:
-            wx.MessageBox(
-                _("Invalid file: '{}'\n\n{}").format(pathname, probe[1]),
-                "Videomass",
-                wx.ICON_ERROR,
-                self,
-            )
-            return
+        if not wx.IsBusy():
+            wx.BeginBusyCursor()
 
-        if probe[0]["streams"][0]["codec_type"] != "audio":
-            wx.MessageBox(
-                _("Invalid file: '{}'\n\nIt doesn't appear to be an audio file.").format(pathname),
-                "Videomass",
-                wx.ICON_ERROR,
-                self,
-            )
-            return
-
-        self.btn_openaudio.SetBackgroundColour(wx.Colour(self.VIOLET))
-        ext = os.path.splitext(pathname)[1].lstrip(".").upper()
-        self.btn_openaudio.SetLabel(ext)
-        self.txt_apath.write(pathname)
-        self.opt["AudioMerging"] = f'-i "{pathname}"'
-        self.opt["Map"] = "-map 0:v:0 -map 1:a:0"
-        self.opt["ADuration"] = round(float(probe[0]["format"]["duration"]) * 1000)
+        worker = GenericTaskWorker(
+            target=_probe_singlefile,
+            callback=self._on_probe_done,
+            filename=filename,
+            appdata=self.appdata,
+        )
+        worker.start()
 
     def _has_active_audio_loop(self) -> bool:
         """Check loading audio file"""

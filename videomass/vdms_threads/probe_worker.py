@@ -1,15 +1,16 @@
 # -*- coding: UTF-8 -*-
 """
 Name: probe_worker.py
-Purpose: Worker thread for ffprobe, specific to the ListCtrl
-         component in Videomass.
+Purpose: Simple generic worker thread usable for ffprobe subprocess.
+         Actual used for the ListCtrl component in Videomass, also it
+         can be used for various generic tasks.
 Compatibility: Python >= 3.11
 Platform: all platforms
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
 Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Dec.13.2026
-Code checker: flake8, pylint, ruff
+Code checker: ruff
 
 This file is part of Videomass.
 
