@@ -301,6 +301,10 @@ class MainMenuBar(wx.MenuBar):
             _("Audio CUE splitter\tCtrl+Shift+C"),
             _("Go to the «Audio CUE splitter» panel"),
         )
+        if not HAS_FFCUESPLITTER:
+            p.toacue.Enable(False)
+        else:
+            p.Bind(wx.EVT_MENU, p.switch_audio_cue, p.toacue)
         menu.AppendSeparator()
         p.logpan = menu.Append(
             wx.ID_ANY,
@@ -326,8 +330,7 @@ class MainMenuBar(wx.MenuBar):
         p.Bind(wx.EVT_MENU, p.switch_concat_demuxer, p.concpan)
         p.Bind(wx.EVT_MENU, p.switch_slideshow_maker, p.slides)
         p.Bind(wx.EVT_MENU, p.switch_video_to_pictures, p.toseq)
-        if HAS_FFCUESPLITTER:
-            p.Bind(wx.EVT_MENU, p.switch_audio_cue, p.toacue)
+        # p.Bind(wx.EVT_MENU, p.switch_audio_cue, p.toacue)
         p.Bind(wx.EVT_MENU, p.logPan, p.logpan)
 
     def _build_help_menu(self) -> None:
@@ -403,8 +406,11 @@ class MainMenuBar(wx.MenuBar):
         p.Bind(wx.EVT_MENU, p.check_new_releases, chklatest)
 
     def set_go_items(self, enablelist: tuple[int, ...] | None = None) -> None:
-        """Enable or disable Go menu items."""
+        """Enable or disable Go menu items changing/switching panel"""
         if not enablelist:
             return
-        for item, flag in zip(self.go_items, enablelist, strict=True):
-            item.Enable(bool(flag))
+
+        for item, enabled in zip(self.go_items, enablelist, strict=True):
+            if item is self.parent.toacue:
+                enabled = enabled and HAS_FFCUESPLITTER
+            item.Enable(bool(enabled))

@@ -9,12 +9,14 @@ The application still needs to be tested on macOS. If anyone is available to car
 - `Still Image Maker`, `Concatenate`, `From Movie to Pictures` Add to Queue features (?).
 - Controllare tooltips su Windows (durata tip più che altro anche)
 
-ATTENZIONE chiamate a ffprobe: probe = ffprobe(
-            pathname,
-            self.ffprobe_cmd,
-            hide_banner=None,
-        ) ma è solo un file audio per un processo di breve durata quindi penso possa passare lo stesso
-
+- [DONE] Chiamate a ffprobe su 'Still Image Maker' durante l'importazione file audio:
+    probe = ffprobe(
+        pathname,
+        self.ffprobe_cmd,
+        hide_banner=None,
+    )
+    anche se è un singolo file audio per un processo di breve durata, necessita di essere gestito.
+    Puoi usare il thread generico.
 
 -[DONE] Anche i dati analisi normalizzazione audio possono essere lasciati in cache.
 
@@ -30,13 +32,15 @@ ATTENZIONE chiamate a ffprobe: probe = ffprobe(
 
 - Preset Manager: Necessità di usare tokens per fornire liste di file all'interno delle stringhe di comando, così da rendere possibile la corretta manipolazione in fase di splitting (altrimenti se hanno spazi vengono splittati durante lo splitting).
 
-- [DONE] [UNSUCCESS] Trascinamento file ha la progress bar per il completamento visivo dei file messi in lista.
+- [DONE] [UNSUCCESS TEST] Trascinamento file ha la progress bar per il completamento visivo dei file messi in lista.
 
-- [DONE] spostate i controlli di rete e le verifiche sulle funzionalità di FFmpeg in processi in background (threads)
+- [DONE] spostati sia i controlli di rete che le verifiche sulle funzionalità di FFmpeg in processi in background (threads)
 
 --------------
 URGENCY: high
 --------------
+
+Il pulsante 'Aiuto' sul dialogo per la modifica dei tag traccia audio (Audio CUE Splitter), non è stato completato con documentazione pertinente ne' con stringhe di aiuto.
 
 ---------------
 URGENCY: medium

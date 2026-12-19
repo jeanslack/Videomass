@@ -37,6 +37,7 @@ from videomass.vdms_main import theme
 from videomass.vdms_main.state import AppState
 from videomass.vdms_threads.ffprobe import ffprobe
 from videomass.vdms_threads.probe_worker import GenericTaskWorker
+from videomass.vdms_utils.media_stream_utils import get_primary_codec_type
 from videomass.vdms_utils.utils import time_to_integer, to_bytes
 
 
@@ -44,53 +45,18 @@ def _probe_batch(items, appdata):
     """Helper function for thread target"""
     results = []
     for path, newname in items:
-        probe = ffprobe(
-            path,
-            cmd=appdata["ffprobe_cmd"],
-            txtenc=appdata["encoding"],
-            hide_banner=None,
-            pretty=None,
-        )
+        try:
+            probe = ffprobe(
+                path,
+                cmd=appdata["ffprobe_cmd"],
+                txtenc=appdata["encoding"],
+                hide_banner=None,
+                pretty=None,
+            )
+        except Exception as exc:
+            probe = (None, str(exc))
         results.append((path, newname, probe))
     return results
-
-
-def get_primary_codec_type(index):
-    """
-    Inspect main streams (ignoring attached pictures) and return
-    the primary "codec_type" with format long name (prioritizing
-    "video", then "audio", then other streams).
-    Falls back to format information or "Unknown".
-    """
-    if not isinstance(index, dict):
-        return _("Unknown")
-
-    fmt = index.get("format") if isinstance(index.get("format"), dict) else {}
-    streams = index.get("streams") if isinstance(index.get("streams"), list) else []
-    format_name = fmt.get("format_long_name") or fmt.get("format_name")
-
-    main_streams = [
-        s
-        for s in streams
-        if isinstance(s, dict) and s.get("codec_type") and not s.get("disposition", {}).get("attached_pic", 0)
-    ]
-
-    primary_type = None
-    for target in ("video", "audio"):
-        if any(s.get("codec_type") == target for s in main_streams):
-            primary_type = target
-            break
-
-    if not primary_type and main_streams:
-        primary_type = main_streams[0]["codec_type"]
-
-    if primary_type:
-        return f"{primary_type}: {format_name}" if format_name else primary_type
-
-    if format_name:
-        return f"format: {format_name}"
-
-    return _("Unknown")
 
 
 def fullpathname_sanitize(fullpathfilename):
@@ -269,12 +235,17 @@ class MyListCtrl(wx.ListCtrl):
         self.state.file_src.append(path)
         self.state.duration.append(fmt["duration"])
 
-    def _on_probe_done(self, results, _):
+    def _on_probe_done(self, results, err):
         """
         Populate wx.ListCtrl safely on the main thread when probing finishes.
         """
         if wx.IsBusy():
             wx.EndBusyCursor()
+        if not self:
+            return
+        if err:
+            wx.MessageBox(str(err), "Videomass", wx.ICON_ERROR, self)
+            return
 
         added = 0
         self.Freeze()

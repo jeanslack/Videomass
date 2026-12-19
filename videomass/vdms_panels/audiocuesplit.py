@@ -76,7 +76,7 @@ class CueWarningCollector(logging.Handler):
             self.warnings[f"Warning {len(self.warnings) + 1}"] = msg
 
 
-def get_codec_quality_items(_format_):
+def _get_codec_quality_items(_format_):
     """
     Given an audio format, it returns the corresponding
     audio compression references,if available.
@@ -242,7 +242,7 @@ class CueSplitterGui(wx.Panel):
 
         self.lbl_quality = wx.StaticText(panelscroll, wx.ID_ANY, label=_("Quality/Bitrate:"))
         fgs1.Add(self.lbl_quality, 0, wx.TOP | wx.LEFT | wx.RIGHT, 5)
-        items = get_codec_quality_items(self.cmbx_formats.GetValue())
+        items = _get_codec_quality_items(self.cmbx_formats.GetValue())
         self.cmbx_quality = wx.ComboBox(
             panelscroll,
             wx.ID_ANY,
@@ -360,6 +360,8 @@ class CueSplitterGui(wx.Panel):
         """
         if wx.IsBusy():
             wx.EndBusyCursor()
+        if not self:
+            return
 
         warnings = self._detach_log_collector()
 
@@ -525,7 +527,7 @@ class CueSplitterGui(wx.Panel):
         """
         Audio format selection
         """
-        items = get_codec_quality_items(self.cmbx_formats.GetValue())
+        items = _get_codec_quality_items(self.cmbx_formats.GetValue())
         self.cmbx_quality.Clear()
         self.cmbx_quality.AppendItems(list(items.keys()))
         if self.cmbx_quality.GetCount() > 0:
@@ -591,10 +593,10 @@ class CueSplitterGui(wx.Panel):
                 )
                 wx.MessageBox(msg, "Videomass - Information", wx.ICON_INFORMATION, self)
             self.data.kwargs["outputformat"] = src_ext.lstrip(".").lower()
-            self.data.kwargs["ffmpeg_add_params"] = "-c copy"
+            self.data.kwargs["ffmpeg_add_params"] = "-c copy -avoid_negative_ts make_zero"
         else:
             fmt = self.cmbx_formats.GetValue()
-            items = get_codec_quality_items(fmt)
+            items = _get_codec_quality_items(fmt)
             self.data.kwargs["outputformat"] = fmt
             self.data.kwargs["ffmpeg_add_params"] = items[self.cmbx_quality.GetValue()]
 
