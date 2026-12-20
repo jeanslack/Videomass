@@ -1,4 +1,9 @@
-NOTE: This file is just a reminder, it does not install anything.
+
+-----------------------------------------------------------------
+!! NOTE REMOVE THIS FILE BEFORE BUILDING !!
+This file is just a reminder; please move or remove it before building
+the source or binary package.
+-----------------------------------------------------------------
 
 Packaging for Debian and derivatives
     - Make a Videomass debian source package from upstream source code.

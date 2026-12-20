@@ -121,20 +121,13 @@ class TrackTag(wx.Dialog):
         size_base.Add(self.ckbx_glob, 0, wx.ALL, 10)
 
         # ----- Confirm Buttons Section
-        grdbtn = wx.GridSizer(1, 2, 0, 0)
-        grdhelp = wx.GridSizer(1, 1, 0, 0)
-        btn_help = wx.Button(self, wx.ID_HELP, "")
-        grdhelp.Add(btn_help, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
-        grdbtn.Add(grdhelp)
-
         grdexit = wx.BoxSizer(wx.HORIZONTAL)
         btn_cancel = wx.Button(self, wx.ID_CANCEL, "")
         grdexit.Add(btn_cancel, 0, wx.ALIGN_CENTER_VERTICAL)
         self.btn_save = wx.Button(self, wx.ID_OK, _("Apply"))
         self.btn_save.Disable()
         grdexit.Add(self.btn_save, 0, wx.LEFT | wx.ALIGN_CENTER_VERTICAL, 5)
-        grdbtn.Add(grdexit, flag=wx.ALL | wx.ALIGN_RIGHT, border=5)
-        size_base.Add(grdbtn, 0, wx.EXPAND)
+        size_base.Add(grdexit, 0, wx.ALL | wx.ALIGN_RIGHT, 5)
 
         # ----- Layout & Sizing
         self.SetMinSize((750, 550))
@@ -159,8 +152,6 @@ class TrackTag(wx.Dialog):
                 self.Bind(wx.EVT_TEXT, self.on_text_event, ctrl)
 
             self.Bind(wx.EVT_CHECKBOX, self.on_global_toggle, self.ckbx_glob)
-
-        self.Bind(wx.EVT_BUTTON, self.on_help, btn_help)
         self.Bind(wx.EVT_BUTTON, self.on_ok, self.btn_save)
 
     # --------------------- Helper Methods ----------------------#
@@ -196,15 +187,6 @@ class TrackTag(wx.Dialog):
         if not self.btn_save.IsEnabled():
             self.btn_save.Enable()
             self.SetTitle(_("Edit tag on track {} (EDITED)*").format(self.trackindex + 1))
-
-    def on_help(self, event):
-        """Show help info."""
-        wx.MessageBox(
-            _("Not yet implemented"),
-            _("Videomass - Information"),
-            wx.ICON_INFORMATION,
-            self,
-        )
 
     def on_ok(self, event):
         """Ask confirmation before closing the dialog."""

@@ -7,34 +7,15 @@ The application still needs to be tested on macOS. If anyone is available to car
 
 - Still image make has transictions ?
 - `Still Image Maker`, `Concatenate`, `From Movie to Pictures` Add to Queue features (?).
-- Controllare tooltips su Windows (durata tip più che altro anche)
-
-- [DONE] Chiamate a ffprobe su 'Still Image Maker' durante l'importazione file audio:
-    probe = ffprobe(
-        pathname,
-        self.ffprobe_cmd,
-        hide_banner=None,
-    )
-    anche se è un singolo file audio per un processo di breve durata, necessita di essere gestito.
-    Puoi usare il thread generico.
-
--[DONE] Anche i dati analisi normalizzazione audio possono essere lasciati in cache.
-
--[DONE] Il carico forma d'onda è dispendioso passando da un file all'altro: lasciare frame in cache garantisce velocità e maggiore sicurezza evitando thread secondari.
-
--[DONE]  il tracciamento dei processi ffplay è stato migliorato in questa pull request, ma le callback dell'interfaccia utente possono ancora creare molte istanze di FilePlay o FilePlayWithprogress. I processi esistenti dovrebbero essere arrestati o riutilizzati prima di avviare un'altra anteprima.
 
 -[PARTIALLY DONE] Le ripetute invocazioni di FFmpeg/FFprobe — le anteprime per ritaglio, ridimensionamento, trasposizione, correzione del colore, stabilizzazione e forme d'onda della timeline avviano frequentemente sottoprocessi. Queste operazioni dovrebbero memorizzare nella cache i frame/forme d'onda generati anziché rigenerarli a ogni evento dell'interfaccia utente.
 
 - Miglioramento prioritario: aggiungere debouncing/cancellazione e memorizzare nella cache gli output di anteprima più onerosi. Ciò eliminerebbe la maggiore probabile regressione delle prestazioni: i frequenti avvii del processo FFmpeg durante la regolazione dei cursori o il cambio di media.
 
-- [DONE] Waveform già in cache: Cambiato il tema icone videomass, se generata, la waveform avrà il colore adatto solo per quel tema, ma potrebbe non esserlo per gli altri dal momento che salvi le immagini con hash.
-
 - Preset Manager: Necessità di usare tokens per fornire liste di file all'interno delle stringhe di comando, così da rendere possibile la corretta manipolazione in fase di splitting (altrimenti se hanno spazi vengono splittati durante lo splitting).
 
-- [DONE] [UNSUCCESS TEST] Trascinamento file ha la progress bar per il completamento visivo dei file messi in lista.
-
-- [DONE] spostati sia i controlli di rete che le verifiche sulle funzionalità di FFmpeg in processi in background (threads)
+- [DONE] [UNSUCCESS TEST] Trascinamento file ha la progress bar per il completamento visivo dei file messi in lista. I processi sui file trascinati sono troppo veloci per riuscire
+a visualizzarli in una progress bar, va da se che questa implementazione non ha più senso.
 
 --------------
 URGENCY: high

@@ -49,7 +49,8 @@ Base application dependencies
         - requests
         - FFmpeg (included ffplay and ffprobe) >=5.1 (build with fontconfig)
     Optionals:
-        - ffcuesplitter (or python3-ffcuesplitter)
+        - ffcuesplitter (installable via PyPI and/or using Ubuntu PPA
+                         or *.deb package)
 
 
 =========================
