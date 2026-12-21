@@ -7,7 +7,7 @@ License: GPL3
 Change Log:
 
 +------------------------------------+
-Sat, 19 December 2026 v6.1.40
+Mon, 21 December 2026 v6.1.40
 
   * Icon themes automatically set the appropriate color scheme based on whether
     the system theme is light or dark. #451
