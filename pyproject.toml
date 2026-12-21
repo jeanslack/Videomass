@@ -122,6 +122,16 @@ artifacts = [
     # https://hatch.pypa.io/latest/config/build/#artifacts
     "*.mo",
 ]
+exclude = [
+    "debian",
+    "docs/UserGuide",
+    "docs/EBU_resources.md",
+    "videomass/data/icons/videomass.icns",
+    "videomass/data/icons/videomass.ico",
+    "videomass/data/locale/videomass.pot",
+    "videomass/data/locale/README",
+    "videomass/data/FFMPEG",
+    ]
 
 [tool.hatch.build.targets.wheel.shared-data]
 "docs/man/videomass.1.gz" = "share/man/man1/videomass.1.gz"
