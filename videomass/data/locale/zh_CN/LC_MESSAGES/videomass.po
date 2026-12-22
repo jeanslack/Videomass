@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Videomass 5.0.26\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-17 20:59+0100\n"
-"PO-Revision-Date: 2025-04-19 11:19+0800\n"
+"POT-Creation-Date: 2026-12-22 10:30+0100\n"
+"PO-Revision-Date: 2026-12-22 10:24+0100\n"
 "Last-Translator: Gao Zimu <gaozimu_0502@163.com>\n"
 "Language: zh_CN\n"
 "Language-Team: simplified Chinese (CN)\n"
@@ -23,15 +23,15 @@ msgstr ""
 msgid ""
 "The Videomass trash folder has reached {0:.0f} MB.\n"
 "You can empty it from the menu when needed."
-msgstr "Videomass 垃圾文件夹已达 {0:.0f} MB。\n需要时可以从菜单清空。"
+msgstr ""
 
 #: videomass/gui_app.py:162
 msgid "Trash Folder Warning"
-msgstr "垃圾文件夹警告"
+msgstr ""
 
 #: videomass/gui_app.py:254
 msgid "Unable to delete some cache files."
-msgstr "无法删除部分缓存文件。"
+msgstr "移除缓存文件"
 
 #: videomass/gui_app.py:275
 #, python-brace-format
@@ -39,7 +39,7 @@ msgid ""
 "Could not clear some log files.\n"
 "\n"
 "{0}"
-msgstr "无法清除部分日志文件。\n\n{0}"
+msgstr ""
 
 #: videomass/gui_app.py:286
 #, python-brace-format
@@ -47,11 +47,14 @@ msgid ""
 "Failed to auto-restart the application:\n"
 "\n"
 "{0}"
-msgstr "无法自动重新启动应用程序：\n\n{0}"
+msgstr ""
+"{0}\n"
+"\n"
+"确定要重启应用吗？"
 
 #: videomass/vdms_dialogs/about_dialog.py:53
 msgid "Cross-platform graphical user interface for FFmpeg\n"
-msgstr "FFmpeg 的跨平台图形用户界面\n"
+msgstr ""
 
 #: videomass/vdms_dialogs/audioproperties.py:242
 msgid "Videomass supports mono and stereo audio channels. If you are not sure set to \"Auto\" and source values will be copied."
@@ -71,20 +74,20 @@ msgstr "位深是指每个样本的信息位数，它直接对应于每个样本
 
 #: videomass/vdms_dialogs/avconv_cmd_line.py:44
 msgid "First pass command"
-msgstr "第一阶段命令"
+msgstr ""
 
 #: videomass/vdms_dialogs/avconv_cmd_line.py:45
 msgid "Second pass command"
-msgstr "第二阶段命令"
+msgstr ""
 
 #: videomass/vdms_dialogs/avconv_cmd_line.py:60
 msgid "Videomass - RAW Commands"
-msgstr "Videomass - RAW 命令"
+msgstr ""
 
 #: videomass/vdms_dialogs/avconv_cmd_line.py:68 videomass/vdms_dialogs/ffmpeg_help.py:196 videomass/vdms_dialogs/filter_scale.py:81 videomass/vdms_dialogs/shownormlist.py:98 videomass/vdms_dialogs/shownormlist.py:111 videomass/vdms_dialogs/shownormlist.py:124 videomass/vdms_miniframes/timeline.py:362 videomass/vdms_panels/audio_encoders/acodecs.py:165 videomass/vdms_panels/av_conversions.py:261
-#: videomass/vdms_panels/concatenate.py:123 videomass/vdms_panels/sequence_to_video.py:104 videomass/vdms_panels/video_to_sequence.py:71
+#: videomass/vdms_panels/concatenate.py:123 videomass/vdms_panels/sequence_to_video.py:115 videomass/vdms_panels/video_to_sequence.py:71
 msgid "?"
-msgstr "？"
+msgstr ""
 
 #: videomass/vdms_dialogs/avconv_cmd_line.py:245
 msgid ""
@@ -95,11 +98,11 @@ msgid ""
 "Please note that using EBU R128 (High-Quality), any <?>\n"
 "markers highlighted in red should be replaced with the\n"
 "values given by the output of the first command."
-msgstr "RAW 命令反映用户在\n[音频、视频转换] 界面上所做的设置，且仅应用于个别\n选择的文件。\n\n请注意，使用 EBU R128 (高质量) 时，任何以红色标出的 <?>\n标记都应替换为\n第一阶段命令输出所提供的数值。"
+msgstr ""
 
 #: videomass/vdms_dialogs/epilogue.py:81 videomass/vdms_dialogs/queuedlg.py:120
 msgid "When finished, once the operations have been completed successfully:"
-msgstr "当操作成功完成后："
+msgstr ""
 
 #: videomass/vdms_dialogs/epilogue.py:86 videomass/vdms_dialogs/queuedlg.py:125
 msgid "Trash the source files"
@@ -189,25 +192,25 @@ msgstr "FFprobe ...未找到！"
 msgid "FFplay   ...not found !"
 msgstr "FFplay ...未找到！"
 
-#: videomass/vdms_dialogs/ffmpeg_conf.py:209 videomass/vdms_panels/sequence_to_video.py:625 videomass/vdms_panels/video_to_sequence.py:541
+#: videomass/vdms_dialogs/ffmpeg_conf.py:209 videomass/vdms_panels/sequence_to_video.py:674 videomass/vdms_panels/video_to_sequence.py:541
 msgid "Enabled"
 msgstr "已启用"
 
-#: videomass/vdms_dialogs/ffmpeg_conf.py:220 videomass/vdms_panels/av_conversions.py:963 videomass/vdms_panels/sequence_to_video.py:625 videomass/vdms_panels/video_to_sequence.py:545
+#: videomass/vdms_dialogs/ffmpeg_conf.py:220 videomass/vdms_panels/av_conversions.py:963 videomass/vdms_panels/sequence_to_video.py:674 videomass/vdms_panels/video_to_sequence.py:545
 msgid "Disabled"
 msgstr "已禁用"
 
 #: videomass/vdms_dialogs/ffmpeg_formats.py:75
 msgid "Demuxing only"
-msgstr "仅解复用 (Demuxing)"
+msgstr "仅仅是解复用"
 
 #: videomass/vdms_dialogs/ffmpeg_formats.py:86
 msgid "Muxing only"
-msgstr "仅复用 (Muxing)"
+msgstr "仅限多路复用"
 
 #: videomass/vdms_dialogs/ffmpeg_formats.py:97
 msgid "Demuxing/Muxing support"
-msgstr "解复用/复用支持"
+msgstr "支持解复用/复用"
 
 #: videomass/vdms_dialogs/ffmpeg_formats.py:108
 msgid "FFmpeg file formats"
@@ -223,7 +226,7 @@ msgid ""
 "Each argument consists of the type and a type-specific name (confirm by pressing the Enter key).\n"
 "\n"
 "Some examples selecting 'Help topic':"
-msgstr "根据在额外文本字段中输入的参数提供相关说明。\n每个参数由类型和该类型专属的名称组成 (按 Enter 键确认)。\n\n选择“帮助主题”时的一些示例："
+msgstr ""
 
 #: videomass/vdms_dialogs/ffmpeg_help.py:65
 msgid ""
@@ -236,7 +239,7 @@ msgid ""
 "\tView -> FFmpeg -> Encoders\n"
 "\tView -> FFmpeg -> Decoders\n"
 "\tView -> FFmpeg -> Muxers and Demuxers"
-msgstr "\n\n如需更多协助，请查看菜单栏中提供的\nFFmpeg 构建配置列表：\n\n\t视图 -> FFmpeg -> 显示配置\n\t视图 -> FFmpeg -> 编码器\n\t视图 -> FFmpeg -> 解码器\n\t视图 -> FFmpeg -> 复用器与解复用器"
+msgstr ""
 
 #: videomass/vdms_dialogs/ffmpeg_help.py:73 videomass/vdms_dialogs/ffmpeg_help.py:116 videomass/vdms_dialogs/ffmpeg_help.py:283 videomass/vdms_dialogs/ffmpeg_help.py:306
 msgid "Help topic"
@@ -260,7 +263,7 @@ msgstr "显示可用的设备"
 
 #: videomass/vdms_dialogs/ffmpeg_help.py:78
 msgid "Show available bit stream filters"
-msgstr "显示可用的比特流滤镜"
+msgstr "显示可用的比特流过滤器"
 
 #: videomass/vdms_dialogs/ffmpeg_help.py:79
 msgid "Show available protocols"
@@ -276,7 +279,7 @@ msgstr "显示可用的像素格式"
 
 #: videomass/vdms_dialogs/ffmpeg_help.py:82
 msgid "Show available audio sample formats"
-msgstr "显示可用的音频采样格式"
+msgstr "显示可用的音频样本格式"
 
 #: videomass/vdms_dialogs/ffmpeg_help.py:83
 msgid "Show available color names"
@@ -284,11 +287,11 @@ msgstr "显示可用的颜色名称"
 
 #: videomass/vdms_dialogs/ffmpeg_help.py:84
 msgid "List sources of the input device"
-msgstr "列出输入设备的源"
+msgstr "列表中输入设备的来源"
 
 #: videomass/vdms_dialogs/ffmpeg_help.py:85
 msgid "List sinks of the output device"
-msgstr "列出输出设备的接收端"
+msgstr "列出输出设备的汇"
 
 #: videomass/vdms_dialogs/ffmpeg_help.py:86
 msgid "Show available HW acceleration methods"
@@ -304,11 +307,11 @@ msgstr "帮助主题列表"
 
 #: videomass/vdms_dialogs/ffmpeg_help.py:178
 msgid "Type the argument here and confirm with the enter key on your keyboard"
-msgstr "请在此输入参数，并按键盘上的 Enter 键确认"
+msgstr ""
 
 #: videomass/vdms_dialogs/ffmpeg_help.py:187
 msgid "The search function allows you to find entries in the current topic"
-msgstr "搜索功能可让您在当前的主题中查找项目"
+msgstr "搜索功能允许你在当前主题中查找条目"
 
 #: videomass/vdms_dialogs/ffmpeg_help.py:189
 msgid "Ignore case"
@@ -333,7 +336,7 @@ msgid ""
 "If you don't find support for a certain codec or other feature,\n"
 "it's likely that your version of FFmpeg is too old or not configured\n"
 "with those features."
-msgstr "这是一个多功能的搜索工具，可用于本地搜索\n多个 FFmpeg 主题与选项。搜索控件会在\n所选参数取得的文本中查找出现次数，\n这与 Unix Shell 上的 grep 非常相似，但此处\n是实时运行的。\n\n如果您找不到特定编解码器或其他功能的支持，\n可能是您的 FFmpeg 版本太旧，或未设置\n这些功能。"
+msgstr ""
 
 #: videomass/vdms_dialogs/ffmpeg_help.py:333 videomass/vdms_dialogs/ffmpeg_help.py:413
 msgid ""
@@ -373,7 +376,7 @@ msgstr "颜色均衡器"
 
 #: videomass/vdms_dialogs/filter_colorcorrection.py:135
 msgid "Contrast:"
-msgstr "对比度："
+msgstr "容器："
 
 #: videomass/vdms_dialogs/filter_colorcorrection.py:151 videomass/vdms_dialogs/filter_colorcorrection.py:175
 msgid "-100 to +100, default value 0"
@@ -385,7 +388,7 @@ msgstr "亮度："
 
 #: videomass/vdms_dialogs/filter_colorcorrection.py:192
 msgid "Saturation:"
-msgstr "饱和度："
+msgstr "持续时间："
 
 #: videomass/vdms_dialogs/filter_colorcorrection.py:208
 msgid "0 to 300, default value 100"
@@ -397,7 +400,7 @@ msgstr "伽马："
 
 #: videomass/vdms_dialogs/filter_colorcorrection.py:231
 msgid "0 to 100, default value 10"
-msgstr "0 到 100，默认值为 10"
+msgstr ""
 
 #: videomass/vdms_dialogs/filter_colorcorrection.py:251 videomass/vdms_dialogs/filter_crop.py:349 videomass/vdms_dialogs/filter_deinterlace.py:226 videomass/vdms_dialogs/filter_denoisers.py:128 videomass/vdms_dialogs/filter_scale.py:220 videomass/vdms_dialogs/filter_stab.py:317 videomass/vdms_dialogs/filter_transpose.py:126
 msgid "Reset"
@@ -409,13 +412,13 @@ msgstr "颜色修正均衡工具"
 
 #: videomass/vdms_dialogs/filter_colorcorrection.py:329 videomass/vdms_dialogs/filter_colorcorrection.py:330 videomass/vdms_dialogs/filter_colorcorrection.py:389 videomass/vdms_dialogs/filter_colorcorrection.py:407 videomass/vdms_dialogs/filter_crop.py:488 videomass/vdms_dialogs/filter_transpose.py:216
 msgid "Preview unavailable"
-msgstr "无法预览"
+msgstr "预览视频滤镜"
 
 #: videomass/vdms_dialogs/filter_colorcorrection.py:373 videomass/vdms_dialogs/filter_crop.py:483 videomass/vdms_dialogs/filter_scale.py:380 videomass/vdms_dialogs/filter_transpose.py:199
 msgid ""
 "Please wait...\n"
 "Loading image."
-msgstr "请稍候...\n正在加载图像。"
+msgstr ""
 
 #: videomass/vdms_dialogs/filter_crop.py:248 videomass/vdms_dialogs/filter_scale.py:118
 #, python-brace-format
@@ -456,11 +459,11 @@ msgstr "裁剪的宽度"
 
 #: videomass/vdms_dialogs/filter_crop.py:378
 msgid "Move vertically (set to -1 to center the vertical axis)"
-msgstr "垂直移动 (设为 -1 以将垂直轴居中)"
+msgstr "纵向移动--设置为-1以使纵轴居中"
 
 #: videomass/vdms_dialogs/filter_crop.py:379
 msgid "Move horizontally (set to -1 to center the horizontal axis)"
-msgstr "水平移动 (设为 -1 以将水平轴居中)"
+msgstr "水平移动--设置为-1，使水平轴居中。"
 
 #: videomass/vdms_dialogs/filter_crop.py:380
 msgid "Crop to height"
@@ -476,61 +479,67 @@ msgstr "去交错"
 
 #: videomass/vdms_dialogs/filter_deinterlace.py:62
 msgid "Deinterlaces with w3fdif filter"
-msgstr "使用 w3fdif 滤镜去隔行扫描"
+msgstr "用w3fdif过滤器去隔行扫描"
 
 #: videomass/vdms_dialogs/filter_deinterlace.py:79
 msgid "Deinterlaces with yadif filter"
-msgstr "使用 yadif 滤镜去隔行扫描"
+msgstr "用Yadif滤波器去隔行扫描"
 
 #: videomass/vdms_dialogs/filter_deinterlace.py:110
 msgid "Interlace"
-msgstr "隔行扫描"
+msgstr "隔行如隔山"
 
 #: videomass/vdms_dialogs/filter_deinterlace.py:112
 msgid "Interlaces with interlace filter"
-msgstr "使用 interlace 滤镜隔行扫描"
+msgstr "带隔行扫描的隔行扫描过滤器"
 
 #: videomass/vdms_dialogs/filter_deinterlace.py:130
 msgid "Deinterlacing and Interlacing"
-msgstr "去隔行扫描与隔行扫描"
+msgstr "去隔行扫描和隔行扫描"
 
 #: videomass/vdms_dialogs/filter_deinterlace.py:156
 msgid "Deinterlace the input video with `w3fdif` filter"
-msgstr "使用 `w3fdif` 滤镜对输入视频去隔行扫描"
+msgstr "用`w3fdif`过滤器对输入视频进行去交错处理。"
 
 #: videomass/vdms_dialogs/filter_deinterlace.py:157
 msgid "Set the interlacing filter coefficients."
-msgstr "设置隔行扫描滤镜系数。"
+msgstr "设置隔行扫描的系数。"
 
 #: videomass/vdms_dialogs/filter_deinterlace.py:158 videomass/vdms_dialogs/filter_deinterlace.py:164
 msgid "Specify which frames to deinterlace."
-msgstr "指定要进行去隔行扫描的帧。"
+msgstr "指定哪些帧要去交错。"
 
 #: videomass/vdms_dialogs/filter_deinterlace.py:159
 msgid "Deinterlace the input video with `yadif` filter. Using FFmpeg, this is the best and fastest choice"
-msgstr "使用 `yadif` 滤镜对输入视频去隔行扫描。在使用 FFmpeg 时，这是最佳且最快的选择"
+msgstr "用 \"yadif \"过滤器对输入视频进行去交错处理。使用FFmpeg，这是最好和最快的选择。"
 
 #: videomass/vdms_dialogs/filter_deinterlace.py:161
 msgid ""
 "mode\n"
 "The interlacing mode to adopt."
-msgstr "模式\n要采用的隔行扫描模式。"
+msgstr ""
+"mode/n\n"
+"要采用的隔行扫描模式。"
 
 #: videomass/vdms_dialogs/filter_deinterlace.py:162
 msgid ""
 "parity\n"
 "The picture field parity assumed for the input interlaced video."
-msgstr "奇偶\n输入隔行扫描视频所假设的图片场奇偶。"
+msgstr ""
+"奇偶校验\n"
+"为输入隔行扫描视频假定的画场奇偶校验。"
 
 #: videomass/vdms_dialogs/filter_deinterlace.py:165
 msgid "Simple interlacing filter from progressive contents."
-msgstr "来自逐行内容的简易隔行扫描滤镜。"
+msgstr "来自逐行内容的简单隔行扫描。"
 
 #: videomass/vdms_dialogs/filter_deinterlace.py:167
 msgid ""
 "scan:\n"
 "determines whether the interlaced frame is taken from the even (tff - default) or odd (bff) lines of the progressive frame."
-msgstr "扫描：\n决定隔行扫描帧是取自逐行帧的偶数 (tff - 默认) 还是奇数 (bff) 行。"
+msgstr ""
+"scan:/n\n"
+"决定隔行扫描帧是取自逐行帧的偶数行（tff - 默认）还是奇数行（bff）。"
 
 #: videomass/vdms_dialogs/filter_deinterlace.py:173
 msgid ""
@@ -544,19 +553,19 @@ msgstr ""
 
 #: videomass/vdms_dialogs/filter_denoisers.py:59
 msgid "Denoiser Filters"
-msgstr "降噪滤镜"
+msgstr "去噪器过滤器"
 
 #: videomass/vdms_dialogs/filter_denoisers.py:62
 msgid "Enable nlmeans denoiser"
-msgstr "启用 nlmeans 去噪器"
+msgstr "启用nlmeans去噪器"
 
 #: videomass/vdms_dialogs/filter_denoisers.py:80
 msgid "nlmeans options"
-msgstr "nlmeans 选项"
+msgstr "nlmeans选项"
 
 #: videomass/vdms_dialogs/filter_denoisers.py:91
 msgid "Enable hqdn3d denoiser"
-msgstr "启用 hqdn3d 去噪器"
+msgstr "启用hqdn3d去噪器"
 
 #: videomass/vdms_dialogs/filter_denoisers.py:106
 msgid "hqdn3d options"
@@ -570,13 +579,17 @@ msgstr "降噪工具"
 msgid ""
 "nlmeans:\n"
 "Denoise frames using Non-Local Means algorithm is capable of restoring video sequences, even with strong noise. It is ideal for enhancing the quality of old VHS tapes."
-msgstr "nlmeans:\n使用非局部均值 (Non-Local Means) 算法对帧进行降噪，即使有强烈噪声也能还原视频序列。这非常适合用于增强旧 VHS 录像带的质量。"
+msgstr ""
+"nlmeans:n\n"
+"使用非本地平均数算法的去噪帧能够恢复视频序列，即使有强烈的噪声。它是提高旧VHS录像带质量的理想选择。"
 
 #: videomass/vdms_dialogs/filter_denoisers.py:143
 msgid ""
 "hqdn3d:\n"
 "This is a high precision/quality 3d denoise filter. It aims to reduce image noise, producing smooth images and making still images really still. It should enhance compressibility."
-msgstr "hqdn3d:\n这是高精确度/高质量的 3D 降噪滤镜。其目标是减少图像噪声，产生平滑的图像，并让静止图像更加稳定。这应能增强压缩率。"
+msgstr ""
+"hqdn3d:n\n"
+"这是一个高精度/高质量的三维去噪滤波器。它的目的是减少图像噪音，产生平滑的图像，使静止的图像真正静止。它应该增强可压缩性。"
 
 #: videomass/vdms_dialogs/filter_scale.py:88
 msgid "View result"
@@ -608,7 +621,7 @@ msgstr "屏幕高宽比"
 
 #: videomass/vdms_dialogs/filter_scale.py:142
 msgid "Setdar filter (display aspect ratio) example 16/9, 4/3 "
-msgstr "Setdar 滤镜 (显示长宽比) 示例 16/9, 4/3 "
+msgstr "Setdar过滤器（显示长宽比）示例16/9，4/3 "
 
 #: videomass/vdms_dialogs/filter_scale.py:147 videomass/vdms_dialogs/filter_scale.py:181
 msgid "Numerator"
@@ -620,7 +633,7 @@ msgstr "分母"
 
 #: videomass/vdms_dialogs/filter_scale.py:176
 msgid "Setsar filter (sample aspect ratio) example 1/1"
-msgstr "Setsar 滤镜 (采样长宽比) 示例 1/1"
+msgstr "Setar滤波器（样本长宽比）示例1/1"
 
 #: videomass/vdms_dialogs/filter_scale.py:227
 msgid "Resize Tool"
@@ -628,7 +641,7 @@ msgstr "分辨率调整工具"
 
 #: videomass/vdms_dialogs/filter_scale.py:228
 msgid "Scale filter, set to 0 to disable"
-msgstr "缩放滤镜，设为 0 以禁用"
+msgstr "刻度过滤器，设置为0表示禁用"
 
 #: videomass/vdms_dialogs/filter_scale.py:231
 msgid "Display Aspect Ratio. Set to 0 to disable"
@@ -638,7 +651,9 @@ msgstr "显示长宽比。设置为0以禁用"
 msgid ""
 "Sample (aka Pixel) Aspect Ratio.\n"
 "Set to 0 to disable"
-msgstr "采样 (即像素) 长宽比。\n设为 0 以禁用"
+msgstr ""
+"Sample (aka Pixel) Aspect Ratio./n\n"
+"设置为0以禁用"
 
 #: videomass/vdms_dialogs/filter_scale.py:394
 msgid ""
@@ -651,7 +666,7 @@ msgid ""
 "Also note that some codecs strictly require -2, so you should do some testing first.\n"
 "\n"
 "Click the Help button for full documentation on this filter."
-msgstr "若要保持长宽比，请勾选下方的 “限制比例”，并只指定一个尺寸 (宽度或高度)，将另一个尺寸设为 -1 或 -2。\n\n设为 -1 时，FFmpeg 会计算精确的数学比例，但不会检查是否可被整除。\n\n设为 -2 时，FFmpeg 会进行完全相同的比例计算，但会强制将结果四舍五入到最接近的偶数。\n\n另请注意，部分编码器严格要求使用 -2，因此建议先进行一些测试。\n\n单击说明按钮可查看此滤镜的完整文档。"
+msgstr ""
 
 #: videomass/vdms_dialogs/filter_stab.py:86
 msgid "Enable stabilizer"
@@ -659,11 +674,11 @@ msgstr "启用稳定器"
 
 #: videomass/vdms_dialogs/filter_stab.py:88
 msgid "Create a side-by-side comparison video"
-msgstr "创建并排比较视频"
+msgstr ""
 
 #: videomass/vdms_dialogs/filter_stab.py:92
 msgid "Create a snapshot"
-msgstr "创建快照"
+msgstr "创建一个新的预设"
 
 #: videomass/vdms_dialogs/filter_stab.py:112
 msgid "Preview"
@@ -671,7 +686,7 @@ msgstr "预览"
 
 #: videomass/vdms_dialogs/filter_stab.py:115
 msgid "Duration seconds:"
-msgstr "持续时间 (秒)："
+msgstr "持续时间"
 
 #: videomass/vdms_dialogs/filter_stab.py:127
 msgid "Video Detect"
@@ -679,7 +694,7 @@ msgstr "视频检测"
 
 #: videomass/vdms_dialogs/filter_stab.py:183
 msgid "[TRIPOD] Enable tripod mode if checked"
-msgstr "[TRIPOD] 若勾选则启用三脚架模式"
+msgstr "[TRIPOD] 启用三脚架模式（如果选中）。"
 
 #: videomass/vdms_dialogs/filter_stab.py:188
 msgid "Video transform"
@@ -687,113 +702,113 @@ msgstr "视频转换"
 
 #: videomass/vdms_dialogs/filter_stab.py:208
 msgid "[OPTALGO] optimization algorithm"
-msgstr "[OPTALGO] 优化算法"
+msgstr "[OPTALGO]优化算法"
 
 #: videomass/vdms_dialogs/filter_stab.py:229
 msgid "[CROP] Specify how to deal with borders at movement compensation"
-msgstr "[CROP] 指定运动补偿时如何处理边框"
+msgstr "[CROP] 指定如何处理运动补偿时的边界问题"
 
 #: videomass/vdms_dialogs/filter_stab.py:235
 msgid "[INVERT] Invert transforms if checked"
-msgstr "[INVERT] 若勾选则反转转换"
+msgstr "[INVERT] 如果勾选，则反转变换。"
 
 #: videomass/vdms_dialogs/filter_stab.py:238
 msgid "[RELATIVE] Consider transforms as relative to previous frame if checked, absolute if unchecked"
-msgstr "[RELATIVE] 若勾选，则将转换视为相对于前一个帧；若取消勾选，则视为绝对转换"
+msgstr "[RELATIVE] 如果勾选，则认为变换是相对于前一帧的，如果不勾选，则认为是绝对的。"
 
 #: videomass/vdms_dialogs/filter_stab.py:285
 msgid "Specify type of interpolation"
-msgstr "指定插值类型"
+msgstr "指定插值的类型"
 
 #: videomass/vdms_dialogs/filter_stab.py:292
 msgid "[TRIPOD2] virtual tripod mode, equivalent to relative=unchecked:smoothing=0"
-msgstr "[TRIPOD2] 虚拟三脚架模式，等同于 relative=unchecked:smoothing=0"
+msgstr "[TRIPOD2]虚拟三脚架模式，相当于相对=未选中：平滑=0"
 
 #: videomass/vdms_dialogs/filter_stab.py:297
 msgid "Unsharp filter:"
-msgstr "反锐化掩码滤镜："
+msgstr "非正弦波滤波器。"
 
 #: videomass/vdms_dialogs/filter_stab.py:324
 msgid "Seek to a position on the video."
-msgstr "搜索视频上的位置。"
+msgstr ""
 
 #: videomass/vdms_dialogs/filter_stab.py:326
 msgid "Make a snapshot of the video with the settings made."
-msgstr "使用所做的设置创建视频快照。"
+msgstr ""
 
 #: videomass/vdms_dialogs/filter_stab.py:328
 msgid "Set the snapshot duration from 3 to 15 seconds from the seek position, default is 5 seconds."
-msgstr "设置快照持续时间，从搜索位置开始 3 到 15 秒，默认为 5 秒。"
+msgstr "设置图像之间的时间间隔，单位是秒（从1到100秒），默认是1秒。"
 
 #: videomass/vdms_dialogs/filter_stab.py:332
 msgid "Set how shaky the video is and how quick the camera is. A value of 1 means little shakiness, a value of 10 means strong shakiness. Default value is 5."
-msgstr "设置视频的晃动程度与摄像机的速度。数值 1 表示轻微晃动，数值 10 表示强烈晃动。默认值为 5。"
+msgstr "设置视频的抖动程度和摄像机的速度。1的值意味着小的晃动，10的值意味着强的晃动。默认值为5。"
 
 #: videomass/vdms_dialogs/filter_stab.py:338
 msgid "Set the accuracy of the detection process. A value of 1 means low accuracy, a value of 15 means high accuracy. Default value is 15."
-msgstr "设置检测过程的准确度。数值 1 表示低准确度，数值 15 表示高准确度。默认值为 15。"
+msgstr "设置检测过程的准确性。值为1意味着低精确度，值为15意味着高精确度。默认值为15。"
 
 #: videomass/vdms_dialogs/filter_stab.py:344
 msgid "Set stepsize of the search process. The region around minimum is scanned with 1 pixel resolution. Default value is 6."
-msgstr "设置搜索过程的步长。最小值周围的区域会以 1 像素分辨率进行扫描。默认值为 6。"
+msgstr "设置搜索过程的步长。最小值周围的区域以1像素的分辨率进行扫描。默认值是6。"
 
 #: videomass/vdms_dialogs/filter_stab.py:350
 msgid "Set minimum contrast. Below this value a local measurement field is discarded. The range is 0-1. Default value is 0.25."
-msgstr "设置最小对比度。低于此数值时，将舍弃局部测量场。范围为 0-1。默认值为 0.25。"
+msgstr "设置最小对比度。低于此值的局部测量场会被丢弃。范围是0-1。默认值是0.25。"
 
 #: videomass/vdms_dialogs/filter_stab.py:355
 msgid "Set reference frame number for tripod mode. If enabled, the motion of the frames is compared to a reference frame in the filtered stream, identified by the specified number. The idea is to compensate all movements in a more-or-less static scene and keep the camera view absolutely still. The frames are counted starting from 1."
-msgstr "设置三脚架模式的参考帧编号。若启用，帧的动作将会与滤镜处理后的流中的参考帧进行比较 (由指定编号识别)。其概念是补偿或多或少静态场景中的所有移动，并让摄像机视角保持绝对静止。帧从 1 开始计数。"
+msgstr "为三脚架模式设置参考帧号。如果启用，帧的运动将与过滤后的数据流中的参考帧进行比较，由指定的编号识别。这样做的目的是补偿或多或少静态场景中的所有运动，并保持摄像机视角绝对静止。帧数从1开始计算。"
 
 #: videomass/vdms_dialogs/filter_stab.py:366
 msgid ""
 "Set the number of frames (value*2 + 1) used for lowpass filtering the camera movements. Default value is 15. For example a number of 10 means that 21 frames are used (10 in the past and 10 in the future) to smoothen the motion in the video. A larger value leads to a smoother video, but limits the acceleration of the camera (pan/tilt movements). 0 is a special case where a static camera is "
 "simulated."
-msgstr "设置用于摄像机移动低通过滤的帧数 (数值*2 + 1)。默认值为 15。例如，数值 10 表示使用 21 个帧 (过去 10 个与未来 10 个) 来平滑视频中的动作。较大的数值会产生较平滑的视频，但会限制摄像机的加速度 (平移/倾斜移动)。0 是模拟静态摄像机的特殊情况。"
+msgstr "设置用于对摄像机运动进行低通滤波的帧数（值*2+1）。默认值是15。例如，一个10的数字意味着使用21个帧（过去10个，未来10个）来平滑视频中的运动。更大的数值会导致更平滑的视频，但会限制摄像机的加速度（摇摄/倾斜运动）。0是一个模拟静态摄像机的特殊情况。"
 
 #: videomass/vdms_dialogs/filter_stab.py:376
 msgid "Set the camera path optimization algorithm. Values are: `gauss`: gaussian kernel low-pass filter on camera motion (default), and `avg`: averaging on transformations"
-msgstr "设置摄像机路径优化算法。数值为：`gauss`：摄像机动作的高斯核心低通滤镜 (默认)，以及 `avg`：转换的平均值"
+msgstr "设置摄像机路径优化算法。其值为。`gauss`：摄像机运动的高斯核低通滤波器（默认），和`avg`：变换的平均数。"
 
 #: videomass/vdms_dialogs/filter_stab.py:381
 msgid "Set maximal angle in radians (degree*PI/180) to rotate frames. Default value is -1, meaning no limit."
-msgstr "设置旋转帧的最大角度 (以弧度为单位，度数*PI/180)。默认值为 -1，表示无限制。"
+msgstr "设置旋转帧的最大角度，单位是弧度（度数*PI/180）。默认值是-1，意味着没有限制。"
 
 #: videomass/vdms_dialogs/filter_stab.py:384
 msgid "Specify how to deal with borders that may be visible due to movement compensation. Values are: `keep` keep image information from previous frame (default), `black` fill the border black"
-msgstr "指定如何处理因运动补偿而可能显示的边框。数值为：`keep` 保留前一个帧的图像信息 (默认)，`black` 将边框填满黑色"
+msgstr "指定如何处理由于移动补偿而可能出现的边界。数值是。`keep`保留前一帧的图像信息（默认），`black`将边界填充为黑色"
 
 #: videomass/vdms_dialogs/filter_stab.py:390
 msgid "Invert transforms if checked. Default is unchecked."
-msgstr "若勾选则反转转换。默认为取消勾选。"
+msgstr "如果勾选，则反转变换。默认情况是不勾选。"
 
 #: videomass/vdms_dialogs/filter_stab.py:393
 msgid "Consider transforms as relative to previous frame if checked, absolute if unchecked. Default is checked."
-msgstr "若勾选，则将转换视为相对于前一个帧；若取消勾选，则视为绝对转换。默认为勾选。"
+msgstr "如果勾选，则认为变换是相对于前一帧的，如果不勾选，则认为是绝对的。默认为选中。"
 
 #: videomass/vdms_dialogs/filter_stab.py:397
 msgid "Set percentage to zoom. A positive value will result in a zoom-in effect, a negative value in a zoom-out effect. Default value is 0 (no zoom)."
-msgstr "设置缩放百分比。正值会产生放大效果，负值会产生缩小效果。默认值为 0 (不缩放)。"
+msgstr "设置缩放的百分比。正值将导致放大的效果，负值将导致缩小的效果。默认值是0（无缩放）。"
 
 #: videomass/vdms_dialogs/filter_stab.py:403
 msgid "Set optimal zooming to avoid borders. Accepted values are: `0` disabled, `1` optimal static zoom value is determined (only very strong movements will lead to visible borders) (default), `2` optimal adaptive zoom value is determined (no borders will be visible), see zoomspeed. Note that the value given at zoom is added to the one calculated here."
-msgstr "设置最佳缩放以避免边框。接受的数值为：`0` 禁用，`1` 决定最佳静态缩放值 (只有非常强烈的移动才会导致可见边框) (默认)，`2` 决定最佳自适应缩放值 (不会有可见边框)，请参阅 zoomspeed。请注意，在 zoom 给定的数值会加到此处计算的数值上。"
+msgstr "设置最佳缩放以避免边界。可接受的值是。`0`禁用，`1`确定最佳的静态缩放值（只有非常强烈的移动才会导致可见的边界）（默认），`2`确定最佳的自适应缩放值（没有边界可见），见缩放速度。注意，在缩放时给出的值会加到这里的计算值上。"
 
 #: videomass/vdms_dialogs/filter_stab.py:412
 msgid "Set percent to zoom maximally each frame (enabled when optzoom is set to 2). Range is from 0 to 5, default value is 0.25."
-msgstr "设置每个帧的最大缩放百分比 (当 optzoom 设为 2 时启用)。范围从 0 到 5，默认值为 0.25。"
+msgstr "设置每一帧最大缩放的百分比（当optzoom被设置为2时启用）。范围从0到5，默认值是0.25。"
 
 #: videomass/vdms_dialogs/filter_stab.py:418
 msgid "Specify type of interpolation. Available values are: `no` no interpolation, `linear` linear only horizontal, `bilinear` linear in both directions (default), `bicubic` cubic in both directions (slow)"
-msgstr "指定插值类型。可用的数值为：`no` 不插值，`linear` 仅水平线性，`bilinear` 双线性 (默认)，`bicubic` 双三次 (慢)"
+msgstr "指定插值的类型。可用的值是。`no`不插值，`linear`只有水平方向的线性，`bilinear`两个方向的线性（默认），`bicubic`两个方向的立方（缓慢）。"
 
 #: videomass/vdms_dialogs/filter_stab.py:425
 msgid "Enable virtual tripod mode if checked, which is equivalent to relative=0:smoothing=0. Default is unchecked. Use also tripod option of vidstabdetect."
-msgstr "若勾选则启用虚拟三脚架模式，等同于 relative=0:smoothing=0。默认为取消勾选。亦请使用 vidstabdetect 的 tripod 选项。"
+msgstr "如果勾选，则启用虚拟三脚架模式，这相当于相对=0:平滑=0。 默认为未勾选。也可以使用vidstabdetect的三脚架选项。"
 
 #: videomass/vdms_dialogs/filter_stab.py:431
 msgid "Sharpen or blur the input video. Note the use of the unsharp filter which is always recommended."
-msgstr "锐化或模糊输入视频。请注意，总是建议使用反锐化掩码滤镜。"
+msgstr "对输入视频进行锐化或模糊处理。注意使用非锐化滤镜，这一点一直被推荐。"
 
 #: videomass/vdms_dialogs/filter_stab.py:434
 msgid "Video Stabilizer Tool"
@@ -809,7 +824,7 @@ msgstr ""
 
 #: videomass/vdms_dialogs/filter_transpose.py:95
 msgid "Loading preview..."
-msgstr "正在加载预览..."
+msgstr ""
 
 #: videomass/vdms_dialogs/filter_transpose.py:100
 msgid "Rotation setting"
@@ -881,33 +896,33 @@ msgstr "值"
 
 #: videomass/vdms_dialogs/mediainfo.py:148
 msgid "Source Stream Properties"
-msgstr "源流属性"
+msgstr ""
 
 #: videomass/vdms_dialogs/mediainfo.py:243
 msgid "Unable to open the clipboard on Format tab"
-msgstr "无法在 [格式] 选项卡打开剪贴板"
+msgstr ""
 
 #: videomass/vdms_dialogs/mediainfo.py:267
 msgid "Unable to open the clipboard on Video Streams tab"
-msgstr "无法在 [视频流] 选项卡打开剪贴板"
+msgstr ""
 
 #: videomass/vdms_dialogs/mediainfo.py:291
 msgid "Unable to open the clipboard on Audio Streams tab"
-msgstr "无法在 [音频流] 选项卡打开剪贴板"
+msgstr ""
 
 #: videomass/vdms_dialogs/mediainfo.py:315
 msgid "Unable to open the clipboard on Subtitle Streams tab"
-msgstr "无法在 [字幕流] 选项卡打开剪贴板"
+msgstr ""
 
 #: videomass/vdms_dialogs/preferences.py:95
 msgid "Where do you prefer to save your transcodes?"
 msgstr "你想在哪里保存你的转码？"
 
-#: videomass/vdms_dialogs/preferences.py:104 videomass/vdms_dialogs/preferences.py:132 videomass/vdms_dialogs/preferences.py:154 videomass/vdms_dialogs/preferences.py:164 videomass/vdms_dialogs/preferences.py:174 videomass/vdms_panels/filedrop.py:392
+#: videomass/vdms_dialogs/preferences.py:104 videomass/vdms_dialogs/preferences.py:132 videomass/vdms_dialogs/preferences.py:154 videomass/vdms_dialogs/preferences.py:164 videomass/vdms_dialogs/preferences.py:174 videomass/vdms_panels/filedrop.py:363
 msgid "Change"
 msgstr "更改"
 
-#: videomass/vdms_dialogs/preferences.py:106 videomass/vdms_panels/audiocuesplit.py:343 videomass/vdms_panels/audiocuesplit.py:699 videomass/vdms_panels/av_conversions.py:957 videomass/vdms_panels/filedrop.py:617 videomass/vdms_panels/presets_manager.py:987
+#: videomass/vdms_dialogs/preferences.py:106 videomass/vdms_panels/audiocuesplit.py:343 videomass/vdms_panels/audiocuesplit.py:701 videomass/vdms_panels/av_conversions.py:957 videomass/vdms_panels/filedrop.py:588 videomass/vdms_panels/presets_manager.py:987
 msgid "Same destination paths as source files"
 msgstr "使用与源文件相同的输出路径"
 
@@ -917,7 +932,7 @@ msgstr "为输出文件名指定可选的后缀："
 
 #: videomass/vdms_dialogs/preferences.py:116
 msgid "Always apply the optional suffix to all output files"
-msgstr "始终将可选的后缀应用到所有输出文件"
+msgstr ""
 
 #: videomass/vdms_dialogs/preferences.py:120
 msgid "File removal preferences"
@@ -940,7 +955,7 @@ msgid ""
 "FFmpeg can be built by enabling/disabling its options and this depends on your needs.\n"
 "For some use cases it is possible to provide a custom build of FFmpeg where you can specify\n"
 "it in this preferences tab."
-msgstr "FFmpeg 可通过启用/禁用其选项来构建，这取决于您的需求。\n在某些使用案例中，可能需要提供自定义构建的 FFmpeg，您可以在\n此首选项选项卡中指定它。"
+msgstr ""
 
 #: videomass/vdms_dialogs/preferences.py:152
 msgid "Enable a custom location to run FFmpeg"
@@ -1107,7 +1122,7 @@ msgid ""
 "  {time} - HHMMSS\n"
 "  {uuid} - 8-char unique ID\n"
 "  {username} - current system user"
-msgstr "支持的动态标记：\n  {datetime} - YYYYMMDD_HHMMSS\n  {date} - YYYY-MM-DD\n  {time} - HHMMSS\n  {uuid} - 8 个字符的唯一 ID\n  {username} - 当前的系统用户"
+msgstr ""
 
 #: videomass/vdms_dialogs/preferences.py:460
 msgid "Type sudo password here, only for Unix-like operating systems, not for MS Windows"
@@ -1123,7 +1138,7 @@ msgstr "选择输出目录"
 
 #: videomass/vdms_dialogs/preferences.py:702
 msgid "Incorrect assignment suffix"
-msgstr "后缀指定不正确"
+msgstr ""
 
 #: videomass/vdms_dialogs/preferences.py:704
 #, python-brace-format
@@ -1133,7 +1148,7 @@ msgid ""
 "For example: '_codec_H264-{datetime}-{uuid}_'\n"
 "\n"
 "Note that any spaces and tabs will silently ignored."
-msgstr "只能输入字母、数字、连字符 ('-')、下划线 ('_') 或有效的标记：{datetime}、{date}、{time}、{uuid}、{username}。\n\n例如：'_codec_H264-{datetime}-{uuid}_'\n\n请注意，任何空格和制表符都会被自动忽略。"
+msgstr ""
 
 #: videomass/vdms_dialogs/preferences.py:809 videomass/vdms_dialogs/preferences.py:852 videomass/vdms_dialogs/preferences.py:895 videomass/vdms_dialogs/wizard_dlg.py:421 videomass/vdms_dialogs/wizard_dlg.py:442 videomass/vdms_dialogs/wizard_dlg.py:463
 #, python-brace-format
@@ -1142,11 +1157,11 @@ msgstr "{} 位置"
 
 #: videomass/vdms_dialogs/queue_edit.py:38 videomass/vdms_dialogs/setting_profiles.py:44
 msgid "One-Pass, Do not start with `ffmpeg -i filename`; do not end with `output-filename`"
-msgstr "一遍 (One-Pass)，请勿以 `ffmpeg -i filename` 开头；请勿以 `output-filename` 结尾"
+msgstr "一次性通过，不要以`ffmpeg -i filename`开始；不要以`output-filename`结束。"
 
 #: videomass/vdms_dialogs/queue_edit.py:39 videomass/vdms_dialogs/setting_profiles.py:45
 msgid "Two-Pass (optional), Do not start with `ffmpeg -i filename`; do not end with `output-filename`"
-msgstr "两遍 (Two-Pass) (可选)，请勿以 `ffmpeg -i filename` 开头；请勿以 `output-filename` 结尾"
+msgstr "两次通过（可选），不要以`ffmpeg -i filename`开始；不要以`output-filename`结束。"
 
 #: videomass/vdms_dialogs/queue_edit.py:55
 msgid "Videomass - Edit the selected item in the queue"
@@ -1154,27 +1169,27 @@ msgstr "Videomass - 编辑队列中选择的项"
 
 #: videomass/vdms_dialogs/queue_edit.py:65 videomass/vdms_dialogs/setting_profiles.py:91
 msgid "Pre-input arguments for One-Pass (optional)"
-msgstr "一遍的输入前参数 (可选)"
+msgstr ""
 
 #: videomass/vdms_dialogs/queue_edit.py:72 videomass/vdms_dialogs/setting_profiles.py:144 videomass/vdms_panels/presets_manager.py:208
 msgid "FFmpeg arguments for one-pass encoding"
-msgstr "一遍编码的 FFmpeg 参数"
+msgstr ""
 
 #: videomass/vdms_dialogs/queue_edit.py:75 videomass/vdms_dialogs/setting_profiles.py:150 videomass/vdms_panels/presets_manager.py:212
 msgid "Any optional arguments to add before input file on the one-pass encoding, e.g required names of some hardware accelerations like -hwaccel to use with CUDA."
-msgstr "在一遍编码的输入文件前加入任何可选参数，例如使用 CUDA 时所需的一些硬件加速名称，如 -hwaccel。"
+msgstr ""
 
 #: videomass/vdms_dialogs/queue_edit.py:88 videomass/vdms_dialogs/setting_profiles.py:97
 msgid "Pre-input arguments for Two-Pass (optional)"
-msgstr "两遍的输入前参数 (可选)"
+msgstr ""
 
 #: videomass/vdms_dialogs/queue_edit.py:95 videomass/vdms_dialogs/setting_profiles.py:145 videomass/vdms_panels/presets_manager.py:209
 msgid "FFmpeg arguments for two-pass encoding"
-msgstr "两遍编码的 FFmpeg 参数"
+msgstr ""
 
 #: videomass/vdms_dialogs/queue_edit.py:99 videomass/vdms_dialogs/setting_profiles.py:156 videomass/vdms_panels/presets_manager.py:219
 msgid "Any optional arguments to add before input file on the two-pass encoding, e.g required names of some hardware accelerations like -hwaccel to use with CUDA."
-msgstr "在两遍编码的输入文件前加入任何可选参数，例如使用 CUDA 时所需的一些硬件加速名称，如 -hwaccel。"
+msgstr ""
 
 #: videomass/vdms_dialogs/queuedlg.py:66 videomass/vdms_main/ui/menu_bar.py:111 videomass/vdms_panels/presets_manager.py:160 videomass/vdms_panels/video_to_sequence.py:162
 msgid "Edit"
@@ -1204,7 +1219,7 @@ msgstr ""
 "导入\n"
 "队列文件"
 
-#: videomass/vdms_dialogs/queuedlg.py:79 videomass/vdms_panels/filedrop.py:381
+#: videomass/vdms_dialogs/queuedlg.py:79 videomass/vdms_panels/filedrop.py:352
 msgid "Destination file name"
 msgstr "目标文件名"
 
@@ -1222,7 +1237,7 @@ msgstr "导出队列文件"
 
 #: videomass/vdms_dialogs/queuedlg.py:295 videomass/vdms_panels/av_conversions.py:951 videomass/vdms_panels/presets_manager.py:981 videomass/vdms_panels/video_to_sequence.py:535
 msgid "Same as source"
-msgstr "与源相同"
+msgstr ""
 
 #: videomass/vdms_dialogs/queuedlg.py:301
 msgid ""
@@ -1233,11 +1248,24 @@ msgid ""
 "Output Format\n"
 "Start of segment\n"
 "Clip duration"
-msgstr "源\n文件输出\n自动化/预设\n编码遍数\n输出格式\n片段开始\n剪辑持续时间"
+msgstr ""
+"SUMMARY\\N\n"
+"\n"
+"Queued File （排队文件）。\n"
+"Output Format （输出格式） （输出格式\n"
+"Web Optimize\n"
+"Audio Codec\n"
+"Audio bit-rate （音频比特率\n"
+"Audio Channels\n"
+"Audio Rate （音频速率\n"
+"Bit per Sample （每个样本的比特数）。\n"
+"Audio Normalization （音频归一化） （音频归一化\n"
+"Time Period （时间周期\n"
+"Input Audio Map"
 
 #: videomass/vdms_dialogs/renamer.py:79
 msgid "# will be replaced by ascending numbers starting with:"
-msgstr "# 将会被替换为递增数字，起始于："
+msgstr ""
 
 #: videomass/vdms_dialogs/set_timestamp.py:97
 msgid "Font Color"
@@ -1285,7 +1313,7 @@ msgstr "对配置文件的长篇描述"
 
 #: videomass/vdms_dialogs/setting_profiles.py:146
 msgid "One or more comma-separated format names compatible with this profile"
-msgstr "一个或多个与此配置文件兼容的格式名称 (以逗号分隔)"
+msgstr ""
 
 #: videomass/vdms_dialogs/setting_profiles.py:147
 msgid "Output format extension. Leave empty to copy codec and format"
@@ -1293,7 +1321,7 @@ msgstr "输出格式的扩展名。留空以复制编解码器和格式"
 
 #: videomass/vdms_dialogs/setting_profiles.py:256
 msgid "Incomplete profile assignments"
-msgstr "不完整的配置文件分配"
+msgstr "不完整的个人资料分配"
 
 #: videomass/vdms_dialogs/setting_profiles.py:267
 msgid "Formats must be comma-separated"
@@ -1304,7 +1332,7 @@ msgstr "格式必须是以逗号分隔的"
 msgid ""
 "ERROR: Keys mismatched for requested data.\n"
 "Invalid file: «{0}»"
-msgstr "错误：请求数据的键值不符。\n无效文件：«{0}»"
+msgstr ""
 
 #: videomass/vdms_dialogs/setting_profiles.py:297 videomass/vdms_dialogs/setting_profiles.py:324
 msgid "Profile already stored with same name"
@@ -1342,7 +1370,7 @@ msgstr "选择一个日志文件"
 msgid "Are you sure you want to clear the selected log file?"
 msgstr "你确定要清除选定的日志文件吗？"
 
-#: videomass/vdms_dialogs/showlogs.py:169 videomass/vdms_dialogs/wizard_dlg.py:292 videomass/vdms_io/checkup.py:130 videomass/vdms_main/controllers/queue_ctrl.py:47 videomass/vdms_main/controllers/queue_ctrl.py:104 videomass/vdms_main/controllers/services_ctrl.py:116 videomass/vdms_panels/audiocuesplit.py:649 videomass/vdms_panels/presets_manager.py:298 videomass/vdms_panels/presets_manager.py:496
+#: videomass/vdms_dialogs/showlogs.py:169 videomass/vdms_dialogs/wizard_dlg.py:292 videomass/vdms_io/checkup.py:130 videomass/vdms_main/controllers/queue_ctrl.py:47 videomass/vdms_main/controllers/queue_ctrl.py:104 videomass/vdms_main/controllers/services_ctrl.py:116 videomass/vdms_panels/audiocuesplit.py:651 videomass/vdms_panels/presets_manager.py:298 videomass/vdms_panels/presets_manager.py:496
 #: videomass/vdms_panels/presets_manager.py:546 videomass/vdms_panels/presets_manager.py:602 videomass/vdms_panels/presets_manager.py:641 videomass/vdms_panels/presets_manager.py:721 videomass/vdms_panels/presets_manager.py:750 videomass/vdms_panels/presets_manager.py:830 videomass/vdms_panels/presets_manager.py:865
 msgid "Please confirm"
 msgstr "请确认"
@@ -1361,35 +1389,35 @@ msgstr "平均音量 dBFS"
 
 #: videomass/vdms_dialogs/shownormlist.py:89
 msgid "Offset dBFS"
-msgstr "偏移 dBFS"
+msgstr "偏移量dBFS"
 
 #: videomass/vdms_dialogs/shownormlist.py:90
 msgid "Result dBFS"
-msgstr "结果 dBFS"
+msgstr "结果dBFS"
 
 #: videomass/vdms_dialogs/shownormlist.py:93
 msgid "Post-normalization references:"
-msgstr "标准化后参考："
+msgstr ""
 
 #: videomass/vdms_dialogs/shownormlist.py:104
 msgid "=  Clipped peaks"
-msgstr "=  截断峰值"
+msgstr "= 削减的峰值"
 
 #: videomass/vdms_dialogs/shownormlist.py:117
 msgid "=  No changes"
-msgstr "=  无变更"
+msgstr "= 没有变化"
 
 #: videomass/vdms_dialogs/shownormlist.py:130
 msgid "=  Below max peak"
-msgstr "=  低于最大峰值"
+msgstr "=低于最大峰值"
 
 #: videomass/vdms_dialogs/shownormlist.py:177 videomass/vdms_panels/audio_encoders/acodecs.py:835
 msgid "RMS-based volume statistics"
-msgstr "基于 RMS 的音量统计"
+msgstr "基于RMS的体积统计"
 
 #: videomass/vdms_dialogs/shownormlist.py:202 videomass/vdms_panels/audio_encoders/acodecs.py:832
 msgid "PEAK-based volume statistics"
-msgstr "基于 PEAK 的音量统计"
+msgstr "基于PEAK的体积统计"
 
 #: videomass/vdms_dialogs/shownormlist.py:229
 msgid ""
@@ -1397,19 +1425,33 @@ msgid ""
 "because its volume is higher than the maximum 0 db\n"
 "level. This results in data loss and the audio may\n"
 "sound distorted."
-msgstr "...这表示产生的音频将会被截断，\n因为其音量高于最大 0 db\n等级。这会导致数据遗失，且音频\n听起来可能会失真。"
+msgstr ""
+"When it's red...（当它是红色的）。\n"
+"\n"
+"意味着产生的音频会被削掉，因为它的音量高于最大的0db。\n"
+"因为它的音量高于最大的0 db\n"
+"水平。这将导致数据丢失，音频可能会\n"
+"声音失真。"
 
 #: videomass/vdms_dialogs/shownormlist.py:258
 msgid ""
 "...It means the resulting audio will not change,\n"
 "because it's equal to the source."
-msgstr "...这表示产生的音频将不会改变，\n因为它与源相同。"
+msgstr ""
+"When it's grey...（当它是灰色的）。\n"
+"\n"
+"...这意味着所产生的音频不会改变，因为它与源文件相同。\n"
+"因为它和源头是一样的。"
 
 #: videomass/vdms_dialogs/shownormlist.py:283
 msgid ""
 "...It means an audio signal will be produced with\n"
 "a lower volume than the source."
-msgstr "...这表示产生的音频信号\n音量将低于源。"
+msgstr ""
+"When it's yellow...（当它是黄色的）。\n"
+"\n"
+"...这意味着将产生一个音频信号，\n"
+"其音量比原来的低。"
 
 #: videomass/vdms_dialogs/videomass_check_version.py:64
 msgid "Get Latest Version"
@@ -1463,7 +1505,26 @@ msgid ""
 "\n"
 "right mouse click\n"
 "left mouse double-click"
-msgstr "q, ESC\nf\np, SPC\nm\n9, 0\n/, *\na\nv\nt\nc\nw\ns\n\n左/右\n下/上\nPage Down/Page Up\n\n按鼠标右键\n双击鼠标左键"
+msgstr ""
+"q, ESC\n"
+"f\n"
+"p, SPC\n"
+"m\n"
+"9, 0\n"
+"/, *\n"
+"a\n"
+"v\n"
+"t\n"
+"c\n"
+"w\n"
+"s\n"
+"\n"
+"left/right\n"
+"down/up\n"
+"page down/page up\n"
+"\n"
+"right mouse click （鼠标右键）。\n"
+"鼠标左键双击"
 
 #: videomass/vdms_dialogs/while_playing.py:94
 msgid "Shortcut keys while playing with FFplay"
@@ -1493,14 +1554,14 @@ msgstr "如果你的电脑上没有 FFmpeg，这个应用程序将无法使用"
 msgid ""
 "If you have already installed FFmpeg on your operating system,\n"
 "click the \"Auto-detection\" button."
-msgstr "如果您已经在操作系统上安装 FFmpeg，\n请单击 [自动检测] 按钮。"
+msgstr ""
 
 #: videomass/vdms_dialogs/wizard_dlg.py:148
 msgid ""
 "If you want to use a version of FFmpeg located on your filesystem\n"
 "but not installed on your operating system,\n"
 "click the \"Locate\" button."
-msgstr "如果您想使用位于文件系统中\n但未安装在操作系统上的 FFmpeg 版本，\n请单击 [定位] 按钮。"
+msgstr ""
 
 #: videomass/vdms_dialogs/wizard_dlg.py:191
 msgid "Auto-detection"
@@ -1575,83 +1636,75 @@ msgstr "完成"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:56
 msgid "Audio CD Informations"
-msgstr "音频 CD 信息"
+msgstr ""
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:56
 msgid "No track selected (?)"
-msgstr "未选择任何曲目 (?)"
+msgstr ""
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:58
 #, python-brace-format
 msgid "Edit tag on track {}"
-msgstr "编辑曲目 {} 的标签"
+msgstr ""
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:73 videomass/vdms_panels/audiocuesplit.py:306
 msgid "Author"
-msgstr "作者"
+msgstr ""
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:78
 msgid "Album Name"
-msgstr "专辑名称"
+msgstr ""
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:88 videomass/vdms_panels/audiocuesplit.py:307
 msgid "Title"
-msgstr "标题"
+msgstr ""
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:93
 msgid "Genre"
-msgstr "类型"
+msgstr ""
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:102
 msgid "Date"
-msgstr "日期"
+msgstr ""
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:107
 msgid "Disc ID"
-msgstr "光盘 ID"
+msgstr ""
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:113
 msgid "Comment"
-msgstr "备注"
+msgstr ""
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:119
 msgid "Apply album-level tags globally to all tracks"
-msgstr "将专辑层级的标签应用到所有曲目"
+msgstr ""
 
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:133 videomass/vdms_panels/audiocuesplit.py:210
+#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:127 videomass/vdms_panels/audiocuesplit.py:210
 msgid "Apply"
-msgstr "应用"
+msgstr ""
 
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:198
+#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:189
 #, python-brace-format
 msgid "Edit tag on track {} (EDITED)*"
-msgstr "编辑曲目 {} 的标签 (已编辑)*"
+msgstr ""
 
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:203
-msgid "Not yet implemented"
-msgstr "尚未实现"
-
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:204
-msgid "Videomass - Information"
-msgstr "Videomass - 信息"
-
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:212
+#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:194
 msgid "Do you really want to retag the entire album?"
-msgstr "确定要重新标记整张专辑吗？"
+msgstr ""
 
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:214
+#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:196
 msgid "Do you really want to retag the selected audio track?"
-msgstr "确定要重新标记选择的音频曲目吗？"
+msgstr ""
 
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:218
+#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:200
 msgid "Videomass - Confirm"
-msgstr "Videomass - 确认"
+msgstr ""
 
 #: videomass/vdms_io/checkup.py:78
 msgid "Not found"
 msgstr "未找到"
 
-#: videomass/vdms_io/checkup.py:79 videomass/vdms_io/checkup.py:112 videomass/vdms_panels/filedrop.py:312
+#: videomass/vdms_io/checkup.py:79 videomass/vdms_io/checkup.py:112 videomass/vdms_panels/filedrop.py:283
 msgid "Error list"
 msgstr "错误列表"
 
@@ -1674,11 +1727,11 @@ msgstr ""
 msgid ""
 "The output file cannot overwrite the source file.\n"
 "Please set a suffix in preferences or choose a different output folder."
-msgstr "输出文件不能覆盖源文件。\n请在首选项中设置后缀，或选择其他输出文件夹。"
+msgstr ""
 
 #: videomass/vdms_io/checkup.py:111
 msgid "Same as input"
-msgstr "与输入相同"
+msgstr ""
 
 #: videomass/vdms_io/checkup.py:126
 msgid "Files already exist, do you want to overwrite them?"
@@ -1691,7 +1744,7 @@ msgstr "已存在"
 #: videomass/vdms_io/io_tools.py:77
 #, python-brace-format
 msgid "Please, see «{0}» file for details."
-msgstr "请参阅 «{0}» 文件以取得详细数据。"
+msgstr ""
 
 #: videomass/vdms_io/io_tools.py:142 videomass/vdms_io/io_tools.py:207
 msgid "Videomass - Loading..."
@@ -1701,7 +1754,9 @@ msgstr "Videomass - 加载中..."
 msgid ""
 "Wait....\n"
 "Audio peak analysis."
-msgstr "请稍候....\n音频峰值分析。"
+msgstr ""
+"Wait....\n"
+"音频峰值分析。"
 
 #: videomass/vdms_io/io_tools.py:346
 msgid "Videomass - Downloading..."
@@ -1713,7 +1768,7 @@ msgstr "准备就绪"
 
 #: videomass/vdms_main/main_frame.py:303 videomass/vdms_main/main_frame.py:333
 msgid "There are still active windows with running processes, make sure you finish your work before exit."
-msgstr "仍有包含运行中程序的活动窗口，请确保在退出前完成您的工作。"
+msgstr ""
 
 #: videomass/vdms_main/main_frame.py:313
 msgid "Are you sure you want to exit the application?"
@@ -1741,44 +1796,44 @@ msgid ""
 "Some changes require restarting the application.\n"
 "\n"
 "Do you want to restart the application now?"
-msgstr "部分变更需要重新启动应用程序。\n\n要立即重新启动应用程序吗？"
+msgstr ""
 
 #: videomass/vdms_main/main_frame.py:658
 msgid "Restart Videomass?"
 msgstr "重启 Videomass 吗？"
 
-#: videomass/vdms_main/main_frame.py:839 videomass/vdms_miniframes/timeline.py:464 videomass/vdms_panels/audio_encoders/acodecs.py:501 videomass/vdms_panels/av_conversions.py:604 videomass/vdms_panels/av_conversions.py:995 videomass/vdms_panels/filedrop.py:630 videomass/vdms_panels/sequence_to_video.py:310 videomass/vdms_panels/video_to_sequence.py:338
+#: videomass/vdms_main/main_frame.py:839 videomass/vdms_miniframes/timeline.py:464 videomass/vdms_panels/audio_encoders/acodecs.py:501 videomass/vdms_panels/av_conversions.py:604 videomass/vdms_panels/av_conversions.py:995 videomass/vdms_panels/filedrop.py:601 videomass/vdms_panels/sequence_to_video.py:321 videomass/vdms_panels/video_to_sequence.py:338
 msgid "Have to select an item in the file list first"
 msgstr "需要在列表中选择一个项"
 
 #: videomass/vdms_main/main_frame.py:898
 msgid "Please wait... interruption in progress"
-msgstr "请稍候... 正在中断"
+msgstr "等等... 我打断了"
 
 #: videomass/vdms_main/controllers/queue_ctrl.py:46
 msgid ""
 "Not all items in the queue were completed.\n"
 "\n"
 "Would you like to keep them in the queue?"
-msgstr "队列中并非所有项目都已完成。\n\n您要将它们保留在队列中吗？"
+msgstr ""
 
 #: videomass/vdms_main/controllers/queue_ctrl.py:101
 msgid ""
 "An item with the same destination file already exists.\n"
 "\n"
 "Do you want to replace it by adding the new item to the queue?"
-msgstr "已有相同输出文件的项目存在。\n\n您要加入新项目至队列以取代它吗？"
+msgstr ""
 
 #: videomass/vdms_main/controllers/queue_ctrl.py:114
 #, python-brace-format
 msgid ""
 "Queue limit reached ({} items).\n"
 "Please remove some items before adding more."
-msgstr "已达队列上限 ({} 个项目)。\n请先移除一些项目再新增。"
+msgstr ""
 
 #: videomass/vdms_main/controllers/services_ctrl.py:67
 msgid "No default folder has been set for the destination of the encodings. The current setting is \"Same destination paths as source files\"."
-msgstr "尚未设置编码输出的默认文件夹。当前的设置是“与源文件相同的输出路径”。"
+msgstr ""
 
 #: videomass/vdms_main/controllers/services_ctrl.py:86 videomass/vdms_main/controllers/services_ctrl.py:97
 #, python-brace-format
@@ -1804,11 +1859,11 @@ msgstr "你确定清空垃圾文件夹吗?"
 
 #: videomass/vdms_main/controllers/services_ctrl.py:148 videomass/vdms_main/controllers/services_ctrl.py:175 videomass/vdms_main/controllers/services_ctrl.py:209
 msgid "Please wait, retrieving information..."
-msgstr "请稍候，正在取得信息..."
+msgstr ""
 
 #: videomass/vdms_main/controllers/services_ctrl.py:149 videomass/vdms_main/controllers/services_ctrl.py:210
 msgid "Videomass - Checking for updates"
-msgstr "Videomass - 检查更新"
+msgstr ""
 
 #: videomass/vdms_main/controllers/services_ctrl.py:159
 #, python-brace-format
@@ -1822,7 +1877,7 @@ msgstr "安装的版本是 v{0}。找到了新版本。"
 
 #: videomass/vdms_main/controllers/services_ctrl.py:176
 msgid "Videomass - Checking the latest news"
-msgstr "Videomass - 检查最新消息"
+msgstr ""
 
 #: videomass/vdms_main/controllers/services_ctrl.py:188
 msgid ""
@@ -1907,7 +1962,7 @@ msgstr "完全退出应用程序"
 msgid "File"
 msgstr "文件"
 
-#: videomass/vdms_main/ui/menu_bar.py:86 videomass/vdms_panels/filedrop.py:447
+#: videomass/vdms_main/ui/menu_bar.py:86 videomass/vdms_panels/filedrop.py:418
 msgid "Rename selected file\tCtrl+R"
 msgstr "重命名选中的文件\tCtrl+R"
 
@@ -1915,7 +1970,7 @@ msgstr "重命名选中的文件\tCtrl+R"
 msgid "Rename the destination of the selected file"
 msgstr "重命名选中的文件的输出"
 
-#: videomass/vdms_main/ui/menu_bar.py:92 videomass/vdms_panels/filedrop.py:448
+#: videomass/vdms_main/ui/menu_bar.py:92 videomass/vdms_panels/filedrop.py:419
 msgid "Batch rename files\tCtrl+B"
 msgstr "批量重命名\tCtrl+B"
 
@@ -1923,7 +1978,7 @@ msgstr "批量重命名\tCtrl+B"
 msgid "Numerically renames the destination of all items in the list"
 msgstr "对列表中的所有项目目标按数字顺序重命名"
 
-#: videomass/vdms_main/ui/menu_bar.py:99 videomass/vdms_panels/filedrop.py:450
+#: videomass/vdms_main/ui/menu_bar.py:99 videomass/vdms_panels/filedrop.py:421
 msgid "Remove selected entry\tDEL"
 msgstr "移除选中项\tDEL"
 
@@ -1931,7 +1986,7 @@ msgstr "移除选中项\tDEL"
 msgid "Remove the selected file from the list"
 msgstr "从列表中移除选定的文件"
 
-#: videomass/vdms_main/ui/menu_bar.py:103 videomass/vdms_panels/filedrop.py:451
+#: videomass/vdms_main/ui/menu_bar.py:103 videomass/vdms_panels/filedrop.py:422
 msgid "Clear list\tShift+DEL"
 msgstr "清空列表\tShift+DEL"
 
@@ -1975,11 +2030,11 @@ msgstr "从 {0} 获取最新的预设"
 
 #: videomass/vdms_main/ui/menu_bar.py:143
 msgid "Work notes\tCtrl+N"
-msgstr "工作笔记 (&N)\tCtrl+N"
+msgstr "工作笔记\tCtrl+N"
 
 #: videomass/vdms_main/ui/menu_bar.py:144
 msgid "Read and write useful notes and reminders."
-msgstr "读取与写入实用的笔记与提醒。"
+msgstr "阅读和撰写有用的笔记和提醒。"
 
 #: videomass/vdms_main/ui/menu_bar.py:146
 msgid "Tools"
@@ -1995,7 +2050,7 @@ msgstr "显示 FFmpeg 的内置配置功能"
 
 #: videomass/vdms_main/ui/menu_bar.py:168
 msgid "Muxers and Demuxers"
-msgstr "复用器与解复用器"
+msgstr "多路复用器和解扰器"
 
 #: videomass/vdms_main/ui/menu_bar.py:169
 msgid "Muxers and demuxers available on your version of FFmpeg"
@@ -2035,31 +2090,31 @@ msgstr "如果勾选，FFplay 窗口将在播放结束后自动关闭"
 
 #: videomass/vdms_main/ui/menu_bar.py:201
 msgid "Window dimension"
-msgstr "窗口尺寸"
+msgstr ""
 
 #: videomass/vdms_main/ui/menu_bar.py:204
 msgid "Native"
-msgstr "原始"
+msgstr "名称"
 
 #: videomass/vdms_main/ui/menu_bar.py:205
 msgid "Use native video dimensions"
-msgstr "使用视频的原始尺寸"
+msgstr ""
 
 #: videomass/vdms_main/ui/menu_bar.py:210
 msgid "Medium (854x480)"
-msgstr "中 (854x480)"
+msgstr ""
 
 #: videomass/vdms_main/ui/menu_bar.py:211
 msgid "Set preview window to 854x480"
-msgstr "将预览窗口设为 854x480"
+msgstr ""
 
 #: videomass/vdms_main/ui/menu_bar.py:216
 msgid "Small (640x360)"
-msgstr "小 (640x360)"
+msgstr ""
 
 #: videomass/vdms_main/ui/menu_bar.py:217
 msgid "Set preview window to 640x360"
-msgstr "将预览窗口设为 640x360"
+msgstr ""
 
 #: videomass/vdms_main/ui/menu_bar.py:230
 msgid "Customize the timestamp style"
@@ -2079,7 +2134,7 @@ msgstr "显示时间线编辑器\tCtrl+T"
 
 #: videomass/vdms_main/ui/menu_bar.py:243
 msgid "Set duration or trim slices of time to remove unwanted parts from your files"
-msgstr "设置持续时间或修剪时间片段，以移除文件中不需要的部分"
+msgstr ""
 
 #: videomass/vdms_main/ui/menu_bar.py:247
 msgid "View"
@@ -2111,19 +2166,19 @@ msgstr "转到 «音频、视频转换» 面板"
 
 #: videomass/vdms_main/ui/menu_bar.py:286
 msgid "Concatenate Demuxer\tCtrl+Shift+D"
-msgstr "拼接解复用器 (&D)\tCtrl+Shift+D"
+msgstr "Concatenate Demuxer\tShift+D"
 
 #: videomass/vdms_main/ui/menu_bar.py:287
 msgid "Go to the «Concatenate Demuxer» panel"
-msgstr "转到 «拼接解复用器» 面板"
+msgstr ""
 
 #: videomass/vdms_main/ui/menu_bar.py:291
 msgid "Still Image Maker\tCtrl+Shift+I"
-msgstr "静态图像制作 (&I)\tCtrl+Shift+I"
+msgstr "静态图像制作\tShift+I"
 
 #: videomass/vdms_main/ui/menu_bar.py:292
 msgid "Go to the «Still Image Maker» panel"
-msgstr "转到 «静态图像制作» 面板"
+msgstr ""
 
 #: videomass/vdms_main/ui/menu_bar.py:296
 msgid "From Movie to Pictures\tCtrl+Shift+S"
@@ -2135,85 +2190,85 @@ msgstr "转到 «转换视频为图片序列» 面板"
 
 #: videomass/vdms_main/ui/menu_bar.py:301
 msgid "Audio CUE splitter\tCtrl+Shift+C"
-msgstr "音频 CUE 分割器\tCtrl+Shift+C"
+msgstr ""
 
 #: videomass/vdms_main/ui/menu_bar.py:302
 msgid "Go to the «Audio CUE splitter» panel"
-msgstr "转到 «音频 CUE 分割器» 面板"
+msgstr ""
 
-#: videomass/vdms_main/ui/menu_bar.py:307
+#: videomass/vdms_main/ui/menu_bar.py:311
 msgid "Output monitor\tCtrl+Shift+O"
 msgstr "输出监控器\tCtrl+Shift+O"
 
-#: videomass/vdms_main/ui/menu_bar.py:308
+#: videomass/vdms_main/ui/menu_bar.py:312
 msgid "Keeps track of the output for debugging errors"
-msgstr "跟踪输出以调试"
+msgstr "为调试错误保持输出跟踪"
 
-#: videomass/vdms_main/ui/menu_bar.py:310
+#: videomass/vdms_main/ui/menu_bar.py:314
 msgid "Go"
 msgstr "转到"
 
-#: videomass/vdms_main/ui/menu_bar.py:338
+#: videomass/vdms_main/ui/menu_bar.py:341
 msgid "User guide"
 msgstr "用户指南"
 
-#: videomass/vdms_main/ui/menu_bar.py:344
+#: videomass/vdms_main/ui/menu_bar.py:347
 msgid "System version"
 msgstr "系统版本"
 
-#: videomass/vdms_main/ui/menu_bar.py:345
+#: videomass/vdms_main/ui/menu_bar.py:348
 msgid "Get version about your operating system, version of Python and wxPython."
 msgstr "获取你的操作系统、Python 和 wxPython 的版本。"
 
-#: videomass/vdms_main/ui/menu_bar.py:348
+#: videomass/vdms_main/ui/menu_bar.py:351
 msgid "Show log files\tCtrl+L"
 msgstr "显示日志文件\tCtrl+L"
 
-#: videomass/vdms_main/ui/menu_bar.py:348
+#: videomass/vdms_main/ui/menu_bar.py:351
 msgid "Viewing log messages"
 msgstr "查看日志信息"
 
-#: videomass/vdms_main/ui/menu_bar.py:350
+#: videomass/vdms_main/ui/menu_bar.py:353
 msgid "Issue tracker"
 msgstr "问题跟踪器"
 
-#: videomass/vdms_main/ui/menu_bar.py:353
+#: videomass/vdms_main/ui/menu_bar.py:356
 msgid "Contribute to the project"
 msgstr "向这个项目贡献"
 
-#: videomass/vdms_main/ui/menu_bar.py:358
+#: videomass/vdms_main/ui/menu_bar.py:361
 msgid "Sponsor this project"
-msgstr "赞助此项目 (&S)"
+msgstr ""
 
-#: videomass/vdms_main/ui/menu_bar.py:359
+#: videomass/vdms_main/ui/menu_bar.py:362
 msgid "Become a developer supporter"
-msgstr "成为开发者的支持者"
-
-#: videomass/vdms_main/ui/menu_bar.py:361
-msgid "Donate now ❤️"
-msgstr "立即赞助 ❤️"
-
-#: videomass/vdms_main/ui/menu_bar.py:361
-msgid "Donate to the Videomass project."
-msgstr "赞助 Videomass 项目。"
+msgstr ""
 
 #: videomass/vdms_main/ui/menu_bar.py:364
-msgid "Other projects by the developer"
-msgstr "开发者的其他项目 (&O)"
+msgid "Donate now ❤️"
+msgstr ""
 
-#: videomass/vdms_main/ui/menu_bar.py:388
+#: videomass/vdms_main/ui/menu_bar.py:364
+msgid "Donate to the Videomass project."
+msgstr "向这个项目贡献"
+
+#: videomass/vdms_main/ui/menu_bar.py:367
+msgid "Other projects by the developer"
+msgstr ""
+
+#: videomass/vdms_main/ui/menu_bar.py:391
 msgid "About Videomass"
 msgstr "关于 Videomass"
 
-#: videomass/vdms_main/ui/menu_bar.py:391
+#: videomass/vdms_main/ui/menu_bar.py:394
 msgid "Check for newer version"
 msgstr "检查新的版本"
 
-#: videomass/vdms_main/ui/menu_bar.py:392
+#: videomass/vdms_main/ui/menu_bar.py:395
 msgid "Check for the latest Videomass version"
 msgstr "检查最新的 Videomass 版本"
 
-#: videomass/vdms_main/ui/menu_bar.py:394
+#: videomass/vdms_main/ui/menu_bar.py:397
 msgid "Help"
 msgstr "帮助"
 
@@ -2227,7 +2282,7 @@ msgstr "Videomass - 预设管理器"
 
 #: videomass/vdms_main/ui/panel_switcher.py:101
 msgid "Videomass - Concatenate Demuxer"
-msgstr "Videomass - 拼接解复用器"
+msgstr "Videomass - Concatenate Demuxer"
 
 #: videomass/vdms_main/ui/panel_switcher.py:115
 msgid "Videomass - From Movie to Pictures"
@@ -2239,7 +2294,7 @@ msgstr "Videomass - 静态图像制作"
 
 #: videomass/vdms_main/ui/panel_switcher.py:143
 msgid "Videomass - Audio CUE Splitter"
-msgstr "Videomass - 音频 CUE 分割器"
+msgstr ""
 
 #: videomass/vdms_main/ui/panel_switcher.py:271
 msgid "Videomass - File List"
@@ -2312,11 +2367,11 @@ msgstr "队列（{0}）"
 
 #: videomass/vdms_miniframes/timeline.py:123
 msgid "Start point adjustment"
-msgstr "起点调整"
+msgstr "开始"
 
 #: videomass/vdms_miniframes/timeline.py:125
 msgid "End point adjustment"
-msgstr "终点调整"
+msgstr ""
 
 #: videomass/vdms_miniframes/timeline.py:198
 msgid "Hours"
@@ -2336,59 +2391,59 @@ msgstr "毫秒"
 
 #: videomass/vdms_miniframes/timeline.py:297 videomass/vdms_miniframes/timeline.py:772
 msgid "No source duration:"
-msgstr "无源持续时间："
+msgstr ""
 
 #: videomass/vdms_miniframes/timeline.py:358
 msgid "Wave"
-msgstr "波形"
+msgstr ""
 
 #: videomass/vdms_miniframes/timeline.py:380 videomass/vdms_miniframes/timeline.py:754 videomass/vdms_miniframes/timeline.py:808 videomass/vdms_miniframes/timeline.py:900
 #, python-brace-format
 msgid "{0} {1}  |  Segment Duration: {2}"
-msgstr "{0} {1}  |  片段持续时间：{2}"
+msgstr ""
 
 #: videomass/vdms_miniframes/timeline.py:396
 msgid "End adjustment"
-msgstr "终点调整"
+msgstr ""
 
 #: videomass/vdms_miniframes/timeline.py:397
 msgid "Start adjustment"
-msgstr "起点调整"
+msgstr "开始"
 
 #: videomass/vdms_miniframes/timeline.py:398
 msgid "Toggles the display of the audio waveform in the background ruler"
-msgstr "切换在背景标尺显示音频波形"
+msgstr ""
 
 #: videomass/vdms_miniframes/timeline.py:399
 msgid "Reset segment on timeline"
-msgstr "重置时间线上的片段"
+msgstr ""
 
 #: videomass/vdms_miniframes/timeline.py:400
 msgid "Timeline Editor Usage"
-msgstr "时间线编辑器用法"
+msgstr "显示时间线\tCtrl+T"
 
 #: videomass/vdms_miniframes/timeline.py:401
 msgid "Play/Stop segment"
-msgstr "播放/停止片段"
+msgstr ""
 
 #: videomass/vdms_miniframes/timeline.py:516
 msgid ""
 "Please wait...\n"
 "Loading waveform."
-msgstr "请稍候...\n正在加载波形。"
+msgstr ""
 
 #: videomass/vdms_miniframes/timeline.py:575
 msgid ""
 "Invalid segment selection!\n"
 "«End» cursor must be moved to the right side of the «Start» cursor."
-msgstr "无效的片段选择！\n«终点» 光标必须移动到 «起点» 光标的右侧。"
+msgstr ""
 
 #: videomass/vdms_miniframes/timeline.py:597
 #, python-brace-format
 msgid ""
 "Invalid or unsupported file:\n"
 "'{}'"
-msgstr "无效或不支持的文件：\n'{}'"
+msgstr "无效文件：“{}”"
 
 #: videomass/vdms_miniframes/timeline.py:701
 #, python-brace-format
@@ -2396,7 +2451,7 @@ msgid ""
 "Unable to create waveform.\n"
 "The selected source file does not contain any audio streams:\n"
 "\"{}\""
-msgstr "无法创建波形。\n选择的源文件不包含任何音频流：\n\"{}\""
+msgstr ""
 
 #: videomass/vdms_miniframes/timeline.py:723
 msgid ""
@@ -2415,21 +2470,21 @@ msgid ""
 "If no source file, the duration values will be set to the default value\n"
 "(00:00:00.000) and all timeline controls will be disabled.\n"
 "This behavior also applies when deselecting files."
-msgstr "时间线编辑器可让您在选择的文件上剪切时间片段。\n用来表示时间长度的格式为时、分、\n秒和毫秒 (HH:MM:SS.ms)。\n\n«开始»/«结束» 时间值始终以整体长度的\n起始位置为准。文件的整体长度和\n选择片段的长度 (包括警告) 会显示在\n时间线状态栏中。\n\n请注意，导入新文件、选择、取消选择、\n删除和排序项目等动作会将时间线重置为默认值。\n\n若没有源文件，时间值会设为默认值\n(00:00:00.000)，且所有时间线控件都会禁用。\n取消选择文件时也适用此行为。"
+msgstr ""
 
 #: videomass/vdms_miniframes/timeline.py:783
 msgid "Source duration:"
-msgstr "源持续时间："
+msgstr "持续时间："
 
 #: videomass/vdms_miniframes/timeline.py:852
 msgid "WARNING: Invalid segment selection, out of range."
-msgstr "警告：无效的片段选择，超出范围。"
+msgstr ""
 
 #: videomass/vdms_miniframes/timeline.py:946
 msgid ""
 "Start by dragging the handles in the left corners or\n"
 "click the Start/End adjustment buttons for fine tuning."
-msgstr "从左下角拖动控制点开始，或\n单击 [起点/终点调整] 按钮进行微调。"
+msgstr ""
 
 #: videomass/vdms_miniframes/timeline.py:980
 msgid "Start"
@@ -2437,33 +2492,33 @@ msgstr "开始"
 
 #: videomass/vdms_miniframes/timeline.py:990
 msgid "End"
-msgstr "结束"
+msgstr "已启用"
 
 #: videomass/vdms_panels/audiocuesplit.py:159
 msgid "CUE Sheet Source"
-msgstr "CUE 表源"
+msgstr ""
 
 #: videomass/vdms_panels/audiocuesplit.py:172
 msgid "Select a .cue file to inspect tracks..."
-msgstr "选择 .cue 文件以检查曲目..."
+msgstr ""
 
 #: videomass/vdms_panels/audiocuesplit.py:176
 msgid "Import a CUE sheet file"
-msgstr "导入 CUE 表文件"
+msgstr ""
 
 #: videomass/vdms_panels/audiocuesplit.py:182
 msgid "Audio CD informations"
-msgstr "音频 CD 信息"
+msgstr ""
 
 #: videomass/vdms_panels/audiocuesplit.py:189
 msgid "Custom character encoding:"
-msgstr "自定义字符编码："
+msgstr ""
 
 #: videomass/vdms_panels/audiocuesplit.py:203
 msgid ""
 "If invalid, type in this text field the correct encoding of the corresponding CUE file, for example:\n"
 "utf-8, ascii, iso-8859-15, cp1257, etc."
-msgstr "若无效，请在此文本字段中输入对应 CUE 文件的正确编码，例如：\nutf-8、ascii、iso-8859-15、cp1257 等。"
+msgstr ""
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:125 videomass/vdms_panels/audiocuesplit.py:219
 msgid "Settings"
@@ -2471,92 +2526,92 @@ msgstr "设置"
 
 #: videomass/vdms_panels/audiocuesplit.py:232
 msgid "Audio format:"
-msgstr "音频格式："
+msgstr ""
 
 #: videomass/vdms_panels/audiocuesplit.py:243
 msgid "Quality/Bitrate:"
-msgstr "质量/比特率："
+msgstr ""
 
 #: videomass/vdms_panels/audiocuesplit.py:255
 msgid ""
 "Copy codec and format\n"
 "(very fast)"
-msgstr "复制编解码器和格式\n(非常快)"
+msgstr ""
 
 #: videomass/vdms_panels/audiocuesplit.py:264
 msgid "Destination folder:"
-msgstr "输出文件夹："
+msgstr ""
 
 #: videomass/vdms_panels/audiocuesplit.py:279
 msgid ""
 "Create collection folders\n"
 "(Author/Album)"
-msgstr "创建收藏文件夹\n(作者/专辑)"
+msgstr ""
 
 #: videomass/vdms_panels/audiocuesplit.py:288
 msgid "Edit tags"
-msgstr "编辑标签"
+msgstr ""
 
 #: videomass/vdms_panels/audiocuesplit.py:295
 msgid "CUE Tracklist"
-msgstr "CUE 曲目列表"
+msgstr ""
 
 #: videomass/vdms_panels/audiocuesplit.py:305
 msgid "Track"
-msgstr "曲目"
+msgstr ""
 
 #: videomass/vdms_panels/audiocuesplit.py:308
 msgid "Length"
-msgstr "长度"
+msgstr ""
 
 #: videomass/vdms_panels/audiocuesplit.py:309
 msgid "Album"
-msgstr "专辑"
+msgstr ""
 
-#: videomass/vdms_panels/audiocuesplit.py:390
+#: videomass/vdms_panels/audiocuesplit.py:392
 msgid "Warning list"
-msgstr "警告列表"
+msgstr ""
 
-#: videomass/vdms_panels/audiocuesplit.py:391
+#: videomass/vdms_panels/audiocuesplit.py:393
 msgid "Skipped tracks or warnings"
-msgstr "跳过的曲目或警告"
+msgstr ""
 
-#: videomass/vdms_panels/audiocuesplit.py:451
+#: videomass/vdms_panels/audiocuesplit.py:453
 msgid "Open a CUE sheet"
-msgstr "打开 CUE 表"
+msgstr ""
 
-#: videomass/vdms_panels/audiocuesplit.py:587
+#: videomass/vdms_panels/audiocuesplit.py:589
 msgid ""
 "Due to a known issue in FFmpeg with cutting FLAC files, Copy Codec and Format may lead to unexpected results.\n"
 "This issue appears to affect only the FLAC format, so we advise against proceeding."
-msgstr "由于 FFmpeg 在剪切 FLAC 文件时有已知问题，“复制编解码器和格式”可能导致非预期的结果。\n此问题似乎只影响 FLAC 格式，因此建议不要继续。"
+msgstr ""
 
-#: videomass/vdms_panels/audiocuesplit.py:618
+#: videomass/vdms_panels/audiocuesplit.py:620
 msgid "Please load a valid CUE file first."
-msgstr "请先加载有效的 CUE 文件。"
+msgstr ""
 
-#: videomass/vdms_panels/audiocuesplit.py:627
+#: videomass/vdms_panels/audiocuesplit.py:629
 msgid "The character encoding of the CUE file has not been applied yet. Please click the Apply button before proceeding."
-msgstr "尚未应用 CUE 文件的字符编码。请先单击“应用”按钮再继续。"
+msgstr ""
 
-#: videomass/vdms_panels/audiocuesplit.py:643
+#: videomass/vdms_panels/audiocuesplit.py:645
 #, python-brace-format
 msgid ""
 "One or more destination files already exist in:\n"
 "«{0}»\n"
 "\n"
 "Do you want to overwrite them?"
-msgstr "下列位置已存在一个或多个输出文件：\n«{0}»\n\n要覆盖它们吗？"
+msgstr ""
 
-#: videomass/vdms_panels/audiocuesplit.py:661
+#: videomass/vdms_panels/audiocuesplit.py:663
 msgid "Yes"
-msgstr "是"
+msgstr ""
 
-#: videomass/vdms_panels/audiocuesplit.py:661
+#: videomass/vdms_panels/audiocuesplit.py:663
 msgid "No"
-msgstr "否"
+msgstr ""
 
-#: videomass/vdms_panels/audiocuesplit.py:701
+#: videomass/vdms_panels/audiocuesplit.py:703
 msgid ""
 "CUE file\n"
 "Tracks to extract\n"
@@ -2565,7 +2620,7 @@ msgid ""
 "Output Format\n"
 "Quality / Bitrate\n"
 "Collection folders (Author/Album)"
-msgstr "CUE 文件\n要截取的曲目\n作者 / 专辑\n输出\n输出格式\n质量 / 比特率\n收藏文件夹 (作者/专辑)"
+msgstr ""
 
 #: videomass/vdms_panels/av_conversions.py:156
 msgid "Target"
@@ -2579,7 +2634,7 @@ msgstr "媒体："
 msgid "Container:"
 msgstr "容器："
 
-#: videomass/vdms_panels/av_conversions.py:281 videomass/vdms_panels/sequence_to_video.py:175 videomass/vdms_panels/video_to_sequence.py:117
+#: videomass/vdms_panels/av_conversions.py:281 videomass/vdms_panels/sequence_to_video.py:186 videomass/vdms_panels/video_to_sequence.py:117
 msgid "Resize"
 msgstr "调整分辨率"
 
@@ -2613,7 +2668,7 @@ msgstr "另存为一个新的预设管理器配置文件。"
 
 #: videomass/vdms_panels/av_conversions.py:332
 msgid "Displays the RAW commands for the selected file."
-msgstr "显示选择文件的 RAW 命令。"
+msgstr ""
 
 #: videomass/vdms_panels/av_conversions.py:335
 msgid "Available video encoders. \"Copy\" means that the video stream will not be re-encoded and will allow you (depending on the encoder) to change the container, audio codec and a few other parameters."
@@ -2638,11 +2693,11 @@ msgid ""
 "Set output files target: \"Video\" to save output files as video files; \"Audio\" to save files using an audio encoder and format.\n"
 "\n"
 "Note that by using \"Audio\" as the target, you will still be able to work on the video source files but you will only be able to extract the audio streams, convert them and apply audio filters such as normalization."
-msgstr "设置输出文件目标：“视频”将输出文件保存为视频文件；“音频”则使用音频编码器与格式保存文件。\n\n请注意，使用“音频”作为目标时，您仍可处理视频源文件，但只能截取音频流、转换它们，并应用音频滤镜 (例如标准化)。"
+msgstr ""
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:333 videomass/vdms_panels/av_conversions.py:363
 msgid "Quick tip"
-msgstr "小提示"
+msgstr ""
 
 #: videomass/vdms_panels/av_conversions.py:364
 msgid "Disable active filters"
@@ -2653,11 +2708,11 @@ msgid ""
 "Turn on one or more video filters in this column, then preview the combined effect by clicking the Play/Stop button in the Timeline (CTRL+T).\n"
 "\n"
 "The Stabilize (vidstab) filter cannot be previewed live in the Timeline; instead, you can run a quick test render directly inside its filter window to check the result."
-msgstr "在此栏中启用一个或多个视频滤镜，然后单击时间线 (CTRL+T) 中的播放/停止按钮预览合并的效果。\n\n稳定 (vidstab) 滤镜无法在时间线中实时预览；您可以直接在其滤镜窗口中运行快速测试渲染来检查结果。"
+msgstr ""
 
-#: videomass/vdms_panels/av_conversions.py:626 videomass/vdms_panels/sequence_to_video.py:331 videomass/vdms_panels/video_to_sequence.py:359
+#: videomass/vdms_panels/av_conversions.py:626 videomass/vdms_panels/sequence_to_video.py:342 videomass/vdms_panels/video_to_sequence.py:359
 msgid "The selected file is not a frame or a video file"
-msgstr "该文件不是帧或视频文件"
+msgstr "该文件不是一个框架或视频文件"
 
 #: videomass/vdms_panels/av_conversions.py:947
 msgid "Off"
@@ -2665,11 +2720,11 @@ msgstr "关闭"
 
 #: videomass/vdms_panels/av_conversions.py:965
 msgid "Auto"
-msgstr "自动"
+msgstr ""
 
 #: videomass/vdms_panels/av_conversions.py:967
 msgid "No Subtitles"
-msgstr "无字幕"
+msgstr ""
 
 #: videomass/vdms_panels/av_conversions.py:973
 msgid ""
@@ -2685,7 +2740,7 @@ msgid ""
 "Output multimedia type\n"
 "Start of segment\n"
 "Clip duration"
-msgstr "批量处理项目\n输出\n自动化/预设\n编码遍数\n输出格式\n视频编解码器\n字幕流\n音频编解码器\n音频标准化\n输出多媒体类型\n片段开始\n剪辑持续时间"
+msgstr ""
 
 #: videomass/vdms_panels/av_conversions.py:1016 videomass/vdms_panels/presets_manager.py:785
 #, python-brace-format
@@ -2698,16 +2753,16 @@ msgstr "为新的预设输入名称"
 
 #: videomass/vdms_panels/av_conversions.py:1042 videomass/vdms_panels/presets_manager.py:465
 msgid "Invalid file name, make sure to provide a valid name including the «.json» extension"
-msgstr "无效的文件名称，请确认提供包含 «.json» 扩展名的有效名称"
+msgstr ""
 
 #: videomass/vdms_panels/av_conversions.py:1049
 #, python-brace-format
 msgid "Cannot save current data in file «{}»."
-msgstr "无法将当前数据保存于文件 «{}» 中。"
+msgstr "无法在文件'{}'中保存当前数据。"
 
 #: videomass/vdms_panels/av_conversions.py:1055
 msgid "Open Videomass preset"
-msgstr "打开 Videomass 预设"
+msgstr "关闭 Videomass"
 
 #: videomass/vdms_panels/av_conversions.py:1072
 msgid "Videomass - Save new profile"
@@ -2719,11 +2774,11 @@ msgstr "你想在哪保存这个配置文件？"
 
 #: videomass/vdms_panels/av_conversions.py:1075
 msgid "Save the profile to a new preset"
-msgstr "将配置文件保存至新预设"
+msgstr "在\"{}\"预设上创建一个新的配置文件"
 
 #: videomass/vdms_panels/av_conversions.py:1076
 msgid "Save the profile to an existing preset"
-msgstr "将配置文件保存至现有预设"
+msgstr "在\"{}\"预设上创建一个新的配置文件"
 
 #: videomass/vdms_panels/choose_topic.py:56
 msgid "Welcome to Videomass"
@@ -2740,7 +2795,7 @@ msgstr "预设管理器"
 
 #: videomass/vdms_panels/choose_topic.py:76
 msgid "Create, edit and use quickly your favorite FFmpeg presets and profiles with full formats support and codecs."
-msgstr "创建、编辑并快速使用您最爱的 FFmpeg 预设与配置文件，并支持完整的格式与编解码器。"
+msgstr "创建、编辑和快速使用您最喜爱的FFmpeg预设和配置文件，支持全部格式和编解码器。"
 
 #: videomass/vdms_panels/choose_topic.py:83
 msgid "AV-Conversions"
@@ -2748,15 +2803,15 @@ msgstr "音频、视频转换"
 
 #: videomass/vdms_panels/choose_topic.py:86
 msgid "A set of useful tools for audio and video conversions. Save your profiles and reuse them with Presets Manager."
-msgstr "一组用于音频与视频转换的实用工具。保存您的配置文件，并使用预设管理器重复使用它们。"
+msgstr "一套用于音频和视频转换的有用工具。保存你的配置文件，并通过预设管理器重新使用它们。"
 
 #: videomass/vdms_panels/choose_topic.py:93
 msgid "Concatenate media files"
-msgstr "拼接媒体文件"
+msgstr "串联媒体文件"
 
 #: videomass/vdms_panels/choose_topic.py:95
 msgid "Concatenate multiple media files based on import order without re-encoding"
-msgstr "依据导入顺序拼接多个媒体文件，无需重新编码"
+msgstr "根据进口顺序串联多个媒体文件，无需重新编码"
 
 #: videomass/vdms_panels/choose_topic.py:99
 msgid "Still Image Maker"
@@ -2764,7 +2819,7 @@ msgstr "静态图像制作"
 
 #: videomass/vdms_panels/choose_topic.py:102
 msgid "Create video from a sequence of images, based on import order, with the ability to add an audio file."
-msgstr "依据导入顺序从图像序列创建视频，并可加入音频文件。"
+msgstr "根据导入顺序，从一连串的图像中创建视频，并能添加一个音频文件。"
 
 #: videomass/vdms_panels/choose_topic.py:108
 msgid "From Movie to Pictures"
@@ -2776,35 +2831,35 @@ msgstr "从你的视频中提取 JPG、PNG、BMP、GIF 格式的图像（帧）�
 
 #: videomass/vdms_panels/choose_topic.py:138
 msgid "Audio CUE Splitter"
-msgstr "音频 CUE 分割器"
+msgstr ""
 
 #: videomass/vdms_panels/choose_topic.py:142
 msgid "Split single audio tracks (FLAC, WAV, APE, MP3, etc.) into individual tracks using an associated CUE sheet."
-msgstr "使用对应的 CUE 表，将单一音频轨 (FLAC、WAV、APE、MP3 等) 分割成个别曲目。"
+msgstr ""
 
 #: videomass/vdms_panels/choose_topic.py:155
 msgid "FFcuesplitter library is not installed on your system."
-msgstr "您的系统未安装 FFcuesplitter 库。"
+msgstr ""
 
 #: videomass/vdms_panels/choose_topic.py:163
 msgid "Click here to make a donation to the Videomass project."
-msgstr "单击这里赞助 Videomass 项目。"
+msgstr ""
 
 #: videomass/vdms_panels/choose_topic.py:167
 msgid "This is free and open-source software. If you find it useful, please consider making a donation to support its development. Thank you ❤️"
-msgstr "这是免费的开源软件。如果您觉得它有用，请考虑赞助以支持其开发。谢谢您 ❤️"
+msgstr ""
 
 #: videomass/vdms_panels/concatenate.py:50
 msgid "At least two files are required to perform concatenation."
-msgstr "至少需要两个文件才能运行拼接。"
+msgstr "至少需要两个文件才能进行串联。"
 
 #: videomass/vdms_panels/concatenate.py:65
 msgid "Static images or files without a valid duration cannot be concatenated directly. Please, use \"Still Image Maker\" for this task."
-msgstr "静态图像或没有有效长度的文件无法直接拼接。请使用 \"静态图像制作\" 来完成此工作。"
+msgstr ""
 
 #: videomass/vdms_panels/concatenate.py:80
 msgid "Image formats (static or animated) cannot be concatenated with stream copy."
-msgstr "图像格式 (静态或动态) 无法以流复制方式拼接。"
+msgstr ""
 
 #: videomass/vdms_panels/concatenate.py:91
 msgid "Invalid data found"
@@ -2812,13 +2867,13 @@ msgstr "找到了无效的数据"
 
 #: videomass/vdms_panels/concatenate.py:98
 msgid "The files do not have the same \"codec_types\", same \"sample_rate\" or same \"width\" or \"height\". Unable to proceed."
-msgstr "文件没有相同的 \"codec_types\"、\"sample_rate\" 或相同的 \"width\" 或 \"height\"。无法继续。"
+msgstr "这些文件没有相同的 \"codec_types\"、相同的 \"sample_rate \"或相同的 \"width \"或 \"height\"。无法继续。"
 
 #: videomass/vdms_panels/concatenate.py:133
 msgid "Videomass Documentation:"
 msgstr "Videomass 文档："
 
-#: videomass/vdms_panels/concatenate.py:141 videomass/vdms_panels/sequence_to_video.py:224 videomass/vdms_panels/video_to_sequence.py:172
+#: videomass/vdms_panels/concatenate.py:141 videomass/vdms_panels/sequence_to_video.py:235 videomass/vdms_panels/video_to_sequence.py:172
 msgid "Official FFmpeg documentation:"
 msgstr "官方 FFmpeg 文档："
 
@@ -2833,7 +2888,20 @@ msgid ""
 "- Video files must have the exact same streams, the same codecs, and the same width/height, though they can be wrapped in different container formats.\n"
 "\n"
 "- Audio files must have the exact same formats, the same codecs, and an equal sample rate."
-msgstr "- 拼接功能只能用于全部是音频文件或全部是视频文件的情况。\n\n- 拼接顺序取决于文件加入的顺序。\n\n- 输出文件名会沿用第一个加入的文件名称 (也取决于首选项对话框中的设置或所使用的重新命名功能)。\n\n- 视频文件必须有完全相同的流、相同的编解码器以及相同的宽度/高度，但可以使用不同的容器格式。\n\n- 音频文件必须有完全相同的格式、相同的编解码器以及相同的采样率。"
+msgstr ""
+"NOTE:n\n"
+"\n"
+"- The concatenation function is performed only with Audio files or only with Video files.\n"
+"\n"
+"- The order of concatenation depends on the order in which the files were added.（连接的顺序取决于添加文件的顺序）。\n"
+"\n"
+"- 输出文件的名称将与添加的第一个文件的名称相同（也取决于在偏好设置中的设置）。\n"
+"  在偏好对话框中的设置）。\n"
+"\n"
+"- 视频文件必须有完全相同的流，相同的编解码器和相同的宽度/高度。\n"
+"  width/height, but can be wrapped in different container formats.and\n"
+"\n"
+"- 音频文件必须具有完全相同的格式、相同的编解码器和相同的采样率。"
 
 #: videomass/vdms_panels/concatenate.py:263
 msgid ""
@@ -2842,136 +2910,139 @@ msgid ""
 "Output Format\n"
 "Output multimedia type\n"
 "Duration"
-msgstr "要拼接的项目\n文件输出\n输出格式\n输出多媒体类型\n持续时间"
+msgstr ""
+"SUMMARY\\N\n"
+"\n"
+"File to concatenate\n"
+"Output filename （输出文件名）。\n"
+"Destination （目的地）。\n"
+"Output Format\n"
+"Time Period"
 
-#: videomass/vdms_panels/filedrop.py:66 videomass/vdms_panels/filedrop.py:93
-msgid "Unknown"
-msgstr "未知"
-
-#: videomass/vdms_panels/filedrop.py:102
+#: videomass/vdms_panels/filedrop.py:68
 msgid "File has illegal characters like:"
-msgstr "文件包含非法字符，例如："
+msgstr ""
 
-#: videomass/vdms_panels/filedrop.py:103
+#: videomass/vdms_panels/filedrop.py:69
 msgid "Invalid character found in path name: (\")"
-msgstr "在路径名称中发现无效字符：(\")"
+msgstr ""
 
-#: videomass/vdms_panels/filedrop.py:104
+#: videomass/vdms_panels/filedrop.py:70
 msgid "Directories are not allowed, just add files, please."
-msgstr "不允许使用目录，请只加入文件。"
+msgstr "不允许有目录，只允许添加文件，谢谢。"
 
-#: videomass/vdms_panels/filedrop.py:106
+#: videomass/vdms_panels/filedrop.py:72
 msgid "File without format extension: please give an appropriate extension to the file name, example '.mkv', '.avi', '.mp3', etc."
 msgstr "没有格式扩展名的文件：请给文件名加上适当的扩展名，例如\".mkv\"、\".avi\"、\".mp3 \"等。"
 
-#: videomass/vdms_panels/filedrop.py:134
+#: videomass/vdms_panels/filedrop.py:100
 #, python-brace-format
 msgid "Name has illegal characters like: {0}"
-msgstr "名称包含非法字符，例如：{0}"
+msgstr ""
 
-#: videomass/vdms_panels/filedrop.py:135
+#: videomass/vdms_panels/filedrop.py:101
 msgid "Name already in use:"
-msgstr "名称已在使用中："
+msgstr ""
 
-#: videomass/vdms_panels/filedrop.py:178
+#: videomass/vdms_panels/filedrop.py:144
 #, python-brace-format
 msgid ""
 "The file list has reached its maximum limit of {0} files.\n"
 "Please remove some items before adding new ones."
-msgstr "文件列表已达 {0} 个文件的上限。\n请先移除一些项目再新增。"
+msgstr ""
 
-#: videomass/vdms_panels/filedrop.py:197
+#: videomass/vdms_panels/filedrop.py:163
 msgid "Duplicate file, it has already been added to the list."
 msgstr "重复的文件，它已经被添加至列表过。"
 
-#: videomass/vdms_panels/filedrop.py:206
+#: videomass/vdms_panels/filedrop.py:172
 #, python-brace-format
 msgid "Only {0} of {1} new files will be added to stay within the maximum limit of {2} files in the list."
-msgstr "为了不超过列表中 {2} 个文件的上限，{1} 个新文件中只会加入 {0} 个。"
+msgstr ""
 
-#: videomass/vdms_panels/filedrop.py:313
+#: videomass/vdms_panels/filedrop.py:284
 msgid "Rejected files"
-msgstr "被拒绝的文件"
+msgstr "添加文件"
 
-#: videomass/vdms_panels/filedrop.py:336
+#: videomass/vdms_panels/filedrop.py:307
 #, python-brace-format
 msgid ""
 "Too many files dropped at once ({0}).\n"
 "Maximum allowed per drop is {1} files."
-msgstr "一次拖放的文件过多 ({0} 个)。\n每次拖放最多允许 {1} 个文件。"
+msgstr ""
 
-#: videomass/vdms_panels/filedrop.py:377
+#: videomass/vdms_panels/filedrop.py:348
 msgid "Source file"
 msgstr "源文件"
 
-#: videomass/vdms_panels/filedrop.py:378
+#: videomass/vdms_panels/filedrop.py:349
 msgid "Duration"
 msgstr "持续时间"
 
-#: videomass/vdms_panels/filedrop.py:379
+#: videomass/vdms_panels/filedrop.py:350
 msgid "Media type"
 msgstr "媒体类型"
 
-#: videomass/vdms_panels/filedrop.py:380
+#: videomass/vdms_panels/filedrop.py:351
 msgid "Size"
 msgstr "大小"
 
-#: videomass/vdms_panels/filedrop.py:383 videomass/vdms_panels/filedrop.py:476 videomass/vdms_panels/filedrop.py:477
+#: videomass/vdms_panels/filedrop.py:354 videomass/vdms_panels/filedrop.py:447 videomass/vdms_panels/filedrop.py:448
 msgid "Drag one or more files below"
 msgstr "拖动下面的一个或多个文件"
 
-#: videomass/vdms_panels/filedrop.py:390
+#: videomass/vdms_panels/filedrop.py:361
 msgid "Save to:"
 msgstr "保存至："
 
-#: videomass/vdms_panels/filedrop.py:403
+#: videomass/vdms_panels/filedrop.py:374
 msgid "Set a new destination folder for encodings"
-msgstr "设置新的编码输出文件夹"
+msgstr "创建一个新的预设"
 
-#: videomass/vdms_panels/filedrop.py:404
+#: videomass/vdms_panels/filedrop.py:375
 msgid "Encodings destination folder"
-msgstr "编码输出文件夹"
+msgstr "配置文件夹"
 
-#: videomass/vdms_panels/filedrop.py:478
+#: videomass/vdms_panels/filedrop.py:449
 msgid "Drag two or more files below (audio only or video only)"
-msgstr "将两个或多个文件拖动到下方 (仅音频或仅视频)"
+msgstr "拖动下面的一个或多个文件"
 
-#: videomass/vdms_panels/filedrop.py:479
+#: videomass/vdms_panels/filedrop.py:450
 msgid "Drag one or more image files below (JPEG, JPG, PNG, TIFF, TIF, BMP)"
-msgstr "将一个或多个图像文件拖动到下方 (JPEG、JPG、PNG、TIFF、TIF、BMP)"
+msgstr "拖动下面的一个或多个文件"
 
-#: videomass/vdms_panels/filedrop.py:480
+#: videomass/vdms_panels/filedrop.py:451
 msgid "Drag video files below (including animated images such as APNG, WebP, GIF)"
-msgstr "将视频文件拖动到下方 (包括 APNG、WebP、GIF 等动态图像)"
+msgstr "拖动下面的一个或多个文件"
 
-#: videomass/vdms_panels/filedrop.py:643
+#: videomass/vdms_panels/filedrop.py:614
 msgid "Rename the file destination"
-msgstr "重新命名文件输出"
+msgstr "恢复默认的目标文件夹"
 
-#: videomass/vdms_panels/filedrop.py:644
+#: videomass/vdms_panels/filedrop.py:615
 msgid "Rename the selected file to:"
 msgstr "重命名选中的文件至："
 
-#: videomass/vdms_panels/filedrop.py:652 videomass/vdms_panels/filedrop.py:662 videomass/vdms_panels/filedrop.py:691
+#: videomass/vdms_panels/filedrop.py:623 videomass/vdms_panels/filedrop.py:633 videomass/vdms_panels/filedrop.py:662
 msgid "Add Files"
 msgstr "添加文件"
 
-#: videomass/vdms_panels/filedrop.py:672
+#: videomass/vdms_panels/filedrop.py:643
 msgid "New Name #"
 msgstr "新名称 #"
 
-#: videomass/vdms_panels/filedrop.py:673
+#: videomass/vdms_panels/filedrop.py:644
 msgid "Rename in batch"
-msgstr "批次重新命名"
+msgstr ""
 
-#: videomass/vdms_panels/filedrop.py:674
+#: videomass/vdms_panels/filedrop.py:645
 #, python-brace-format
 msgid "Rename the {0} items to:"
-msgstr "将 {0} 个项目重新命名为："
+msgstr ""
 
 #: videomass/vdms_panels/long_processing_task.py:75
 msgid "For details, please read the log file by clicking the \"Current Log\" button at the bottom, if available, or consult the complete activity logs now (Ctrl+L)."
-msgstr "详细信息请单击下方的 \"当前日志\" 按钮 (若有) 阅读日志文件，或立即查看完整的活动日志 (Ctrl+L)。"
+msgstr ""
 
 #: videomass/vdms_panels/long_processing_task.py:80
 msgid "Sorry, all task failed !"
@@ -2979,7 +3050,7 @@ msgstr "抱歉，全部任务失败了！"
 
 #: videomass/vdms_panels/long_processing_task.py:81
 msgid "The process was stopped due to a fatal error."
-msgstr "由于发生严重错误，程序已停止。"
+msgstr "该进程由于一个致命的错误而被停止。"
 
 #: videomass/vdms_panels/long_processing_task.py:82
 msgid "Interrupted Process !"
@@ -3011,11 +3082,11 @@ msgstr "致命错误！"
 
 #: videomass/vdms_panels/long_processing_task.py:312
 msgid "Get your files at the destination you specified"
-msgstr "在您指定的输出取得您的文件"
+msgstr "在你指定的目的地获取你的文件"
 
 #: videomass/vdms_panels/long_processing_task.py:328
 msgid "For more details please read the Current Log."
-msgstr "如需更多详细数据，请阅读当前日志。"
+msgstr ""
 
 #: videomass/vdms_panels/long_processing_task.py:332
 msgid "...Finished"
@@ -3043,19 +3114,19 @@ msgstr "备份预设文件夹"
 
 #: videomass/vdms_panels/presets_manager.py:124 videomass/vdms_panels/presets_manager.py:203
 msgid "Restore a preset"
-msgstr "还原预设"
+msgstr "导出选定对象"
 
 #: videomass/vdms_panels/presets_manager.py:125 videomass/vdms_panels/presets_manager.py:204
 msgid "Restore a presets folder"
-msgstr "还原预设文件夹"
+msgstr "导入一个新的预置文件夹"
 
 #: videomass/vdms_panels/presets_manager.py:126 videomass/vdms_panels/presets_manager.py:205
 msgid "Resets the selected preset to default values"
-msgstr "将选择的预设重置为默认值"
+msgstr "用Videomass默认的预设替换所选的预设"
 
 #: videomass/vdms_panels/presets_manager.py:127 videomass/vdms_panels/presets_manager.py:206
 msgid "Reset all presets to default values"
-msgstr "将所有预设重置为默认值"
+msgstr "检索所有Videomass的默认预置"
 
 #: videomass/vdms_panels/presets_manager.py:128 videomass/vdms_panels/presets_manager.py:207
 msgid "Refresh the presets list"
@@ -3067,7 +3138,7 @@ msgstr "配置文件"
 
 #: videomass/vdms_panels/presets_manager.py:151
 msgid "Write"
-msgstr "写入"
+msgstr ""
 
 #: videomass/vdms_panels/presets_manager.py:155
 msgid "Delete"
@@ -3079,11 +3150,11 @@ msgstr "复制"
 
 #: videomass/vdms_panels/presets_manager.py:178
 msgid "One-Pass Encoding"
-msgstr "一遍 (One-Pass) 编码"
+msgstr "单程票"
 
 #: videomass/vdms_panels/presets_manager.py:186
 msgid "Two-Pass Encoding"
-msgstr "两遍 (Two-Pass) 编码"
+msgstr "两种方式"
 
 #: videomass/vdms_panels/presets_manager.py:194
 msgid "Choose a preset and view its profiles"
@@ -3091,7 +3162,7 @@ msgstr "选择一个预设并查看其配置文件"
 
 #: videomass/vdms_panels/presets_manager.py:195
 msgid "Write a new profile and save it in the selected preset"
-msgstr "写入新配置文件并保存于选择的预设"
+msgstr "创建一个新的配置文件，并将其保存在选定的预置中"
 
 #: videomass/vdms_panels/presets_manager.py:196
 msgid "Delete the selected profile"
@@ -3117,7 +3188,7 @@ msgid ""
 "«{2}»\n"
 "\n"
 "Do you want to perform this update now?"
-msgstr "发现过期的预设版本：v{1}\n有新版本可用：v{0}\n\n此更新提供 Videomass 最新版本中包含的新预设。\n\n为避免数据遗失并允许可能的还原，过期的预设文件夹将会备份在程序设置目录中：\n«{2}»\n\n您要立即运行此更新吗？"
+msgstr ""
 
 #: videomass/vdms_panels/presets_manager.py:344
 msgid "Name"
@@ -3138,7 +3209,7 @@ msgstr "无法在文件 “{}” 中保存当前数据。"
 
 #: videomass/vdms_panels/presets_manager.py:476
 msgid "You just successfully created a new preset!"
-msgstr "您刚才已成功创建新预设！"
+msgstr ""
 
 #: videomass/vdms_panels/presets_manager.py:492
 #, python-brace-format
@@ -3146,7 +3217,10 @@ msgid ""
 "Are you sure you want to remove \"{}\" preset?\n"
 "\n"
 " It will be moved to the \"Removals\" subfolder inside the presets folder."
-msgstr "您确定要移除 \"{}\" 预设吗？\n\n 它将会被移至预设文件夹内的 \"Removals\" 子文件夹。"
+msgstr ""
+"你确定你想要删除 \"{}\" 预设？\n"
+"\n"
+" 它将被移到预设文件夹的 \"移除 \"子文件夹中。"
 
 #: videomass/vdms_panels/presets_manager.py:513
 #, python-brace-format
@@ -3162,11 +3236,11 @@ msgstr ""
 #: videomass/vdms_panels/presets_manager.py:521
 #, python-brace-format
 msgid "The preset \"{0}\" was successfully removed"
-msgstr "预设 \"{0}\" 已成功移除"
+msgstr "预设\"{0}\"已成功删除"
 
 #: videomass/vdms_panels/presets_manager.py:536 videomass/vdms_panels/presets_manager.py:564
 msgid "Open a destination folder"
-msgstr "打开输出文件夹"
+msgstr "目的地文件夹"
 
 #: videomass/vdms_panels/presets_manager.py:545
 msgid "A file with this name already exists, do you want to overwrite it?"
@@ -3174,11 +3248,11 @@ msgstr "已经有一个以此为名的文件，你想覆盖它吗？"
 
 #: videomass/vdms_panels/presets_manager.py:558 videomass/vdms_panels/presets_manager.py:573
 msgid "Backup completed successfully"
-msgstr "备份成功完成"
+msgstr ""
 
 #: videomass/vdms_panels/presets_manager.py:582
 msgid "Open the preset you want to restore"
-msgstr "打开您要还原的预设"
+msgstr ""
 
 #: videomass/vdms_panels/presets_manager.py:597
 msgid ""
@@ -3192,7 +3266,7 @@ msgstr ""
 
 #: videomass/vdms_panels/presets_manager.py:618
 msgid "Restore successful"
-msgstr "还原成功"
+msgstr ""
 
 #: videomass/vdms_panels/presets_manager.py:637
 msgid ""
@@ -3206,15 +3280,15 @@ msgstr ""
 
 #: videomass/vdms_panels/presets_manager.py:651
 msgid "Open the presets folder to restore"
-msgstr "打开要还原的预设文件夹"
+msgstr "导入一个新的预置文件夹"
 
 #: videomass/vdms_panels/presets_manager.py:688
 msgid "The presets database has been successfully updated"
-msgstr "预设数据库已成功更新"
+msgstr "预置数据库已成功更新"
 
 #: videomass/vdms_panels/presets_manager.py:706
 msgid "The selected preset is not part of Videomass's default presets."
-msgstr "选择的预设并非 Videomass 预设的一部分。"
+msgstr "用Videomass默认的预设替换所选的预设"
 
 #: videomass/vdms_panels/presets_manager.py:714
 msgid ""
@@ -3237,12 +3311,15 @@ msgid ""
 "In any case, to avoid data loss, the presets folder will be backed up in the program's configuration directory.\n"
 "\n"
 "Do you want to continue?"
-msgstr "请小心！此动作将会把所有预设还原为默认值。您的配置文件可能会被删除！\n\n无论如何，为避免数据遗失，预设文件夹将会备份在程序的设置目录中。\n\n您要继续吗？"
+msgstr ""
+"小心！这个操作会将所有的预设恢复为默认的。这个动作会把所有的预设恢复为默认的。你的配置文件可能会被删除！ \n"
+"\n"
+"你想要继续吗?"
 
 #: videomass/vdms_panels/presets_manager.py:797
 #, python-brace-format
 msgid "Edit profile on «{0}»"
-msgstr "编辑配置文件于 «{0}»"
+msgstr ""
 
 #: videomass/vdms_panels/presets_manager.py:829
 msgid "Are you sure you want to delete the selected profile? It will no longer be possible to recover it."
@@ -3256,11 +3333,13 @@ msgstr "首先在列表中选择一个配置文件"
 msgid ""
 "The selected profile command has been changed manually.\n"
 "Do you want to apply it during the conversion process?"
-msgstr "选择的配置文件命令已手动变更。\n您要在转换过程应用它吗？"
+msgstr ""
+"所选的配置文件命令已被手动更改。\n"
+"你想在转换过程中应用它吗？"
 
 #: videomass/vdms_panels/presets_manager.py:868
 msgid "Don't show this dialog again"
-msgstr "不再显示此对话框"
+msgstr "不要再显示这个对话框"
 
 #: videomass/vdms_panels/presets_manager.py:992
 msgid ""
@@ -3272,39 +3351,54 @@ msgid ""
 "Output Format\n"
 "Start of segment\n"
 "Clip duration"
-msgstr "批量处理项目\n输出\n自动化/预设\n编码遍数\n使用的配置文件\n输出格式\n片段开始\n剪辑持续时间"
+msgstr ""
+"SUMMARY\\N\n"
+"\n"
+"Queued File （排队文件）。\n"
+"Output Format （输出格式） （输出格式\n"
+"Web Optimize\n"
+"Audio Codec\n"
+"Audio bit-rate （音频比特率\n"
+"Audio Channels\n"
+"Audio Rate （音频速率\n"
+"Bit per Sample （每个样本的比特数）。\n"
+"Audio Normalization （音频归一化） （音频归一化\n"
+"Time Period （时间周期\n"
+"Input Audio Map"
 
-#: videomass/vdms_panels/sequence_to_video.py:116
+#: videomass/vdms_panels/sequence_to_video.py:127
 msgid "Enable a single still image"
 msgstr "启用单一静止图像"
 
-#: videomass/vdms_panels/sequence_to_video.py:126
+#: videomass/vdms_panels/sequence_to_video.py:137
 msgid "Time interval between images (in seconds):"
-msgstr "图像之间的时间间隔 (秒)："
+msgstr ""
 
-#: videomass/vdms_panels/sequence_to_video.py:182
+#: videomass/vdms_panels/sequence_to_video.py:193
 msgid ""
 "Force original aspect ratio using\n"
 "padding rather than stretching"
-msgstr "强制使用填充而非拉伸\n来维持原始长宽比"
+msgstr ""
+"Force original aspect ratio using\n"
+"填充，而不是拉伸"
 
-#: videomass/vdms_panels/sequence_to_video.py:189
+#: videomass/vdms_panels/sequence_to_video.py:200
 msgid "Include audio file"
 msgstr "包括音频文件"
 
-#: videomass/vdms_panels/sequence_to_video.py:191
+#: videomass/vdms_panels/sequence_to_video.py:202
 msgid "Play the video until audio track finishes"
-msgstr "播放视频直到音轨结束"
+msgstr "播放视频，直到音轨结束"
 
-#: videomass/vdms_panels/sequence_to_video.py:197 videomass/vdms_panels/sequence_to_video.py:408
+#: videomass/vdms_panels/sequence_to_video.py:208 videomass/vdms_panels/sequence_to_video.py:419
 msgid "Open audio file"
 msgstr "打开音频文件"
 
-#: videomass/vdms_panels/sequence_to_video.py:210
+#: videomass/vdms_panels/sequence_to_video.py:221
 msgid "Additional arguments"
-msgstr "附加参数"
+msgstr "补充论据"
 
-#: videomass/vdms_panels/sequence_to_video.py:254
+#: videomass/vdms_panels/sequence_to_video.py:265
 #, python-brace-format
 msgid ""
 "1. Import one or more image files such as {} formats (even in mixed mode), then select one as your starting point.\n"
@@ -3316,24 +3410,9 @@ msgid ""
 "4. Run the conversion.\n"
 "\n"
 "The produced video will take the name of the selected file in the 'File List' panel and will be saved in a folder named 'Still_Images' with a sequential number, in the path you specify."
-msgstr "1. 导入一个或多个图像文件，例如 {} 格式 (可混合使用)，然后选择一个作为起点。\n\n2. 若图像的宽度和高度不同，请使用调整大小工具。只需对选择的文件运行一次；其余图像会自动调整大小以符合它。否则此步骤可省略。\n\n3. 设置图像之间的时间间隔，若勾选 '启用单一静态图像' 选项，则设置单一图像的时间长度。\n\n4. 运行转换。\n\n产生的视频会沿用 '文件列表' 面板中选择文件的名称，并保存在您指定路径下名为 'Still_Images' 且带有序号的文件夹中。"
-
-#: videomass/vdms_panels/sequence_to_video.py:423
-msgid "Open Audio File"
-msgstr "打开音频文件"
-
-#: videomass/vdms_panels/sequence_to_video.py:434
-#, python-brace-format
-msgid ""
-"Invalid file: '{}'\n"
-"\n"
-"{}"
 msgstr ""
-"无效文件：“{}”\n"
-"\n"
-"{}"
 
-#: videomass/vdms_panels/sequence_to_video.py:443
+#: videomass/vdms_panels/sequence_to_video.py:436
 #, python-brace-format
 msgid ""
 "Invalid file: '{}'\n"
@@ -3344,12 +3423,27 @@ msgstr ""
 "\n"
 "它似乎不是一个音频文件。"
 
-#: videomass/vdms_panels/sequence_to_video.py:515 videomass/vdms_panels/video_to_sequence.py:447
+#: videomass/vdms_panels/sequence_to_video.py:451
+#, python-brace-format
+msgid ""
+"Invalid file: '{}'\n"
+"\n"
+"{}"
+msgstr ""
+"无效文件：“{}”\n"
+"\n"
+"{}"
+
+#: videomass/vdms_panels/sequence_to_video.py:488
+msgid "Open Audio File"
+msgstr "打开音频文件"
+
+#: videomass/vdms_panels/sequence_to_video.py:564 videomass/vdms_panels/video_to_sequence.py:447
 #, python-brace-format
 msgid "Invalid file: '{}'"
 msgstr "无效文件：“{}”"
 
-#: videomass/vdms_panels/sequence_to_video.py:524
+#: videomass/vdms_panels/sequence_to_video.py:573
 #, python-brace-format
 msgid ""
 "File does not exist:\n"
@@ -3360,11 +3454,11 @@ msgstr ""
 "\n"
 "“{}”\n"
 
-#: videomass/vdms_panels/sequence_to_video.py:573
+#: videomass/vdms_panels/sequence_to_video.py:622
 msgid "Images need to be resized, please use Resize function."
-msgstr "图像需要调整大小，请使用调整大小功能。"
+msgstr "图片需要调整大小，请使用调整大小功能。"
 
-#: videomass/vdms_panels/sequence_to_video.py:632
+#: videomass/vdms_panels/sequence_to_video.py:681
 msgid ""
 "Items to concatenate\n"
 "Output filename\n"
@@ -3378,7 +3472,21 @@ msgid ""
 "Frame per Second (FPS)\n"
 "Still image duration\n"
 "Overall video duration"
-msgstr "要拼接的项目\n输出文件名称\n输出\n输出格式\n附加参数\n音频文件\n最短\n调整大小\n输入前\n每秒帧数 (FPS)\n静态图像持续时间\n整体视频持续时间"
+msgstr ""
+"SUMMARY\\N\n"
+"\n"
+"File to process\n"
+"Output filename\n"
+"Destination Folder\n"
+"Output Format\n"
+"Additional arguments\n"
+"Audio file/n\n"
+"Shortest\n"
+"Resizing （调整大小\n"
+"Pre-input\n"
+"Frame per Second (FPS)（每秒帧数）n\n"
+"Still image duration （静态图像时间）。\n"
+"Overall video duration （整体视频时间"
 
 #: videomass/vdms_panels/video_to_sequence.py:80
 msgid "Create thumbnails"
@@ -3435,7 +3543,7 @@ msgid ""
 "4. Start the conversion.\n"
 "\n"
 "The images produced will be saved in a folder named 'Movie_to_Pictures' with a sequential number, in the path you specify."
-msgstr "1. 选择一个已导入的视频文件或动态图像。\n\n2. (可选，建议) 若要截取特定时间片段的帧，请使用时间线编辑器 (CTRL+T) 调整 \"开始\" 和 \"结束\" 时间值，否则会截取整个文件的所有帧。\n\n3. 选择输出格式 (jpg、png、bmp)。\n\n4. 开始转换。\n\n产生的图像会保存在您指定路径下名为 'Movie_to_Pictures' 且带有序号的文件夹中。"
+msgstr ""
 
 #: videomass/vdms_panels/video_to_sequence.py:561
 msgid ""
@@ -3451,7 +3559,20 @@ msgid ""
 "Custom Arguments\n"
 "Start of segment\n"
 "Duration"
-msgstr "选择的文件\n输出格式\n输出\n速率 (fps)\n调整大小\n马赛克行\n马赛克列\n马赛克填充\n马赛克边距\n自定义参数\n片段开始\n持续时间"
+msgstr ""
+"SUMMARY\\N\n"
+"\n"
+"Selected File （选择的文件）。\n"
+"Output Format （输出格式\n"
+"Destination Folder\n"
+"Rate (fps)\n"
+"Resizing （调整大小\n"
+"Mosaic rows\n"
+"Mosaic columns\n"
+"Mosaic padding\n"
+"Mosaic margin\n"
+"Custom Arguments\n"
+"Time Period"
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:105
 msgid "Audio encoder settings, mapping and filters"
@@ -3467,7 +3588,7 @@ msgstr "索引选择："
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:152
 msgid "Map:"
-msgstr "映射："
+msgstr ""
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:191
 msgid "Normalization"
@@ -3483,18 +3604,18 @@ msgstr "目标等级："
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:297
 msgid "View statistics for maximum volume (peak level) or average volume (RMS level) in dBFS."
-msgstr "查看最大音量 (峰值电平) 或平均音量 (RMS 电平) 的统计数据，单位为 dBFS。"
+msgstr ""
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:301
 msgid "Limiter for the maximum peak level or the mean level (when switch to RMS) in dBFS. From -99.0 to +0.0; default for PEAK level is -1.0; default for RMS is -20.0"
-msgstr "dBFS 中最大峰值电平或平均电平 (切换至 RMS 时) 的限制器。从 -99.0 到 +0.0；PEAK 电平默认为 -1.0；RMS 默认为 -20.0"
+msgstr "最大峰值电平或平均电平（当切换到RMS时）的限制器，单位为dBFS。从-99.0到+0.0；PEAK电平的默认值是-1.0；RMS的默认值是-20.0"
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:308
 msgid ""
 "\"Auto\" lets FFmpeg/FFplay select the audio stream to play or process (usually the first audio stream). If the source file(s) contain only an audio track, it is recommended to always set this control to \"Auto\".\n"
 "\n"
 "\"1-16\": if a video file contains more than one audio stream, you can select a specific one, e.g., \"1\" for the first available audio stream, \"2\" for the second audio stream, and so on."
-msgstr "\"自动\" 让 FFmpeg/FFplay 选择要播放或处理的音频流 (通常是第一个音频流)。若源文件只有一条音轨，建议始终将此控件设为 \"自动\"。\n\n\"1-16\"：若视频文件包含多个音频流，您可以选择特定的流，例如 \"1\" 代表第一个可用的音频流，\"2\" 代表第二个音频流，依此类推。"
+msgstr ""
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:320
 msgid ""
@@ -3503,53 +3624,53 @@ msgid ""
 "\"All\" processes all audio streams with the properties of the one selected by the \"Index Selection\" control. Don't use \"All\" to export audio files from videos.\n"
 "\n"
 "\"Index Only\" processes only the audio stream selected by the \"Index Selection\" control and removes all others from the output video."
-msgstr "“自动”保留所有音频流，并仅处理“索引选择”控件所选择的那一个。\n\n“全部”处理所有音频流，并应用“索引选择”控件所选择者的属性。请勿使用“全部”从视频导出音频文件。\n\n“仅索引”仅处理“索引选择”控件所选择的音频流，并从输出视频中移除所有其他流。"
+msgstr ""
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:330
 msgid "Integrated Loudness Target in LUFS. From -70.0 to -5.0, default is -16.0"
-msgstr "LUFS 中的整合响度目标。从 -70.0 到 -5.0，默认为 -16.0"
+msgstr "LUFS中的综合响度目标。从-70.0到-5.0，默认为-24.0"
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:331
 msgid "Maximum True Peak in dBTP. From -1.5 to +0.0, default is -2.0"
-msgstr "dBTP 中的最大真实峰值。从 -1.5 到 +0.0，默认为 -2.0"
+msgstr "最大真实峰值，单位为dBTP。从-9.0到+0.0，默认为-2.0"
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:332
 msgid "Loudness Range Target in LUFS. From +1.0 to +20.0, default is +11.0"
-msgstr "LUFS 中的响度范围目标。从 +1.0 到 +20.0，默认为 +11.0"
+msgstr "响度范围目标（LUFS）。从+1.0到+20.0，默认为+7.0"
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:532
 #, python-brace-format
 msgid ""
 "Audio index ({0}) does not exist in the selected source file:\n"
 "\"{1}\""
-msgstr "选择的源文件中不存在音频索引 ({0})：\n\"{1}\""
+msgstr ""
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:543
 #, python-brace-format
 msgid ""
 "The source file does not contain any audio stream:\n"
 "\"{}\""
-msgstr "源文件不包含任何音频流：\n\"{}\""
+msgstr ""
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:735
 msgid "PEAK level normalization, which will produce a maximum peak level equal to the set target level."
-msgstr "PEAK 电平标准化，使最大峰值电平等于设置的目标电平。"
+msgstr "激活峰值电平正常化，这将产生一个等于设定的目标电平的最大峰值电平。"
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:737
 msgid "RMS-based normalization, which according to mean volume calculates the amount of gain to reach same average power signal."
-msgstr "基于 RMS 的标准化，依据平均音量计算增益量，以达到相同的平均功率信号。"
+msgstr "激活基于有效值的归一化，根据平均音量计算出达到相同平均功率信号的增益量。"
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:741
 msgid ""
 "Loudnorm normalization. Normalizes the perceived loudness using the \"loudnorm\" filter, which implements the EBU R128 algorithm.\n"
 "Ideal for live normalization. It produces worse results than the High-quality two-pass Loudnorm normalization, but is faster."
-msgstr "Loudnorm 标准化。使用 \"loudnorm\" 滤镜将感知响度标准化，实现 EBU R128 算法。\n非常适合实时标准化。其结果比高质量两遍 Loudnorm 标准化差，但速度较快。"
+msgstr "激活两个通道的正常化。它使用 \"loudnorm \"滤波器对感知的响度进行归一化，该滤波器实现了EBU R128算法。"
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:748
 msgid ""
 "High-quality two-pass Loudnorm normalization. Normalizes the perceived loudness using the \"loudnorm\" filter, which implements\n"
 "the EBU R128 algorithm. Ideal for postprocessing."
-msgstr "高质量两遍 Loudnorm 标准化。使用 \"loudnorm\" 滤镜将感知响度标准化，实现\nEBU R128 算法。非常适合后期处理。"
+msgstr "激活两个通道的正常化。它使用 \"loudnorm \"滤波器对感知的响度进行归一化，该滤波器实现了EBU R128算法。"
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:851
 msgid ""
@@ -3558,23 +3679,23 @@ msgid ""
 "If a video file has multiple audio streams (tracks)—for example, audio in different languages—you can choose the specific stream you want, apply normalization to it, and hear the result.\n"
 "\n"
 "You can also test audio normalization in advance on standalone audio files from your collection before starting the conversion."
-msgstr "单击时间线 (CTRL+T) 中的播放/停止按钮，聆听每个音频标准化滤镜的效果。\n\n若视频文件有多个音频流 (音轨)，例如不同语言的音频，您可以选择想要的流、对其应用标准化并聆听结果。\n\n您也可以在开始转换前，先用收藏中的独立音频文件测试音频标准化。"
+msgstr ""
 
 #: videomass/vdms_panels/miscellaneous/miscell.py:133
 msgid "Subtitle Properties"
-msgstr "字幕属性"
+msgstr ""
 
 #: videomass/vdms_panels/miscellaneous/miscell.py:137
 msgid "Subtitle Encoder"
-msgstr "字幕编码器"
+msgstr ""
 
 #: videomass/vdms_panels/miscellaneous/miscell.py:203
 msgid "Chapters and Metadata"
-msgstr "章节与元数据"
+msgstr ""
 
 #: videomass/vdms_panels/miscellaneous/miscell.py:206
 msgid "Copy Chapters"
-msgstr "复制章节"
+msgstr ""
 
 #: videomass/vdms_panels/miscellaneous/miscell.py:208
 msgid "Copy Metadata"
@@ -3585,15 +3706,15 @@ msgid ""
 "Select \"All\" to include any possible subtitle stream in the output video.\n"
 "\n"
 "Select \"1-16\" to indexing the desired subtitle stream and exclude all others, e.g \"1\" for the first available subtitle stream, \"2\" for the second subtitle stream, and so on."
-msgstr "选择“全部”以在输出视频中包含任何可能的字幕流。\n\n选择 \"1-16\" 以索引所需的字幕流并排除所有其他流，例如 \"1\" 代表第一个可用的字幕流，\"2\" 代表第二个字幕流，依此类推。"
+msgstr ""
 
 #: videomass/vdms_panels/miscellaneous/miscell.py:220
 msgid "Copy the chapter markers as is from source file."
-msgstr "从源文件依原样复制章节标记。"
+msgstr ""
 
 #: videomass/vdms_panels/miscellaneous/miscell.py:223
 msgid "Copy all incoming metadata from source file, such as audio/video tags, titles, unique marks, and so on."
-msgstr "从源文件复制所有传入的元数据，例如音频/视频标签、标题、唯一标记等。"
+msgstr ""
 
 #: videomass/vdms_panels/video_encoders/av1_aom.py:144 videomass/vdms_panels/video_encoders/av1_svt.py:245 videomass/vdms_panels/video_encoders/avc_x264.py:171 videomass/vdms_panels/video_encoders/hevc_x265.py:186 videomass/vdms_panels/video_encoders/mpeg4.py:102 videomass/vdms_panels/video_encoders/vp9_webm.py:260
 msgid "Reload"
@@ -3601,47 +3722,47 @@ msgstr "重新加载"
 
 #: videomass/vdms_panels/video_encoders/av1_aom.py:158 videomass/vdms_panels/video_encoders/av1_svt.py:256 videomass/vdms_panels/video_encoders/avc_x264.py:184 videomass/vdms_panels/video_encoders/hevc_x265.py:199 videomass/vdms_panels/video_encoders/mpeg4.py:118 videomass/vdms_panels/video_encoders/video_encodercopy.py:147 videomass/vdms_panels/video_encoders/vp9_webm.py:272
 msgid "Optimize for Web"
-msgstr "针对网页优化"
+msgstr "用于网络"
 
 #: videomass/vdms_panels/video_encoders/av1_aom.py:340 videomass/vdms_panels/video_encoders/av1_svt.py:477 videomass/vdms_panels/video_encoders/avc_x264.py:365 videomass/vdms_panels/video_encoders/hevc_x265.py:380 videomass/vdms_panels/video_encoders/mpeg4.py:267 videomass/vdms_panels/video_encoders/vp9_webm.py:472
 msgid "Reloads the selected video encoder settings. Changes will be discarded."
-msgstr "重新加载选择的视频编码器设置。变更将被舍弃。"
+msgstr ""
 
 #: videomass/vdms_panels/video_encoders/av1_aom.py:343 videomass/vdms_panels/video_encoders/avc_x264.py:400 videomass/vdms_panels/video_encoders/hevc_x265.py:409 videomass/vdms_panels/video_encoders/vp9_webm.py:475
 msgid "Constant rate factor. Lower values correspond to higher quality and greater file size. Set to -1 to disable this control."
-msgstr "固定速率因子 (CRF)。较低的数值对应较高的质量与较大的文件大小。设为 -1 以禁用此控件。"
+msgstr "恒定速率因子。较低的值=较高的质量和较大的文件尺寸。设置-1来禁用这个控制。"
 
 #: videomass/vdms_panels/video_encoders/av1_aom.py:348 videomass/vdms_panels/video_encoders/av1_svt.py:530 videomass/vdms_panels/video_encoders/vp9_webm.py:480
 msgid "Number of tile rows to use, default changes per resolution"
-msgstr "使用的图块行数，默认值随分辨率变更"
+msgstr ""
 
 #: videomass/vdms_panels/video_encoders/av1_aom.py:350 videomass/vdms_panels/video_encoders/av1_svt.py:532 videomass/vdms_panels/video_encoders/vp9_webm.py:482
 msgid "Number of tile columns to use, default changes per resolution"
-msgstr "使用的图块列数，默认值随分辨率变更"
+msgstr ""
 
 #: videomass/vdms_panels/video_encoders/av1_aom.py:352 videomass/vdms_panels/video_encoders/av1_svt.py:540 videomass/vdms_panels/video_encoders/avc_x264.py:375 videomass/vdms_panels/video_encoders/hevc_x265.py:390 videomass/vdms_panels/video_encoders/mpeg4.py:269 videomass/vdms_panels/video_encoders/vp9_webm.py:484
 msgid "Set the Group Of Picture (GOP). Set to -1 to disable this control."
-msgstr "设置图片群组 (GOP)。设为 -1 以禁用此控件。"
+msgstr "指定要使用的最小公差"
 
 #: videomass/vdms_panels/video_encoders/av1_aom.py:354 videomass/vdms_panels/video_encoders/av1_svt.py:542 videomass/vdms_panels/video_encoders/avc_x264.py:377 videomass/vdms_panels/video_encoders/hevc_x265.py:392 videomass/vdms_panels/video_encoders/mpeg4.py:271 videomass/vdms_panels/video_encoders/vp9_webm.py:486
 msgid "It can reduce the file size, but takes longer."
-msgstr "它可以减少文件大小，但花费时间较长。"
+msgstr "它可以减少文件大小，但需要更长的时间。"
 
 #: videomass/vdms_panels/video_encoders/av1_aom.py:357 videomass/vdms_panels/video_encoders/av1_svt.py:545 videomass/vdms_panels/video_encoders/avc_x264.py:380 videomass/vdms_panels/video_encoders/hevc_x265.py:395 videomass/vdms_panels/video_encoders/mpeg4.py:274 videomass/vdms_panels/video_encoders/vp9_webm.py:489
 msgid "Set minimum bitrate tolerance. Most useful in setting up a CBR encode. It is of little use otherwise. Set to -1 to disable this control."
-msgstr "设置最小比特率容许范围。在设置 CBR 编码时最有用。否则用途不大。设为 -1 以禁用此控件。"
+msgstr "指定一个最大公差。这仅与缓冲区大小一起使用。"
 
 #: videomass/vdms_panels/video_encoders/av1_aom.py:362 videomass/vdms_panels/video_encoders/av1_svt.py:550 videomass/vdms_panels/video_encoders/avc_x264.py:385 videomass/vdms_panels/video_encoders/hevc_x265.py:400 videomass/vdms_panels/video_encoders/mpeg4.py:279 videomass/vdms_panels/video_encoders/vp9_webm.py:494
 msgid "Specifies a maximum tolerance. Requires bufsize to be set. Set to -1 to disable this control."
-msgstr "指定最大容许范围。需要设置 bufsize。设为 -1 以禁用此控件。"
+msgstr "指定要使用的最小公差"
 
 #: videomass/vdms_panels/video_encoders/av1_aom.py:365 videomass/vdms_panels/video_encoders/av1_svt.py:553 videomass/vdms_panels/video_encoders/avc_x264.py:388 videomass/vdms_panels/video_encoders/hevc_x265.py:403 videomass/vdms_panels/video_encoders/mpeg4.py:282 videomass/vdms_panels/video_encoders/vp9_webm.py:497
 msgid "Set ratecontrol buffer size, which determines the variability of the output bitrate. Set to -1 to disable this control."
-msgstr "设置速率控制缓冲区大小，这决定了输出比特率的变异性。设为 -1 以禁用此控件。"
+msgstr "指定解码器的缓冲区大小，它决定了输出比特率的可变性。"
 
 #: videomass/vdms_panels/video_encoders/av1_aom.py:371 videomass/vdms_panels/video_encoders/av1_svt.py:559 videomass/vdms_panels/video_encoders/avc_x264.py:406 videomass/vdms_panels/video_encoders/hevc_x265.py:415 videomass/vdms_panels/video_encoders/mpeg4.py:308 videomass/vdms_panels/video_encoders/vp9_webm.py:503
 msgid "Specifies the target (average) bit rate for the encoder to use. Higher value = higher quality. Set -1 to disable this control."
-msgstr "指定编码器使用的目标 (平均) 比特率。数值越高 = 质量越高。设为 -1 以禁用此控件。"
+msgstr "指定编码器要使用的目标（平均）比特率。更高的值=更高的质量。设置-1来禁用这个控制。"
 
 #: videomass/vdms_panels/video_encoders/av1_aom.py:376 videomass/vdms_panels/video_encoders/av1_svt.py:564 videomass/vdms_panels/video_encoders/avc_x264.py:411 videomass/vdms_panels/video_encoders/hevc_x265.py:420 videomass/vdms_panels/video_encoders/mpeg4.py:313 videomass/vdms_panels/video_encoders/video_encodercopy.py:188 videomass/vdms_panels/video_encoders/vp9_webm.py:508
 msgid "Video width and video height ratio."
@@ -3649,15 +3770,15 @@ msgstr "视频宽度和视频高度的比例。"
 
 #: videomass/vdms_panels/video_encoders/av1_aom.py:379 videomass/vdms_panels/video_encoders/av1_svt.py:567 videomass/vdms_panels/video_encoders/avc_x264.py:414 videomass/vdms_panels/video_encoders/hevc_x265.py:423 videomass/vdms_panels/video_encoders/mpeg4.py:316 videomass/vdms_panels/video_encoders/vp9_webm.py:511
 msgid "Frame rate (frames per second). Frames repeat a given number of times per second. In some countries this is 30 for NTSC, other countries (like Italy) use 25 for PAL"
-msgstr "帧率 (每秒帧数)。帧每秒重复特定次数。在某些国家 NTSC 为 30，其他国家 (如意大利) PAL 使用 25"
+msgstr "每秒钟重复一定数量的帧。在一些国家，NTSC是30，其他国家（如意大利）PAL是25。"
 
 #: videomass/vdms_panels/video_encoders/av1_aom.py:385
 msgid "Quality/Speed ratio modifier. CPU Used sets how efficient the compression will be. Lower values mean slower encoding with better quality, and vice-versa. Valid values are from 0 to 8 inclusive."
-msgstr "质量/速度比率修饰符。CPU 使用率设置压缩效率。较低的数值表示编码较慢但质量较好，反之亦然。有效数值为 0 到 8 (含)。"
+msgstr ""
 
 #: videomass/vdms_panels/video_encoders/av1_aom.py:392
 msgid "Quality and compression efficiency vs speed trade-off. \"good\" is the default and recommended for most applications; \"realtime\" is recommended for live/fast encoding (live streaming, video conferencing, etc); \"allintra\" for All Intra encoding."
-msgstr "质量与压缩效率 vs 速度的权衡。\"good\" 是默认值，推荐大多数应用程序使用；\"realtime\" 推荐用于实时/快速编码 (直播流、视频会议等)；\"allintra\" 用于全帧内编码。"
+msgstr "\"good \"是默认的，推荐用于大多数应用；\"best \"是推荐的，如果你有很多时间并希望获得最好的压缩效率；\"realtime \"是推荐用于实时/快速编码"
 
 #: videomass/vdms_panels/video_encoders/av1_aom.py:401
 msgid ""
@@ -3666,7 +3787,7 @@ msgid ""
 "To enable fast decoding performance, also set tiles (i.e. Tile Columns 4 and Tile Rows 1 or Tile Columns 2 and Tile Rows 2 for 4 tiles).\n"
 "\n"
 "Enabling Row Multi-Threading is only faster when the CPU has more threads than the number of encoded tiles."
-msgstr "行多线程启用基于行的多线程，可最大化 CPU 使用率。\n\n若要启用快速解码性能，也请设置图块 (例如图块列 4 与图块行 1，或图块列 2 与图块行 2，共 4 个图块)。\n\n只有当 CPU 的线程数多于编码图块数时，启用行多线程才会比较快。"
+msgstr ""
 
 #: videomass/vdms_panels/video_encoders/av1_svt.py:480
 msgid ""
@@ -3677,7 +3798,7 @@ msgid ""
 "Presets between 7 and 12 are used for fast and real-time encoding.\n"
 "\n"
 "Preset 13 is even faster but not intended for direct human consumption--it can be used, for example, as a per-scene quality metric in VOD applications. One should use the lowest preset that is tolerable."
-msgstr "预设 1-3 代表极高效率，用于编码时间不重要，但结果视频文件的质量/大小至关重要时。\n\n预设 4-6 通常为家庭爱好者使用，因为它们代表效率与合理计算时间的平衡。\n\n预设 7 到 12 用于快速与实时编码。\n\n预设 13 更快，但不适合直接供人观看——例如可用作 VOD 应用程序中的每场景质量指标。应使用可容忍的最低预设。"
+msgstr ""
 
 #: videomass/vdms_panels/video_encoders/av1_svt.py:493
 msgid ""
@@ -3688,7 +3809,7 @@ msgid ""
 "Lower CRF values retain more detail at the cost of larger file sizes. A good starting point for 1080p video is 30.\n"
 "\n"
 "Set to -1 to disable this control."
-msgstr "固定速率因子 (CRF)。此参数控制质量/大小的权衡。\n\n较高的 CRF 数值会导致最终输出占用较少空间，但开始失去细节。\n\n较低的 CRF 数值会保留更多细节，代价是文件较大。1080p 视频的一个良好起点是 30。\n\n设为 -1 以禁用此控件。"
+msgstr ""
 
 #: videomass/vdms_panels/video_encoders/av1_svt.py:502
 msgid ""
@@ -3701,50 +3822,50 @@ msgid ""
 "For 2D animation, lower values in the range of 4-6 are often appropriate. \n"
 "\n"
 "If the source video does not have natural grain, this parameter can be set to -1 to disable it or at least 0."
-msgstr "“底片颗粒”参数允许 SVT-AV1 检测并删除源视频中的底片颗粒，并以相同特性的合成颗粒取代，从而显著节省比特率。\n\n对于具有正常颗粒量的实景视频，数值 8 是一个合理的起点。\n\n范围 10-15 的较高数值可针对具有大量自然颗粒的视频更积极地使用此技术。\n\n对于 2D 动画，范围 4-6 的较低数值通常很合适。\n\n如果源视频没有自然颗粒，此参数可设为 -1 以禁用，或至少设为 0。"
+msgstr ""
 
 #: videomass/vdms_panels/video_encoders/av1_svt.py:516
 msgid ""
 "If enabled, the \"Film Grain Denoiser\" option can mitigate the detail removal caused by high \"Film Grain\" values required to preserve the look of very grainy films\n"
 "\n"
 "By default, the denoised frames are passed to be encoded as the final pictures, enabling this feature will lead to the original frames to be used instead. "
-msgstr "若启用，“底片颗粒去噪器”选项可减轻因保留高颗粒感视频外观所需的高“底片颗粒”数值所造成的细节移除\n\n默认情况下，降噪后的帧会被传递编码为最终图片，启用此功能将导致改用原始帧。"
+msgstr ""
 
 #: videomass/vdms_panels/video_encoders/av1_svt.py:525
 msgid "Enables encoder optimization to produce faster (less CPU intensive) bit streams to decode, similar to the fastdecode tuning in x264 and x265."
-msgstr "启用编码器优化以产生解码速度更快 (较不消耗 CPU) 的比特流，类似于 x264 与 x265 中的 fastdecode 调整。"
+msgstr ""
 
 #: videomass/vdms_panels/video_encoders/av1_svt.py:534 videomass/vdms_panels/video_encoders/avc_x264.py:369 videomass/vdms_panels/video_encoders/hevc_x265.py:384
 msgid "Set profile restrictions"
-msgstr "设置配置文件限制"
+msgstr ""
 
 #: videomass/vdms_panels/video_encoders/av1_svt.py:536 videomass/vdms_panels/video_encoders/avc_x264.py:371 videomass/vdms_panels/video_encoders/hevc_x265.py:386
 msgid "Specify level for a selected profile"
-msgstr "指定选择配置文件的等级"
+msgstr "删除所选配置文件"
 
 #: videomass/vdms_panels/video_encoders/av1_svt.py:538 videomass/vdms_panels/video_encoders/avc_x264.py:373 videomass/vdms_panels/video_encoders/hevc_x265.py:388
 msgid "Tune the encoding params"
-msgstr "调整编码参数"
+msgstr ""
 
 #: videomass/vdms_panels/video_encoders/avc_x264.py:367 videomass/vdms_panels/video_encoders/hevc_x265.py:382
 msgid "Set the encoding preset (default \"medium\")"
-msgstr "设置编码预设 (默认 \"medium\")"
+msgstr ""
 
 #: videomass/vdms_panels/video_encoders/avc_x264.py:394
 msgid "specifies the target (average) bit rate for the encoder to use. Higher value = higher quality. Set -1 to disable this control."
-msgstr "指定编码器使用的目标 (平均) 比特率。数值越高 = 质量越高。设为 -1 以禁用此控件。"
+msgstr "指定编码器要使用的目标（平均）比特率。更高的值=更高的质量。设置-1来禁用这个控制。"
 
 #: videomass/vdms_panels/video_encoders/mpeg4.py:288
 msgid "Variable Bit Rate. From 0-30, with 1 being highest quality/largest filesize and 30 being the lowest quality/smallest filesize. Set to -1 to disable this control."
-msgstr "变动比特率 (VBR)。从 0-30，1 为最高质量/最大文件大小，30 为最低质量/最小文件大小。设为 -1 以禁用此控件。"
+msgstr ""
 
 #: videomass/vdms_panels/video_encoders/mpeg4.py:295 videomass/vdms_panels/video_encoders/video_encodercopy.py:191
 msgid "Frames repeat a given number of times per second. In some countries this is 30 for NTSC, other countries (like Italy) use 25 for PAL"
-msgstr "帧每秒重复特定次数。在某些国家 NTSC 为 30，其他国家 (如意大利) PAL 使用 25"
+msgstr "每秒钟重复一定数量的帧。在一些国家，NTSC是30，其他国家（如意大利）PAL是25。"
 
 #: videomass/vdms_panels/video_encoders/mpeg4.py:301
 msgid "The default FourCC stored in an MPEG-4-coded file will be FMP4. If you want a different FourCC, set this option to xvid to force the FourCC xvid to be stored as the video FourCC rather than the default."
-msgstr "保存在 MPEG-4 编码文件中的默认 FourCC 为 FMP4。如果您想要不同的 FourCC，请将此选项设为 xvid，以强制保存 FourCC xvid 为视频 FourCC，而非默认值。"
+msgstr ""
 
 #: videomass/vdms_panels/video_encoders/video_encodercopy.py:224
 msgid "Copy Video Codec"
@@ -3768,7 +3889,7 @@ msgid ""
 "The Media target you just selected will only allow you to export files as audio tracks.\n"
 "You can then process audio source files only or extract indexed audio streams on\n"
 "video files."
-msgstr "您刚选择的媒体目标仅允许您将文件导出为音轨。\n您只能处理音频源文件，或截取视频文件上的\n索引音频流。"
+msgstr ""
 
 #: videomass/vdms_panels/video_encoders/vp9_webm.py:517
 msgid ""
@@ -3781,7 +3902,7 @@ msgid ""
 "4 or 5 will turn off rate distortion optimization, having even more of an impact on quality.\n"
 "\n"
 "When the Quality is set to realtime, the available values for Speed are 0 to 8."
-msgstr "速度设置压缩效率。\n\n当质量参数为 \"good\" 或 \"best\" 时，速度数值可设为 0 到 5 之间。\n\n使用 1 或 2 会增加编码速度，但会对质量与速率控制准确度产生一些影响。\n\n4 或 5 会关闭速率失真优化，对质量产生更大的影响。\n\n当质量设为 realtime 时，速度的可用数值为 0 到 8。"
+msgstr ""
 
 #: videomass/vdms_panels/video_encoders/vp9_webm.py:528
 msgid ""
@@ -3792,13 +3913,17 @@ msgid ""
 "\"best\" is recommended if you have lots of time and want the best compression efficiency;\n"
 "\n"
 "\"realtime\" is recommended for live / fast encoding."
-msgstr "花费在编码的时间。\n\n\"good\" 是默认值，推荐大多数应用程序使用；\n\n\"best\" 推荐给您有大量时间且想要最佳压缩效率的情况；\n\n\"realtime\" 推荐用于直播 / 快速编码。"
+msgstr "\"good \"是默认的，推荐用于大多数应用；\"best \"是推荐的，如果你有很多时间并希望获得最好的压缩效率；\"realtime \"是推荐用于实时/快速编码"
 
 #: videomass/vdms_panels/video_encoders/vp9_webm.py:536
 msgid ""
 "If enabled, adds support for row based multithreading which greatly enhances the number of threads the encoder can utilise. This improves encoding speed significantly on systems that are otherwise underutilised when encoding VP9. Since the amount of additional threads depends on the number of \"tiles\", which itself depends on the video resolution, encoding higher resolution videos will see a "
 "larger performance improvement."
-msgstr "若启用，将加入对基于行的多线程支持，这会大幅提升编码器可利用的线程数量。这在编码 VP9 时，可显著改善原本未充分利用的系统上的编码速度。由于额外线程的数量取决于“图块”数量，而图块数量又取决于视频分辨率，因此编码较高分辨率的视频将会看到较大的性能改善。"
+msgstr ""
+
+#: videomass/vdms_utils/media_stream_utils.py:98 videomass/vdms_utils/media_stream_utils.py:125
+msgid "Unknown"
+msgstr ""
 
 #: videomass/vdms_utils/presets_manager_utils.py:48
 #, python-brace-format
@@ -3807,7 +3932,7 @@ msgstr "只支持（{0}）格式，不支持（{1}）"
 
 #: videomass/vdms_utils/presets_manager_utils.py:50
 msgid "File formats not supported by the selected profile"
-msgstr "选择的配置文件不支持文件格式"
+msgstr "选定配置文件的第一遍"
 
 #: videomass/vdms_utils/presets_manager_utils.py:54
 msgid "Warning"
@@ -3818,7 +3943,10 @@ msgid ""
 "No presets found.\n"
 "\n"
 "Possible solution: open the Presets Manager panel, go to the presets column and try to click the \"Restore all...\" button"
-msgstr "找不到预设。\n\n可能的解决方案：打开 [预设管理器] 面板，转到预设栏，尝试单击 [全部还原...] 按钮"
+msgstr ""
+"No presets found.\n"
+"\n"
+"可能的解决方案：打开预设管理器面板，进入预设栏，尝试点击 \"恢复所有... \"按钮"
 
 #: videomass/vdms_utils/queue_utils.py:63
 msgid "Import queue file"
@@ -3831,7 +3959,7 @@ msgid ""
 "«{0}»\n"
 "\n"
 "Cannot contain multiple occurrences in `destination` keys value."
-msgstr "错误：加载队列文件时发现无效数据。\n«{0}»\n\n`destination` 键值中不能包含多次出现。"
+msgstr ""
 
 #: videomass/vdms_utils/queue_utils.py:143
 msgid "Videomass - Add Items to Queue"
@@ -3841,11 +3969,11 @@ msgstr "Videomass - 向队列添加项"
 msgid ""
 "Multiple items with identical names and destination paths cannot coexist.\n"
 "Please choose one of the following actions:"
-msgstr "具有相同名称与输出路径的多个项目无法共存。\n请选择以下动作之一："
+msgstr ""
 
 #: videomass/vdms_utils/queue_utils.py:150
 msgid "Replace occurrences with items from the imported queue."
-msgstr "使用导入队列中的项目取代出现的项目。"
+msgstr ""
 
 #: videomass/vdms_utils/queue_utils.py:151
 msgid "Add only the currently missing items to the queue."
@@ -3854,3 +3982,4 @@ msgstr "仅添加当前没有的项到队列。"
 #: videomass/vdms_utils/queue_utils.py:152
 msgid "Remove the current queue and replace it with the imported one."
 msgstr "移除当前队列并用导入的队列替换它。"
+
