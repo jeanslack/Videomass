@@ -7,7 +7,7 @@ Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
 Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Nov.01.2026
-Code checker: flake8, pylint, ruff
+Code checker: ruff
 
 This file is part of Videomass.
 
@@ -58,16 +58,11 @@ def show_about_dlg(parent, videomass_icon, aboutrel=about_app):
     info.AddDocWriter("Gianluca Pernigotto <jeanlucperni@gmail.com>")
 
     info.AddTranslator("AbdEl-Rahman Mohammed Hassan https://github.com/vfggf95565 (ar_SA)")
-    info.AddTranslator("mountaa - https://github.com/mountaa (ar_SA)")
     info.AddTranslator("schenklklopfer <@schenklklopfer> (de_DE)")
     info.AddTranslator("katnatek from blogdrake https://www.blogdrake.net/ (es_ES)")
-    info.AddTranslator("mountaa https://github.com/mountaa (es_ES)")
     info.AddTranslator("katnatek from blogdrake https://www.blogdrake.net/ (es_CU)")
-    info.AddTranslator("mountaa https://github.com/mountaa (es_CU)")
     info.AddTranslator("katnatek from blogdrake https://www.blogdrake.net/ (es_MX)")
-    info.AddTranslator("mountaa https://github.com/mountaa (es_MX)")
     info.AddTranslator("Phil Aug <philiaug@live.fr> (fr_FR)")
-    info.AddTranslator("mountaa https://github.com/mountaa (fr_FR)")
     info.AddTranslator("Gianluca Pernigotto <jeanlucperni@gmail.com> (it_IT)")
     info.AddTranslator("bovirus https://github.com/bovirus (it_IT)")
     info.AddTranslator("coolvitto https://github.com/coolvitto (ja_JP)")
@@ -78,7 +73,6 @@ def show_about_dlg(parent, videomass_icon, aboutrel=about_app):
     info.AddTranslator("Olesya Gerasimenko <goa@altlinux.org> (ru_RU)")
     info.AddTranslator("MaiJZ https://github.com/maijz128 (zh_CN)")
     info.AddTranslator("Peter Dave Hello <hsu@peterdavehello.org> (zh_TW)")
-    info.AddTranslator("mountaa https://github.com/mountaa (zh_TW)")
     info.SetArtists(
         [
             "WxPython Phoenix <wxpython-users@googlegroups.com>",

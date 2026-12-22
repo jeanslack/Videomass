@@ -7,6 +7,11 @@ License: GPL3
 Change Log:
 
 +------------------------------------+
+Tue, 22 December 2026 v6.1.41
+
+  * Fixed insane line length in translation files issue #471
+
++------------------------------------+
 Mon, 21 December 2026 v6.1.40
 
   * Icon themes automatically set the appropriate color scheme based on whether

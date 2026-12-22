@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Videomass 6.1.20\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-17 20:59+0100\n"
-"PO-Revision-Date: 2026-11-30 16:02+0100\n"
+"POT-Creation-Date: 2026-12-22 10:30+0100\n"
+"PO-Revision-Date: 2026-12-22 10:23+0100\n"
 "Last-Translator: Olesya Gerasimenko <goa@altlinux.org>\n"
 "Language: ru_RU\n"
 "Language-Team: Basealt Translation Team\n"
@@ -91,7 +91,7 @@ msgid "Videomass - RAW Commands"
 msgstr "Videomass — Команды RAW"
 
 #: videomass/vdms_dialogs/avconv_cmd_line.py:68 videomass/vdms_dialogs/ffmpeg_help.py:196 videomass/vdms_dialogs/filter_scale.py:81 videomass/vdms_dialogs/shownormlist.py:98 videomass/vdms_dialogs/shownormlist.py:111 videomass/vdms_dialogs/shownormlist.py:124 videomass/vdms_miniframes/timeline.py:362 videomass/vdms_panels/audio_encoders/acodecs.py:165 videomass/vdms_panels/av_conversions.py:261
-#: videomass/vdms_panels/concatenate.py:123 videomass/vdms_panels/sequence_to_video.py:104 videomass/vdms_panels/video_to_sequence.py:71
+#: videomass/vdms_panels/concatenate.py:123 videomass/vdms_panels/sequence_to_video.py:115 videomass/vdms_panels/video_to_sequence.py:71
 msgid "?"
 msgstr "?"
 
@@ -206,11 +206,11 @@ msgstr "FFprobe   ...не найдено!"
 msgid "FFplay   ...not found !"
 msgstr "FFplay   ...не найдено!"
 
-#: videomass/vdms_dialogs/ffmpeg_conf.py:209 videomass/vdms_panels/sequence_to_video.py:625 videomass/vdms_panels/video_to_sequence.py:541
+#: videomass/vdms_dialogs/ffmpeg_conf.py:209 videomass/vdms_panels/sequence_to_video.py:674 videomass/vdms_panels/video_to_sequence.py:541
 msgid "Enabled"
 msgstr "Включено"
 
-#: videomass/vdms_dialogs/ffmpeg_conf.py:220 videomass/vdms_panels/av_conversions.py:963 videomass/vdms_panels/sequence_to_video.py:625 videomass/vdms_panels/video_to_sequence.py:545
+#: videomass/vdms_dialogs/ffmpeg_conf.py:220 videomass/vdms_panels/av_conversions.py:963 videomass/vdms_panels/sequence_to_video.py:674 videomass/vdms_panels/video_to_sequence.py:545
 msgid "Disabled"
 msgstr "Отключено"
 
@@ -959,11 +959,11 @@ msgstr "Невозможно открыть буфер обмена на вкл�
 msgid "Where do you prefer to save your transcodes?"
 msgstr "Где вы предпочитаете сохранять перекодировки?"
 
-#: videomass/vdms_dialogs/preferences.py:104 videomass/vdms_dialogs/preferences.py:132 videomass/vdms_dialogs/preferences.py:154 videomass/vdms_dialogs/preferences.py:164 videomass/vdms_dialogs/preferences.py:174 videomass/vdms_panels/filedrop.py:392
+#: videomass/vdms_dialogs/preferences.py:104 videomass/vdms_dialogs/preferences.py:132 videomass/vdms_dialogs/preferences.py:154 videomass/vdms_dialogs/preferences.py:164 videomass/vdms_dialogs/preferences.py:174 videomass/vdms_panels/filedrop.py:363
 msgid "Change"
 msgstr "Изменить"
 
-#: videomass/vdms_dialogs/preferences.py:106 videomass/vdms_panels/audiocuesplit.py:343 videomass/vdms_panels/audiocuesplit.py:699 videomass/vdms_panels/av_conversions.py:957 videomass/vdms_panels/filedrop.py:617 videomass/vdms_panels/presets_manager.py:987
+#: videomass/vdms_dialogs/preferences.py:106 videomass/vdms_panels/audiocuesplit.py:343 videomass/vdms_panels/audiocuesplit.py:701 videomass/vdms_panels/av_conversions.py:957 videomass/vdms_panels/filedrop.py:588 videomass/vdms_panels/presets_manager.py:987
 msgid "Same destination paths as source files"
 msgstr "Те же пути назначения, что и у исходных файлов"
 
@@ -1190,7 +1190,6 @@ msgid "Choose Destination"
 msgstr "Выберите папку назначения"
 
 #: videomass/vdms_dialogs/preferences.py:702
-#, fuzzy
 msgid "Incorrect assignment suffix"
 msgstr "Неполные данные профиля"
 
@@ -1273,7 +1272,7 @@ msgstr ""
 "Импортировать\n"
 "файл очереди"
 
-#: videomass/vdms_dialogs/queuedlg.py:79 videomass/vdms_panels/filedrop.py:381
+#: videomass/vdms_dialogs/queuedlg.py:79 videomass/vdms_panels/filedrop.py:352
 msgid "Destination file name"
 msgstr "Имя файла назначения"
 
@@ -1422,7 +1421,7 @@ msgstr "Выберите файл журнала"
 msgid "Are you sure you want to clear the selected log file?"
 msgstr "Действительно удалить выбранный файл журнала?"
 
-#: videomass/vdms_dialogs/showlogs.py:169 videomass/vdms_dialogs/wizard_dlg.py:292 videomass/vdms_io/checkup.py:130 videomass/vdms_main/controllers/queue_ctrl.py:47 videomass/vdms_main/controllers/queue_ctrl.py:104 videomass/vdms_main/controllers/services_ctrl.py:116 videomass/vdms_panels/audiocuesplit.py:649 videomass/vdms_panels/presets_manager.py:298 videomass/vdms_panels/presets_manager.py:496
+#: videomass/vdms_dialogs/showlogs.py:169 videomass/vdms_dialogs/wizard_dlg.py:292 videomass/vdms_io/checkup.py:130 videomass/vdms_main/controllers/queue_ctrl.py:47 videomass/vdms_main/controllers/queue_ctrl.py:104 videomass/vdms_main/controllers/services_ctrl.py:116 videomass/vdms_panels/audiocuesplit.py:651 videomass/vdms_panels/presets_manager.py:298 videomass/vdms_panels/presets_manager.py:496
 #: videomass/vdms_panels/presets_manager.py:546 videomass/vdms_panels/presets_manager.py:602 videomass/vdms_panels/presets_manager.py:641 videomass/vdms_panels/presets_manager.py:721 videomass/vdms_panels/presets_manager.py:750 videomass/vdms_panels/presets_manager.py:830 videomass/vdms_panels/presets_manager.py:865
 msgid "Please confirm"
 msgstr "Пожалуйста, подтвердите"
@@ -1687,12 +1686,10 @@ msgid "Finish"
 msgstr "Завершено"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:56
-#, fuzzy
 msgid "Audio CD Informations"
 msgstr "Информация"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:56
-#, fuzzy
 msgid "No track selected (?)"
 msgstr "Сделать резервную копию выбранного пресета"
 
@@ -1702,17 +1699,14 @@ msgid "Edit tag on track {}"
 msgstr ""
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:73 videomass/vdms_panels/audiocuesplit.py:306
-#, fuzzy
 msgid "Author"
 msgstr "Авто"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:78
-#, fuzzy
 msgid "Album Name"
 msgstr "Имя файла"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:88 videomass/vdms_panels/audiocuesplit.py:307
-#, fuzzy
 msgid "Title"
 msgstr "Субтитры"
 
@@ -1721,7 +1715,6 @@ msgid "Genre"
 msgstr ""
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:102
-#, fuzzy
 msgid "Date"
 msgstr "После"
 
@@ -1730,7 +1723,6 @@ msgid "Disc ID"
 msgstr ""
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:113
-#, fuzzy
 msgid "Comment"
 msgstr "Центр"
 
@@ -1738,35 +1730,24 @@ msgstr "Центр"
 msgid "Apply album-level tags globally to all tracks"
 msgstr ""
 
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:133 videomass/vdms_panels/audiocuesplit.py:210
+#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:127 videomass/vdms_panels/audiocuesplit.py:210
 msgid "Apply"
 msgstr ""
 
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:198
+#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:189
 #, python-brace-format
 msgid "Edit tag on track {} (EDITED)*"
 msgstr ""
 
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:203
-msgid "Not yet implemented"
-msgstr ""
-
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:204
-#, fuzzy
-msgid "Videomass - Information"
-msgstr "Videomass — Выход!"
-
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:212
+#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:194
 msgid "Do you really want to retag the entire album?"
 msgstr ""
 
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:214
-#, fuzzy
+#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:196
 msgid "Do you really want to retag the selected audio track?"
 msgstr "Действительно удалить выбранный файл журнала?"
 
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:218
-#, fuzzy
+#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:200
 msgid "Videomass - Confirm"
 msgstr "Videomass — Преобразование аудио и видео"
 
@@ -1774,7 +1755,7 @@ msgstr "Videomass — Преобразование аудио и видео"
 msgid "Not found"
 msgstr "Не найдено"
 
-#: videomass/vdms_io/checkup.py:79 videomass/vdms_io/checkup.py:112 videomass/vdms_panels/filedrop.py:312
+#: videomass/vdms_io/checkup.py:79 videomass/vdms_io/checkup.py:112 videomass/vdms_panels/filedrop.py:283
 msgid "Error list"
 msgstr "Список ошибок"
 
@@ -1800,7 +1781,6 @@ msgid ""
 msgstr ""
 
 #: videomass/vdms_io/checkup.py:111
-#, fuzzy
 msgid "Same as input"
 msgstr "Так же, как источник"
 
@@ -1866,7 +1846,6 @@ msgid "Import files"
 msgstr "Импортировать файлы"
 
 #: videomass/vdms_main/main_frame.py:640
-#, fuzzy
 msgid ""
 "Some changes require restarting the application.\n"
 "\n"
@@ -1877,7 +1856,7 @@ msgstr "Некоторые изменения требуют перезапус�
 msgid "Restart Videomass?"
 msgstr "Перезапустить Videomass?"
 
-#: videomass/vdms_main/main_frame.py:839 videomass/vdms_miniframes/timeline.py:464 videomass/vdms_panels/audio_encoders/acodecs.py:501 videomass/vdms_panels/av_conversions.py:604 videomass/vdms_panels/av_conversions.py:995 videomass/vdms_panels/filedrop.py:630 videomass/vdms_panels/sequence_to_video.py:310 videomass/vdms_panels/video_to_sequence.py:338
+#: videomass/vdms_main/main_frame.py:839 videomass/vdms_miniframes/timeline.py:464 videomass/vdms_panels/audio_encoders/acodecs.py:501 videomass/vdms_panels/av_conversions.py:604 videomass/vdms_panels/av_conversions.py:995 videomass/vdms_panels/filedrop.py:601 videomass/vdms_panels/sequence_to_video.py:321 videomass/vdms_panels/video_to_sequence.py:338
 msgid "Have to select an item in the file list first"
 msgstr "Сначала необходимо выбрать элемент в списке файлов"
 
@@ -1945,7 +1924,6 @@ msgid "Please wait, retrieving information..."
 msgstr ""
 
 #: videomass/vdms_main/controllers/services_ctrl.py:149 videomass/vdms_main/controllers/services_ctrl.py:210
-#, fuzzy
 msgid "Videomass - Checking for updates"
 msgstr "Videomass — Выход!"
 
@@ -1960,7 +1938,6 @@ msgid "Installed release v{0}. No new updates found."
 msgstr "Установлен выпуск v{0}. Обновлений не обнаружено."
 
 #: videomass/vdms_main/controllers/services_ctrl.py:176
-#, fuzzy
 msgid "Videomass - Checking the latest news"
 msgstr "Videomass — Список файлов"
 
@@ -2048,7 +2025,7 @@ msgstr "Полностью выйти из приложения"
 msgid "File"
 msgstr "Файл"
 
-#: videomass/vdms_main/ui/menu_bar.py:86 videomass/vdms_panels/filedrop.py:447
+#: videomass/vdms_main/ui/menu_bar.py:86 videomass/vdms_panels/filedrop.py:418
 msgid "Rename selected file\tCtrl+R"
 msgstr "Переименовать выбранный файл\tCtrl+R"
 
@@ -2056,7 +2033,7 @@ msgstr "Переименовать выбранный файл\tCtrl+R"
 msgid "Rename the destination of the selected file"
 msgstr "Переименовать место назначения выбранного файла"
 
-#: videomass/vdms_main/ui/menu_bar.py:92 videomass/vdms_panels/filedrop.py:448
+#: videomass/vdms_main/ui/menu_bar.py:92 videomass/vdms_panels/filedrop.py:419
 msgid "Batch rename files\tCtrl+B"
 msgstr "Пакетное переименование файлов\tCtrl+B"
 
@@ -2064,7 +2041,7 @@ msgstr "Пакетное переименование файлов\tCtrl+B"
 msgid "Numerically renames the destination of all items in the list"
 msgstr "Числовое переименование места назначения всех элементов в списке"
 
-#: videomass/vdms_main/ui/menu_bar.py:99 videomass/vdms_panels/filedrop.py:450
+#: videomass/vdms_main/ui/menu_bar.py:99 videomass/vdms_panels/filedrop.py:421
 msgid "Remove selected entry\tDEL"
 msgstr "Удалить выбранный файл\tDEL"
 
@@ -2072,7 +2049,7 @@ msgstr "Удалить выбранный файл\tDEL"
 msgid "Remove the selected file from the list"
 msgstr "Удалить выбранный файл из списка"
 
-#: videomass/vdms_main/ui/menu_bar.py:103 videomass/vdms_panels/filedrop.py:451
+#: videomass/vdms_main/ui/menu_bar.py:103 videomass/vdms_panels/filedrop.py:422
 msgid "Clear list\tShift+DEL"
 msgstr "Очистить список\tShift+DEL"
 
@@ -2281,88 +2258,86 @@ msgid "Go to the «From Movie to Pictures» panel"
 msgstr "Перейти на панель «Картинки из фильма»"
 
 #: videomass/vdms_main/ui/menu_bar.py:301
-#, fuzzy
 msgid "Audio CUE splitter\tCtrl+Shift+C"
 msgstr "Начальная панель\tCtrl+Shift+H"
 
 #: videomass/vdms_main/ui/menu_bar.py:302
-#, fuzzy
 msgid "Go to the «Audio CUE splitter» panel"
 msgstr "Перейти на «Начальная панель»"
 
-#: videomass/vdms_main/ui/menu_bar.py:307
+#: videomass/vdms_main/ui/menu_bar.py:311
 msgid "Output monitor\tCtrl+Shift+O"
 msgstr "Выходной монитор\tCtrl+Shift+O"
 
-#: videomass/vdms_main/ui/menu_bar.py:308
+#: videomass/vdms_main/ui/menu_bar.py:312
 msgid "Keeps track of the output for debugging errors"
 msgstr "Отслеживает вывод для отладки ошибок"
 
-#: videomass/vdms_main/ui/menu_bar.py:310
+#: videomass/vdms_main/ui/menu_bar.py:314
 msgid "Go"
 msgstr "Переход"
 
-#: videomass/vdms_main/ui/menu_bar.py:338
+#: videomass/vdms_main/ui/menu_bar.py:341
 msgid "User guide"
 msgstr "Руководство пользователя"
 
-#: videomass/vdms_main/ui/menu_bar.py:344
+#: videomass/vdms_main/ui/menu_bar.py:347
 msgid "System version"
 msgstr "Версия системы"
 
-#: videomass/vdms_main/ui/menu_bar.py:345
+#: videomass/vdms_main/ui/menu_bar.py:348
 msgid "Get version about your operating system, version of Python and wxPython."
 msgstr "Получить версию вашей операционной системы, версию Python и wxPython"
 
-#: videomass/vdms_main/ui/menu_bar.py:348
+#: videomass/vdms_main/ui/menu_bar.py:351
 msgid "Show log files\tCtrl+L"
 msgstr "Показать файлы журнала\tCtrl+L"
 
-#: videomass/vdms_main/ui/menu_bar.py:348
+#: videomass/vdms_main/ui/menu_bar.py:351
 msgid "Viewing log messages"
 msgstr "Просмотр сообщений журнала"
 
-#: videomass/vdms_main/ui/menu_bar.py:350
+#: videomass/vdms_main/ui/menu_bar.py:353
 msgid "Issue tracker"
 msgstr "Сообщить о проблеме"
 
-#: videomass/vdms_main/ui/menu_bar.py:353
+#: videomass/vdms_main/ui/menu_bar.py:356
 msgid "Contribute to the project"
 msgstr "Внести свой вклад в проект"
 
-#: videomass/vdms_main/ui/menu_bar.py:358
+#: videomass/vdms_main/ui/menu_bar.py:361
 msgid "Sponsor this project"
 msgstr "Спонсировать этот проект"
 
-#: videomass/vdms_main/ui/menu_bar.py:359
+#: videomass/vdms_main/ui/menu_bar.py:362
 msgid "Become a developer supporter"
 msgstr "Поддержать разработчиков"
 
-#: videomass/vdms_main/ui/menu_bar.py:361
+#: videomass/vdms_main/ui/menu_bar.py:364
 msgid "Donate now ❤️"
 msgstr "Сделать пожертвование"
 
-#: videomass/vdms_main/ui/menu_bar.py:361
+#: videomass/vdms_main/ui/menu_bar.py:364
 msgid "Donate to the Videomass project."
 msgstr "Сделать пожертвование на развитие проекта Videomass"
 
-#: videomass/vdms_main/ui/menu_bar.py:364
+#: videomass/vdms_main/ui/menu_bar.py:367
 msgid "Other projects by the developer"
 msgstr "Другие проекты разработчика"
 
-#: videomass/vdms_main/ui/menu_bar.py:388
+#: videomass/vdms_main/ui/menu_bar.py:391
 msgid "About Videomass"
 msgstr "Информация о Videomass"
 
-#: videomass/vdms_main/ui/menu_bar.py:391
+#: videomass/vdms_main/ui/menu_bar.py:394
 msgid "Check for newer version"
 msgstr "Проверить наличие новой версии"
 
-#: videomass/vdms_main/ui/menu_bar.py:392
+#: videomass/vdms_main/ui/menu_bar.py:395
 msgid "Check for the latest Videomass version"
 msgstr "Проверить наличие последней версии Videomass"
 
-#: videomass/vdms_main/ui/menu_bar.py:394
+#: videomass/vdms_main/ui/menu_bar.py:397
 msgid "Help"
 msgstr "Справка"
 
@@ -2387,7 +2362,6 @@ msgid "Videomass - Still Image Maker"
 msgstr "Videomass — Создание статичных изображений"
 
 #: videomass/vdms_main/ui/panel_switcher.py:143
-#, fuzzy
 msgid "Videomass - Audio CUE Splitter"
 msgstr "Videomass — Список файлов"
 
@@ -2617,7 +2591,6 @@ msgid "End"
 msgstr "Конец"
 
 #: videomass/vdms_panels/audiocuesplit.py:159
-#, fuzzy
 msgid "CUE Sheet Source"
 msgstr "Так же, как источник"
 
@@ -2626,17 +2599,14 @@ msgid "Select a .cue file to inspect tracks..."
 msgstr ""
 
 #: videomass/vdms_panels/audiocuesplit.py:176
-#, fuzzy
 msgid "Import a CUE sheet file"
 msgstr "Импортировать файл очереди"
 
 #: videomass/vdms_panels/audiocuesplit.py:182
-#, fuzzy
 msgid "Audio CD informations"
 msgstr "Информация"
 
 #: videomass/vdms_panels/audiocuesplit.py:189
-#, fuzzy
 msgid "Custom character encoding:"
 msgstr "Кодировка символов:"
 
@@ -2651,7 +2621,6 @@ msgid "Settings"
 msgstr "Настройки"
 
 #: videomass/vdms_panels/audiocuesplit.py:232
-#, fuzzy
 msgid "Audio format:"
 msgstr "Выходной формат:"
 
@@ -2666,7 +2635,6 @@ msgid ""
 msgstr ""
 
 #: videomass/vdms_panels/audiocuesplit.py:264
-#, fuzzy
 msgid "Destination folder:"
 msgstr "Открыть папку назначения"
 
@@ -2677,17 +2645,14 @@ msgid ""
 msgstr ""
 
 #: videomass/vdms_panels/audiocuesplit.py:288
-#, fuzzy
 msgid "Edit tags"
 msgstr "Редактировать"
 
 #: videomass/vdms_panels/audiocuesplit.py:295
-#, fuzzy
 msgid "CUE Tracklist"
 msgstr "Сообщить о проблеме"
 
 #: videomass/vdms_panels/audiocuesplit.py:305
-#, fuzzy
 msgid "Track"
 msgstr "Назад"
 
@@ -2699,53 +2664,50 @@ msgstr ""
 msgid "Album"
 msgstr ""
 
-#: videomass/vdms_panels/audiocuesplit.py:390
-#, fuzzy
+#: videomass/vdms_panels/audiocuesplit.py:392
 msgid "Warning list"
 msgstr "Предупреждение"
 
-#: videomass/vdms_panels/audiocuesplit.py:391
-#, fuzzy
+#: videomass/vdms_panels/audiocuesplit.py:393
 msgid "Skipped tracks or warnings"
 msgstr "Предупреждение о папке корзины"
 
-#: videomass/vdms_panels/audiocuesplit.py:451
-#, fuzzy
+#: videomass/vdms_panels/audiocuesplit.py:453
 msgid "Open a CUE sheet"
 msgstr "Открыть корзину"
 
-#: videomass/vdms_panels/audiocuesplit.py:587
+#: videomass/vdms_panels/audiocuesplit.py:589
 msgid ""
 "Due to a known issue in FFmpeg with cutting FLAC files, Copy Codec and Format may lead to unexpected results.\n"
 "This issue appears to affect only the FLAC format, so we advise against proceeding."
 msgstr ""
 
-#: videomass/vdms_panels/audiocuesplit.py:618
+#: videomass/vdms_panels/audiocuesplit.py:620
 msgid "Please load a valid CUE file first."
 msgstr ""
 
-#: videomass/vdms_panels/audiocuesplit.py:627
+#: videomass/vdms_panels/audiocuesplit.py:629
 msgid "The character encoding of the CUE file has not been applied yet. Please click the Apply button before proceeding."
 msgstr ""
 
-#: videomass/vdms_panels/audiocuesplit.py:643
-#, fuzzy, python-brace-format
+#: videomass/vdms_panels/audiocuesplit.py:645
+#, python-brace-format
 msgid ""
 "One or more destination files already exist in:\n"
 "«{0}»\n"
 "\n"
 "Do you want to overwrite them?"
-msgstr "Файлы уже существуют, перезаписать их?"
+msgstr ""
 
-#: videomass/vdms_panels/audiocuesplit.py:661
+#: videomass/vdms_panels/audiocuesplit.py:663
 msgid "Yes"
 msgstr ""
 
-#: videomass/vdms_panels/audiocuesplit.py:661
+#: videomass/vdms_panels/audiocuesplit.py:663
 msgid "No"
 msgstr ""
 
-#: videomass/vdms_panels/audiocuesplit.py:701
+#: videomass/vdms_panels/audiocuesplit.py:703
 msgid ""
 "CUE file\n"
 "Tracks to extract\n"
@@ -2768,7 +2730,7 @@ msgstr "Медиа:"
 msgid "Container:"
 msgstr "Контейнер:"
 
-#: videomass/vdms_panels/av_conversions.py:281 videomass/vdms_panels/sequence_to_video.py:175 videomass/vdms_panels/video_to_sequence.py:117
+#: videomass/vdms_panels/av_conversions.py:281 videomass/vdms_panels/sequence_to_video.py:186 videomass/vdms_panels/video_to_sequence.py:117
 msgid "Resize"
 msgstr "Изменение размера"
 
@@ -2850,7 +2812,7 @@ msgstr ""
 "\n"
 "Предпросмотр эффекта фильтра «Стабилизация» (vidstab) нельзя выполнить в реальном времени на временной шкале; вместо этого для проверки результата можно запустить быструю пробную обработку прямо внутри окна фильтра."
 
-#: videomass/vdms_panels/av_conversions.py:626 videomass/vdms_panels/sequence_to_video.py:331 videomass/vdms_panels/video_to_sequence.py:359
+#: videomass/vdms_panels/av_conversions.py:626 videomass/vdms_panels/sequence_to_video.py:342 videomass/vdms_panels/video_to_sequence.py:359
 msgid "The selected file is not a frame or a video file"
 msgstr "Выбранный файл не является кадром или видеофайлом"
 
@@ -3025,7 +2987,7 @@ msgstr "Файлы не имеют одинаковых «codec_types» (тип�
 msgid "Videomass Documentation:"
 msgstr "Документация Videomass:"
 
-#: videomass/vdms_panels/concatenate.py:141 videomass/vdms_panels/sequence_to_video.py:224 videomass/vdms_panels/video_to_sequence.py:172
+#: videomass/vdms_panels/concatenate.py:141 videomass/vdms_panels/sequence_to_video.py:235 videomass/vdms_panels/video_to_sequence.py:172
 msgid "Official FFmpeg documentation:"
 msgstr "Официальная документация FFmpeg:"
 
@@ -3065,36 +3027,32 @@ msgstr ""
 "Тип вывода мультимедиа\n"
 "Продолжительность"
 
-#: videomass/vdms_panels/filedrop.py:66 videomass/vdms_panels/filedrop.py:93
-msgid "Unknown"
-msgstr "Неизвестно"
-
-#: videomass/vdms_panels/filedrop.py:102
+#: videomass/vdms_panels/filedrop.py:68
 msgid "File has illegal characters like:"
 msgstr "Файл содержит недопустимые символы, такие как:"
 
-#: videomass/vdms_panels/filedrop.py:103
+#: videomass/vdms_panels/filedrop.py:69
 msgid "Invalid character found in path name: (\")"
 msgstr "В имени пути обнаружен недопустимый символ: (\")"
 
-#: videomass/vdms_panels/filedrop.py:104
+#: videomass/vdms_panels/filedrop.py:70
 msgid "Directories are not allowed, just add files, please."
 msgstr "Каталоги не разрешены, добавьте просто файлы."
 
-#: videomass/vdms_panels/filedrop.py:106
+#: videomass/vdms_panels/filedrop.py:72
 msgid "File without format extension: please give an appropriate extension to the file name, example '.mkv', '.avi', '.mp3', etc."
 msgstr "Файл без расширения формата: укажите соответствующее расширение имени файла, например «.mkv», «.avi», «.mp3» и т. д."
 
-#: videomass/vdms_panels/filedrop.py:134
+#: videomass/vdms_panels/filedrop.py:100
 #, python-brace-format
 msgid "Name has illegal characters like: {0}"
 msgstr "Имя содержит недопустимые символы, такие как: {0}"
 
-#: videomass/vdms_panels/filedrop.py:135
+#: videomass/vdms_panels/filedrop.py:101
 msgid "Name already in use:"
 msgstr "Имя уже используется:"
 
-#: videomass/vdms_panels/filedrop.py:178
+#: videomass/vdms_panels/filedrop.py:144
 #, python-brace-format
 msgid ""
 "The file list has reached its maximum limit of {0} files.\n"
@@ -3103,20 +3061,20 @@ msgstr ""
 "Достигнут предельный размер списка файлов (количество файлов: {0}).\n"
 "Пожалуйста, удалите несколько элементов перед добавлением новых."
 
-#: videomass/vdms_panels/filedrop.py:197
+#: videomass/vdms_panels/filedrop.py:163
 msgid "Duplicate file, it has already been added to the list."
 msgstr "Дублирующий файл, он уже добавлен в список."
 
-#: videomass/vdms_panels/filedrop.py:206
+#: videomass/vdms_panels/filedrop.py:172
 #, python-brace-format
 msgid "Only {0} of {1} new files will be added to stay within the maximum limit of {2} files in the list."
 msgstr "Будут добавлены не все новые файлы (только {0} из {1}), чтобы соблюсти ограничение по максимальному количеству файлов в списке ({2})."
 
-#: videomass/vdms_panels/filedrop.py:313
+#: videomass/vdms_panels/filedrop.py:284
 msgid "Rejected files"
 msgstr "Отклонённые файлы"
 
-#: videomass/vdms_panels/filedrop.py:336
+#: videomass/vdms_panels/filedrop.py:307
 #, python-brace-format
 msgid ""
 "Too many files dropped at once ({0}).\n"
@@ -3128,71 +3086,71 @@ msgstr ""
 "для перетаскивания за раз — {1}."
 
 # Изменил 14-5-2021
-#: videomass/vdms_panels/filedrop.py:377
+#: videomass/vdms_panels/filedrop.py:348
 msgid "Source file"
 msgstr "Исходный файл"
 
-#: videomass/vdms_panels/filedrop.py:378
+#: videomass/vdms_panels/filedrop.py:349
 msgid "Duration"
 msgstr "Продолжительность"
 
-#: videomass/vdms_panels/filedrop.py:379
+#: videomass/vdms_panels/filedrop.py:350
 msgid "Media type"
 msgstr "Тип медиа"
 
-#: videomass/vdms_panels/filedrop.py:380
+#: videomass/vdms_panels/filedrop.py:351
 msgid "Size"
 msgstr "Размер"
 
-#: videomass/vdms_panels/filedrop.py:383 videomass/vdms_panels/filedrop.py:476 videomass/vdms_panels/filedrop.py:477
+#: videomass/vdms_panels/filedrop.py:354 videomass/vdms_panels/filedrop.py:447 videomass/vdms_panels/filedrop.py:448
 msgid "Drag one or more files below"
 msgstr "Перетащите один или несколько файлов ниже"
 
-#: videomass/vdms_panels/filedrop.py:390
+#: videomass/vdms_panels/filedrop.py:361
 msgid "Save to:"
 msgstr "Сохранить в:"
 
-#: videomass/vdms_panels/filedrop.py:403
+#: videomass/vdms_panels/filedrop.py:374
 msgid "Set a new destination folder for encodings"
 msgstr "Установить новую папку назначения для кодировок"
 
-#: videomass/vdms_panels/filedrop.py:404
+#: videomass/vdms_panels/filedrop.py:375
 msgid "Encodings destination folder"
 msgstr "Папка назначения кодировок"
 
-#: videomass/vdms_panels/filedrop.py:478
+#: videomass/vdms_panels/filedrop.py:449
 msgid "Drag two or more files below (audio only or video only)"
 msgstr "Перетащите один или несколько файлов ниже (только аудио- или видеофайлы)"
 
-#: videomass/vdms_panels/filedrop.py:479
+#: videomass/vdms_panels/filedrop.py:450
 msgid "Drag one or more image files below (JPEG, JPG, PNG, TIFF, TIF, BMP)"
 msgstr "Перетащите один или несколько файлов изображений ниже (JPEG, JPG, PNG, TIFF, TIF, BMP)"
 
-#: videomass/vdms_panels/filedrop.py:480
+#: videomass/vdms_panels/filedrop.py:451
 msgid "Drag video files below (including animated images such as APNG, WebP, GIF)"
 msgstr "Перетащите видеофайлы ниже (включая анимированные изображения, такие как APNG, WebP, GIF)"
 
-#: videomass/vdms_panels/filedrop.py:643
+#: videomass/vdms_panels/filedrop.py:614
 msgid "Rename the file destination"
 msgstr "Переименование места назначения файла"
 
-#: videomass/vdms_panels/filedrop.py:644
+#: videomass/vdms_panels/filedrop.py:615
 msgid "Rename the selected file to:"
 msgstr "Переименовать выбранный файл в:"
 
-#: videomass/vdms_panels/filedrop.py:652 videomass/vdms_panels/filedrop.py:662 videomass/vdms_panels/filedrop.py:691
+#: videomass/vdms_panels/filedrop.py:623 videomass/vdms_panels/filedrop.py:633 videomass/vdms_panels/filedrop.py:662
 msgid "Add Files"
 msgstr "Добавить файлы"
 
-#: videomass/vdms_panels/filedrop.py:672
+#: videomass/vdms_panels/filedrop.py:643
 msgid "New Name #"
 msgstr "Новое имя #"
 
-#: videomass/vdms_panels/filedrop.py:673
+#: videomass/vdms_panels/filedrop.py:644
 msgid "Rename in batch"
 msgstr "Переименование в пакетном режиме"
 
-#: videomass/vdms_panels/filedrop.py:674
+#: videomass/vdms_panels/filedrop.py:645
 #, python-brace-format
 msgid "Rename the {0} items to:"
 msgstr "Переименовать файлы ({0}) в:"
@@ -3534,15 +3492,15 @@ msgstr ""
 "Начало сегмента\n"
 "Продолжительность клипа"
 
-#: videomass/vdms_panels/sequence_to_video.py:116
+#: videomass/vdms_panels/sequence_to_video.py:127
 msgid "Enable a single still image"
 msgstr "Использовать одно неподвижное изображение"
 
-#: videomass/vdms_panels/sequence_to_video.py:126
+#: videomass/vdms_panels/sequence_to_video.py:137
 msgid "Time interval between images (in seconds):"
 msgstr "Временной интервал между изображениями (в секундах):"
 
-#: videomass/vdms_panels/sequence_to_video.py:182
+#: videomass/vdms_panels/sequence_to_video.py:193
 msgid ""
 "Force original aspect ratio using\n"
 "padding rather than stretching"
@@ -3550,23 +3508,23 @@ msgstr ""
 "Принудительно использовать исходное соотношение \n"
 "сторон, применяя отступы, а не растяжение"
 
-#: videomass/vdms_panels/sequence_to_video.py:189
+#: videomass/vdms_panels/sequence_to_video.py:200
 msgid "Include audio file"
 msgstr "Включить аудиофайл"
 
-#: videomass/vdms_panels/sequence_to_video.py:191
+#: videomass/vdms_panels/sequence_to_video.py:202
 msgid "Play the video until audio track finishes"
 msgstr "Воспроизводить видео до окончания звуковой дорожки"
 
-#: videomass/vdms_panels/sequence_to_video.py:197 videomass/vdms_panels/sequence_to_video.py:408
+#: videomass/vdms_panels/sequence_to_video.py:208 videomass/vdms_panels/sequence_to_video.py:419
 msgid "Open audio file"
 msgstr "Открыть аудиофайл"
 
-#: videomass/vdms_panels/sequence_to_video.py:210
+#: videomass/vdms_panels/sequence_to_video.py:221
 msgid "Additional arguments"
 msgstr "Дополнительные аргументы"
 
-#: videomass/vdms_panels/sequence_to_video.py:254
+#: videomass/vdms_panels/sequence_to_video.py:265
 #, python-brace-format
 msgid ""
 "1. Import one or more image files such as {} formats (even in mixed mode), then select one as your starting point.\n"
@@ -3589,22 +3547,7 @@ msgstr ""
 "\n"
 "Созданное видео получит имя выбранного на панели «Список файлов» файла и будет сохранено в папке с именем «Still_Images» с последовательной нумерацией по указанному вами пути."
 
-#: videomass/vdms_panels/sequence_to_video.py:423
-msgid "Open Audio File"
-msgstr "Открытие аудиофайла"
-
-#: videomass/vdms_panels/sequence_to_video.py:434
-#, python-brace-format
-msgid ""
-"Invalid file: '{}'\n"
-"\n"
-"{}"
-msgstr ""
-"Неверный файл: «{}»\n"
-"\n"
-"{}"
-
-#: videomass/vdms_panels/sequence_to_video.py:443
+#: videomass/vdms_panels/sequence_to_video.py:436
 #, python-brace-format
 msgid ""
 "Invalid file: '{}'\n"
@@ -3615,12 +3558,27 @@ msgstr ""
 "\n"
 "Похоже, это не аудиофайл."
 
-#: videomass/vdms_panels/sequence_to_video.py:515 videomass/vdms_panels/video_to_sequence.py:447
+#: videomass/vdms_panels/sequence_to_video.py:451
+#, python-brace-format
+msgid ""
+"Invalid file: '{}'\n"
+"\n"
+"{}"
+msgstr ""
+"Неверный файл: «{}»\n"
+"\n"
+"{}"
+
+#: videomass/vdms_panels/sequence_to_video.py:488
+msgid "Open Audio File"
+msgstr "Открытие аудиофайла"
+
+#: videomass/vdms_panels/sequence_to_video.py:564 videomass/vdms_panels/video_to_sequence.py:447
 #, python-brace-format
 msgid "Invalid file: '{}'"
 msgstr "Недопустимый файл: «{}»"
 
-#: videomass/vdms_panels/sequence_to_video.py:524
+#: videomass/vdms_panels/sequence_to_video.py:573
 #, python-brace-format
 msgid ""
 "File does not exist:\n"
@@ -3631,11 +3589,11 @@ msgstr ""
 "\n"
 "«{}»\n"
 
-#: videomass/vdms_panels/sequence_to_video.py:573
+#: videomass/vdms_panels/sequence_to_video.py:622
 msgid "Images need to be resized, please use Resize function."
 msgstr "Размер изображений необходимо изменить, воспользуйтесь функцией изменения размера."
 
-#: videomass/vdms_panels/sequence_to_video.py:632
+#: videomass/vdms_panels/sequence_to_video.py:681
 msgid ""
 "Items to concatenate\n"
 "Output filename\n"
@@ -4183,6 +4141,10 @@ msgid ""
 msgstr ""
 "Если этот параметр включён, добавляется поддержка многопоточности на основе рядов, что сильно увеличивает количество потоков, которые может использовать кодировщик. Это значительно повышает скорость кодирования в системах, возможности которых в ином случае не в полной мере используются при кодировании VP9. Поскольку количество дополнительных потоков зависит от количества «плиток», которое в "
 "свою очередь зависит от разрешения видео, кодирование видео с более высоким разрешением приведёт к большему повышению производительности."
+
+#: videomass/vdms_utils/media_stream_utils.py:98 videomass/vdms_utils/media_stream_utils.py:125
+msgid "Unknown"
+msgstr "Неизвестно"
 
 #: videomass/vdms_utils/presets_manager_utils.py:48
 #, python-brace-format

@@ -26,6 +26,22 @@ case "$obsolete" in
         ;;
 esac
 
+echo "Do not recycle old, similar translations by marking them as #, fuzzys (Apply NO fuzzy) [Y/y - N/n] "
+read nofuzzy
+
+case "$nofuzzy" in
+"y"|"Y")
+NO_FUZZY=--no-fuzzy-matching
+;;
+"n"|"N")
+NO_FUZZY=''
+;;
+*)
+echo "Unknown response: '$nofuzzy'"
+exit 1
+;;
+esac
+
 TARGET="videomass/data/locale"  # relative path to "locale" directory
 POTFILE="$TARGET/videomass.pot"  # store the new .pot file here
 #self="$(readlink -f -- $0)"  # this file
@@ -38,7 +54,7 @@ if [ ! -d "${TARGET}" ]; then
     exit 1
 fi
 
-pybabel update --domain=videomass --input-file=$POTFILE --output-dir=$TARGET --width=400 $IGNORE_OBSOLETE
+pybabel update $NO_FUZZY --domain=videomass --input-file=$POTFILE --output-dir=$TARGET --width=400 $IGNORE_OBSOLETE
 
 # post-operation
 if [[ $? -ne 0 ]]; then
