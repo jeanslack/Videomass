@@ -7,7 +7,7 @@ License: GPL3
 Change Log:
 
 +------------------------------------+
-Tue, 22 December 2026 v6.1.41
+Wed, 23 December 2026 v6.1.41
 
   * Fixed insane line length in translation files #472 issue #471
   * Removed any arbitrary strings marked as "fuzzy" in all `*.po` files #472
@@ -16,7 +16,7 @@ Tue, 22 December 2026 v6.1.41
   * Updated translation messages to new strings.
   * Fixed `pyproject.toml` file to conform to the Debian source package build
     procedure.
-
+  * Fixed layout issue in Home panel with some lang. #473
 +------------------------------------+
 Mon, 21 December 2026 v6.1.40
 
