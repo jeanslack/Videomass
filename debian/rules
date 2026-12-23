@@ -1,15 +1,15 @@
 #!/usr/bin/make -f
 
-
 export PYBUILD_NAME = videomass
+export PYBUILD_AFTER_INSTALL = rm -f \
+{destdir}/{install_dir}/videomass/data/hicolor/256x256/apps/videomass.png \
+{destdir}/{install_dir}/videomass/data/hicolor/48x48/apps/videomass.xpm \
+{destdir}/{install_dir}/videomass/data/hicolor/48x48/apps/videomass.png \
+{destdir}/{install_dir}/videomass/data/icons/videomass.png \
+{destdir}/{install_dir}/videomass/data/hicolor/scalable/apps/videomass.svg \
+{destdir}/{install_dir}/videomass/data/FFMPEG/README \
+{destdir}/{install_dir}/videomass/data/locale/README \
+{destdir}/{install_dir}/videomass/data/presets/Coding-to-DVD-by-GMJCZP.md
 
 %:
 	dh $@ --with python3 --buildsystem=pybuild
-
-override_dh_auto_install:
-	dh_auto_install
-	rm -f debian/videomass/usr/lib/python3/dist-packages/videomass/data/hicolor/256x256/apps/videomass.png
-	rm -f debian/videomass/usr/lib/python3/dist-packages/videomass/data/hicolor/48x48/apps/videomass.xpm
-	rm -f debian/videomass/usr/lib/python3/dist-packages/videomass/data/hicolor/48x48/apps/videomass.png
-	rm -f debian/videomass/usr/lib/python3/dist-packages/videomass/data/icons/videomass.png
-	rm -f debian/videomass/usr/lib/python3/dist-packages/videomass/data/hicolor/scalable/apps/videomass.svg

@@ -7,11 +7,11 @@ Build-Depends: debhelper-compat (= 13),
                python3-all,
                python3-babel,
                python3-hatchling
-Standards-Version: 4.7.2
+Standards-Version: 4.7.4
 Homepage: https://github.com/jeanslack/Videomass
 Rules-Requires-Root: no
-#Vcs-Git: https://salsa.debian.org/debian/videomass.git
-#Vcs-Browser: https://salsa.debian.org/debian/videomass
+Vcs-Git: https://github.com/jeanslack/Videomass.git
+Vcs-Browser: https://github.com/jeanslack/Videomass
 X-Python3-Version: >= 3.11
 
 Package: videomass
@@ -24,7 +24,7 @@ Depends: python3-pubsub,
          ${misc:Depends},
          ${python3:Depends}
 #Recommends:
-Suggests: python3-ffcuesplitter (>= 1.2.0)
+Suggests: ffcuesplitter (>= 1.2.0)
 Description: Cross-platform GUI for FFmpeg
  Videomass is a cross-platform graphical user interface written in wxPython
  designed for FFmpeg enthusiasts who need to manage custom profiles to
