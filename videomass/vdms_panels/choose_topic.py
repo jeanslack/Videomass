@@ -6,8 +6,8 @@ Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
 Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Dec.11.2026
-Code checker: flake8, pylint, ruff
+Rev: Dec.24.2026
+Code checker: ruff
 
 This file is part of Videomass.
 
@@ -62,7 +62,9 @@ class Choose_Topic(wx.Panel):
         )
 
         sizer_base = wx.BoxSizer(wx.VERTICAL)
-        sizer_base.Add(50, 50)
+        # Top stretch spacer to vertically center the main block (1/2)
+        sizer_base.AddStretchSpacer(1)
+
         sizer_base.Add(welcome, 0, wx.EXPAND | wx.TOP, 10)
         sizer_base.Add(version, 0, wx.BOTTOM | wx.ALIGN_CENTER, 10)
 
@@ -112,38 +114,32 @@ class Choose_Topic(wx.Panel):
             ),
         ]
 
-        buttons = []
+        # Single 3x2 GridSizer so all 6 buttons share the exact same width
+        # based on the longest translated label (minimum 300px wide)
+        grid_btns = wx.GridSizer(3, 2, 20, 20)
+
         for label, bmp, tip, topic_name in topics_spec:
-            btn = wx.Button(self, wx.ID_ANY, label, size=(300, -1), style=btn_style)
+            btn = wx.Button(self, wx.ID_ANY, label, style=btn_style)
             btn.SetBitmap(bmp, wx.LEFT)
+            btn.SetBitmapMargins((8, 0))
             btn.SetToolTip(tip)
             self.Bind(
                 wx.EVT_BUTTON,
                 lambda event, t=topic_name: self._select_topic(t),
                 btn,
             )
-            buttons.append(btn)
+            grid_btns.Add(btn, 0, wx.EXPAND)
 
-        presets_mng, avconv, conc, slideshow, videotoimages = buttons
-
-        grid_btntop = wx.FlexGridSizer(1, 2, 20, 20)
-        grid_btntop.AddMany([(presets_mng, 0, wx.EXPAND), (avconv, 0, wx.EXPAND)])
-
-        grid_btnmed = wx.FlexGridSizer(2, 2, 20, 20)
-        grid_btnmed.AddMany([(conc, 0, wx.EXPAND), (slideshow, 0, wx.EXPAND)])
-
-        grid_btnbot = wx.FlexGridSizer(3, 2, 20, 20)
-        grid_btnbot.Add(videotoimages, 0, wx.EXPAND)
-
-        label = _("Audio CUE Splitter")
-        btn_cue = wx.Button(self, wx.ID_ANY, label, size=(300, -1), style=btn_style)
+        btn_cue = wx.Button(self, wx.ID_ANY, _("Audio CUE Splitter"), style=btn_style)
         btn_cue.SetBitmap(bmp_acue, wx.LEFT)
-        tip = _(
-            "Split single audio tracks (FLAC, WAV, APE, MP3, etc.) into "
-            "individual tracks using an associated CUE sheet."
+        btn_cue.SetBitmapMargins((8, 0))
+        btn_cue.SetToolTip(
+            _(
+                "Split single audio tracks (FLAC, WAV, APE, MP3, etc.) into "
+                "individual tracks using an associated CUE sheet."
+            )
         )
-        btn_cue.SetToolTip(tip)
-        grid_btnbot.Add(btn_cue, 0, wx.EXPAND)
+        grid_btns.Add(btn_cue, 0, wx.EXPAND)
 
         self.Bind(
             wx.EVT_BUTTON,
@@ -154,11 +150,12 @@ class Choose_Topic(wx.Panel):
             btn_cue.Disable()
             btn_cue.SetToolTip(_("FFcuesplitter library is not installed on your system."))
 
-        sizer_base.Add(grid_btntop, 0, wx.ALIGN_CENTER | wx.TOP, 20)
-        sizer_base.Add(grid_btnmed, 0, wx.ALIGN_CENTER | wx.TOP | wx.BOTTOM, 20)
-        sizer_base.Add(grid_btnbot, 0, wx.ALIGN_CENTER | wx.BOTTOM, 30)
+        grid_btns.SetMinSize((620, -1))
+        sizer_base.Add(grid_btns, 0, wx.ALIGN_CENTER | wx.ALL, 20)
 
+        # Bottom stretch spacer to vertically center the main block (1/2)
         sizer_base.AddStretchSpacer(1)
+
         btn_don = wx.BitmapButton(self, wx.ID_ANY, bmp_paypal, size=wx.DefaultSize, style=wx.LEFT)
         btn_don.SetToolTip(_("Click here to make a donation to the Videomass project."))
         sizer_base.Add(btn_don, 0, wx.ALIGN_CENTER, 0)
@@ -172,14 +169,14 @@ class Choose_Topic(wx.Panel):
         donations.Wrap(500)
         sizer_base.Add(donations, 0, wx.EXPAND | wx.TOP | wx.BOTTOM, 10)
         sizer_base.Add(0, 10)
-        self.SetSizerAndFit(sizer_base)
+        self.SetSizer(sizer_base)
 
         if self.appdata["ostype"] == "Darwin":
-            welcome.SetFont(wx.Font(16, wx.SWISS, wx.NORMAL, wx.BOLD))
-            version.SetFont(wx.Font(13, wx.SWISS, wx.NORMAL, wx.NORMAL))
+            welcome.SetFont(wx.Font(16, wx.FONTFAMILY_SWISS, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD))
+            version.SetFont(wx.Font(13, wx.FONTFAMILY_SWISS, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_NORMAL))
         else:
-            welcome.SetFont(wx.Font(14, wx.SWISS, wx.NORMAL, wx.NORMAL))
-            version.SetFont(wx.Font(11, wx.SWISS, wx.NORMAL, wx.LIGHT))
+            welcome.SetFont(wx.Font(14, wx.FONTFAMILY_SWISS, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_NORMAL))
+            version.SetFont(wx.Font(11, wx.FONTFAMILY_SWISS, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_LIGHT))
 
         self.SetBackgroundColour(colorscheme["BACKGRD"])
         welcome.SetForegroundColour(colorscheme["TXT0"])
