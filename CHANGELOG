@@ -16,7 +16,9 @@ Wed, 23 December 2026 v6.1.41
   * Updated translation messages to new strings.
   * Fixed `pyproject.toml` file to conform to the Debian source package build
     procedure.
-  * Fixed layout issue in Home panel with some lang. #473
+  * Fixed button label overlapping on icons in the Home panel when using
+    languages with long strings (such as Russian/German on Linux/GTK). #473
+  * Centered the Home panel main section vertically. #473
 +------------------------------------+
 Mon, 21 December 2026 v6.1.40
 

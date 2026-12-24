@@ -1,13 +1,13 @@
 # -*- coding: UTF-8 -*-
 """
 Name: io_tools.py
-Purpose: input/output redirection to processes (aka threads)
+Purpose: intermediate input/output redirects.
 Compatibility: Python >= 3.11, wxPython4 Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
 Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Dec.03.2026
-Code checker: flake8, pylint, ruff
+Code checker: pylint, ruff
 
 This file is part of Videomass.
 
@@ -102,7 +102,14 @@ def show_msg_notify(
 # ----------------------------------------------------------------#
 
 
-def generic_operation_process(args, editor="", msg="", parent=None, showlog=True, delay_ms=600):
+def generic_operation_process(
+    args,
+    editor="",
+    msg="",
+    parent=None,
+    showlog=True,
+    delay_ms=600,
+):
     """
     Run FFmpegGenericTask and return its exit status (`None`, `"STOP"`, or
     an error string). Shows `PopupDialog` only if the task takes longer

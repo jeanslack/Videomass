@@ -6,7 +6,7 @@ Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
 Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Dec.23.2026
+Rev: Dec.24.2026
 Code checker: ruff
 
 This file is part of Videomass.
@@ -122,7 +122,6 @@ class Choose_Topic(wx.Panel):
             btn = wx.Button(self, wx.ID_ANY, label, style=btn_style)
             btn.SetBitmap(bmp, wx.LEFT)
             btn.SetBitmapMargins((8, 0))
-            btn.SetMinSize((300, -1))
             btn.SetToolTip(tip)
             self.Bind(
                 wx.EVT_BUTTON,
@@ -134,7 +133,6 @@ class Choose_Topic(wx.Panel):
         btn_cue = wx.Button(self, wx.ID_ANY, _("Audio CUE Splitter"), style=btn_style)
         btn_cue.SetBitmap(bmp_acue, wx.LEFT)
         btn_cue.SetBitmapMargins((8, 0))
-        btn_cue.SetMinSize((300, -1))
         btn_cue.SetToolTip(
             _(
                 "Split single audio tracks (FLAC, WAV, APE, MP3, etc.) into "
@@ -152,12 +150,12 @@ class Choose_Topic(wx.Panel):
             btn_cue.Disable()
             btn_cue.SetToolTip(_("FFcuesplitter library is not installed on your system."))
 
+        grid_btns.SetMinSize((620, -1))
         sizer_base.Add(grid_btns, 0, wx.ALIGN_CENTER | wx.ALL, 20)
 
         # Bottom stretch spacer to vertically center the main block (1/2)
         sizer_base.AddStretchSpacer(1)
 
-        # Fixed-height bottom donation section
         btn_don = wx.BitmapButton(self, wx.ID_ANY, bmp_paypal, size=wx.DefaultSize, style=wx.LEFT)
         btn_don.SetToolTip(_("Click here to make a donation to the Videomass project."))
         sizer_base.Add(btn_don, 0, wx.ALIGN_CENTER, 0)
