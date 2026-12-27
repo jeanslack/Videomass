@@ -7,9 +7,8 @@ License: GPL3
 Change Log:
 
 +------------------------------------+
-Wed, 23 December 2026 v6.1.41
+Sun, 27 December 2026 v6.1.41
 
-  * Fixed insane line length in translation files #472 issue #471
   * Removed any arbitrary strings marked as "fuzzy" in all `*.po` files #472
   * Fixed the `update_po-files_babel.sh` file to optionally remove lines
     marked as "fuzzy."
@@ -19,6 +18,8 @@ Wed, 23 December 2026 v6.1.41
   * Fixed button label overlapping on icons in the Home panel when using
     languages with long strings (such as Russian/German on Linux/GTK). #473
   * Centered the Home panel main section vertically. #473
+  * Russian (ru_RU) translation updated, thanks to chourS #474
+  * Fixed `Back` button on `Audio CUE Splitter` panel #474.
 +------------------------------------+
 Mon, 21 December 2026 v6.1.40
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Videomass 5.0.18\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-22 10:30+0100\n"
+"POT-Creation-Date: 2026-12-27 15:40+0100\n"
 "PO-Revision-Date: 2026-12-22 10:23+0100\n"
 "Last-Translator: Samuel / http://littlesvr.ca/ostd/\n"
 "Language: pt_BR\n"
@@ -1715,17 +1715,17 @@ msgstr ""
 msgid "Please, see «{0}» file for details."
 msgstr ""
 
-#: videomass/vdms_io/io_tools.py:142 videomass/vdms_io/io_tools.py:207
+#: videomass/vdms_io/io_tools.py:149 videomass/vdms_io/io_tools.py:214
 msgid "Videomass - Loading..."
 msgstr "Videomass - Carregando ..."
 
-#: videomass/vdms_io/io_tools.py:208
+#: videomass/vdms_io/io_tools.py:215
 msgid ""
 "Wait....\n"
 "Audio peak analysis."
 msgstr ""
 
-#: videomass/vdms_io/io_tools.py:346
+#: videomass/vdms_io/io_tools.py:353
 msgid "Videomass - Downloading..."
 msgstr "Videomass - Baixando ..."
 
@@ -2521,9 +2521,9 @@ msgstr "Rastreador de problemas"
 msgid "Track"
 msgstr "Voltar"
 
-#: videomass/vdms_panels/audiocuesplit.py:308
-msgid "Length"
-msgstr ""
+#: videomass/vdms_panels/audiocuesplit.py:308 videomass/vdms_panels/filedrop.py:349
+msgid "Duration"
+msgstr "Duração"
 
 #: videomass/vdms_panels/audiocuesplit.py:309
 msgid "Album"
@@ -2745,63 +2745,63 @@ msgstr "Bem-vindo ao Videomass"
 msgid "Version {}"
 msgstr "Versão {}"
 
-#: videomass/vdms_panels/choose_topic.py:73
+#: videomass/vdms_panels/choose_topic.py:75
 msgid "Presets Manager"
 msgstr "Gerenciador de predefinições"
 
-#: videomass/vdms_panels/choose_topic.py:76
+#: videomass/vdms_panels/choose_topic.py:78
 msgid "Create, edit and use quickly your favorite FFmpeg presets and profiles with full formats support and codecs."
 msgstr "Crie, edite e use rapidamente suas predefinições favoritas e perfis FFmpeg com suporte completo de formatos e codecs."
 
-#: videomass/vdms_panels/choose_topic.py:83
+#: videomass/vdms_panels/choose_topic.py:85
 msgid "AV-Conversions"
 msgstr "Conversões A/V"
 
-#: videomass/vdms_panels/choose_topic.py:86
+#: videomass/vdms_panels/choose_topic.py:88
 msgid "A set of useful tools for audio and video conversions. Save your profiles and reuse them with Presets Manager."
 msgstr "Um conjunto de ferramentas úteis para conversões de áudio e vídeo. Salve seus perfis e reutilize-os com o Gerenciador de predefinições."
 
-#: videomass/vdms_panels/choose_topic.py:93
+#: videomass/vdms_panels/choose_topic.py:95
 msgid "Concatenate media files"
 msgstr "Unir arquivos de mídia"
 
-#: videomass/vdms_panels/choose_topic.py:95
+#: videomass/vdms_panels/choose_topic.py:97
 msgid "Concatenate multiple media files based on import order without re-encoding"
 msgstr "Unir vários arquivos de mídia com base na ordem de importação sem recodificar"
 
-#: videomass/vdms_panels/choose_topic.py:99
+#: videomass/vdms_panels/choose_topic.py:101
 msgid "Still Image Maker"
 msgstr ""
 
-#: videomass/vdms_panels/choose_topic.py:102
+#: videomass/vdms_panels/choose_topic.py:104
 msgid "Create video from a sequence of images, based on import order, with the ability to add an audio file."
 msgstr ""
 
-#: videomass/vdms_panels/choose_topic.py:108
+#: videomass/vdms_panels/choose_topic.py:110
 msgid "From Movie to Pictures"
 msgstr ""
 
-#: videomass/vdms_panels/choose_topic.py:110
+#: videomass/vdms_panels/choose_topic.py:112
 msgid "Extract images (frames) from your movies in JPG, PNG, BMP, GIF formats."
 msgstr ""
 
-#: videomass/vdms_panels/choose_topic.py:138
+#: videomass/vdms_panels/choose_topic.py:133
 msgid "Audio CUE Splitter"
 msgstr ""
 
-#: videomass/vdms_panels/choose_topic.py:142
+#: videomass/vdms_panels/choose_topic.py:138
 msgid "Split single audio tracks (FLAC, WAV, APE, MP3, etc.) into individual tracks using an associated CUE sheet."
 msgstr ""
 
-#: videomass/vdms_panels/choose_topic.py:155
+#: videomass/vdms_panels/choose_topic.py:151
 msgid "FFcuesplitter library is not installed on your system."
 msgstr ""
 
-#: videomass/vdms_panels/choose_topic.py:163
+#: videomass/vdms_panels/choose_topic.py:160
 msgid "Click here to make a donation to the Videomass project."
 msgstr ""
 
-#: videomass/vdms_panels/choose_topic.py:167
+#: videomass/vdms_panels/choose_topic.py:164
 msgid "This is free and open-source software. If you find it useful, please consider making a donation to support its development. Thank you ❤️"
 msgstr ""
 
@@ -2930,10 +2930,6 @@ msgstr ""
 #: videomass/vdms_panels/filedrop.py:348
 msgid "Source file"
 msgstr "Preferências de arquivo"
-
-#: videomass/vdms_panels/filedrop.py:349
-msgid "Duration"
-msgstr "Duração"
 
 #: videomass/vdms_panels/filedrop.py:350
 msgid "Media type"
@@ -3694,7 +3690,7 @@ msgstr "Especifica uma tolerância mínima a ser usada"
 msgid "Set ratecontrol buffer size, which determines the variability of the output bitrate. Set to -1 to disable this control."
 msgstr "Especifica o tamanho do buffer do decodificador, que determina a variabilidade da taxa de bits de saída "
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:371 videomass/vdms_panels/video_encoders/av1_svt.py:559 videomass/vdms_panels/video_encoders/avc_x264.py:406 videomass/vdms_panels/video_encoders/hevc_x265.py:415 videomass/vdms_panels/video_encoders/mpeg4.py:308 videomass/vdms_panels/video_encoders/vp9_webm.py:503
+#: videomass/vdms_panels/video_encoders/av1_aom.py:371 videomass/vdms_panels/video_encoders/av1_svt.py:559 videomass/vdms_panels/video_encoders/avc_x264.py:394 videomass/vdms_panels/video_encoders/avc_x264.py:406 videomass/vdms_panels/video_encoders/hevc_x265.py:415 videomass/vdms_panels/video_encoders/mpeg4.py:308 videomass/vdms_panels/video_encoders/vp9_webm.py:503
 msgid "Specifies the target (average) bit rate for the encoder to use. Higher value = higher quality. Set -1 to disable this control."
 msgstr "especifica a taxa de bits desejada (média) para o codificador usar. Maior valor = maior qualidade. Defina -1 para desativar este controle."
 
@@ -3784,10 +3780,6 @@ msgstr ""
 #: videomass/vdms_panels/video_encoders/avc_x264.py:367 videomass/vdms_panels/video_encoders/hevc_x265.py:382
 msgid "Set the encoding preset (default \"medium\")"
 msgstr ""
-
-#: videomass/vdms_panels/video_encoders/avc_x264.py:394
-msgid "specifies the target (average) bit rate for the encoder to use. Higher value = higher quality. Set -1 to disable this control."
-msgstr "especifica a taxa de bits desejada (média) para o codificador usar. Maior valor = maior qualidade. Defina -1 para desativar este controle."
 
 #: videomass/vdms_panels/video_encoders/mpeg4.py:288
 msgid "Variable Bit Rate. From 0-30, with 1 being highest quality/largest filesize and 30 being the lowest quality/smallest filesize. Set to -1 to disable this control."

@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Videomass 6.1.20\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 10:30+0100\n"
-"PO-Revision-Date: 2026-12-22 10:18+0100\n"
+"POT-Creation-Date: 2026-12-27 15:40+0100\n"
+"PO-Revision-Date: 2026-10-02 11:59+0000\n"
 "Last-Translator: AbdEl-Rahman Mohammed Hassan <https://github.com/vfggf95565>\n"
 "Language: ar_SA\n"
 "Language-Team: \n"
@@ -24,14 +24,16 @@ msgid ""
 "The Videomass trash folder has reached {0:.0f} MB.\n"
 "You can empty it from the menu when needed."
 msgstr ""
+"وصل حجم مجلد سلة مهملات Videomass إلى {0:.0f} ميغابايت.\n"
+"يمكنك إفراغه من القائمة عند الحاجة."
 
 #: videomass/gui_app.py:162
 msgid "Trash Folder Warning"
-msgstr ""
+msgstr "تحذير مجلد سلة المهملات"
 
 #: videomass/gui_app.py:254
 msgid "Unable to delete some cache files."
-msgstr "إزالة الملفات المخزنة مؤقتًا"
+msgstr "تعذّر حذف بعض ملفات الذاكرة المؤقتة."
 
 #: videomass/gui_app.py:275
 #, python-brace-format
@@ -40,6 +42,9 @@ msgid ""
 "\n"
 "{0}"
 msgstr ""
+"تعذّر مسح بعض ملفات السجل.\n"
+"\n"
+"{0}"
 
 #: videomass/gui_app.py:286
 #, python-brace-format
@@ -48,9 +53,9 @@ msgid ""
 "\n"
 "{0}"
 msgstr ""
-"{0}\n"
+"فشلت إعادة تشغيل التطبيق تلقائيًا:\n"
 "\n"
-"هل تريد إعادة تشغيل التطبيق الآن؟"
+"{0}"
 
 #: videomass/vdms_dialogs/about_dialog.py:53
 msgid "Cross-platform graphical user interface for FFmpeg\n"
@@ -87,7 +92,7 @@ msgstr "Videomass - أوامر RAW"
 #: videomass/vdms_dialogs/avconv_cmd_line.py:68 videomass/vdms_dialogs/ffmpeg_help.py:196 videomass/vdms_dialogs/filter_scale.py:81 videomass/vdms_dialogs/shownormlist.py:98 videomass/vdms_dialogs/shownormlist.py:111 videomass/vdms_dialogs/shownormlist.py:124 videomass/vdms_miniframes/timeline.py:362 videomass/vdms_panels/audio_encoders/acodecs.py:165 videomass/vdms_panels/av_conversions.py:261
 #: videomass/vdms_panels/concatenate.py:123 videomass/vdms_panels/sequence_to_video.py:115 videomass/vdms_panels/video_to_sequence.py:71
 msgid "?"
-msgstr ""
+msgstr "؟"
 
 #: videomass/vdms_dialogs/avconv_cmd_line.py:245
 msgid ""
@@ -234,6 +239,10 @@ msgid ""
 "\n"
 "Some examples selecting 'Help topic':"
 msgstr ""
+"مساعدة سياقية حسب الوسيط المُدخل في حقل النص الإضافي.\n"
+"يتكوّن كل وسيط من النوع واسم خاص بذلك النوع (أكّد بالضغط على مفتاح Enter).\n"
+"\n"
+"بعض الأمثلة عند اختيار «موضوع المساعدة»:"
 
 #: videomass/vdms_dialogs/ffmpeg_help.py:65
 msgid ""
@@ -247,6 +256,15 @@ msgid ""
 "\tView -> FFmpeg -> Decoders\n"
 "\tView -> FFmpeg -> Muxers and Demuxers"
 msgstr ""
+"\n"
+"\n"
+"لمزيد من المساعدة، راجع قوائم إعدادات بناء FFmpeg لديك\n"
+"المتاحة في شريط القوائم:\n"
+"\n"
+"\tعرض -> FFmpeg -> إظهار الإعدادات\n"
+"\tعرض -> FFmpeg -> المرمِّزات\n"
+"\tعرض -> FFmpeg -> مفكِّكات الترميز\n"
+"\tعرض -> FFmpeg -> أدوات الدمج والفصل"
 
 #: videomass/vdms_dialogs/ffmpeg_help.py:73 videomass/vdms_dialogs/ffmpeg_help.py:116 videomass/vdms_dialogs/ffmpeg_help.py:283 videomass/vdms_dialogs/ffmpeg_help.py:306
 msgid "Help topic"
@@ -427,13 +445,15 @@ msgstr "أداة تصحيح الألوان (EQ)"
 
 #: videomass/vdms_dialogs/filter_colorcorrection.py:329 videomass/vdms_dialogs/filter_colorcorrection.py:330 videomass/vdms_dialogs/filter_colorcorrection.py:389 videomass/vdms_dialogs/filter_colorcorrection.py:407 videomass/vdms_dialogs/filter_crop.py:488 videomass/vdms_dialogs/filter_transpose.py:216
 msgid "Preview unavailable"
-msgstr "معاينة مرشحات الفيديو"
+msgstr "المعاينة غير متاحة"
 
 #: videomass/vdms_dialogs/filter_colorcorrection.py:373 videomass/vdms_dialogs/filter_crop.py:483 videomass/vdms_dialogs/filter_scale.py:380 videomass/vdms_dialogs/filter_transpose.py:199
 msgid ""
 "Please wait...\n"
 "Loading image."
 msgstr ""
+"يرجى الانتظار...\n"
+"جارٍ تحميل الصورة."
 
 #: videomass/vdms_dialogs/filter_crop.py:248 videomass/vdms_dialogs/filter_scale.py:118
 #, python-brace-format
@@ -682,6 +702,15 @@ msgid ""
 "\n"
 "Click the Help button for full documentation on this filter."
 msgstr ""
+"إذا أردت الحفاظ على نسبة العرض إلى الارتفاع، فاختر \"تقييد النسب\" أدناه وحدّد بُعدًا واحدًا فقط، العرض أو الارتفاع، واضبط البُعد الآخر على -1 أو -2.\n"
+"\n"
+"ضبط القيمة على -1 يجعل FFmpeg يحسب النسبة الرياضية الدقيقة، لكن دون التحقق من قابلية القسمة.\n"
+"\n"
+"أما ضبط القيمة على -2 فيطلب من FFmpeg إجراء الحساب النسبي نفسه تمامًا، مع فرض تقريب النتيجة إلى أقرب عدد زوجي.\n"
+"\n"
+"لاحظ أيضًا أن بعض المرمِّزات تتطلب -2 بشكل صارم، لذا يُستحسن إجراء بعض الاختبارات أولًا.\n"
+"\n"
+"انقر على زر المساعدة للاطلاع على التوثيق الكامل لهذا المرشح."
 
 #: videomass/vdms_dialogs/filter_stab.py:86
 msgid "Enable stabilizer"
@@ -839,7 +868,7 @@ msgstr ""
 
 #: videomass/vdms_dialogs/filter_transpose.py:95
 msgid "Loading preview..."
-msgstr ""
+msgstr "جارٍ تحميل المعاينة..."
 
 #: videomass/vdms_dialogs/filter_transpose.py:100
 msgid "Rotation setting"
@@ -947,7 +976,7 @@ msgstr "تعيين لاحقة اختيارية لأسماء ملفات الوج�
 
 #: videomass/vdms_dialogs/preferences.py:116
 msgid "Always apply the optional suffix to all output files"
-msgstr ""
+msgstr "تطبيق اللاحقة الاختيارية دائمًا على جميع ملفات الإخراج"
 
 #: videomass/vdms_dialogs/preferences.py:120
 msgid "File removal preferences"
@@ -1141,6 +1170,12 @@ msgid ""
 "  {uuid} - 8-char unique ID\n"
 "  {username} - current system user"
 msgstr ""
+"الرموز الديناميكية المدعومة:\n"
+"  {datetime} - YYYYMMDD_HHMMSS\n"
+"  {date} - YYYY-MM-DD\n"
+"  {time} - HHMMSS\n"
+"  {uuid} - معرّف فريد من 8 أحرف\n"
+"  {username} - مستخدم النظام الحالي"
 
 #: videomass/vdms_dialogs/preferences.py:460
 msgid "Type sudo password here, only for Unix-like operating systems, not for MS Windows"
@@ -1156,7 +1191,7 @@ msgstr "اختر الوجهة"
 
 #: videomass/vdms_dialogs/preferences.py:702
 msgid "Incorrect assignment suffix"
-msgstr ""
+msgstr "تعيين لاحقة غير صحيح"
 
 #: videomass/vdms_dialogs/preferences.py:704
 #, python-brace-format
@@ -1167,6 +1202,11 @@ msgid ""
 "\n"
 "Note that any spaces and tabs will silently ignored."
 msgstr ""
+"أدخل فقط أحرفًا أبجدية رقمية أو شرطات ('-') أو شرطات سفلية ('_') أو رموزًا صالحة: {datetime}، {date}، {time}، {uuid}، {username}.\n"
+"\n"
+"مثال: '_codec_H264-{datetime}-{uuid}_'\n"
+"\n"
+"لاحظ أن أي مسافات أو علامات جدولة ستُتجاهل دون تنبيه."
 
 #: videomass/vdms_dialogs/preferences.py:809 videomass/vdms_dialogs/preferences.py:852 videomass/vdms_dialogs/preferences.py:895 videomass/vdms_dialogs/wizard_dlg.py:421 videomass/vdms_dialogs/wizard_dlg.py:442 videomass/vdms_dialogs/wizard_dlg.py:463
 #, python-brace-format
@@ -1649,69 +1689,69 @@ msgstr "إنهاء"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:56
 msgid "Audio CD Informations"
-msgstr ""
+msgstr "معلومات القرص الصوتي"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:56
 msgid "No track selected (?)"
-msgstr ""
+msgstr "لم يتم تحديد أي مسار (؟)"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:58
 #, python-brace-format
 msgid "Edit tag on track {}"
-msgstr ""
+msgstr "تعديل الوسوم في المسار {}"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:73 videomass/vdms_panels/audiocuesplit.py:306
 msgid "Author"
-msgstr ""
+msgstr "المؤلف"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:78
 msgid "Album Name"
-msgstr ""
+msgstr "اسم الألبوم"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:88 videomass/vdms_panels/audiocuesplit.py:307
 msgid "Title"
-msgstr ""
+msgstr "العنوان"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:93
 msgid "Genre"
-msgstr ""
+msgstr "النوع"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:102
 msgid "Date"
-msgstr ""
+msgstr "التاريخ"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:107
 msgid "Disc ID"
-msgstr ""
+msgstr "معرّف القرص"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:113
 msgid "Comment"
-msgstr ""
+msgstr "تعليق"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:119
 msgid "Apply album-level tags globally to all tracks"
-msgstr ""
+msgstr "تطبيق وسوم الألبوم على جميع المسارات"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:127 videomass/vdms_panels/audiocuesplit.py:210
 msgid "Apply"
-msgstr ""
+msgstr "تطبيق"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:189
 #, python-brace-format
 msgid "Edit tag on track {} (EDITED)*"
-msgstr ""
+msgstr "تعديل الوسوم في المسار {} (معدّل)*"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:194
 msgid "Do you really want to retag the entire album?"
-msgstr ""
+msgstr "هل تريد حقًا إعادة وسم الألبوم بأكمله؟"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:196
 msgid "Do you really want to retag the selected audio track?"
-msgstr ""
+msgstr "هل تريد حقًا إعادة وسم المسار الصوتي المحدد؟"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:200
 msgid "Videomass - Confirm"
-msgstr ""
+msgstr "Videomass - تأكيد"
 
 #: videomass/vdms_io/checkup.py:78
 msgid "Not found"
@@ -1741,10 +1781,12 @@ msgid ""
 "The output file cannot overwrite the source file.\n"
 "Please set a suffix in preferences or choose a different output folder."
 msgstr ""
+"لا يمكن لملف الإخراج أن يستبدل الملف المصدر.\n"
+"يرجى تعيين لاحقة في التفضيلات أو اختيار مجلد إخراج مختلف."
 
 #: videomass/vdms_io/checkup.py:111
 msgid "Same as input"
-msgstr ""
+msgstr "مثل المُدخل"
 
 #: videomass/vdms_io/checkup.py:126
 msgid "Files already exist, do you want to overwrite them?"
@@ -1759,11 +1801,11 @@ msgstr "موجود بالفعل"
 msgid "Please, see «{0}» file for details."
 msgstr "يرجى مراجعة الملف «{0}» للاطلاع على التفاصيل."
 
-#: videomass/vdms_io/io_tools.py:142 videomass/vdms_io/io_tools.py:207
+#: videomass/vdms_io/io_tools.py:149 videomass/vdms_io/io_tools.py:214
 msgid "Videomass - Loading..."
 msgstr "Videomass - جارٍ التحميل..."
 
-#: videomass/vdms_io/io_tools.py:208
+#: videomass/vdms_io/io_tools.py:215
 msgid ""
 "Wait....\n"
 "Audio peak analysis."
@@ -1771,7 +1813,7 @@ msgstr ""
 "انتظر....\n"
 "تحليل ذروة الصوت."
 
-#: videomass/vdms_io/io_tools.py:346
+#: videomass/vdms_io/io_tools.py:353
 msgid "Videomass - Downloading..."
 msgstr "Videomass - جارٍ التنزيل..."
 
@@ -1810,6 +1852,9 @@ msgid ""
 "\n"
 "Do you want to restart the application now?"
 msgstr ""
+"تتطلب بعض التغييرات إعادة تشغيل التطبيق.\n"
+"\n"
+"هل تريد إعادة تشغيل التطبيق الآن؟"
 
 #: videomass/vdms_main/main_frame.py:658
 msgid "Restart Videomass?"
@@ -1849,6 +1894,8 @@ msgid ""
 "Queue limit reached ({} items).\n"
 "Please remove some items before adding more."
 msgstr ""
+"تم بلوغ الحد الأقصى لقائمة الانتظار ({} عنصر).\n"
+"يرجى إزالة بعض العناصر قبل إضافة المزيد."
 
 #: videomass/vdms_main/controllers/services_ctrl.py:67
 msgid "No default folder has been set for the destination of the encodings. The current setting is \"Same destination paths as source files\"."
@@ -1878,11 +1925,11 @@ msgstr "هل أنت متأكد من رغبتك في إفراغ سلة المهم
 
 #: videomass/vdms_main/controllers/services_ctrl.py:148 videomass/vdms_main/controllers/services_ctrl.py:175 videomass/vdms_main/controllers/services_ctrl.py:209
 msgid "Please wait, retrieving information..."
-msgstr ""
+msgstr "يرجى الانتظار، جارٍ جلب المعلومات..."
 
 #: videomass/vdms_main/controllers/services_ctrl.py:149 videomass/vdms_main/controllers/services_ctrl.py:210
 msgid "Videomass - Checking for updates"
-msgstr ""
+msgstr "Videomass - التحقق من التحديثات"
 
 #: videomass/vdms_main/controllers/services_ctrl.py:159
 #, python-brace-format
@@ -1896,7 +1943,7 @@ msgstr "الإصدار المثبّت v{0}. لا توجد تحديثات جدي�
 
 #: videomass/vdms_main/controllers/services_ctrl.py:176
 msgid "Videomass - Checking the latest news"
-msgstr ""
+msgstr "Videomass - التحقق من آخر الأخبار"
 
 #: videomass/vdms_main/controllers/services_ctrl.py:188
 msgid ""
@@ -2109,31 +2156,31 @@ msgstr "عند التحديد، ستُغلق نافذة FFplay تلقائيًا 
 
 #: videomass/vdms_main/ui/menu_bar.py:201
 msgid "Window dimension"
-msgstr ""
+msgstr "أبعاد النافذة"
 
 #: videomass/vdms_main/ui/menu_bar.py:204
 msgid "Native"
-msgstr "موجة"
+msgstr "الأصلية"
 
 #: videomass/vdms_main/ui/menu_bar.py:205
 msgid "Use native video dimensions"
-msgstr ""
+msgstr "استخدام أبعاد الفيديو الأصلية"
 
 #: videomass/vdms_main/ui/menu_bar.py:210
 msgid "Medium (854x480)"
-msgstr ""
+msgstr "متوسطة (854x480)"
 
 #: videomass/vdms_main/ui/menu_bar.py:211
 msgid "Set preview window to 854x480"
-msgstr ""
+msgstr "ضبط نافذة المعاينة على 854x480"
 
 #: videomass/vdms_main/ui/menu_bar.py:216
 msgid "Small (640x360)"
-msgstr ""
+msgstr "صغيرة (640x360)"
 
 #: videomass/vdms_main/ui/menu_bar.py:217
 msgid "Set preview window to 640x360"
-msgstr ""
+msgstr "ضبط نافذة المعاينة على 640x360"
 
 #: videomass/vdms_main/ui/menu_bar.py:230
 msgid "Customize the timestamp style"
@@ -2209,11 +2256,11 @@ msgstr "الانتقال إلى لوحة «من فيلم إلى صور»"
 
 #: videomass/vdms_main/ui/menu_bar.py:301
 msgid "Audio CUE splitter\tCtrl+Shift+C"
-msgstr ""
+msgstr "مقسّم CUE الصوتي\tCtrl+Shift+C"
 
 #: videomass/vdms_main/ui/menu_bar.py:302
 msgid "Go to the «Audio CUE splitter» panel"
-msgstr ""
+msgstr "الانتقال إلى لوحة «مقسّم CUE الصوتي»"
 
 #: videomass/vdms_main/ui/menu_bar.py:311
 msgid "Output monitor\tCtrl+Shift+O"
@@ -2265,11 +2312,11 @@ msgstr "كن داعمًا للمطوّر"
 
 #: videomass/vdms_main/ui/menu_bar.py:364
 msgid "Donate now ❤️"
-msgstr "تبرّع"
+msgstr "تبرّع الآن ❤️"
 
 #: videomass/vdms_main/ui/menu_bar.py:364
 msgid "Donate to the Videomass project."
-msgstr "المساهمة في المشروع"
+msgstr "التبرع لمشروع Videomass."
 
 #: videomass/vdms_main/ui/menu_bar.py:367
 msgid "Other projects by the developer"
@@ -2313,7 +2360,7 @@ msgstr "Videomass - صانع الصور الثابتة"
 
 #: videomass/vdms_main/ui/panel_switcher.py:143
 msgid "Videomass - Audio CUE Splitter"
-msgstr ""
+msgstr "Videomass - مقسّم CUE الصوتي"
 
 #: videomass/vdms_main/ui/panel_switcher.py:271
 msgid "Videomass - File List"
@@ -2443,13 +2490,15 @@ msgstr "استخدام محرر الخط الزمني"
 
 #: videomass/vdms_miniframes/timeline.py:401
 msgid "Play/Stop segment"
-msgstr "تشغيل المقطع"
+msgstr "تشغيل/إيقاف المقطع"
 
 #: videomass/vdms_miniframes/timeline.py:516
 msgid ""
 "Please wait...\n"
 "Loading waveform."
 msgstr ""
+"يرجى الانتظار...\n"
+"جارٍ تحميل الموجة الصوتية."
 
 #: videomass/vdms_miniframes/timeline.py:575
 msgid ""
@@ -2464,7 +2513,9 @@ msgstr ""
 msgid ""
 "Invalid or unsupported file:\n"
 "'{}'"
-msgstr "ملف غير صالح أو غير مدعوم:  %s"
+msgstr ""
+"ملف غير صالح أو غير مدعوم:\n"
+"'{}'"
 
 #: videomass/vdms_miniframes/timeline.py:701
 #, python-brace-format
@@ -2495,19 +2546,20 @@ msgid ""
 "(00:00:00.000) and all timeline controls will be disabled.\n"
 "This behavior also applies when deselecting files."
 msgstr ""
-"يتيح لك محرر الخط الزمني اقتطاع شرائح زمنية من الملفات المحددة.\n"
+"يتيح محرر الخط الزمني قصّ مقاطع زمنية من الملفات المحددة.\n"
 "صيغة الوقت المستخدمة لعرض المدد هي الساعات والدقائق\n"
-"والثواني وأجزاء الثانية (HH:MM:SS.ms).\n"
+"والثواني والأجزاء من الألف من الثانية (HH:MM:SS.ms).\n"
 "\n"
-"تشير قيم مدة «البداية»/«النهاية» دائمًا إلى الموضع الابتدائي\n"
-"للمدة الإجمالية. وتُعرض المدة الإجمالية للملف ومدة\n"
-"المقطع المحدد (بما في ذلك التحذيرات) في شريط حالة الخط الزمني.\n"
+"تشير قيم المدة «البداية»/«النهاية» دائمًا إلى الموضع الأولي\n"
+"من المدة الكلية. تُعرض المدة الكلية للملف ومدة\n"
+"المقطع المحدد (بما في ذلك التحذيرات) في شريط حالة\n"
+"الخط الزمني.\n"
 "\n"
-"يرجى ملاحظة أن إجراءات مثل استيراد ملفات جديدة وتحديد العناصر وإلغاء تحديدها\n"
-"وحذفها وفرزها ستعيد الخط الزمني إلى قيمه الافتراضية.\n"
+"يرجى ملاحظة أن إجراءات مثل استيراد ملفات جديدة وتحديد العناصر\n"
+"وإلغاء تحديدها وحذفها وترتيبها ستعيد الخط الزمني إلى قيمه الافتراضية.\n"
 "\n"
-"إذا لم يكن هناك ملف مصدر، فستُضبط قيم المدة على القيمة الافتراضية\n"
-"(00:00:00.000) وسيتم تعطيل جميع عناصر تحكم الخط الزمني.\n"
+"إذا لم يوجد ملف مصدر، تُضبط قيم المدة على القيمة الافتراضية\n"
+"(00:00:00.000) وتُعطَّل جميع عناصر التحكم في الخط الزمني.\n"
 "ينطبق هذا السلوك أيضًا عند إلغاء تحديد الملفات."
 
 #: videomass/vdms_miniframes/timeline.py:783
@@ -2536,29 +2588,31 @@ msgstr "النهاية"
 
 #: videomass/vdms_panels/audiocuesplit.py:159
 msgid "CUE Sheet Source"
-msgstr ""
+msgstr "مصدر ورقة CUE"
 
 #: videomass/vdms_panels/audiocuesplit.py:172
 msgid "Select a .cue file to inspect tracks..."
-msgstr ""
+msgstr "اختر ملف .cue لفحص المسارات..."
 
 #: videomass/vdms_panels/audiocuesplit.py:176
 msgid "Import a CUE sheet file"
-msgstr ""
+msgstr "استيراد ملف ورقة CUE"
 
 #: videomass/vdms_panels/audiocuesplit.py:182
 msgid "Audio CD informations"
-msgstr ""
+msgstr "معلومات القرص الصوتي"
 
 #: videomass/vdms_panels/audiocuesplit.py:189
 msgid "Custom character encoding:"
-msgstr ""
+msgstr "ترميز أحرف مخصص:"
 
 #: videomass/vdms_panels/audiocuesplit.py:203
 msgid ""
 "If invalid, type in this text field the correct encoding of the corresponding CUE file, for example:\n"
 "utf-8, ascii, iso-8859-15, cp1257, etc."
 msgstr ""
+"إذا كان غير صالح، فاكتب في حقل النص هذا الترميز الصحيح لملف CUE المقابل، مثلًا:\n"
+"utf-8، ascii، iso-8859-15، cp1257، إلخ."
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:125 videomass/vdms_panels/audiocuesplit.py:219
 msgid "Settings"
@@ -2566,73 +2620,79 @@ msgstr "الإعدادات"
 
 #: videomass/vdms_panels/audiocuesplit.py:232
 msgid "Audio format:"
-msgstr ""
+msgstr "الصيغة الصوتية:"
 
 #: videomass/vdms_panels/audiocuesplit.py:243
 msgid "Quality/Bitrate:"
-msgstr ""
+msgstr "الجودة/معدل البت:"
 
 #: videomass/vdms_panels/audiocuesplit.py:255
 msgid ""
 "Copy codec and format\n"
 "(very fast)"
 msgstr ""
+"نسخ المرمِّز والصيغة\n"
+"(سريع جدًا)"
 
 #: videomass/vdms_panels/audiocuesplit.py:264
 msgid "Destination folder:"
-msgstr ""
+msgstr "مجلد الوجهة:"
 
 #: videomass/vdms_panels/audiocuesplit.py:279
 msgid ""
 "Create collection folders\n"
 "(Author/Album)"
 msgstr ""
+"إنشاء مجلدات المجموعة\n"
+"(المؤلف/الألبوم)"
 
 #: videomass/vdms_panels/audiocuesplit.py:288
 msgid "Edit tags"
-msgstr ""
+msgstr "تعديل الوسوم"
 
 #: videomass/vdms_panels/audiocuesplit.py:295
 msgid "CUE Tracklist"
-msgstr ""
+msgstr "قائمة مسارات CUE"
 
 #: videomass/vdms_panels/audiocuesplit.py:305
 msgid "Track"
-msgstr ""
+msgstr "المسار"
 
-#: videomass/vdms_panels/audiocuesplit.py:308
-msgid "Length"
-msgstr ""
+#: videomass/vdms_panels/audiocuesplit.py:308 videomass/vdms_panels/filedrop.py:349
+msgid "Duration"
+msgstr "المدة"
 
 #: videomass/vdms_panels/audiocuesplit.py:309
 msgid "Album"
-msgstr ""
+msgstr "الألبوم"
 
 #: videomass/vdms_panels/audiocuesplit.py:392
 msgid "Warning list"
-msgstr ""
+msgstr "قائمة التحذيرات"
 
 #: videomass/vdms_panels/audiocuesplit.py:393
 msgid "Skipped tracks or warnings"
-msgstr ""
+msgstr "المسارات المتخطاة أو التحذيرات"
 
 #: videomass/vdms_panels/audiocuesplit.py:453
 msgid "Open a CUE sheet"
-msgstr ""
+msgstr "فتح ورقة CUE"
 
 #: videomass/vdms_panels/audiocuesplit.py:589
 msgid ""
 "Due to a known issue in FFmpeg with cutting FLAC files, Copy Codec and Format may lead to unexpected results.\n"
 "This issue appears to affect only the FLAC format, so we advise against proceeding."
 msgstr ""
+"بسبب مشكلة معروفة في FFmpeg عند قصّ ملفات FLAC، قد يؤدي خيار نسخ المرمِّز والصيغة إلى نتائج غير متوقعة.\n"
+"يبدو أن هذه المشكلة تؤثر في صيغة FLAC فقط، لذا ننصح بعدم المتابعة."
 
 #: videomass/vdms_panels/audiocuesplit.py:620
 msgid "Please load a valid CUE file first."
-msgstr ""
+msgstr "يرجى تحميل ملف CUE صالح أولًا."
 
 #: videomass/vdms_panels/audiocuesplit.py:629
 msgid "The character encoding of the CUE file has not been applied yet. Please click the Apply button before proceeding."
-msgstr ""
+msgstr "لم يُطبَّق ترميز أحرف ملف CUE بعد. يرجى النقر على زر التطبيق قبل المتابعة."
 
 #: videomass/vdms_panels/audiocuesplit.py:645
 #, python-brace-format
@@ -2642,14 +2702,18 @@ msgid ""
 "\n"
 "Do you want to overwrite them?"
 msgstr ""
+"يوجد ملف وجهة واحد أو أكثر بالفعل في:\n"
+"«{0}»\n"
+"\n"
+"هل تريد الكتابة فوقها؟"
 
 #: videomass/vdms_panels/audiocuesplit.py:663
 msgid "Yes"
-msgstr ""
+msgstr "نعم"
 
 #: videomass/vdms_panels/audiocuesplit.py:663
 msgid "No"
-msgstr ""
+msgstr "لا"
 
 #: videomass/vdms_panels/audiocuesplit.py:703
 msgid ""
@@ -2661,6 +2725,13 @@ msgid ""
 "Quality / Bitrate\n"
 "Collection folders (Author/Album)"
 msgstr ""
+"ملف CUE\n"
+"المسارات المراد استخراجها\n"
+"المؤلف / الألبوم\n"
+"الوجهة\n"
+"صيغة الإخراج\n"
+"الجودة / معدل البت\n"
+"مجلدات المجموعة (المؤلف/الألبوم)"
 
 #: videomass/vdms_panels/av_conversions.py:156
 msgid "Target"
@@ -2740,7 +2811,7 @@ msgstr ""
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:333 videomass/vdms_panels/av_conversions.py:363
 msgid "Quick tip"
-msgstr ""
+msgstr "نصيحة سريعة"
 
 #: videomass/vdms_panels/av_conversions.py:364
 msgid "Disable active filters"
@@ -2752,6 +2823,9 @@ msgid ""
 "\n"
 "The Stabilize (vidstab) filter cannot be previewed live in the Timeline; instead, you can run a quick test render directly inside its filter window to check the result."
 msgstr ""
+"فعّل مرشح فيديو واحدًا أو أكثر في هذا العمود، ثم عاين التأثير المجمّع بالنقر على زر التشغيل/الإيقاف في الخط الزمني (CTRL+T).\n"
+"\n"
+"لا يمكن معاينة مرشح التثبيت (vidstab) مباشرة في الخط الزمني؛ بدلًا من ذلك، يمكنك إجراء عرض تجريبي سريع داخل نافذة المرشح نفسها للتحقق من النتيجة."
 
 #: videomass/vdms_panels/av_conversions.py:626 videomass/vdms_panels/sequence_to_video.py:342 videomass/vdms_panels/video_to_sequence.py:359
 msgid "The selected file is not a frame or a video file"
@@ -2844,65 +2918,65 @@ msgstr "مرحبًا بك في Videomass"
 msgid "Version {}"
 msgstr "الإصدار {}"
 
-#: videomass/vdms_panels/choose_topic.py:73
+#: videomass/vdms_panels/choose_topic.py:75
 msgid "Presets Manager"
 msgstr "مدير الإعدادات المسبقة"
 
-#: videomass/vdms_panels/choose_topic.py:76
+#: videomass/vdms_panels/choose_topic.py:78
 msgid "Create, edit and use quickly your favorite FFmpeg presets and profiles with full formats support and codecs."
 msgstr "أنشئ وعدّل واستخدم بسرعة إعدادات FFmpeg المسبقة وملفاتك الشخصية المفضلة مع دعم كامل للصيغ والمرمِّزات."
 
-#: videomass/vdms_panels/choose_topic.py:83
+#: videomass/vdms_panels/choose_topic.py:85
 msgid "AV-Conversions"
 msgstr "تحويلات الصوت والفيديو"
 
-#: videomass/vdms_panels/choose_topic.py:86
+#: videomass/vdms_panels/choose_topic.py:88
 msgid "A set of useful tools for audio and video conversions. Save your profiles and reuse them with Presets Manager."
 msgstr "مجموعة أدوات مفيدة لتحويل الصوت والفيديو. احفظ إعداداتك وأعد استخدامها مع مدير الإعدادات المسبقة."
 
-#: videomass/vdms_panels/choose_topic.py:93
+#: videomass/vdms_panels/choose_topic.py:95
 msgid "Concatenate media files"
 msgstr "دمج ملفات الوسائط"
 
-#: videomass/vdms_panels/choose_topic.py:95
+#: videomass/vdms_panels/choose_topic.py:97
 msgid "Concatenate multiple media files based on import order without re-encoding"
 msgstr "دمج عدة ملفات وسائط حسب ترتيب الاستيراد دون إعادة ترميز"
 
-#: videomass/vdms_panels/choose_topic.py:99
+#: videomass/vdms_panels/choose_topic.py:101
 msgid "Still Image Maker"
 msgstr "صانع الصور الثابتة"
 
-#: videomass/vdms_panels/choose_topic.py:102
+#: videomass/vdms_panels/choose_topic.py:104
 msgid "Create video from a sequence of images, based on import order, with the ability to add an audio file."
 msgstr "إنشاء فيديو من سلسلة صور، حسب ترتيب الاستيراد، مع إمكانية إضافة ملف صوتي."
 
-#: videomass/vdms_panels/choose_topic.py:108
+#: videomass/vdms_panels/choose_topic.py:110
 msgid "From Movie to Pictures"
 msgstr "من فيلم إلى صور"
 
-#: videomass/vdms_panels/choose_topic.py:110
+#: videomass/vdms_panels/choose_topic.py:112
 msgid "Extract images (frames) from your movies in JPG, PNG, BMP, GIF formats."
 msgstr "استخراج الصور (الإطارات) من أفلامك بصيغ JPG وPNG وBMP وGIF."
 
-#: videomass/vdms_panels/choose_topic.py:138
+#: videomass/vdms_panels/choose_topic.py:133
 msgid "Audio CUE Splitter"
-msgstr ""
+msgstr "مقسّم CUE الصوتي"
 
-#: videomass/vdms_panels/choose_topic.py:142
+#: videomass/vdms_panels/choose_topic.py:138
 msgid "Split single audio tracks (FLAC, WAV, APE, MP3, etc.) into individual tracks using an associated CUE sheet."
-msgstr ""
+msgstr "تقسيم المسارات الصوتية المفردة (FLAC وWAV وAPE وMP3 وغيرها) إلى مسارات منفصلة باستخدام ورقة CUE المرتبطة بها."
 
-#: videomass/vdms_panels/choose_topic.py:155
+#: videomass/vdms_panels/choose_topic.py:151
 msgid "FFcuesplitter library is not installed on your system."
-msgstr ""
+msgstr "مكتبة FFcuesplitter غير مثبتة على نظامك."
 
-#: videomass/vdms_panels/choose_topic.py:163
+#: videomass/vdms_panels/choose_topic.py:160
 msgid "Click here to make a donation to the Videomass project."
-msgstr ""
+msgstr "انقر هنا للتبرع لمشروع Videomass."
 
-#: videomass/vdms_panels/choose_topic.py:167
+#: videomass/vdms_panels/choose_topic.py:164
 msgid "This is free and open-source software. If you find it useful, please consider making a donation to support its development. Thank you ❤️"
-msgstr ""
+msgstr "هذا برنامج مجاني ومفتوح المصدر. إذا وجدته مفيدًا، فيرجى التفكير في التبرع لدعم تطويره. شكرًا لك ❤️"
 
 #: videomass/vdms_panels/concatenate.py:50
 msgid "At least two files are required to perform concatenation."
@@ -2910,11 +2984,11 @@ msgstr "يلزم ملفان على الأقل لإجراء الدمج."
 
 #: videomass/vdms_panels/concatenate.py:65
 msgid "Static images or files without a valid duration cannot be concatenated directly. Please, use \"Still Image Maker\" for this task."
-msgstr ""
+msgstr "لا يمكن دمج الصور الثابتة أو الملفات التي لا تملك مدة صالحة مباشرة. يرجى استخدام \"صانع الصور الثابتة\" لهذه المهمة."
 
 #: videomass/vdms_panels/concatenate.py:80
 msgid "Image formats (static or animated) cannot be concatenated with stream copy."
-msgstr ""
+msgstr "لا يمكن دمج صيغ الصور (الثابتة أو المتحركة) مع النسخ المباشر للتدفق."
 
 #: videomass/vdms_panels/concatenate.py:91
 msgid "Invalid data found"
@@ -2944,6 +3018,15 @@ msgid ""
 "\n"
 "- Audio files must have the exact same formats, the same codecs, and an equal sample rate."
 msgstr ""
+"- تعمل وظيفة الدمج مع الملفات الصوتية فقط أو مع ملفات الفيديو فقط.\n"
+"\n"
+"- يعتمد ترتيب الدمج على الترتيب الذي أُضيفت به الملفات.\n"
+"\n"
+"- يأخذ ملف الإخراج اسم أول ملف مُضاف (ويعتمد ذلك أيضًا على الإعدادات المحددة في نافذة التفضيلات أو على وظائف إعادة التسمية المستخدمة).\n"
+"\n"
+"- يجب أن تحتوي ملفات الفيديو على التدفقات نفسها تمامًا، والمرمِّزات نفسها، والعرض/الارتفاع نفسه، وإن كان يمكن أن تكون في حاويات بصيغ مختلفة.\n"
+"\n"
+"- يجب أن تكون للملفات الصوتية الصيغ نفسها تمامًا، والمرمِّزات نفسها، ومعدل العينة نفسه."
 
 #: videomass/vdms_panels/concatenate.py:263
 msgid ""
@@ -2990,6 +3073,8 @@ msgid ""
 "The file list has reached its maximum limit of {0} files.\n"
 "Please remove some items before adding new ones."
 msgstr ""
+"وصلت قائمة الملفات إلى الحد الأقصى البالغ {0} ملف.\n"
+"يرجى إزالة بعض العناصر قبل إضافة عناصر جديدة."
 
 #: videomass/vdms_panels/filedrop.py:163
 msgid "Duplicate file, it has already been added to the list."
@@ -2998,7 +3083,7 @@ msgstr "ملف مكرر، تمت إضافته بالفعل إلى القائمة
 #: videomass/vdms_panels/filedrop.py:172
 #, python-brace-format
 msgid "Only {0} of {1} new files will be added to stay within the maximum limit of {2} files in the list."
-msgstr ""
+msgstr "ستُضاف {0} فقط من أصل {1} ملفات جديدة للبقاء ضمن الحد الأقصى البالغ {2} ملف في القائمة."
 
 #: videomass/vdms_panels/filedrop.py:284
 msgid "Rejected files"
@@ -3010,14 +3095,12 @@ msgid ""
 "Too many files dropped at once ({0}).\n"
 "Maximum allowed per drop is {1} files."
 msgstr ""
+"عدد كبير جدًا من الملفات المُفلتة دفعة واحدة ({0}).\n"
+"الحد الأقصى المسموح به في كل إفلات هو {1} ملف."
 
 #: videomass/vdms_panels/filedrop.py:348
 msgid "Source file"
 msgstr "الملف المصدر"
-
-#: videomass/vdms_panels/filedrop.py:349
-msgid "Duration"
-msgstr "المدة"
 
 #: videomass/vdms_panels/filedrop.py:350
 msgid "Media type"
@@ -3045,15 +3128,15 @@ msgstr "مجلد وجهة التحويلات"
 
 #: videomass/vdms_panels/filedrop.py:449
 msgid "Drag two or more files below (audio only or video only)"
-msgstr "اسحب ملفًا واحدًا أو أكثر إلى الأسفل"
+msgstr "اسحب ملفين أو أكثر إلى الأسفل (صوت فقط أو فيديو فقط)"
 
 #: videomass/vdms_panels/filedrop.py:450
 msgid "Drag one or more image files below (JPEG, JPG, PNG, TIFF, TIF, BMP)"
-msgstr "اسحب ملف صورة واحدًا أو أكثر إلى الأسفل"
+msgstr "اسحب ملف صورة واحدًا أو أكثر إلى الأسفل (JPEG وJPG وPNG وTIFF وTIF وBMP)"
 
 #: videomass/vdms_panels/filedrop.py:451
 msgid "Drag video files below (including animated images such as APNG, WebP, GIF)"
-msgstr "اسحب ملف فيديو واحدًا أو أكثر إلى الأسفل"
+msgstr "اسحب ملفات الفيديو إلى الأسفل (بما في ذلك الصور المتحركة مثل APNG وWebP وGIF)"
 
 #: videomass/vdms_panels/filedrop.py:614
 msgid "Rename the file destination"
@@ -3082,7 +3165,7 @@ msgstr "إعادة تسمية العناصر ({0}) إلى:"
 
 #: videomass/vdms_panels/long_processing_task.py:75
 msgid "For details, please read the log file by clicking the \"Current Log\" button at the bottom, if available, or consult the complete activity logs now (Ctrl+L)."
-msgstr ""
+msgstr "للتفاصيل، يرجى قراءة ملف السجل بالنقر على زر \"السجل الحالي\" في الأسفل إن كان متاحًا، أو مراجعة سجلات النشاط الكاملة الآن (Ctrl+L)."
 
 #: videomass/vdms_panels/long_processing_task.py:80
 msgid "Sorry, all task failed !"
@@ -3457,6 +3540,15 @@ msgid ""
 "\n"
 "The produced video will take the name of the selected file in the 'File List' panel and will be saved in a folder named 'Still_Images' with a sequential number, in the path you specify."
 msgstr ""
+"1. استورد ملف صورة واحدًا أو أكثر بصيغ مثل {} (حتى بصيغ مختلطة)، ثم اختر أحدها كنقطة بداية.\n"
+"\n"
+"2. استخدم أداة تغيير الحجم إذا كانت صورك بأبعاد عرض وارتفاع مختلفة. يكفي فعل ذلك مرة واحدة للملف المحدد؛ وستُغيَّر أحجام الصور الأخرى تلقائيًا لتطابقه. وإلا فهذه الخطوة اختيارية.\n"
+"\n"
+"3. اضبط فاصلًا زمنيًا بين الصور، أو اضبط مدة صورة واحدة إذا حدّدت خيار 'تفعيل صورة ثابتة واحدة'.\n"
+"\n"
+"4. شغّل التحويل.\n"
+"\n"
+"سيأخذ الفيديو الناتج اسم الملف المحدد في لوحة 'قائمة الملفات'، وسيُحفظ في مجلد باسم 'Still_Images' مع رقم تسلسلي، في المسار الذي تحدده."
 
 #: videomass/vdms_panels/sequence_to_video.py:436
 #, python-brace-format
@@ -3588,6 +3680,15 @@ msgid ""
 "\n"
 "The images produced will be saved in a folder named 'Movie_to_Pictures' with a sequential number, in the path you specify."
 msgstr ""
+"1. اختر ملف فيديو مستوردًا أو صورة متحركة.\n"
+"\n"
+"2. (اختياري، ومستحسن) لاستخراج الإطارات من مقطع زمني محدد، استخدم محرر الخط الزمني (CTRL+T) بضبط قيم المدة \"البداية\" و\"النهاية\"، وإلا فستُستخرج جميع إطارات الملف بأكمله.\n"
+"\n"
+"3. اختر صيغة إخراج (jpg أو png أو bmp).\n"
+"\n"
+"4. ابدأ التحويل.\n"
+"\n"
+"ستُحفظ الصور الناتجة في مجلد باسم 'Movie_to_Pictures' مع رقم تسلسلي، في المسار الذي تحدده."
 
 #: videomass/vdms_panels/video_to_sequence.py:561
 msgid ""
@@ -3647,7 +3748,7 @@ msgstr "المستوى المستهدف:"
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:297
 msgid "View statistics for maximum volume (peak level) or average volume (RMS level) in dBFS."
-msgstr ""
+msgstr "عرض إحصاءات الحد الأقصى لمستوى الصوت (مستوى الذروة) أو متوسط مستوى الصوت (مستوى RMS) بوحدة dBFS."
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:301
 msgid "Limiter for the maximum peak level or the mean level (when switch to RMS) in dBFS. From -99.0 to +0.0; default for PEAK level is -1.0; default for RMS is -20.0"
@@ -3659,9 +3760,9 @@ msgid ""
 "\n"
 "\"1-16\": if a video file contains more than one audio stream, you can select a specific one, e.g., \"1\" for the first available audio stream, \"2\" for the second audio stream, and so on."
 msgstr ""
-"\"تلقائي\"، يترك لـ FFmpeg اختيار تدفق الصوت المراد معالجته (عادةً أول تدفق صوتي). إذا كان ملف المصدر مجرد مسار صوتي، يُنصح بضبط هذا التحكم دائمًا على \"تلقائي\".\n"
+"\"تلقائي\" يترك لـ FFmpeg/FFplay اختيار تدفق الصوت المراد تشغيله أو معالجته (عادةً أول تدفق صوتي). إذا كانت الملفات المصدر لا تحتوي إلا على مسار صوتي واحد، فيُنصح دائمًا بضبط عنصر التحكم هذا على \"تلقائي\".\n"
 "\n"
-"\"1-16\"، إذا كان ملف الفيديو يحتوي على أكثر من تدفق صوتي، يمكنك اختيار تدفق محدد، مثل \"1\" لأول تدفق صوتي متاح، و\"2\" للتدفق الصوتي الثاني، وهكذا."
+"\"1-16\": إذا كان ملف الفيديو يحتوي على أكثر من تدفق صوتي، يمكنك اختيار تدفق معين، مثل \"1\" لأول تدفق صوتي متاح، و\"2\" للتدفق الصوتي الثاني، وهكذا."
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:320
 msgid ""
@@ -3695,6 +3796,8 @@ msgid ""
 "Audio index ({0}) does not exist in the selected source file:\n"
 "\"{1}\""
 msgstr ""
+"الفهرس الصوتي ({0}) غير موجود في الملف المصدر المحدد:\n"
+"\"{1}\""
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:543
 #, python-brace-format
@@ -3737,6 +3840,11 @@ msgid ""
 "\n"
 "You can also test audio normalization in advance on standalone audio files from your collection before starting the conversion."
 msgstr ""
+"استمع إلى صوت كل مرشح لتطبيع الصوت بالنقر على زر التشغيل/الإيقاف في الخط الزمني (CTRL+T).\n"
+"\n"
+"إذا كان ملف الفيديو يحتوي على عدة تدفقات صوتية (مسارات)، مثل الصوت بلغات مختلفة، يمكنك اختيار التدفق الذي تريده وتطبيق التطبيع عليه وسماع النتيجة.\n"
+"\n"
+"يمكنك أيضًا اختبار تطبيع الصوت مسبقًا على ملفات صوتية مستقلة من مجموعتك قبل بدء التحويل."
 
 #: videomass/vdms_panels/miscellaneous/miscell.py:133
 msgid "Subtitle Properties"
@@ -3820,7 +3928,7 @@ msgstr "يحدد حدًا أقصى للتسامح. يتطلب ضبط bufsize. ا
 msgid "Set ratecontrol buffer size, which determines the variability of the output bitrate. Set to -1 to disable this control."
 msgstr "ضبط حجم مخزن التحكم بالمعدل، والذي يحدد تباين معدل بت الإخراج. اضبط على -1 لتعطيل هذا التحكم."
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:371 videomass/vdms_panels/video_encoders/av1_svt.py:559 videomass/vdms_panels/video_encoders/avc_x264.py:406 videomass/vdms_panels/video_encoders/hevc_x265.py:415 videomass/vdms_panels/video_encoders/mpeg4.py:308 videomass/vdms_panels/video_encoders/vp9_webm.py:503
+#: videomass/vdms_panels/video_encoders/av1_aom.py:371 videomass/vdms_panels/video_encoders/av1_svt.py:559 videomass/vdms_panels/video_encoders/avc_x264.py:394 videomass/vdms_panels/video_encoders/avc_x264.py:406 videomass/vdms_panels/video_encoders/hevc_x265.py:415 videomass/vdms_panels/video_encoders/mpeg4.py:308 videomass/vdms_panels/video_encoders/vp9_webm.py:503
 msgid "Specifies the target (average) bit rate for the encoder to use. Higher value = higher quality. Set -1 to disable this control."
 msgstr "يحدد معدل البت المستهدف (المتوسط) الذي يستخدمه المرمِّز. القيمة الأعلى = جودة أعلى. اضبط -1 لتعطيل هذا التحكم."
 
@@ -3942,10 +4050,6 @@ msgstr "ضبط معاملات الترميز (Tune)"
 msgid "Set the encoding preset (default \"medium\")"
 msgstr "ضبط الإعداد المسبق للترميز (الافتراضي \"medium\")"
 
-#: videomass/vdms_panels/video_encoders/avc_x264.py:394
-msgid "specifies the target (average) bit rate for the encoder to use. Higher value = higher quality. Set -1 to disable this control."
-msgstr "يحدد معدل البت المستهدف (المتوسط) الذي يستخدمه المرمِّز. القيمة الأعلى = جودة أعلى. اضبط -1 لتعطيل هذا التحكم."
-
 #: videomass/vdms_panels/video_encoders/mpeg4.py:288
 msgid "Variable Bit Rate. From 0-30, with 1 being highest quality/largest filesize and 30 being the lowest quality/smallest filesize. Set to -1 to disable this control."
 msgstr "معدل بت متغير. من 0-30، حيث 1 أعلى جودة/أكبر حجم ملف و30 أقل جودة/أصغر حجم ملف. اضبط على -1 لتعطيل هذا التحكم."
@@ -4034,7 +4138,7 @@ msgstr "عند التفعيل، يضيف دعمًا لتعدد المسارات 
 
 #: videomass/vdms_utils/media_stream_utils.py:98 videomass/vdms_utils/media_stream_utils.py:125
 msgid "Unknown"
-msgstr ""
+msgstr "غير معروف"
 
 #: videomass/vdms_utils/presets_manager_utils.py:48
 #, python-brace-format

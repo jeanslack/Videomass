@@ -305,7 +305,7 @@ class CueSplitterGui(wx.Panel):
         self.tracklist.InsertColumn(0, _("Track"), width=60)
         self.tracklist.InsertColumn(1, _("Author"), width=150)
         self.tracklist.InsertColumn(2, _("Title"), width=180)
-        self.tracklist.InsertColumn(3, _("Length"), width=80)
+        self.tracklist.InsertColumn(3, _("Duration"), width=80)
         self.tracklist.InsertColumn(4, _("Album"), width=180)
 
         self.SetSizer(sizer_base)

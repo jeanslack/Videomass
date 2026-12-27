@@ -6,7 +6,7 @@ Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
 Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Dec.10.2026
+Rev: Dec.27.2026
 Code checker: flake8, pylint, ruff
 
 This file is part of Videomass.
@@ -715,7 +715,9 @@ class MainFrame(wx.Frame):
 
     def on_Back(self, event):
         """Go back (switch to...)"""
-        if self.ProcessPanel.IsShown():
+        if self.AudioCueSplitter.IsShown():
+            self.startPanel(None)
+        elif self.ProcessPanel.IsShown():
             self.panelShown(self.ProcessPanel.previous)
         elif self.fileDnDTarget.IsShown():
             self.startPanel(None)

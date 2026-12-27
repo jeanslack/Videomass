@@ -3,12 +3,13 @@
 # This file is distributed under the same license as the Videomass project.
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
 #
+#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: Videomass 6.1.30\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-22 10:30+0100\n"
-"PO-Revision-Date: 2026-11-30 09:27+0900\n"
+"POT-Creation-Date: 2026-12-27 15:40+0100\n"
+"PO-Revision-Date: 2026-11-30 10:34+0100\n"
 "Last-Translator: coolvitto\n"
 "Language: ja_JP\n"
 "Language-Team: \n"
@@ -239,6 +240,10 @@ msgid ""
 "\n"
 "Some examples selecting 'Help topic':"
 msgstr ""
+"追加のテキストフィールドに入力した引数に基づくコンテキストヘルプです。\n"
+"各引数はタイプとタイプ固有の名前で構成されます (Enter キーで確定します)。\n"
+"\n"
+"「ヘルプトピック」を選択した場合の例:"
 
 #: videomass/vdms_dialogs/ffmpeg_help.py:65
 msgid ""
@@ -252,6 +257,15 @@ msgid ""
 "\tView -> FFmpeg -> Decoders\n"
 "\tView -> FFmpeg -> Muxers and Demuxers"
 msgstr ""
+"\n"
+"\n"
+"さらに詳しくは、お使いの FFmpeg のビルド構成の一覧を参照してください。\n"
+"メニューバーの次の項目から表示できます:\n"
+"\n"
+"\t表示 -> FFmpeg -> 構成を表示\n"
+"\t表示 -> FFmpeg -> エンコーダー\n"
+"\t表示 -> FFmpeg -> デコーダー\n"
+"\t表示 -> FFmpeg -> マルチプレクサーとデマルチプレクサー"
 
 #: videomass/vdms_dialogs/ffmpeg_help.py:73 videomass/vdms_dialogs/ffmpeg_help.py:116 videomass/vdms_dialogs/ffmpeg_help.py:283 videomass/vdms_dialogs/ffmpeg_help.py:306
 msgid "Help topic"
@@ -964,7 +978,7 @@ msgstr "保存先ファイル名に任意のサフィックスを付ける:"
 
 #: videomass/vdms_dialogs/preferences.py:116
 msgid "Always apply the optional suffix to all output files"
-msgstr ""
+msgstr "任意のサフィックスを常にすべての出力ファイルに付ける"
 
 #: videomass/vdms_dialogs/preferences.py:120
 msgid "File removal preferences"
@@ -1158,6 +1172,12 @@ msgid ""
 "  {uuid} - 8-char unique ID\n"
 "  {username} - current system user"
 msgstr ""
+"使用できる動的トークン:\n"
+"  {datetime} - YYYYMMDD_HHMMSS\n"
+"  {date} - YYYY-MM-DD\n"
+"  {time} - HHMMSS\n"
+"  {uuid} - 8 文字の一意な ID\n"
+"  {username} - 現在のシステムユーザー"
 
 #: videomass/vdms_dialogs/preferences.py:460
 msgid "Type sudo password here, only for Unix-like operating systems, not for MS Windows"
@@ -1173,7 +1193,7 @@ msgstr "保存先を選択"
 
 #: videomass/vdms_dialogs/preferences.py:702
 msgid "Incorrect assignment suffix"
-msgstr ""
+msgstr "サフィックスの指定が正しくありません"
 
 #: videomass/vdms_dialogs/preferences.py:704
 #, python-brace-format
@@ -1184,6 +1204,11 @@ msgid ""
 "\n"
 "Note that any spaces and tabs will silently ignored."
 msgstr ""
+"英数字、ハイフン ('-')、アンダースコア ('_')、または有効なトークン ({datetime}, {date}, {time}, {uuid}, {username}) のみを入力してください。\n"
+"\n"
+"例: '_codec_H264-{datetime}-{uuid}_'\n"
+"\n"
+"スペースとタブは自動的に無視されます。"
 
 #: videomass/vdms_dialogs/preferences.py:809 videomass/vdms_dialogs/preferences.py:852 videomass/vdms_dialogs/preferences.py:895 videomass/vdms_dialogs/wizard_dlg.py:421 videomass/vdms_dialogs/wizard_dlg.py:442 videomass/vdms_dialogs/wizard_dlg.py:463
 #, python-brace-format
@@ -1666,69 +1691,69 @@ msgstr "完了"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:56
 msgid "Audio CD Informations"
-msgstr ""
+msgstr "オーディオ CD の情報"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:56
 msgid "No track selected (?)"
-msgstr ""
+msgstr "トラックが選択されていません (?)"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:58
 #, python-brace-format
 msgid "Edit tag on track {}"
-msgstr ""
+msgstr "トラック {} のタグを編集"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:73 videomass/vdms_panels/audiocuesplit.py:306
 msgid "Author"
-msgstr ""
+msgstr "アーティスト"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:78
 msgid "Album Name"
-msgstr ""
+msgstr "アルバム名"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:88 videomass/vdms_panels/audiocuesplit.py:307
 msgid "Title"
-msgstr ""
+msgstr "タイトル"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:93
 msgid "Genre"
-msgstr ""
+msgstr "ジャンル"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:102
 msgid "Date"
-msgstr ""
+msgstr "日付"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:107
 msgid "Disc ID"
-msgstr ""
+msgstr "ディスク ID"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:113
 msgid "Comment"
-msgstr ""
+msgstr "コメント"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:119
 msgid "Apply album-level tags globally to all tracks"
-msgstr ""
+msgstr "アルバム単位のタグをすべてのトラックに一括で適用"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:127 videomass/vdms_panels/audiocuesplit.py:210
 msgid "Apply"
-msgstr ""
+msgstr "適用"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:189
 #, python-brace-format
 msgid "Edit tag on track {} (EDITED)*"
-msgstr ""
+msgstr "トラック {} のタグを編集 (編集済み)*"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:194
 msgid "Do you really want to retag the entire album?"
-msgstr ""
+msgstr "アルバム全体のタグを付け直してもよろしいですか?"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:196
 msgid "Do you really want to retag the selected audio track?"
-msgstr ""
+msgstr "選択したオーディオトラックのタグを付け直してもよろしいですか?"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:200
 msgid "Videomass - Confirm"
-msgstr ""
+msgstr "Videomass - 確認"
 
 #: videomass/vdms_io/checkup.py:78
 msgid "Not found"
@@ -1758,10 +1783,12 @@ msgid ""
 "The output file cannot overwrite the source file.\n"
 "Please set a suffix in preferences or choose a different output folder."
 msgstr ""
+"出力ファイルで元のファイルを上書きすることはできません。\n"
+"設定でサフィックスを指定するか、別の出力フォルダーを選択してください。"
 
 #: videomass/vdms_io/checkup.py:111
 msgid "Same as input"
-msgstr ""
+msgstr "入力と同じ"
 
 #: videomass/vdms_io/checkup.py:126
 msgid "Files already exist, do you want to overwrite them?"
@@ -1776,11 +1803,11 @@ msgstr "すでに存在します"
 msgid "Please, see «{0}» file for details."
 msgstr "詳細は «{0}» ファイルを参照してください。"
 
-#: videomass/vdms_io/io_tools.py:142 videomass/vdms_io/io_tools.py:207
+#: videomass/vdms_io/io_tools.py:149 videomass/vdms_io/io_tools.py:214
 msgid "Videomass - Loading..."
 msgstr "Videomass - 読み込み中..."
 
-#: videomass/vdms_io/io_tools.py:208
+#: videomass/vdms_io/io_tools.py:215
 msgid ""
 "Wait....\n"
 "Audio peak analysis."
@@ -1788,7 +1815,7 @@ msgstr ""
 "お待ちください....\n"
 "オーディオピークを解析しています。"
 
-#: videomass/vdms_io/io_tools.py:346
+#: videomass/vdms_io/io_tools.py:353
 msgid "Videomass - Downloading..."
 msgstr "Videomass - ダウンロード中..."
 
@@ -1827,6 +1854,9 @@ msgid ""
 "\n"
 "Do you want to restart the application now?"
 msgstr ""
+"一部の変更を反映するには、アプリケーションの再起動が必要です。\n"
+"\n"
+"今すぐアプリケーションを再起動しますか?"
 
 #: videomass/vdms_main/main_frame.py:658
 msgid "Restart Videomass?"
@@ -1897,11 +1927,11 @@ msgstr "ごみ箱フォルダーを空にしてもよろしいですか?"
 
 #: videomass/vdms_main/controllers/services_ctrl.py:148 videomass/vdms_main/controllers/services_ctrl.py:175 videomass/vdms_main/controllers/services_ctrl.py:209
 msgid "Please wait, retrieving information..."
-msgstr ""
+msgstr "情報を取得しています。お待ちください..."
 
 #: videomass/vdms_main/controllers/services_ctrl.py:149 videomass/vdms_main/controllers/services_ctrl.py:210
 msgid "Videomass - Checking for updates"
-msgstr ""
+msgstr "Videomass - 更新の確認"
 
 #: videomass/vdms_main/controllers/services_ctrl.py:159
 #, python-brace-format
@@ -1915,7 +1945,7 @@ msgstr "インストール済みのリリースは v{0} です。新しい更新
 
 #: videomass/vdms_main/controllers/services_ctrl.py:176
 msgid "Videomass - Checking the latest news"
-msgstr ""
+msgstr "Videomass - 最新ニュースの確認"
 
 #: videomass/vdms_main/controllers/services_ctrl.py:188
 msgid ""
@@ -2228,11 +2258,11 @@ msgstr "«動画から画像へ» パネルに移動します"
 
 #: videomass/vdms_main/ui/menu_bar.py:301
 msgid "Audio CUE splitter\tCtrl+Shift+C"
-msgstr ""
+msgstr "オーディオ CUE 分割\tCtrl+Shift+C"
 
 #: videomass/vdms_main/ui/menu_bar.py:302
 msgid "Go to the «Audio CUE splitter» panel"
-msgstr ""
+msgstr "«オーディオ CUE 分割» パネルに移動します"
 
 #: videomass/vdms_main/ui/menu_bar.py:311
 msgid "Output monitor\tCtrl+Shift+O"
@@ -2332,7 +2362,7 @@ msgstr "Videomass - 静止画メーカー"
 
 #: videomass/vdms_main/ui/panel_switcher.py:143
 msgid "Videomass - Audio CUE Splitter"
-msgstr ""
+msgstr "Videomass - オーディオ CUE 分割"
 
 #: videomass/vdms_main/ui/panel_switcher.py:271
 msgid "Videomass - File List"
@@ -2560,29 +2590,31 @@ msgstr "終了"
 
 #: videomass/vdms_panels/audiocuesplit.py:159
 msgid "CUE Sheet Source"
-msgstr ""
+msgstr "CUE シートのソース"
 
 #: videomass/vdms_panels/audiocuesplit.py:172
 msgid "Select a .cue file to inspect tracks..."
-msgstr ""
+msgstr ".cue ファイルを選択してトラックを確認..."
 
 #: videomass/vdms_panels/audiocuesplit.py:176
 msgid "Import a CUE sheet file"
-msgstr ""
+msgstr "CUE シートファイルをインポート"
 
 #: videomass/vdms_panels/audiocuesplit.py:182
 msgid "Audio CD informations"
-msgstr ""
+msgstr "オーディオ CD の情報"
 
 #: videomass/vdms_panels/audiocuesplit.py:189
 msgid "Custom character encoding:"
-msgstr ""
+msgstr "カスタム文字エンコード :"
 
 #: videomass/vdms_panels/audiocuesplit.py:203
 msgid ""
 "If invalid, type in this text field the correct encoding of the corresponding CUE file, for example:\n"
 "utf-8, ascii, iso-8859-15, cp1257, etc."
 msgstr ""
+"正しくない場合は、対応する CUE ファイルの正しいエンコードをこのテキストフィールドに入力してください。例:\n"
+"utf-8, ascii, iso-8859-15, cp1257 など"
 
 #: videomass/vdms_panels/audio_encoders/acodecs.py:125 videomass/vdms_panels/audiocuesplit.py:219
 msgid "Settings"
@@ -2590,73 +2622,79 @@ msgstr "設定"
 
 #: videomass/vdms_panels/audiocuesplit.py:232
 msgid "Audio format:"
-msgstr ""
+msgstr "オーディオ形式 :"
 
 #: videomass/vdms_panels/audiocuesplit.py:243
 msgid "Quality/Bitrate:"
-msgstr ""
+msgstr "品質/ビットレート :"
 
 #: videomass/vdms_panels/audiocuesplit.py:255
 msgid ""
 "Copy codec and format\n"
 "(very fast)"
 msgstr ""
+"コーデックと形式をコピー\n"
+"(非常に高速)"
 
 #: videomass/vdms_panels/audiocuesplit.py:264
 msgid "Destination folder:"
-msgstr ""
+msgstr "保存先フォルダー :"
 
 #: videomass/vdms_panels/audiocuesplit.py:279
 msgid ""
 "Create collection folders\n"
 "(Author/Album)"
 msgstr ""
+"コレクションフォルダーを作成\n"
+"(アーティスト/アルバム)"
 
 #: videomass/vdms_panels/audiocuesplit.py:288
 msgid "Edit tags"
-msgstr ""
+msgstr "タグを編集"
 
 #: videomass/vdms_panels/audiocuesplit.py:295
 msgid "CUE Tracklist"
-msgstr ""
+msgstr "CUE トラックリスト"
 
 #: videomass/vdms_panels/audiocuesplit.py:305
 msgid "Track"
-msgstr ""
+msgstr "トラック"
 
-#: videomass/vdms_panels/audiocuesplit.py:308
-msgid "Length"
-msgstr ""
+#: videomass/vdms_panels/audiocuesplit.py:308 videomass/vdms_panels/filedrop.py:349
+msgid "Duration"
+msgstr "長さ"
 
 #: videomass/vdms_panels/audiocuesplit.py:309
 msgid "Album"
-msgstr ""
+msgstr "アルバム"
 
 #: videomass/vdms_panels/audiocuesplit.py:392
 msgid "Warning list"
-msgstr ""
+msgstr "警告リスト"
 
 #: videomass/vdms_panels/audiocuesplit.py:393
 msgid "Skipped tracks or warnings"
-msgstr ""
+msgstr "スキップしたトラックまたは警告"
 
 #: videomass/vdms_panels/audiocuesplit.py:453
 msgid "Open a CUE sheet"
-msgstr ""
+msgstr "CUE シートを開く"
 
 #: videomass/vdms_panels/audiocuesplit.py:589
 msgid ""
 "Due to a known issue in FFmpeg with cutting FLAC files, Copy Codec and Format may lead to unexpected results.\n"
 "This issue appears to affect only the FLAC format, so we advise against proceeding."
 msgstr ""
+"FFmpeg で FLAC ファイルを切り出す際の既知の問題により、「コーデックと形式をコピー」では予期しない結果になる場合があります。\n"
+"この問題は FLAC 形式にのみ影響するようなので、続行しないことをお勧めします。"
 
 #: videomass/vdms_panels/audiocuesplit.py:620
 msgid "Please load a valid CUE file first."
-msgstr ""
+msgstr "先に有効な CUE ファイルを読み込んでください。"
 
 #: videomass/vdms_panels/audiocuesplit.py:629
 msgid "The character encoding of the CUE file has not been applied yet. Please click the Apply button before proceeding."
-msgstr ""
+msgstr "CUE ファイルの文字エンコードはまだ適用されていません。続行する前に「適用」ボタンをクリックしてください。"
 
 #: videomass/vdms_panels/audiocuesplit.py:645
 #, python-brace-format
@@ -2666,14 +2704,18 @@ msgid ""
 "\n"
 "Do you want to overwrite them?"
 msgstr ""
+"次の場所に保存先ファイルが 1 つ以上既に存在します:\n"
+"«{0}»\n"
+"\n"
+"上書きしますか?"
 
 #: videomass/vdms_panels/audiocuesplit.py:663
 msgid "Yes"
-msgstr ""
+msgstr "はい"
 
 #: videomass/vdms_panels/audiocuesplit.py:663
 msgid "No"
-msgstr ""
+msgstr "いいえ"
 
 #: videomass/vdms_panels/audiocuesplit.py:703
 msgid ""
@@ -2685,6 +2727,13 @@ msgid ""
 "Quality / Bitrate\n"
 "Collection folders (Author/Album)"
 msgstr ""
+"CUE ファイル\n"
+"抽出するトラック\n"
+"アーティスト / アルバム\n"
+"保存先\n"
+"出力形式\n"
+"品質 / ビットレート\n"
+"コレクションフォルダー (アーティスト/アルバム)"
 
 #: videomass/vdms_panels/av_conversions.py:156
 msgid "Target"
@@ -2871,63 +2920,63 @@ msgstr "Videomass へようこそ"
 msgid "Version {}"
 msgstr "バージョン {}"
 
-#: videomass/vdms_panels/choose_topic.py:73
+#: videomass/vdms_panels/choose_topic.py:75
 msgid "Presets Manager"
 msgstr "プリセットマネージャー"
 
-#: videomass/vdms_panels/choose_topic.py:76
+#: videomass/vdms_panels/choose_topic.py:78
 msgid "Create, edit and use quickly your favorite FFmpeg presets and profiles with full formats support and codecs."
 msgstr "お気に入りの FFmpeg プリセットとプロファイルを、豊富な形式とコーデックに対応して、素早く作成、編集、使用できます。"
 
-#: videomass/vdms_panels/choose_topic.py:83
+#: videomass/vdms_panels/choose_topic.py:85
 msgid "AV-Conversions"
 msgstr "AV 変換"
 
-#: videomass/vdms_panels/choose_topic.py:86
+#: videomass/vdms_panels/choose_topic.py:88
 msgid "A set of useful tools for audio and video conversions. Save your profiles and reuse them with Presets Manager."
 msgstr "オーディオとビデオの変換に役立つツール群です。プロファイルを保存して、プリセットマネージャーで再利用できます。"
 
-#: videomass/vdms_panels/choose_topic.py:93
+#: videomass/vdms_panels/choose_topic.py:95
 msgid "Concatenate media files"
 msgstr "メディアファイルを連結"
 
-#: videomass/vdms_panels/choose_topic.py:95
+#: videomass/vdms_panels/choose_topic.py:97
 msgid "Concatenate multiple media files based on import order without re-encoding"
 msgstr "再エンコードせずに、インポート順に複数のメディアファイルを連結します"
 
-#: videomass/vdms_panels/choose_topic.py:99
+#: videomass/vdms_panels/choose_topic.py:101
 msgid "Still Image Maker"
 msgstr "静止画メーカー"
 
-#: videomass/vdms_panels/choose_topic.py:102
+#: videomass/vdms_panels/choose_topic.py:104
 msgid "Create video from a sequence of images, based on import order, with the ability to add an audio file."
 msgstr "インポート順に画像のシーケンスからビデオを作成します。オーディオファイルを追加することもできます。"
 
-#: videomass/vdms_panels/choose_topic.py:108
+#: videomass/vdms_panels/choose_topic.py:110
 msgid "From Movie to Pictures"
 msgstr "動画から画像へ"
 
-#: videomass/vdms_panels/choose_topic.py:110
+#: videomass/vdms_panels/choose_topic.py:112
 msgid "Extract images (frames) from your movies in JPG, PNG, BMP, GIF formats."
 msgstr "動画から画像(フレーム)を JPG、PNG、BMP、GIF 形式で抽出します。"
 
-#: videomass/vdms_panels/choose_topic.py:138
+#: videomass/vdms_panels/choose_topic.py:133
 msgid "Audio CUE Splitter"
-msgstr ""
+msgstr "オーディオ CUE 分割"
 
-#: videomass/vdms_panels/choose_topic.py:142
+#: videomass/vdms_panels/choose_topic.py:138
 msgid "Split single audio tracks (FLAC, WAV, APE, MP3, etc.) into individual tracks using an associated CUE sheet."
-msgstr ""
+msgstr "対応する CUE シートを使って、単一のオーディオトラック (FLAC、WAV、APE、MP3 など) を個別のトラックに分割します。"
 
-#: videomass/vdms_panels/choose_topic.py:155
+#: videomass/vdms_panels/choose_topic.py:151
 msgid "FFcuesplitter library is not installed on your system."
-msgstr ""
+msgstr "FFcuesplitter ライブラリがシステムにインストールされていません。"
 
-#: videomass/vdms_panels/choose_topic.py:163
+#: videomass/vdms_panels/choose_topic.py:160
 msgid "Click here to make a donation to the Videomass project."
 msgstr "Videomass プロジェクトに寄付するには、ここをクリックしてください。"
 
-#: videomass/vdms_panels/choose_topic.py:167
+#: videomass/vdms_panels/choose_topic.py:164
 msgid "This is free and open-source software. If you find it useful, please consider making a donation to support its development. Thank you ❤️"
 msgstr "これはフリーでオープンソースのソフトウェアです。役に立つと思われた場合は、開発を支援するための寄付をご検討ください。ありがとうございます ❤️"
 
@@ -3054,10 +3103,6 @@ msgstr ""
 #: videomass/vdms_panels/filedrop.py:348
 msgid "Source file"
 msgstr "ソースファイル"
-
-#: videomass/vdms_panels/filedrop.py:349
-msgid "Duration"
-msgstr "長さ"
 
 #: videomass/vdms_panels/filedrop.py:350
 msgid "Media type"
@@ -3885,7 +3930,7 @@ msgstr "最大許容値を指定します。bufsize の設定が必要です。�
 msgid "Set ratecontrol buffer size, which determines the variability of the output bitrate. Set to -1 to disable this control."
 msgstr "レート制御バッファサイズを設定します。出力ビットレートの変動の大きさを決定します。このコントロールを無効にするには -1 に設定します。"
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:371 videomass/vdms_panels/video_encoders/av1_svt.py:559 videomass/vdms_panels/video_encoders/avc_x264.py:406 videomass/vdms_panels/video_encoders/hevc_x265.py:415 videomass/vdms_panels/video_encoders/mpeg4.py:308 videomass/vdms_panels/video_encoders/vp9_webm.py:503
+#: videomass/vdms_panels/video_encoders/av1_aom.py:371 videomass/vdms_panels/video_encoders/av1_svt.py:559 videomass/vdms_panels/video_encoders/avc_x264.py:394 videomass/vdms_panels/video_encoders/avc_x264.py:406 videomass/vdms_panels/video_encoders/hevc_x265.py:415 videomass/vdms_panels/video_encoders/mpeg4.py:308 videomass/vdms_panels/video_encoders/vp9_webm.py:503
 msgid "Specifies the target (average) bit rate for the encoder to use. Higher value = higher quality. Set -1 to disable this control."
 msgstr "エンコーダーが使用する目標 (平均) ビットレートを指定します。値が高いほど高品質になります。このコントロールを無効にするには -1 に設定します。"
 
@@ -4006,10 +4051,6 @@ msgstr "エンコードパラメーターをチューニング"
 #: videomass/vdms_panels/video_encoders/avc_x264.py:367 videomass/vdms_panels/video_encoders/hevc_x265.py:382
 msgid "Set the encoding preset (default \"medium\")"
 msgstr "エンコードプリセットを設定(既定は \"medium\")"
-
-#: videomass/vdms_panels/video_encoders/avc_x264.py:394
-msgid "specifies the target (average) bit rate for the encoder to use. Higher value = higher quality. Set -1 to disable this control."
-msgstr "エンコーダーが使用する目標 (平均) ビットレートを指定します。値が高いほど高品質になります。このコントロールを無効にするには -1 に設定します。"
 
 #: videomass/vdms_panels/video_encoders/mpeg4.py:288
 msgid "Variable Bit Rate. From 0-30, with 1 being highest quality/largest filesize and 30 being the lowest quality/smallest filesize. Set to -1 to disable this control."

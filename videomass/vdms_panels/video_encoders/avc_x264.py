@@ -391,7 +391,7 @@ class Avc_X264(scrolled.ScrolledPanel):
         )
         self.spin_bufsize.SetToolTip(tip)
         tip = _(
-            "specifies the target (average) bit rate for the encoder "
+            "Specifies the target (average) bit rate for the encoder "
             "to use. Higher value = higher quality. Set -1 to disable "
             "this control."
         )
