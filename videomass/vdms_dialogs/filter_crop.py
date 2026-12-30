@@ -40,6 +40,7 @@ from videomass.vdms_utils.utils import (
     split_args,
     time_to_integer,
 )
+from videomass.vdms_utils.widget_utils import set_widget_font
 
 
 def make_bitmap(width, height, fname):
@@ -367,10 +368,7 @@ class Crop(wx.Dialog):
 
         # ----------------------Properties-----------------------#
         self.panelrect.SetBackgroundColour(wx.Colour(Crop.BACKGROUND))
-        if Crop.OS == "Darwin":
-            self.label1.SetFont(wx.Font(11, wx.SWISS, wx.NORMAL, wx.NORMAL))
-        else:
-            self.label1.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL))
+        set_widget_font(self.label1, size_prop=(11, 8))
 
         self.SetTitle(_("Crop Tool"))
         self.btn_color.SetToolTip(_("Choose the color to draw the cropping area"))

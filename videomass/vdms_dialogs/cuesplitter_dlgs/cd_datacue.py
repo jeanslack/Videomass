@@ -26,10 +26,12 @@ This file is part of Videomass.
    along with Videomass.  If not, see <http://www.gnu.org/licenses/>.
 """
 
-import datetime
 import os
 
 import wx
+
+from videomass.vdms_utils.utils import integer_to_time
+from videomass.vdms_utils.widget_utils import set_widget_font
 
 
 class Cue_CD_Info(wx.Dialog):
@@ -65,15 +67,7 @@ class Cue_CD_Info(wx.Dialog):
             "",
             style=wx.TE_MULTILINE | wx.TE_READONLY | wx.HSCROLL,
         )
-        font_size = 12 if appdata["ostype"] == "Darwin" else 9
-        self.tinfo.SetFont(
-            wx.Font(
-                font_size,
-                wx.FONTFAMILY_MODERN,
-                wx.FONTSTYLE_NORMAL,
-                wx.FONTWEIGHT_NORMAL,
-            )
-        )
+        set_widget_font(self.tinfo, monospace=True, size_mono=(12, 10))
         size_base.Add(self.tinfo, 1, wx.ALL | wx.EXPAND, 5)
 
         self.tinfo.SetBackgroundColour(colorscheme["BACKGRD"])
@@ -103,60 +97,96 @@ class Cue_CD_Info(wx.Dialog):
     def load_data(self):
         """Load data for CD information"""
 
-        def _to_time(arg):
-            """convert seconds to time format"""
-            return str(datetime.timedelta(seconds=float(arg)))
+        hdr_cd = _("AUDIO CD METADATA")
+        hdr_cue = _("CUE FILE PROPERTIES")
+        hdr_audio = _("AUDIO FILE PROPERTIES")
 
-        text = (
-            "-------------------\n"
-            "AUDIO CD PROPERTIES\n"
-            "-------------------\n"
-            f"Performer:  {self.cd_info.get('PERFORMER', 'N/A')}\n"
-            f"Album:  {self.cd_info.get('ALBUM', 'N/A')}\n"
-            f"Genre:  {self.cd_info.get('GENRE', 'N/A')}\n"
-            f"Disc id:  {self.cd_info.get('DISCID', 'N/A')}\n"
-            f"Date:  {self.cd_info.get('DATE', 'N/A')}\n"
-            f"Disc Number:  {self.cd_info.get('DISCNUMBER', 'N/A')}\n"
-            f"Total Disc:  {self.cd_info.get('TOTALDISC', 'N/A')}\n"
-            f"Comment:  {self.cd_info.get('COMMENT', 'N/A')}\n\n"
-            "--------\n"
-            "CUE FILE\n"
-            "--------\n"
-            f'File name:  "{os.path.basename(self.filecue)}"\n'
-            f'Position:  "{os.path.dirname(self.filecue)}"\n'
-            f"Encoding:  {self.cue_enc.get('encoding', 'N/A')}\n"
-            f"Confidence:  {self.cue_enc.get('confidence', 'N/A')}\n"
-            f"Language:  {self.cue_enc.get('language', 'N/A')}\n\n"
-        )
-        self.tinfo.AppendText(text)
+        lbl = {
+            "performer": _("Performer"),
+            "album": _("Album"),
+            "genre": _("Genre"),
+            "disc_id": _("Disc id"),
+            "date_day": _("Date"),
+            "disc_num": _("Disc Number"),
+            "total_disc": _("Total Disc"),
+            "comment": _("Comment"),
+            "filename": _("File Name"),
+            "position": _("Position"),
+            "encoding": _("Encoding"),
+            "confidence": _("Confidence"),
+            "language": _("Language"),
+            "codec_type": _("Codec type"),
+            "bit_depth": _("Bit depth"),
+            "sample_rate": _("Sample rate (Hz)"),
+            "channels": _("Channels"),
+            "time_clock": _("Duration (hh:mm:ss)"),
+            "duration_seconds": _("Total duration (s)"),
+        }
+
+        # Calc dynamic column width based on choosed language
+        pad = max(len(text) for text in lbl.values()) + 3
+
+        def _row(key, value):
+            """align all values ​​in the column vertically"""
+            label_colon = f"{lbl[key]}:"
+            return f"{label_colon.ljust(pad)}{value}\n"
+
+        sections = [
+            f"\n--- {hdr_cd} ---\n\n"
+            + _row("performer", self.cd_info.get("PERFORMER", "N/A"))
+            + _row("album", self.cd_info.get("ALBUM", "N/A"))
+            + _row("genre", self.cd_info.get("GENRE", "N/A"))
+            + _row("disc_id", self.cd_info.get("DISCID", "N/A"))
+            + _row("date_day", self.cd_info.get("DATE", "N/A"))
+            + _row("disc_num", self.cd_info.get("DISCNUMBER", "N/A"))
+            + _row("total_disc", self.cd_info.get("TOTALDISC", "N/A"))
+            + _row("comment", self.cd_info.get("COMMENT", "N/A")),
+            f"\n--- {hdr_cue} ---\n\n"
+            + _row("filename", f'"{os.path.basename(self.filecue)}"')
+            + _row("position", f'"{os.path.dirname(self.filecue)}"')
+            + _row("encoding", self.cue_enc.get("encoding", "N/A"))
+            + _row("confidence", self.cue_enc.get("confidence", "N/A"))
+            + _row("language", self.cue_enc.get("language", "N/A")),
+        ]
 
         for idx, data in enumerate(self.probedata, start=1):
             fname = os.path.basename(data["format"]["filename"])
             fpath = os.path.dirname(data["format"]["filename"])
-            text = (
-                f'---------------\nAUDIO FILE ({idx})\n---------------\nFile Name:  "{fname}"\nPosition:  "{fpath}"\n'
+
+            raw_dur = data["format"].get("duration", "N/A")
+            try:
+                dur_ms = round(float(raw_dur) * 1000)
+                time_str = integer_to_time(dur_ms, mills=False, rnd=True)
+                dur_str = raw_dur
+            except (ValueError, TypeError):
+                time_str = "N/A"
+                dur_str = "N/A"
+
+            audio_block = (
+                f"\n--- {hdr_audio} ({idx}) ---\n\n" + _row("filename", f'"{fname}"') + _row("position", f'"{fpath}"')
             )
-            self.tinfo.AppendText(text)
-            duration = data["format"].get("duration", "0")
 
             for stream in data["streams"]:
                 if stream.get("codec_type") == "audio":
-                    text = (
-                        f"Codec:   {stream.get('codec_type')} "
-                        f"({stream.get('codec_long_name', 'N/A')})\n"
-                        f"Bit depth:  {stream.get('sample_fmt', 'N/A')}\n"
-                        f"Sample rate:  {stream.get('sample_rate', 'N/A')}\n"
-                        f"Channels:  {stream.get('channel_layout', 'N/A')}\n"
-                        f"Duration seconds:  {duration}\n"
-                        f"Time length:  {_to_time(duration)}\n\n"
+                    srate = stream.get("sample_rate", "N/A")
+                    srate_str = f"{srate}" if srate != "N/A" else "N/A"
+                    codec_str = f"{stream.get('codec_type')} {stream.get('codec_long_name', 'N/A')}"
+                    audio_block += (
+                        _row("codec_type", codec_str)
+                        + _row("bit_depth", stream.get("sample_fmt", "N/A"))
+                        + _row("sample_rate", srate_str)
+                        + _row("channels", stream.get("channel_layout", "N/A"))
+                        + _row("time_clock", time_str)
+                        + _row("duration_seconds", dur_str)
                     )
-                    self.tinfo.AppendText(text)
+            sections.append(audio_block)
 
+        self.tinfo.SetValue("\n".join(sections) + "\n")
         self.tinfo.SetInsertionPoint(0)
 
     # ---------------------- Event Handlers ----------------------#
     def on_close(self, event):
         """
-        Close modal dialog via button or window X
+        Destroy modal dialog clicking on title bar X
         """
         self.EndModal(wx.ID_CLOSE)

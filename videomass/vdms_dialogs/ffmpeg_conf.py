@@ -6,8 +6,8 @@ Compatibility: Python >= 3.11, wxPython4
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
 Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Nov.01.2026
-Code checker: flake8, pylint, ruff
+Rev: Dec.30.2026
+Code checker: ruff
 
 This file is part of Videomass.
 
@@ -41,19 +41,14 @@ class FFmpegConf(wx.Dialog):
 
     def __init__(self, out, FFMPEG_LINK, FFPROBE_LINK, FFPLAY_LINK, OS):
         """
-        with 'None' not depend from parent:
-        wx.Dialog.__init__(self, None, style=wx.DEFAULT_DIALOG_STYLE)
-
-        With parent, -1:
-        wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE)
-        if close videomass also close parent window:
-
+        Closing videomass also close parents window
         """
         get = wx.GetApp()  # get data from bootstrap
         vidicon = get.iconset["videomass"]
-        wx.Dialog.__init__(
-            self,
+        super().__init__(
             None,
+            wx.ID_ANY,
+            title=_("FFmpeg configuration"),
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER | wx.DIALOG_NO_PARENT,
         )
         # add panel
@@ -66,162 +61,111 @@ class FFmpegConf(wx.Dialog):
         notebook = wx.Notebook(self.panel, wx.ID_ANY)
         sizer_base.Add(notebook, 1, wx.ALL | wx.EXPAND, 5)
         # -- nb 1
-        nb_panel_1 = wx.Panel(
-            notebook,
-            wx.ID_ANY,
-        )
-        txtinfo = wx.StaticText(
-            nb_panel_1,
-            wx.ID_ANY,
-        )
-        sizer_tab1 = wx.BoxSizer(wx.HORIZONTAL)
-        grid_tab1 = wx.FlexGridSizer(1, 1, 10, 10)
-        sizer_tab1.Add(grid_tab1, 0, wx.ALL | wx.EXPAND, 5)
-        grid_tab1.Add(txtinfo, 0, wx.ALL | wx.EXPAND, 5)
+        nb_panel_1 = wx.Panel(notebook, wx.ID_ANY)
+        txtinfo = wx.StaticText(nb_panel_1, wx.ID_ANY)
+        sizer_tab1 = wx.BoxSizer(wx.VERTICAL)
+        sizer_tab1.Add(txtinfo, 1, wx.ALL | wx.EXPAND, 10)
         nb_panel_1.SetSizer(sizer_tab1)
-        notebook.AddPage(nb_panel_1, (_("Informations")))
-        # -- nb 2
-        nb_panel_2 = wx.Panel(notebook, wx.ID_ANY)
-        others_opt = wx.ListCtrl(
-            nb_panel_2,
-            wx.ID_ANY,
-            style=wx.LC_REPORT | wx.SUNKEN_BORDER,
-        )
-        sizer_tab2 = wx.BoxSizer(wx.VERTICAL)
-        sizer_tab2.Add(others_opt, 1, wx.ALL | wx.EXPAND, 5)
-        nb_panel_2.SetSizer(sizer_tab2)
-        notebook.AddPage(nb_panel_2, (_("Flags settings")))
-        # -- nb 3
-        nb_panel_3 = wx.Panel(notebook, wx.ID_ANY)
-        enable_opt = wx.ListCtrl(
-            nb_panel_3,
-            wx.ID_ANY,
-            style=wx.LC_REPORT | wx.SUNKEN_BORDER,
-        )
-        sizer_tab3 = wx.BoxSizer(wx.VERTICAL)
-        sizer_tab3.Add(enable_opt, 1, wx.ALL | wx.EXPAND, 5)
-        nb_panel_3.SetSizer(sizer_tab3)
-        notebook.AddPage(nb_panel_3, (_("Flags enabled")))
-        # -- nb 4
-        nb_panel_4 = wx.Panel(notebook, wx.ID_ANY)
-        disabled_opt = wx.ListCtrl(
-            nb_panel_4,
-            wx.ID_ANY,
-            style=wx.LC_REPORT | wx.SUNKEN_BORDER,
-        )
-        sizer_tab4 = wx.BoxSizer(wx.VERTICAL)
-        sizer_tab4.Add(disabled_opt, 1, wx.ALL | wx.EXPAND, 5)
-        nb_panel_4.SetSizer(sizer_tab4)
-        notebook.AddPage(nb_panel_4, (_("Flags disabled")))
-        # -- btns
-        # button_help = wx.Button(self, wx.ID_HELP, "")
-        button_close = wx.Button(self.panel, wx.ID_CLOSE, "")
+        notebook.AddPage(nb_panel_1, _("Information"))
 
+        # -- nb 2, 3, 4 (Flags)
+        flag_tabs = (
+            ("others", _("Flags settings")),
+            ("enabled", _("Flags enabled")),
+            ("disabled", _("Flags disabled")),
+        )
+        lists = {}
+        for key, title_tab in flag_tabs:
+            nb_panel = wx.Panel(notebook, wx.ID_ANY)
+            lctrl = wx.ListCtrl(
+                nb_panel,
+                wx.ID_ANY,
+                style=wx.LC_REPORT | wx.BORDER_THEME,
+            )
+            sizer_tab = wx.BoxSizer(wx.VERTICAL)
+            sizer_tab.Add(lctrl, 1, wx.ALL | wx.EXPAND, 5)
+            nb_panel.SetSizer(sizer_tab)
+            notebook.AddPage(nb_panel, title_tab)
+            lists[key] = lctrl
+
+        others_opt, enable_opt, disabled_opt = (
+            lists["others"],
+            lists["enabled"],
+            lists["disabled"],
+        )
+        # -- btns
+        button_close = wx.Button(self.panel, wx.ID_CLOSE, "")
         grid_buttons = wx.FlexGridSizer(1, 1, 0, 0)
-        grid_buttons.Add(button_close, 0, wx.ALL, 5)
-        sizer_base.Add(grid_buttons, flag=wx.ALIGN_RIGHT | wx.RIGHT, border=0)
+        grid_buttons.Add(button_close, 0)
+        sizer_base.Add(grid_buttons, flag=wx.ALL | wx.ALIGN_RIGHT, border=5)
         # -- set layout
         icon = wx.Icon()
         icon.CopyFromBitmap(wx.Bitmap(vidicon, wx.BITMAP_TYPE_ANY))
         self.SetIcon(icon)
-        self.SetTitle(_("FFmpeg configuration"))
         self.SetMinSize((700, 500))
         others_opt.SetMinSize((700, 400))
         self.panel.SetSizer(sizer_base)
-        sizer_base.Fit(self)
+        dlg_sizer = wx.BoxSizer(wx.VERTICAL)
+        dlg_sizer.Add(self.panel, 1, wx.EXPAND)
+        self.SetSizer(dlg_sizer)
+        dlg_sizer.Fit(self)
         self.Layout()
 
         # ----------------------Properties----------------------#
         others_opt.InsertColumn(0, _("flags"), width=300)
         others_opt.InsertColumn(1, _("options"), width=450)
-        # others_opt.SetBackgroundColour(wx.Colour(217, 255, 255))
         enable_opt.SetMinSize((700, 400))
         enable_opt.InsertColumn(0, _("status"), width=300)
         enable_opt.InsertColumn(1, _("options"), width=450)
-        # enable_opt.SetBackgroundColour(wx.Colour(217, 255, 255))
         disabled_opt.SetMinSize((700, 400))
         disabled_opt.InsertColumn(0, _("status"), width=300)
         disabled_opt.InsertColumn(1, _("options"), width=450)
-        # disabled_opt.SetBackgroundColour(wx.Colour(217, 255, 255))
-
-        if OS == "Darwin":
-            txtinfo.SetFont(wx.Font(12, wx.SWISS, wx.NORMAL, wx.NORMAL))
-            others_opt.SetFont(wx.Font(12, wx.MODERN, wx.NORMAL, wx.NORMAL))
-            enable_opt.SetFont(wx.Font(12, wx.MODERN, wx.NORMAL, wx.NORMAL))
-            disabled_opt.SetFont(wx.Font(12, wx.MODERN, wx.NORMAL, wx.NORMAL))
-        else:
-            txtinfo.SetFont(wx.Font(9, wx.SWISS, wx.NORMAL, wx.NORMAL))
-            others_opt.SetFont(wx.Font(9, wx.MODERN, wx.NORMAL, wx.NORMAL))
-            enable_opt.SetFont(wx.Font(9, wx.MODERN, wx.NORMAL, wx.NORMAL))
-            disabled_opt.SetFont(wx.Font(9, wx.MODERN, wx.NORMAL, wx.NORMAL))
 
         # create lists by out:
         info, others, enable, disable = out
-        # ---------
-        biname = ["ffmpeg.exe", "ffprobe.exe", "ffplay.exe"] if OS == "Windows" else ["ffmpeg", "ffprobe", "ffplay"]
-        # ---------
-        if which(biname[0]):
-            ffmpeg = f"FFmpeg:  {FFMPEG_LINK}"
-        else:
-            if os.path.exists(FFMPEG_LINK):
-                ffmpeg = f"FFmpeg:  {FFMPEG_LINK}"
 
-        if which(biname[1]):
-            ffprobe = f"FFprobe:  {FFPROBE_LINK}"
-        else:
-            ffprobe = f"FFprobe:  {FFPROBE_LINK}" if os.path.exists(FFPROBE_LINK) else _("FFprobe   ...not found !")
+        def _check_bin(exe_name: str, link: str, label: str) -> str:
+            bin_file = f"{exe_name}.exe" if OS == "Windows" else exe_name
+            if which(bin_file) or os.path.exists(link):
+                return f"{label}:  {link}"
+            not_found = _("not found!")
+            return f"{label}:  ...{not_found}"
 
-        if which(biname[2]):
-            ffplay = f"FFplay:  {FFPLAY_LINK}"
-        else:
-            ffplay = f"FFplay:  {FFPLAY_LINK}" if os.path.exists(FFPLAY_LINK) else _("FFplay   ...not found !")
+        ffmpeg = _check_bin("ffmpeg", FFMPEG_LINK, "FFmpeg")
+        ffprobe = _check_bin("ffprobe", FFPROBE_LINK, "FFprobe")
+        ffplay = _check_bin("ffplay", FFPLAY_LINK, "FFplay")
 
-        # populate txtinfo TextCtrl output:
-        txtinfo.SetLabel(
-            f"\n\n\n\n"
-            f"{info[0].strip()}\n\n"
-            f"{info[1].strip()}\n"
-            f"\n\nPath to executables:\n"
-            f"- {ffmpeg}\n"
-            f"- {ffprobe}\n"
-            f"- {ffplay}\n"
-        )
+        path_hdr = _("Path to executables:")
+        info_0 = info[0].strip() if len(info) > 0 else ""
+        info_1 = info[1].strip() if len(info) > 1 else ""
+
+        # populate txtinfo StaticText output:
+        txtinfo.SetLabel(f"\n\n{info_0}\n\n{info_1}\n\n\n{path_hdr}\n- {ffmpeg}\n- {ffprobe}\n- {ffplay}\n")
         txtinfo.Wrap(600)
+
         # populate others_opt listctrl output:
-        index = 0
         if others:
-            n = len(others)
-            for a in range(n):
-                if "=" in others[a]:
-                    oth = others[a].strip().split("=")
-                    (key, value) = oth[0], oth[1]
-                    # (key, value) = others[a][0].strip().split('=')
-                    # num_items = others_opt.GetItemCount()
-                    others_opt.InsertItem(index, key)
-                    others_opt.SetItem(index, 1, value)
-                    index += 1
+            idx = 0
+            for item in others:
+                if "=" in item:
+                    key, value = item.strip().split("=", 1)
+                    others_opt.InsertItem(idx, key)
+                    others_opt.SetItem(idx, 1, value)
+                    idx += 1
 
         # populate enable_opt listctrl output:
-        index = 0
         if enable:
-            n = len(enable)
-            for a in range(n):
-                (key, value) = _("Enabled"), enable[a]
-                # num_items = enable_opt.GetItemCount()
-                enable_opt.InsertItem(index, key)
-                enable_opt.SetItem(index, 1, value)
-                index += 1
+            lbl_enabled = _("Enabled")
+            for idx, item in enumerate(enable):
+                enable_opt.InsertItem(idx, lbl_enabled)
+                enable_opt.SetItem(idx, 1, item)
 
         # populate disabled_opt listctrl output:
-        index = 0
         if disable:
-            n = len(disable)
-            for a in range(n):
-                (key, value) = _("Disabled"), disable[a]
-                # num_items = disabled_opt.GetItemCount()
-                disabled_opt.InsertItem(index, key)
-                disabled_opt.SetItem(index, 1, value)
-                index += 1
+            lbl_disabled = _("Disabled")
+            for idx, item in enumerate(disable):
+                disabled_opt.InsertItem(idx, lbl_disabled)
+                disabled_opt.SetItem(idx, 1, item)
 
         # ----------------------Binding (EVT)----------------------#
         self.Bind(wx.EVT_BUTTON, self.on_close, button_close)

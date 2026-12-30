@@ -6,8 +6,8 @@ Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
 Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Nov.30.2026
-Code checker: flake8, pylint, ruff
+Rev: Dec.30.2026
+Code checker: ruff
 
 This file is part of Videomass.
 
@@ -29,7 +29,7 @@ import re
 
 import wx
 
-from videomass.vdms_utils.widget_utils import NormalTransientPopup
+from videomass.vdms_utils.widget_utils import NormalTransientPopup, set_widget_font
 
 
 class Raw_Cmd_Line(wx.Dialog):
@@ -38,25 +38,22 @@ class Raw_Cmd_Line(wx.Dialog):
     to display output command lines.
     """
 
-    get = wx.GetApp()
-    APPDATA = get.appset
-    COLORSCHEME = get.appset["colorscheme"]
-    PASS_1 = _("First pass command")
-    PASS_2 = _("Second pass command")
-    # ------------------------------------------------------------------
-
     def __init__(self, parent, *args):
         """
         `args` class tuple, contain from 0 to 1 items.
         """
-        self.charsize = None
+        get = wx.GetApp()
+        self.appdata = get.appset
+        self.colorscheme = self.appdata["colorscheme"]
         self.cmd1 = args[0]
         self.cmd2 = args[1] if len(args) > 1 else ""
 
-        wx.Dialog.__init__(
-            self,
+        pass_1_lbl = _("First pass command")
+        pass_2_lbl = _("Second pass command")
+
+        super().__init__(
             parent,
-            -1,
+            wx.ID_ANY,
             _("Videomass - RAW Commands"),
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
         )
@@ -69,14 +66,11 @@ class Raw_Cmd_Line(wx.Dialog):
         font = btn_quicktip.GetFont()
         font.SetWeight(wx.FONTWEIGHT_BOLD)
         btn_quicktip.SetFont(font)
-        btn_quicktip.SetForegroundColour(wx.Colour(Raw_Cmd_Line.COLORSCHEME["INFO"]))
-        boxshow.Add(
-            btn_quicktip,
-            0,
-        )
+        btn_quicktip.SetForegroundColour(wx.Colour(self.colorscheme["INFO"]))
+        boxshow.Add(btn_quicktip, 0)
 
         size_base.Add((0, 15), 0)
-        labpass1 = wx.StaticText(self, wx.ID_ANY, Raw_Cmd_Line.PASS_1)
+        labpass1 = wx.StaticText(self, wx.ID_ANY, pass_1_lbl)
         size_base.Add(labpass1, 0, wx.ALL | wx.EXPAND, 5)
         self.pass_1_cmd = wx.TextCtrl(
             self,
@@ -87,7 +81,7 @@ class Raw_Cmd_Line(wx.Dialog):
         size_base.Add(self.pass_1_cmd, 1, wx.ALL | wx.EXPAND, 5)
 
         size_base.Add((0, 15), 0)
-        labpass2 = wx.StaticText(self, wx.ID_ANY, Raw_Cmd_Line.PASS_2)
+        labpass2 = wx.StaticText(self, wx.ID_ANY, pass_2_lbl)
         size_base.Add(labpass2, 0, wx.ALL | wx.EXPAND, 5)
         self.pass_2_cmd = wx.TextCtrl(
             self,
@@ -103,6 +97,7 @@ class Raw_Cmd_Line(wx.Dialog):
         btngrid = wx.FlexGridSizer(1, 1, 0, 0)
         btngrid.Add(btn_close, 0, wx.LEFT, 5)
         size_base.Add(btngrid, flag=wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT, border=5)
+
         # ------ Set Layout
         self.SetMinSize(minsize)
         self.SetSizer(size_base)
@@ -122,25 +117,21 @@ class Raw_Cmd_Line(wx.Dialog):
         """
         Populate TextCtrls
         """
-        if Raw_Cmd_Line.APPDATA["ostype"] == "Darwin":
-            self.charsize = 12
-        else:
-            self.charsize = 10
+        self.base_font = set_widget_font(self.pass_1_cmd, monospace=True)
+        set_widget_font(self.pass_2_cmd, monospace=True)
 
-        self.pass_1_cmd.SetFont(wx.Font(self.charsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
-        self.pass_2_cmd.SetFont(wx.Font(self.charsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
-        backgrnd = Raw_Cmd_Line.COLORSCHEME["BACKGRD"]
-        foregrnd = Raw_Cmd_Line.COLORSCHEME["TXT0"]
+        backgrnd = self.colorscheme["BACKGRD"]
+        foregrnd = self.colorscheme["TXT0"]
 
         self.pass_1_cmd.SetBackgroundColour(backgrnd)
         self.pass_1_cmd.Clear()
         self.pass_1_cmd.SetDefaultStyle(wx.TextAttr(foregrnd))
-        self.pass_1_cmd.AppendText(self.cmd1)  # command 1
+        self.pass_1_cmd.AppendText(self.cmd1)
 
         self.pass_2_cmd.SetBackgroundColour(backgrnd)
         self.pass_2_cmd.Clear()
         self.pass_2_cmd.SetDefaultStyle(wx.TextAttr(foregrnd))
-        self.pass_2_cmd.AppendText(self.cmd2)  # command 2
+        self.pass_2_cmd.AppendText(self.cmd2)
 
         self.code_highlight()
 
@@ -148,92 +139,50 @@ class Raw_Cmd_Line(wx.Dialog):
 
     def code_highlight(self):
         """
-        event on button help
+        Apply syntax highlighting to FFmpeg command lines.
         """
-        bold = wx.Font(self.charsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.BOLD)
+        bold = self.base_font.Bold()
 
         colours = {
-            "green": wx.TextAttr("37ac37", font=bold),
+            "green": wx.TextAttr("#37ac37", font=bold),
             "blue": wx.TextAttr("#118db5", font=bold),
             "azure": wx.TextAttr("#8AB8E6", font=bold),
-            "DEBUG": wx.TextAttr(Raw_Cmd_Line.COLORSCHEME["DEBUG"], font=bold),
+            "DEBUG": wx.TextAttr(self.colorscheme["DEBUG"], font=bold),
             "yellow": wx.TextAttr("#bc8b37", font=bold),
             "violet": wx.TextAttr("#8e44ad", font=bold),
             "orange": wx.TextAttr("#f67400", font=bold),
             "red": wx.TextAttr(wx.RED, font=bold),
-            "INFO": wx.TextAttr(Raw_Cmd_Line.COLORSCHEME["INFO"], font=bold),
+            "INFO": wx.TextAttr(self.colorscheme["INFO"], font=bold),
         }
-        keyflags = {
-            (
-                " -map",
-                " -map_chapters ",
-                " -map_metadata ",
-                " verbose ",
-            ): colours["azure"],
-            (
-                " -c:v",
-                " -c:a",
-                " -c:s",
-                " -an",
-                " -vn",
-                " -sn",
-                " -dn",
-            ): colours["orange"],
-            (" -i ",): colours["INFO"],
-            (" -filter:v", " -filter:a", " -vf"): colours["violet"],
-            (
-                "volume=",
-                "loudnorm=",
-                "eq=",
-                "vidstabdetect=",
-                "vidstabtransform=",
-                "nlmeans=",
-                "hqdn3d=",
-                "w3fdif=",
-                "yadif=",
-                "interlace=",
-                "transpose=",
-                "crop=",
-                "scale=",
-                "setdar=",
-                "setsar=",
-                "unsharp=",
-                " info ",
-            ): colours["green"],
-            (
-                " -pass ",
-                ".mkv",
-                ".mp4",
-                ".webm",
-                ".avi",
-                ".m4v",
-                ".ogg",
-                ".wav",
-                ".mp3",
-                ".ac3",
-                ".flac",
-                ".m4a",
-                ".aac",
-                ".opus",
-                "matroska",
-                "null",
-                "NUL",
-                "-f null",
-                " warning ",
-            ): colours["yellow"],
-            (" -aspect", " -r", " -movflags", " debug "): colours["blue"],
-            (" -y ", " -stats ", " -hide_banner ", " -loglevel "): colours["DEBUG"],
-            (r"\<\?\>", " error "): colours["red"],
-        }
-        for key in keyflags:
-            for flag in key:
-                matches1 = re.finditer(flag, self.cmd1)  # iterator
-                matches2 = re.finditer(flag, self.cmd2)  # iterator
 
-                for idx in matches1:
-                    self.pass_1_cmd.SetStyle(idx.start(), idx.end(), keyflags.get(key))
-                for idx in matches2:
-                    self.pass_2_cmd.SetStyle(idx.start(), idx.end(), keyflags.get(key))
+        # Nota: i pattern regex gestiscono i confini senza bisogno di spazi fissi
+        keyflags = {
+            r"(?:^|\s)(-map(?:_chapters|_metadata)?|verbose)(?=\s|$)": colours["azure"],
+            r"(?:^|\s)(-c:[vas](?::\d+)?|-[avsd]n)(?=\s|$)": colours["orange"],
+            r"(?:^|\s)(-i)(?=\s|$)": colours["INFO"],
+            r"(?:^|\s)(-filter:[va]|-vf|-af)(?=\s|$)": colours["violet"],
+            r"\b((?:volume|loudnorm|eq|vidstabdetect|vidstabtransform|nlmeans|hqdn3d|"
+            r"w3fdif|yadif|interlace|transpose|crop|scale|setdar|setsar|unsharp)=|info\b)": colours["green"],
+            r"(?:^|\s)(-pass|-f\s+null|matroska|null|NUL|warning)(?=\s|$)|"
+            r"(\.(?:mkv|mp4|webm|avi|m4v|ogg|wav|mp3|ac3|flac|m4a|aac|opus))(?=[\s\"']|$)": colours["yellow"],
+            r"(?:^|\s)(-aspect|-r|-movflags|debug)(?=\s|$)": colours["blue"],
+            r"(?:^|\s)(-y|-stats|-hide_banner|-loglevel)(?=\s|$)": colours["DEBUG"],
+            r"(<\?>|\berror\b)": colours["red"],
+        }
+
+        targets = [(self.pass_1_cmd, self.cmd1)]
+        if self.cmd2:
+            targets.append((self.pass_2_cmd, self.cmd2))
+
+        for ctrl, cmd in targets:
+            for pattern, attr in keyflags.items():
+                for match in re.finditer(pattern, cmd):
+                    # Trova il primo gruppo che ha effettivamente catturato qualcosa
+                    for g in range(1, (match.lastindex or 0) + 1):
+                        start, end = match.span(g)
+                        if start != -1:
+                            ctrl.SetStyle(start, end, attr)
+                            break
 
     # ---------------------Callbacks (event handler)--------------------#
 

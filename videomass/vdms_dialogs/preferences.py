@@ -35,6 +35,7 @@ from videomass.vdms_io import io_tools
 from videomass.vdms_sys.app_const import supLang
 from videomass.vdms_sys.settings_manager import ConfigManager
 from videomass.vdms_utils.utils import detect_binaries
+from videomass.vdms_utils.widget_utils import set_widget_font
 
 
 class SetUp(wx.Dialog):
@@ -419,34 +420,13 @@ class SetUp(wx.Dialog):
         sizer_base.Add(grdBtn, 0, wx.EXPAND)
 
         # ----- Properties
-        if self.appdata["ostype"] == "Darwin":
-            lablang.SetFont(wx.Font(13, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labdirtitle.SetFont(wx.Font(13, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labexitopt.SetFont(wx.Font(13, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labendop.SetFont(wx.Font(13, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labendopdescr.SetFont(wx.Font(11, wx.SWISS, wx.NORMAL, wx.NORMAL))
-            labfile.SetFont(wx.Font(13, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labFFexec.SetFont(wx.Font(13, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labffdescr.SetFont(wx.Font(11, wx.SWISS, wx.NORMAL, wx.NORMAL))
-            labappe.SetFont(wx.Font(13, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labLog.SetFont(wx.Font(11, wx.SWISS, wx.NORMAL, wx.NORMAL))
-            labrem.SetFont(wx.Font(13, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labenctitle.SetFont(wx.Font(13, wx.SWISS, wx.NORMAL, wx.BOLD))
-            labencgen.SetFont(wx.Font(11, wx.SWISS, wx.NORMAL, wx.NORMAL))
-        else:
-            lablang.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labdirtitle.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labexitopt.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labendop.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labendopdescr.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL))
-            labfile.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labFFexec.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labffdescr.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL))
-            labappe.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labLog.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL))
-            labrem.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labenctitle.SetFont(wx.Font(10, wx.SWISS, wx.NORMAL, wx.BOLD))
-            labencgen.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL))
+        texttitle = (lablang, labdirtitle, labexitopt, labendop, labfile, labFFexec, labappe, labrem, labenctitle)
+        for titles in texttitle:
+            set_widget_font(titles, bold=True, size_prop=(14, 12))
+
+        textdescript = (labendopdescr, labffdescr, labLog, labencgen)
+        for descripts in textdescript:
+            set_widget_font(descripts, size_prop=(10, 8))
 
         tip = _(
             "Supported dynamic tokens:\n"

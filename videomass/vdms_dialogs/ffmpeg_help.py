@@ -27,13 +27,12 @@ This file is part of Videomass.
 """
 
 import re
-from typing import Any, ClassVar
 
 import wx
 from pubsub import pub
 
 from videomass.vdms_io.io_tools import findtopic
-from videomass.vdms_utils.widget_utils import NormalTransientPopup
+from videomass.vdms_utils.widget_utils import NormalTransientPopup, set_widget_font
 
 
 class FFmpegHelp(wx.Dialog):
@@ -46,12 +45,6 @@ class FFmpegHelp(wx.Dialog):
 
     """
 
-    HELPTOPICTOP = _(
-        "Contextual help based on the argument entered in the additional "
-        "text field.\nEach argument consists of the type and a type-specific "
-        "name (confirm by pressing the Enter key).\n\n"
-        "Some examples selecting 'Help topic':"
-    )
     EXAMPLES = (
         "\n\n\tencoder = libvpx-vp9"
         "\n\tdecoder = libaom-av1"
@@ -61,32 +54,6 @@ class FFmpegHelp(wx.Dialog):
         "\n\tbsf = av1_frame_merge"
         "\n\tprotocol = bluray"
     )
-    HELPTOPICBOTTOM = _(
-        "\n\nFor further assistance, see the lists of your FFmpeg build "
-        "configuration\navailable in the menu bar:\n\n"
-        "\tView -> FFmpeg -> Show configuration\n"
-        "\tView -> FFmpeg -> Encoders\n"
-        "\tView -> FFmpeg -> Decoders\n"
-        "\tView -> FFmpeg -> Muxers and Demuxers"
-    )
-    ARGS_OPT: ClassVar[dict[str, Any]] = {
-        _("Help topic"): ["--help", ""],
-        _("List basic options"): ["-h", ""],
-        _("List more options"): ["-h", "long"],
-        _("List all options (very long)"): ["-h", "full"],
-        _("Show available devices"): ["-devices"],
-        _("Show available bit stream filters"): ["-bsfs"],
-        _("Show available protocols"): ["-protocols"],
-        _("Show available filters"): ["-filters"],
-        _("Show available pixel formats"): ["-pix_fmts"],
-        _("Show available audio sample formats"): ["-sample_fmts"],
-        _("Show available color names"): ["-colors"],
-        _("List sources of the input device"): ["-sources"],
-        _("List sinks of the output device"): ["-sinks"],
-        _("Show available HW acceleration methods"): ["-hwaccels"],
-        _("Show license"): ["-L"],
-    }
-    MAIN_CHOICES = tuple(ARGS_OPT.keys())
     ARGS = (
         "encoder",
         "decoder",
@@ -113,17 +80,47 @@ class FFmpegHelp(wx.Dialog):
         """
         self.parent = parent
         self.row = None  # output text from `io_tools.findtopic(topic)'
-        FFmpegHelp.ARGS_OPT[_("Help topic")] = ["--help", ""]
         self._history = []
+        self.helptopictop = _(
+            "Contextual help based on the argument entered in the additional "
+            "text field.\nEach argument consists of the type and a type-specific "
+            "name (confirm by pressing the Enter key).\n\n"
+            "Some examples selecting 'Help topic':"
+        )
+        self.helptopicbottom = _(
+            "\n\nFor further assistance, see the lists of your FFmpeg build "
+            "configuration\navailable in the menu bar:\n\n"
+            "\tView -> FFmpeg -> Show configuration\n"
+            "\tView -> FFmpeg -> Encoders\n"
+            "\tView -> FFmpeg -> Decoders\n"
+            "\tView -> FFmpeg -> Muxers and Demuxers"
+        )
+        self.args_opt = {
+            _("Help topic"): ["--help", ""],
+            _("List basic options"): ["-h", ""],
+            _("List more options"): ["-h", "long"],
+            _("List all options (very long)"): ["-h", "full"],
+            _("Show available devices"): ["-devices"],
+            _("Show available bit stream filters"): ["-bsfs"],
+            _("Show available protocols"): ["-protocols"],
+            _("Show available filters"): ["-filters"],
+            _("Show available pixel formats"): ["-pix_fmts"],
+            _("Show available audio sample formats"): ["-sample_fmts"],
+            _("Show available color names"): ["-colors"],
+            _("List sources of the input device"): ["-sources"],
+            _("List sinks of the output device"): ["-sinks"],
+            _("Show available HW acceleration methods"): ["-hwaccels"],
+            _("Show license"): ["-L"],
+        }
+        main_choices = tuple(self.args_opt.keys())
         get = wx.GetApp()  # get data from bootstrap
         colorscheme = get.appset["colorscheme"]
-        COLOR_INFO = colorscheme["INFO"]
         vidicon = get.iconset["videomass"]
-        OS = get.appset["ostype"]
 
-        wx.Dialog.__init__(
-            self,
+        super().__init__(
             None,
+            wx.ID_ANY,
+            title=_("FFmpeg help topics"),
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER | wx.DIALOG_NO_PARENT,
         )
         self._search_timer = wx.Timer(self)
@@ -137,18 +134,16 @@ class FFmpegHelp(wx.Dialog):
         )
         self.textlist.SetBackgroundColour(colorscheme["BACKGRD"])
         self.textlist.SetDefaultStyle(wx.TextAttr(colorscheme["TXT3"]))
-        if OS == "Darwin":
-            self.textlist.SetFont(wx.Font(12, wx.MODERN, wx.NORMAL, wx.NORMAL))
-        else:
-            self.textlist.SetFont(wx.Font(9, wx.MODERN, wx.NORMAL, wx.NORMAL))
 
-        self.textlist.AppendText(FFmpegHelp.HELPTOPICTOP + FFmpegHelp.EXAMPLES + FFmpegHelp.HELPTOPICBOTTOM)
+        set_widget_font(self.textlist, monospace=True, size_mono=(12, 10))
+
+        self.textlist.AppendText(self.helptopictop + FFmpegHelp.EXAMPLES + self.helptopicbottom)
         self.textlist.SetInsertionPoint(0)
         sizer.Add(self.textlist, 1, wx.EXPAND | wx.ALL, 5)
         self.cmbx_main = wx.ComboBox(
             self,
             wx.ID_ANY,
-            choices=FFmpegHelp.MAIN_CHOICES,
+            choices=main_choices,
             style=wx.CB_DROPDOWN | wx.CB_READONLY,
         )
         self.cmbx_main.SetSelection(0)
@@ -186,7 +181,7 @@ class FFmpegHelp(wx.Dialog):
         )
         self.search_str.SetToolTip(_("The search function allows you to find entries in the current topic"))
         boxsearch.Add(self.search_str, 0, wx.ALL, 0)
-        self.case = wx.CheckBox(self, wx.ID_ANY, (_("Ignore case")))
+        self.case = wx.CheckBox(self, wx.ID_ANY, _("Ignore case"))
         self.case.SetToolTip(_("Ignore case distinctions: characters with different case will match."))
         boxsearch.Add(self.case, 0, wx.LEFT | wx.ALIGN_CENTER_VERTICAL, 5)
         sizer.Add(boxsearch, 0, wx.ALL, 5)
@@ -194,10 +189,8 @@ class FFmpegHelp(wx.Dialog):
         # bottom layout
         boxbottom = wx.BoxSizer(wx.HORIZONTAL)
         btn_quicktip = wx.Button(self, wx.ID_ANY, _("?"), size=(40, -1))
-        font = btn_quicktip.GetFont()
-        font.SetWeight(wx.FONTWEIGHT_BOLD)
-        btn_quicktip.SetFont(font)
-        btn_quicktip.SetForegroundColour(wx.Colour(COLOR_INFO))
+        set_widget_font(btn_quicktip, bold=True, fg_color=colorscheme["INFO"])
+
         boxbottom.Add(btn_quicktip, 0, wx.ALIGN_CENTER_VERTICAL)
 
         boxbottom.AddStretchSpacer()
@@ -205,7 +198,6 @@ class FFmpegHelp(wx.Dialog):
         boxbottom.Add(btn_close, 0, wx.ALIGN_CENTER_VERTICAL)
         sizer.Add(boxbottom, 0, wx.EXPAND | wx.ALL, border=5)
 
-        self.SetTitle(_("FFmpeg help topics"))
         self.SetMinSize((750, 550))
         icon = wx.Icon()
         icon.CopyFromBitmap(wx.Bitmap(vidicon, wx.BITMAP_TYPE_ANY))
@@ -280,8 +272,8 @@ class FFmpegHelp(wx.Dialog):
         Event on typing any text on text box
         """
         if not self.text_topic.GetValue().strip():
-            FFmpegHelp.ARGS_OPT[_("Help topic")] = ["--help", ""]
-            self.append_text(FFmpegHelp.HELPTOPICTOP + FFmpegHelp.EXAMPLES + FFmpegHelp.HELPTOPICBOTTOM)
+            self.args_opt[_("Help topic")] = ["--help", ""]
+            self.append_text(self.helptopictop + FFmpegHelp.EXAMPLES + self.helptopicbottom)
 
     # --------------------------------------------------------------#
 
@@ -303,7 +295,7 @@ class FFmpegHelp(wx.Dialog):
             self.text_topic.SetInsertionPointEnd()
 
         topic = ["--help", f"{arg}={argstr}"]
-        FFmpegHelp.ARGS_OPT[_("Help topic")] = topic
+        self.args_opt[_("Help topic")] = topic
         self._fetch_topic(topic)
 
     # --------------------------------------------------------------#
@@ -312,14 +304,14 @@ class FFmpegHelp(wx.Dialog):
         """
         Event selecting topic in the `cmbx_main`
         """
-        topic = FFmpegHelp.ARGS_OPT[self.cmbx_main.GetValue()]
+        topic = self.args_opt[self.cmbx_main.GetValue()]
         self.search_str.Clear()
 
         if topic[0] == "--help":  # from _(Help topic) only
             self.text_topic.Enable()
             self.cmbx_arg.Enable()
             if not self.text_topic.GetValue().strip():
-                self.append_text(FFmpegHelp.HELPTOPICTOP + FFmpegHelp.EXAMPLES + FFmpegHelp.HELPTOPICBOTTOM)
+                self.append_text(self.helptopictop + FFmpegHelp.EXAMPLES + self.helptopicbottom)
             else:
                 self.on_type_enter_key(self)
             return
@@ -375,7 +367,7 @@ class FFmpegHelp(wx.Dialog):
             return
 
         self.cmbx_main.Enable()
-        is_help_topic = FFmpegHelp.ARGS_OPT[self.cmbx_main.GetValue()][0] == "--help"
+        is_help_topic = self.args_opt[self.cmbx_main.GetValue()][0] == "--help"
         self.cmbx_arg.Enable(is_help_topic)
         self.text_topic.Enable(is_help_topic)
         if is_help_topic:

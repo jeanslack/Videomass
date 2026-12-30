@@ -39,6 +39,7 @@ from videomass.vdms_threads.ffprobe import ffprobe
 from videomass.vdms_threads.probe_worker import GenericTaskWorker
 from videomass.vdms_utils.media_stream_utils import get_primary_codec_type
 from videomass.vdms_utils.utils import time_to_integer, to_bytes
+from videomass.vdms_utils.widget_utils import set_widget_font
 
 
 def _probe_batch(items, appdata):
@@ -367,9 +368,7 @@ class FileDnD(wx.Panel):
         sizer.Add(sizer_outdir, 0, wx.ALL | wx.EXPAND, 5)
         self.SetSizer(sizer)
 
-        font_size = 13 if self.appdata["ostype"] == "Darwin" else 10
-        self.lbl_info.SetFont(wx.Font(font_size, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-        lblsave.SetFont(wx.Font(font_size, wx.SWISS, wx.NORMAL, wx.BOLD))
+        [set_widget_font(x, bold=True, size_prop=(12, 10)) for x in (self.lbl_info, lblsave)]
 
         self.btn_destpath.SetToolTip(_("Set a new destination folder for encodings"))
         self.text_path_save.SetToolTip(_("Encodings destination folder"))

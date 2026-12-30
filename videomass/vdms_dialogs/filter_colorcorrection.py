@@ -255,12 +255,10 @@ class ColorEQ(wx.Dialog):
         sizerBase.Add(gridbtns, 0, wx.EXPAND)
 
         # ----------------------Properties-----------------------#
-        if ColorEQ.OS == "Darwin":
-            self.lab_imgsrc.SetFont(wx.Font(11, wx.SWISS, wx.NORMAL, wx.NORMAL))
-            self.lab_imgedit.SetFont(wx.Font(11, wx.SWISS, wx.NORMAL, wx.NORMAL))
-        else:
-            self.lab_imgsrc.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL))
-            self.lab_imgedit.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL))
+        font = self.lab_imgsrc.GetFont()
+        font.SetPointSize(11 if ColorEQ.OS == "Darwin" else 8)
+        self.lab_imgsrc.SetFont(font)
+        self.lab_imgedit.SetFont(font)
 
         self.SetTitle(_("Color Correction EQ Tool"))
 

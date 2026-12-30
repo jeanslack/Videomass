@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Videomass 5.0.18\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-27 15:40+0100\n"
+"POT-Creation-Date: 2026-12-29 17:08+0100\n"
 "PO-Revision-Date: 2024-08-26 17:29-0600\n"
 "Last-Translator: José Alberto Valle Cid j.alberto.vc@gmail.com\n"
 "Language: es_ES\n"
@@ -969,7 +969,7 @@ msgstr "¿Donde prefiere guardar sus resultados?"
 msgid "Change"
 msgstr "Cambiar"
 
-#: videomass/vdms_dialogs/preferences.py:106 videomass/vdms_panels/audiocuesplit.py:343 videomass/vdms_panels/audiocuesplit.py:701 videomass/vdms_panels/av_conversions.py:957 videomass/vdms_panels/filedrop.py:588 videomass/vdms_panels/presets_manager.py:987
+#: videomass/vdms_dialogs/preferences.py:106 videomass/vdms_panels/audiocuesplit.py:348 videomass/vdms_panels/audiocuesplit.py:706 videomass/vdms_panels/av_conversions.py:957 videomass/vdms_panels/filedrop.py:588 videomass/vdms_panels/presets_manager.py:987
 msgid "Same destination paths as source files"
 msgstr "Misma carpeta destino que archivos fuente"
 
@@ -1427,7 +1427,7 @@ msgstr "Seleccionar archivo de registro"
 msgid "Are you sure you want to clear the selected log file?"
 msgstr "¿Seguro desea limpiar el archivo de registro?"
 
-#: videomass/vdms_dialogs/showlogs.py:169 videomass/vdms_dialogs/wizard_dlg.py:292 videomass/vdms_io/checkup.py:130 videomass/vdms_main/controllers/queue_ctrl.py:47 videomass/vdms_main/controllers/queue_ctrl.py:104 videomass/vdms_main/controllers/services_ctrl.py:116 videomass/vdms_panels/audiocuesplit.py:651 videomass/vdms_panels/presets_manager.py:298 videomass/vdms_panels/presets_manager.py:496
+#: videomass/vdms_dialogs/showlogs.py:169 videomass/vdms_dialogs/wizard_dlg.py:292 videomass/vdms_io/checkup.py:130 videomass/vdms_main/controllers/queue_ctrl.py:47 videomass/vdms_main/controllers/queue_ctrl.py:104 videomass/vdms_main/controllers/services_ctrl.py:116 videomass/vdms_panels/audiocuesplit.py:656 videomass/vdms_panels/presets_manager.py:298 videomass/vdms_panels/presets_manager.py:496
 #: videomass/vdms_panels/presets_manager.py:546 videomass/vdms_panels/presets_manager.py:602 videomass/vdms_panels/presets_manager.py:641 videomass/vdms_panels/presets_manager.py:721 videomass/vdms_panels/presets_manager.py:750 videomass/vdms_panels/presets_manager.py:830 videomass/vdms_panels/presets_manager.py:865
 msgid "Please confirm"
 msgstr "Por favor Confirme"
@@ -1690,9 +1690,97 @@ msgstr "Asistente de Videomass"
 msgid "Finish"
 msgstr "Finalizar"
 
-#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:56
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:57
 msgid "Audio CD Informations"
 msgstr "Información del CD de audio"
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:107
+msgid "AUDIO CD METADATA"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:108
+msgid "CUE FILE PROPERTIES"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:109
+msgid "AUDIO FILE PROPERTIES"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:112
+msgid "Performer"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:113 videomass/vdms_panels/audiocuesplit.py:313
+msgid "Album"
+msgstr "Álbum"
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:114 videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:93
+msgid "Genre"
+msgstr "Género"
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:115
+msgid "Disc id"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:116 videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:102
+msgid "Date"
+msgstr "Fecha"
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:117
+msgid "Disc Number"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:118
+msgid "Total Disc"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:119 videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:113
+msgid "Comment"
+msgstr "Comentario"
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:120
+msgid "File Name"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:121
+msgid "Position"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:122
+msgid "Encoding"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:123
+msgid "Confidence"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:124
+msgid "Language"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:125
+msgid "Codec type"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:126
+msgid "Bit depth"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:127
+msgid "Sample rate (Hz)"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:128
+msgid "Channels"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:129
+msgid "Duration (hh:mm:ss)"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:130
+msgid "Total duration (s)"
+msgstr ""
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:56
 msgid "No track selected (?)"
@@ -1703,7 +1791,7 @@ msgstr "Ninguna pista seleccionada (?)"
 msgid "Edit tag on track {}"
 msgstr "Editar etiquetas de la pista {}"
 
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:73 videomass/vdms_panels/audiocuesplit.py:306
+#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:73 videomass/vdms_panels/audiocuesplit.py:310
 msgid "Author"
 msgstr "Autor"
 
@@ -1711,25 +1799,13 @@ msgstr "Autor"
 msgid "Album Name"
 msgstr "Nombre del álbum"
 
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:88 videomass/vdms_panels/audiocuesplit.py:307
+#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:88 videomass/vdms_panels/audiocuesplit.py:311
 msgid "Title"
 msgstr "Título"
-
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:93
-msgid "Genre"
-msgstr "Género"
-
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:102
-msgid "Date"
-msgstr "Fecha"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:107
 msgid "Disc ID"
 msgstr "ID del disco"
-
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:113
-msgid "Comment"
-msgstr "Comentario"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:119
 msgid "Apply album-level tags globally to all tracks"
@@ -1820,7 +1896,7 @@ msgstr ""
 msgid "Videomass - Downloading..."
 msgstr "Videomass - Descargando..."
 
-#: videomass/vdms_main/main_frame.py:148 videomass/vdms_main/ui/panel_switcher.py:233 videomass/vdms_main/ui/panel_switcher.py:270
+#: videomass/vdms_main/main_frame.py:148 videomass/vdms_main/ui/panel_switcher.py:242 videomass/vdms_main/ui/panel_switcher.py:279
 msgid "Ready"
 msgstr "Listo"
 
@@ -1863,11 +1939,11 @@ msgstr ""
 msgid "Restart Videomass?"
 msgstr "¿Reiniciar Videomass?"
 
-#: videomass/vdms_main/main_frame.py:839 videomass/vdms_miniframes/timeline.py:464 videomass/vdms_panels/audio_encoders/acodecs.py:501 videomass/vdms_panels/av_conversions.py:604 videomass/vdms_panels/av_conversions.py:995 videomass/vdms_panels/filedrop.py:601 videomass/vdms_panels/sequence_to_video.py:321 videomass/vdms_panels/video_to_sequence.py:338
+#: videomass/vdms_main/main_frame.py:841 videomass/vdms_miniframes/timeline.py:464 videomass/vdms_panels/audio_encoders/acodecs.py:501 videomass/vdms_panels/av_conversions.py:604 videomass/vdms_panels/av_conversions.py:995 videomass/vdms_panels/filedrop.py:601 videomass/vdms_panels/sequence_to_video.py:321 videomass/vdms_panels/video_to_sequence.py:338
 msgid "Have to select an item in the file list first"
 msgstr "Primero elija un archivo en la lista"
 
-#: videomass/vdms_main/main_frame.py:898
+#: videomass/vdms_main/main_frame.py:900
 msgid "Please wait... interruption in progress"
 msgstr "Por favor espere.. Abortando"
 
@@ -1974,16 +2050,16 @@ msgstr "¡Esta utilizando una versión de desarrollo!\n"
 msgid "Congratulation! You are already using the latest version.\n"
 msgstr "¡Felicitaciones! Ya esta utilizando la ultima versión versión.\n"
 
-#: videomass/vdms_main/controllers/services_ctrl.py:265
+#: videomass/vdms_main/controllers/services_ctrl.py:277
 #, python-brace-format
 msgid "The system will turn off in {0} seconds"
 msgstr "El sistema se apagara en {0} segundos"
 
-#: videomass/vdms_main/controllers/services_ctrl.py:266
+#: videomass/vdms_main/controllers/services_ctrl.py:278
 msgid "Videomass - Shutdown!"
 msgstr "Videomass - ¡Apagando!"
 
-#: videomass/vdms_main/controllers/services_ctrl.py:272
+#: videomass/vdms_main/controllers/services_ctrl.py:284
 msgid "Error while shutting down. Please see file log for details."
 msgstr "Error al apagar. Vea el archivo de registro para detalles."
 
@@ -2353,23 +2429,23 @@ msgstr "Videomass - Administrador de Presets"
 msgid "Videomass - Concatenate Demuxer"
 msgstr "Videomass - Encadenar Dezmezcladores"
 
-#: videomass/vdms_main/ui/panel_switcher.py:115
+#: videomass/vdms_main/ui/panel_switcher.py:118
 msgid "Videomass - From Movie to Pictures"
 msgstr "Videomass -De Película a Imágenes"
 
-#: videomass/vdms_main/ui/panel_switcher.py:129
+#: videomass/vdms_main/ui/panel_switcher.py:135
 msgid "Videomass - Still Image Maker"
 msgstr "Videomass -Productor de Imágenes Fijas"
 
-#: videomass/vdms_main/ui/panel_switcher.py:143
+#: videomass/vdms_main/ui/panel_switcher.py:152
 msgid "Videomass - Audio CUE Splitter"
 msgstr "Videomass - Divisor de audio CUE"
 
-#: videomass/vdms_main/ui/panel_switcher.py:271
+#: videomass/vdms_main/ui/panel_switcher.py:280
 msgid "Videomass - File List"
 msgstr "Videomass - Lista de Archivos"
 
-#: videomass/vdms_main/ui/panel_switcher.py:276
+#: videomass/vdms_main/ui/panel_switcher.py:285
 msgid "Videomass - FFmpeg Message Monitoring"
 msgstr "Videomass - Monitor de mensajes de FFmpeg"
 
@@ -2625,11 +2701,11 @@ msgstr "Configuraciones"
 msgid "Audio format:"
 msgstr "Formato de audio:"
 
-#: videomass/vdms_panels/audiocuesplit.py:243
+#: videomass/vdms_panels/audiocuesplit.py:244
 msgid "Quality/Bitrate:"
 msgstr "Calidad/tasa de bits:"
 
-#: videomass/vdms_panels/audiocuesplit.py:255
+#: videomass/vdms_panels/audiocuesplit.py:256
 msgid ""
 "Copy codec and format\n"
 "(very fast)"
@@ -2637,11 +2713,11 @@ msgstr ""
 "Copiar códec y formato\n"
 "(muy rápido)"
 
-#: videomass/vdms_panels/audiocuesplit.py:264
+#: videomass/vdms_panels/audiocuesplit.py:266
 msgid "Destination folder:"
 msgstr "Carpeta de destino:"
 
-#: videomass/vdms_panels/audiocuesplit.py:279
+#: videomass/vdms_panels/audiocuesplit.py:281
 msgid ""
 "Create collection folders\n"
 "(Author/Album)"
@@ -2649,39 +2725,35 @@ msgstr ""
 "Crear carpetas de colección\n"
 "(Autor/Álbum)"
 
-#: videomass/vdms_panels/audiocuesplit.py:288
+#: videomass/vdms_panels/audiocuesplit.py:291
 msgid "Edit tags"
 msgstr "Editar etiquetas"
 
-#: videomass/vdms_panels/audiocuesplit.py:295
+#: videomass/vdms_panels/audiocuesplit.py:298
 msgid "CUE Tracklist"
 msgstr "Lista de pistas CUE"
 
-#: videomass/vdms_panels/audiocuesplit.py:305
+#: videomass/vdms_panels/audiocuesplit.py:309
 msgid "Track"
 msgstr "Pista"
 
-#: videomass/vdms_panels/audiocuesplit.py:308 videomass/vdms_panels/filedrop.py:349
+#: videomass/vdms_panels/audiocuesplit.py:312 videomass/vdms_panels/filedrop.py:349
 msgid "Duration"
 msgstr "Duración"
 
-#: videomass/vdms_panels/audiocuesplit.py:309
-msgid "Album"
-msgstr "Álbum"
-
-#: videomass/vdms_panels/audiocuesplit.py:392
+#: videomass/vdms_panels/audiocuesplit.py:397
 msgid "Warning list"
 msgstr "Lista de avisos"
 
-#: videomass/vdms_panels/audiocuesplit.py:393
+#: videomass/vdms_panels/audiocuesplit.py:398
 msgid "Skipped tracks or warnings"
 msgstr "Pistas omitidas o avisos"
 
-#: videomass/vdms_panels/audiocuesplit.py:453
+#: videomass/vdms_panels/audiocuesplit.py:458
 msgid "Open a CUE sheet"
 msgstr "Abrir una hoja CUE"
 
-#: videomass/vdms_panels/audiocuesplit.py:589
+#: videomass/vdms_panels/audiocuesplit.py:594
 msgid ""
 "Due to a known issue in FFmpeg with cutting FLAC files, Copy Codec and Format may lead to unexpected results.\n"
 "This issue appears to affect only the FLAC format, so we advise against proceeding."
@@ -2689,15 +2761,15 @@ msgstr ""
 "Debido a un problema conocido de FFmpeg al cortar archivos FLAC, Copiar códec y formato puede dar resultados inesperados.\n"
 "Este problema parece afectar solo al formato FLAC, por lo que le recomendamos no continuar."
 
-#: videomass/vdms_panels/audiocuesplit.py:620
+#: videomass/vdms_panels/audiocuesplit.py:625
 msgid "Please load a valid CUE file first."
 msgstr "Cargue primero un archivo CUE válido."
 
-#: videomass/vdms_panels/audiocuesplit.py:629
+#: videomass/vdms_panels/audiocuesplit.py:634
 msgid "The character encoding of the CUE file has not been applied yet. Please click the Apply button before proceeding."
 msgstr "La codificación de caracteres del archivo CUE aún no se ha aplicado. Pulse el botón Aplicar antes de continuar."
 
-#: videomass/vdms_panels/audiocuesplit.py:645
+#: videomass/vdms_panels/audiocuesplit.py:650
 #, python-brace-format
 msgid ""
 "One or more destination files already exist in:\n"
@@ -2710,15 +2782,15 @@ msgstr ""
 "\n"
 "¿Desea sobrescribirlos?"
 
-#: videomass/vdms_panels/audiocuesplit.py:663
+#: videomass/vdms_panels/audiocuesplit.py:668
 msgid "Yes"
 msgstr "Sí"
 
-#: videomass/vdms_panels/audiocuesplit.py:663
+#: videomass/vdms_panels/audiocuesplit.py:668
 msgid "No"
 msgstr "No"
 
-#: videomass/vdms_panels/audiocuesplit.py:703
+#: videomass/vdms_panels/audiocuesplit.py:708
 msgid ""
 "CUE file\n"
 "Tracks to extract\n"

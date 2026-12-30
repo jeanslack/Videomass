@@ -491,7 +491,7 @@ class MainFrame(wx.Frame):
             "FFmpegFormats",
             event,
             io_tools.test_formats,
-            lambda data: FFmpegFormats(data, self.appdata["ostype"]),
+            lambda data: FFmpegFormats(data),
         )
 
     def get_ffmpeg_codecs(self, event):
@@ -503,7 +503,7 @@ class MainFrame(wx.Frame):
             "FFmpegCodecs",
             event,
             partial(io_tools.test_codecs, "-encoders"),
-            lambda data: FFmpegCodecs(data, self.appdata["ostype"], "-encoders"),
+            lambda data: FFmpegCodecs(data, "-encoders"),
         )
 
     def get_ffmpeg_decoders(self, event):
@@ -515,7 +515,7 @@ class MainFrame(wx.Frame):
             "FFmpegDecoders",
             event,
             partial(io_tools.test_codecs, "-decoders"),
-            lambda data: FFmpegCodecs(data, self.appdata["ostype"], "-decoders"),
+            lambda data: FFmpegCodecs(data, "-decoders"),
         )
 
     def durinPlayng(self, event):

@@ -27,7 +27,7 @@ This file is part of Videomass.
 
 import wx
 
-from videomass.vdms_utils.widget_utils import NormalTransientPopup
+from videomass.vdms_utils.widget_utils import NormalTransientPopup, set_widget_font
 
 
 class AudioVolNormal(wx.Dialog):
@@ -80,7 +80,7 @@ class AudioVolNormal(wx.Dialog):
         normlist = wx.ListCtrl(
             self.panel,
             wx.ID_ANY,
-            style=wx.LC_REPORT | wx.SUNKEN_BORDER,
+            style=wx.LC_REPORT | wx.BORDER_THEME,
         )
         normlist.SetMinSize((850, 250))
         normlist.InsertColumn(0, _("File name"), width=300)
@@ -150,21 +150,13 @@ class AudioVolNormal(wx.Dialog):
         sizer.Fit(self)
         self.Layout()
 
-        if OS == "Darwin":
-            normlist.SetFont(wx.Font(12, wx.MODERN, wx.NORMAL, wx.NORMAL))
-            descript.SetFont(wx.Font(11, wx.SWISS, wx.NORMAL, wx.BOLD))
-            txtred.SetFont(wx.Font(11, wx.SWISS, wx.ITALIC, wx.NORMAL))
-            txtgrey.SetFont(wx.Font(11, wx.SWISS, wx.ITALIC, wx.NORMAL))
-            txtyell.SetFont(wx.Font(11, wx.SWISS, wx.ITALIC, wx.NORMAL))
-        else:
-            btn_red.SetForegroundColour(wx.Colour(self.fgrd))
-            btn_blue.SetForegroundColour(wx.Colour(self.fgrd))
-            btn_yell.SetForegroundColour(wx.Colour(self.fgrd))
-            normlist.SetFont(wx.Font(9, wx.MODERN, wx.NORMAL, wx.NORMAL))
-            descript.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.BOLD))
-            txtred.SetFont(wx.Font(8, wx.SWISS, wx.ITALIC, wx.NORMAL))
-            txtgrey.SetFont(wx.Font(8, wx.SWISS, wx.ITALIC, wx.NORMAL))
-            txtyell.SetFont(wx.Font(8, wx.SWISS, wx.ITALIC, wx.NORMAL))
+        set_widget_font(normlist, monospace=True, size_mono=(12, 10))
+        for xfont in (descript, txtred, txtgrey, txtyell):
+            set_widget_font(xfont, size_prop=(10, 8))
+
+        btn_red.SetForegroundColour(wx.Colour(self.fgrd))
+        btn_blue.SetForegroundColour(wx.Colour(self.fgrd))
+        btn_yell.SetForegroundColour(wx.Colour(self.fgrd))
 
         # ----------------------Binding (EVT)------------------------#
         self.Bind(wx.EVT_BUTTON, self.on_red, btn_red)

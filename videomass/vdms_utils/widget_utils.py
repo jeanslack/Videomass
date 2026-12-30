@@ -6,8 +6,8 @@ Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
 Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Nov.13.2026
-Code checker: flake8, pylint, ruff
+Rev: Dec.30.2026
+Code checker: ruff
 
 This file is part of Videomass.
 
@@ -25,9 +25,76 @@ This file is part of Videomass.
    along with Videomass.  If not, see <http://www.gnu.org/licenses/>.
 """
 
+import platform
+
 import wx
 import wx.adv
 from pubsub import pub
+
+
+def set_widget_font(
+    widget: wx.Window,
+    monospace: bool = False,
+    bold: bool = False,
+    italic: bool = False,
+    size_mono: tuple[int, int] = (12, 10),
+    size_prop: tuple[int, int] = (11, 9),
+    fg_color: str | wx.Colour | None = None,
+) -> wx.Font:
+    """
+    Configure a consistent cross-platform font for any wx widget.
+
+    Args:
+        widget: The wxPython widget (e.g., TextCtrl, ListCtrl, StaticText).
+        monospace: If True, uses wx.FONTFAMILY_MODERN (for code, logs, CLI).
+                   If False, preserves the native system font.
+        bold: If True, applies wx.FONTWEIGHT_BOLD.
+        size_mono: Point sizes as (macOS, other_OS) for monospace fonts.
+        size_prop: Point sizes as (macOS, other_OS) for proportional fonts.
+        fg_color: Optional foreground color as hex string (e.g. "#808080")
+                  or wx.Colour object.
+
+    Examples:
+        set_widget_font(my_list_ctrl)
+        set_widget_font(my_text_ctrl, monospace=True)
+
+        # un box di log più compatto (11 su Mac, 9 su Linux/Win)
+        set_widget_font(my_log_ctrl, monospace=True, size_mono=(11, 9))
+
+        # un'intestazione più grande e in grassetto
+        set_widget_font(label_title, bold=True, size_prop=(14, 12))
+
+        # using Videomass colorscheme (also you can use wx.COLOR constant
+        # or a wx.Colour object already Instantiated)
+        set_widget_font(descripts, size_prop=(11, 9),
+                        fg_color=colorscheme["TXT1"])
+
+    Returns:
+        The configured wx.Font object (useful if needed for wx.TextAttr).
+    """
+    idx = 0 if platform.system() == "Darwin" else 1
+    weight = wx.FONTWEIGHT_BOLD if bold else wx.FONTWEIGHT_NORMAL
+    style = wx.FONTSTYLE_ITALIC if italic else wx.FONTSTYLE_NORMAL
+
+    if monospace:
+        font = wx.Font(
+            size_mono[idx],
+            wx.FONTFAMILY_MODERN,
+            style,
+            weight,
+        )
+    else:
+        font = widget.GetFont()
+        font.SetPointSize(size_prop[idx])
+        font.SetWeight(weight)
+        font.SetStyle(style)
+
+    widget.SetFont(font)
+
+    if fg_color is not None:
+        widget.SetForegroundColour(wx.Colour(fg_color))
+
+    return font
 
 
 class NormalTransientPopup(wx.PopupTransientWindow):
@@ -213,8 +280,6 @@ class CountDownDlg(wx.Dialog):
             ...other code here
     """
 
-    get = wx.GetApp()  # get data from bootstrap
-    APPICON = get.iconset["videomass"]
     TIMER_INTERVAL = 1000  # milliseconds
 
     def __init__(self, parent, timeout, message, caption):
@@ -225,6 +290,9 @@ class CountDownDlg(wx.Dialog):
         caption: title for caption (str)
         """
         wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE)
+
+        get = wx.GetApp()  # get data from bootstrap
+        APPICON = get.iconset["videomass"]
 
         self.timeout = timeout
         self.message = message
@@ -248,7 +316,8 @@ class CountDownDlg(wx.Dialog):
         sizbase.Add(sizbott, 0, wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT, border=5)
         # ------ Properties
         icon = wx.Icon()
-        icon.CopyFromBitmap(wx.Bitmap(CountDownDlg.APPICON, wx.BITMAP_TYPE_ANY))
+        # icon.CopyFromBitmap(wx.Bitmap(CountDownDlg.APPICON, wx.BITMAP_TYPE_ANY))
+        icon.CopyFromBitmap(wx.Bitmap(APPICON, wx.BITMAP_TYPE_ANY))
         self.SetIcon(icon)
         self.SetTitle(caption)
         self.SetMinSize((400, 150))

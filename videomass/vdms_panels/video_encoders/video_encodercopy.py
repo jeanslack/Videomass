@@ -30,6 +30,8 @@ from typing import Any, ClassVar
 import wx
 import wx.lib.scrolledpanel as scrolled
 
+from videomass.vdms_utils.widget_utils import set_widget_font
+
 
 class Copy_Vcodec(scrolled.ScrolledPanel):
     """
@@ -114,12 +116,9 @@ class Copy_Vcodec(scrolled.ScrolledPanel):
             style=wx.ST_ELLIPSIZE_END | wx.ALIGN_CENTRE_HORIZONTAL,
         )
         sizerbase.Add(self.labsubinfo, 0, wx.ALL | wx.CENTER, 2)
-        if self.appdata["ostype"] == "Darwin":
-            self.labinfo.SetFont(wx.Font(14, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            self.labsubinfo.SetFont(wx.Font(11, wx.DEFAULT, wx.NORMAL, wx.NORMAL))
-        else:
-            self.labinfo.SetFont(wx.Font(11, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            self.labsubinfo.SetFont(wx.Font(8, wx.DEFAULT, wx.NORMAL, wx.NORMAL))
+
+        set_widget_font(self.labinfo, bold=True, size_prop=(14, 12))
+        set_widget_font(self.labsubinfo, size_prop=(12, 8))
 
         sizerbase.Add((0, 60), 0)
         sizpix = wx.BoxSizer(wx.HORIZONTAL)

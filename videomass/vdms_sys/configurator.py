@@ -273,7 +273,7 @@ def get_color_scheme(theme, isdark=None):
             "ERR1": "#C40804",  # RED_DEEP: errors 2
             "SUCCESS": "#0DE40D",  # GREEN: successful
             "TXT3": "#E6FFFC",  # CYAN-WHITE: standard text
-            "INFO": "#00BFFFFF",  # "#194C7E",  # BLUE: other info messages
+            "INFO": "#00BFFF",  # "#194C7E",  # BLUE: other info messages
             "DEBUG": "#333333",  # LIGHT BLACK
             "FAILED": "#C40804",  # RED_DEEP if failed
             "ABORT": "#A41EA4",  # SAT.MAGENTA if abort

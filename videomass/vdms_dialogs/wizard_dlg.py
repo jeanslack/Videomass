@@ -31,6 +31,7 @@ import wx
 
 from videomass.vdms_sys.settings_manager import ConfigManager
 from videomass.vdms_utils.utils import detect_binaries
+from videomass.vdms_utils.widget_utils import set_widget_font
 
 
 def write_changes(ffmpeg, ffplay, ffprobe, binfound):
@@ -98,13 +99,8 @@ class PageOne(wx.Panel):
             PageOne.MSG3,
             style=wx.ALIGN_CENTRE_HORIZONTAL,
         )
-
-        if PageOne.OS == "Darwin":
-            lab1.SetFont(wx.Font(14, wx.DEFAULT, wx.NORMAL, wx.BOLD, 0, ""))
-            lab2.SetFont(wx.Font(13, wx.DEFAULT, wx.ITALIC, wx.NORMAL, 0, ""))
-        else:
-            lab1.SetFont(wx.Font(12, wx.DEFAULT, wx.NORMAL, wx.BOLD, 0, ""))
-            lab2.SetFont(wx.Font(11, wx.DEFAULT, wx.ITALIC, wx.NORMAL, 0, ""))
+        set_widget_font(lab1, bold=True, size_prop=(14, 12))
+        set_widget_font(lab2, italic=True, size_prop=(13, 11))
 
         lab1.Wrap(450)
         lab2.Wrap(450)
@@ -196,15 +192,10 @@ class PageTwo(wx.Panel):
             "",
             style=wx.ALIGN_CENTRE_HORIZONTAL,
         )
+        set_widget_font(lab0, italic=True, size_prop=(14, 12))
+        set_widget_font(lab1, italic=True, size_prop=(10, 8))
+        set_widget_font(self.labFFpath, bold=True, size_prop=(12, 10))
 
-        if PageTwo.OS == "Darwin":
-            lab0.SetFont(wx.Font(14, wx.DEFAULT, wx.ITALIC, wx.NORMAL, 0, ""))
-            lab1.SetFont(wx.Font(10, wx.SWISS, wx.ITALIC, wx.NORMAL, 0, ""))
-            self.labFFpath.SetFont(wx.Font(13, wx.MODERN, wx.NORMAL, wx.BOLD, 0, ""))
-        else:
-            lab0.SetFont(wx.Font(12, wx.DEFAULT, wx.ITALIC, wx.NORMAL, 0, ""))
-            lab1.SetFont(wx.Font(8, wx.SWISS, wx.ITALIC, wx.NORMAL, 0, ""))
-            self.labFFpath.SetFont(wx.Font(10, wx.MODERN, wx.NORMAL, wx.BOLD, 0, ""))
         lab1.Wrap(450)
 
         # layout con margini laterali (wx.LEFT | wx.RIGHT)
@@ -384,10 +375,7 @@ class PageThree(wx.Panel):
         self.ffplayBtn = wx.Button(self, wx.ID_ANY, "ffplay")
         gridffplay.Add(self.ffplayBtn, 0, wx.RIGHT | wx.CENTER, 5)
 
-        if PageThree.OS == "Darwin":
-            lab0.SetFont(wx.Font(14, wx.DEFAULT, wx.ITALIC, wx.NORMAL, 0, ""))
-        else:
-            lab0.SetFont(wx.Font(12, wx.DEFAULT, wx.ITALIC, wx.NORMAL, 0, ""))
+        set_widget_font(lab0, italic=True, size_prop=(14, 12))
 
         # layout con margini laterali e inferiore bilanciati
         sizer_base.Add((0, 40), 0)
@@ -510,14 +498,10 @@ class PageFinish(wx.Panel):
         lab1 = wx.StaticText(self, wx.ID_ANY, PageFinish.MSG1, style=wx.ALIGN_CENTRE_HORIZONTAL)
         lab2 = wx.StaticText(self, wx.ID_ANY, PageFinish.MSG2, style=wx.ALIGN_CENTRE_HORIZONTAL)
         lab3 = wx.StaticText(self, wx.ID_ANY, PageFinish.MSG3, style=wx.ALIGN_CENTRE_HORIZONTAL)
-        if PageFinish.OS == "Darwin":
-            lab0.SetFont(wx.Font(14, wx.DEFAULT, wx.NORMAL, wx.BOLD, 0, ""))
-            lab1.SetFont(wx.Font(10, wx.SWISS, wx.ITALIC, wx.NORMAL, 0, ""))
-            lab3.SetFont(wx.Font(14, wx.DEFAULT, wx.ITALIC, wx.NORMAL, 0, ""))
-        else:
-            lab0.SetFont(wx.Font(12, wx.DEFAULT, wx.NORMAL, wx.BOLD, 0, ""))
-            lab1.SetFont(wx.Font(8, wx.SWISS, wx.ITALIC, wx.NORMAL, 0, ""))
-            lab3.SetFont(wx.Font(12, wx.DEFAULT, wx.ITALIC, wx.NORMAL, 0, ""))
+
+        set_widget_font(lab0, bold=True, size_prop=(14, 12))
+        set_widget_font(lab1, italic=True, size_prop=(10, 8))
+        set_widget_font(lab3, italic=True, size_prop=(14, 12))
 
         # Imposta il font sopra PRIMA di chiamare Wrap()
         lab1.Wrap(450)

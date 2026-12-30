@@ -33,6 +33,7 @@ from videomass.vdms_utils.presets_manager_utils import (
     edit_existing_profile,
     write_new_profile,
 )
+from videomass.vdms_utils.widget_utils import set_widget_font
 
 
 class SettingProfile(wx.Dialog):
@@ -132,12 +133,8 @@ class SettingProfile(wx.Dialog):
         size_base.Add(grdBtn, 0, wx.EXPAND)
 
         # ----- set_properties:
-        fontsize = 10 if self.appdata["ostype"] == "Darwin" else 8
-
-        self.pass_1_cmd.SetFont(wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
-        self.pass_2_cmd.SetFont(wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
-        self.pass_1_pre.SetFont(wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
-        self.pass_2_pre.SetFont(wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
+        for xfont in (self.pass_1_cmd, self.pass_2_cmd, self.pass_1_pre, self.pass_2_pre):
+            set_widget_font(xfont, monospace=True, size_mono=(12, 10))
 
         self.txt_name.SetToolTip(_("A short profile name"))
         self.txt_descript.SetToolTip(_("A long description of the profile"))

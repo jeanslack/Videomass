@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Videomass 6.1.20\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 15:40+0100\n"
+"POT-Creation-Date: 2026-12-29 17:08+0100\n"
 "PO-Revision-Date: 2026-02-25 03:16+0800\n"
 "Last-Translator: Peter Dave Hello <hsu@peterdavehello.org>\n"
 "Language: zh_TW\n"
@@ -967,7 +967,7 @@ msgstr "您希望將轉碼檔案儲存到哪裡？"
 msgid "Change"
 msgstr "變更"
 
-#: videomass/vdms_dialogs/preferences.py:106 videomass/vdms_panels/audiocuesplit.py:343 videomass/vdms_panels/audiocuesplit.py:701 videomass/vdms_panels/av_conversions.py:957 videomass/vdms_panels/filedrop.py:588 videomass/vdms_panels/presets_manager.py:987
+#: videomass/vdms_dialogs/preferences.py:106 videomass/vdms_panels/audiocuesplit.py:348 videomass/vdms_panels/audiocuesplit.py:706 videomass/vdms_panels/av_conversions.py:957 videomass/vdms_panels/filedrop.py:588 videomass/vdms_panels/presets_manager.py:987
 msgid "Same destination paths as source files"
 msgstr "與來源檔案相同的目的地路徑"
 
@@ -1425,7 +1425,7 @@ msgstr "選取記錄檔"
 msgid "Are you sure you want to clear the selected log file?"
 msgstr "您確定要清除選取的記錄檔嗎？"
 
-#: videomass/vdms_dialogs/showlogs.py:169 videomass/vdms_dialogs/wizard_dlg.py:292 videomass/vdms_io/checkup.py:130 videomass/vdms_main/controllers/queue_ctrl.py:47 videomass/vdms_main/controllers/queue_ctrl.py:104 videomass/vdms_main/controllers/services_ctrl.py:116 videomass/vdms_panels/audiocuesplit.py:651 videomass/vdms_panels/presets_manager.py:298 videomass/vdms_panels/presets_manager.py:496
+#: videomass/vdms_dialogs/showlogs.py:169 videomass/vdms_dialogs/wizard_dlg.py:292 videomass/vdms_io/checkup.py:130 videomass/vdms_main/controllers/queue_ctrl.py:47 videomass/vdms_main/controllers/queue_ctrl.py:104 videomass/vdms_main/controllers/services_ctrl.py:116 videomass/vdms_panels/audiocuesplit.py:656 videomass/vdms_panels/presets_manager.py:298 videomass/vdms_panels/presets_manager.py:496
 #: videomass/vdms_panels/presets_manager.py:546 videomass/vdms_panels/presets_manager.py:602 videomass/vdms_panels/presets_manager.py:641 videomass/vdms_panels/presets_manager.py:721 videomass/vdms_panels/presets_manager.py:750 videomass/vdms_panels/presets_manager.py:830 videomass/vdms_panels/presets_manager.py:865
 msgid "Please confirm"
 msgstr "請確認"
@@ -1688,9 +1688,97 @@ msgstr "Videomass 精靈"
 msgid "Finish"
 msgstr "完成"
 
-#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:56
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:57
 msgid "Audio CD Informations"
 msgstr "音樂 CD 資訊"
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:107
+msgid "AUDIO CD METADATA"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:108
+msgid "CUE FILE PROPERTIES"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:109
+msgid "AUDIO FILE PROPERTIES"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:112
+msgid "Performer"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:113 videomass/vdms_panels/audiocuesplit.py:313
+msgid "Album"
+msgstr "專輯"
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:114 videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:93
+msgid "Genre"
+msgstr "類型"
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:115
+msgid "Disc id"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:116 videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:102
+msgid "Date"
+msgstr "日期"
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:117
+msgid "Disc Number"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:118
+msgid "Total Disc"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:119 videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:113
+msgid "Comment"
+msgstr "註解"
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:120
+msgid "File Name"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:121
+msgid "Position"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:122
+msgid "Encoding"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:123
+msgid "Confidence"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:124
+msgid "Language"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:125
+msgid "Codec type"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:126
+msgid "Bit depth"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:127
+msgid "Sample rate (Hz)"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:128
+msgid "Channels"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:129
+msgid "Duration (hh:mm:ss)"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:130
+msgid "Total duration (s)"
+msgstr ""
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:56
 msgid "No track selected (?)"
@@ -1701,7 +1789,7 @@ msgstr "未選取任何曲目 (?)"
 msgid "Edit tag on track {}"
 msgstr "編輯曲目 {} 的標籤"
 
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:73 videomass/vdms_panels/audiocuesplit.py:306
+#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:73 videomass/vdms_panels/audiocuesplit.py:310
 msgid "Author"
 msgstr "作者"
 
@@ -1709,25 +1797,13 @@ msgstr "作者"
 msgid "Album Name"
 msgstr "專輯名稱"
 
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:88 videomass/vdms_panels/audiocuesplit.py:307
+#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:88 videomass/vdms_panels/audiocuesplit.py:311
 msgid "Title"
 msgstr "標題"
-
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:93
-msgid "Genre"
-msgstr "類型"
-
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:102
-msgid "Date"
-msgstr "日期"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:107
 msgid "Disc ID"
 msgstr "光碟 ID"
-
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:113
-msgid "Comment"
-msgstr "註解"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:119
 msgid "Apply album-level tags globally to all tracks"
@@ -1818,7 +1894,7 @@ msgstr ""
 msgid "Videomass - Downloading..."
 msgstr "Videomass - 正在下載..."
 
-#: videomass/vdms_main/main_frame.py:148 videomass/vdms_main/ui/panel_switcher.py:233 videomass/vdms_main/ui/panel_switcher.py:270
+#: videomass/vdms_main/main_frame.py:148 videomass/vdms_main/ui/panel_switcher.py:242 videomass/vdms_main/ui/panel_switcher.py:279
 msgid "Ready"
 msgstr "就緒"
 
@@ -1861,11 +1937,11 @@ msgstr ""
 msgid "Restart Videomass?"
 msgstr "重新啟動 Videomass？"
 
-#: videomass/vdms_main/main_frame.py:839 videomass/vdms_miniframes/timeline.py:464 videomass/vdms_panels/audio_encoders/acodecs.py:501 videomass/vdms_panels/av_conversions.py:604 videomass/vdms_panels/av_conversions.py:995 videomass/vdms_panels/filedrop.py:601 videomass/vdms_panels/sequence_to_video.py:321 videomass/vdms_panels/video_to_sequence.py:338
+#: videomass/vdms_main/main_frame.py:841 videomass/vdms_miniframes/timeline.py:464 videomass/vdms_panels/audio_encoders/acodecs.py:501 videomass/vdms_panels/av_conversions.py:604 videomass/vdms_panels/av_conversions.py:995 videomass/vdms_panels/filedrop.py:601 videomass/vdms_panels/sequence_to_video.py:321 videomass/vdms_panels/video_to_sequence.py:338
 msgid "Have to select an item in the file list first"
 msgstr "必須先在檔案清單中選取項目"
 
-#: videomass/vdms_main/main_frame.py:898
+#: videomass/vdms_main/main_frame.py:900
 msgid "Please wait... interruption in progress"
 msgstr "請稍候... 正在中斷"
 
@@ -1972,16 +2048,16 @@ msgstr "您正在使用尚未釋出的開發版本！\n"
 msgid "Congratulation! You are already using the latest version.\n"
 msgstr "恭喜！您已經在使用最新版本。\n"
 
-#: videomass/vdms_main/controllers/services_ctrl.py:265
+#: videomass/vdms_main/controllers/services_ctrl.py:277
 #, python-brace-format
 msgid "The system will turn off in {0} seconds"
 msgstr "系統將在 {0} 秒後關閉"
 
-#: videomass/vdms_main/controllers/services_ctrl.py:266
+#: videomass/vdms_main/controllers/services_ctrl.py:278
 msgid "Videomass - Shutdown!"
 msgstr "Videomass - 關機！"
 
-#: videomass/vdms_main/controllers/services_ctrl.py:272
+#: videomass/vdms_main/controllers/services_ctrl.py:284
 msgid "Error while shutting down. Please see file log for details."
 msgstr "關機時發生錯誤。請參閱檔案記錄以取得詳細資料。"
 
@@ -2351,23 +2427,23 @@ msgstr "Videomass - 預設設定管理員"
 msgid "Videomass - Concatenate Demuxer"
 msgstr "Videomass - 串接解多工器"
 
-#: videomass/vdms_main/ui/panel_switcher.py:115
+#: videomass/vdms_main/ui/panel_switcher.py:118
 msgid "Videomass - From Movie to Pictures"
 msgstr "Videomass - 從影片轉圖片"
 
-#: videomass/vdms_main/ui/panel_switcher.py:129
+#: videomass/vdms_main/ui/panel_switcher.py:135
 msgid "Videomass - Still Image Maker"
 msgstr "Videomass - 靜態影像製作器"
 
-#: videomass/vdms_main/ui/panel_switcher.py:143
+#: videomass/vdms_main/ui/panel_switcher.py:152
 msgid "Videomass - Audio CUE Splitter"
 msgstr "Videomass - 音訊 CUE 分割器"
 
-#: videomass/vdms_main/ui/panel_switcher.py:271
+#: videomass/vdms_main/ui/panel_switcher.py:280
 msgid "Videomass - File List"
 msgstr "Videomass - 檔案清單"
 
-#: videomass/vdms_main/ui/panel_switcher.py:276
+#: videomass/vdms_main/ui/panel_switcher.py:285
 msgid "Videomass - FFmpeg Message Monitoring"
 msgstr "Videomass - FFmpeg 訊息監控"
 
@@ -2623,11 +2699,11 @@ msgstr "設定"
 msgid "Audio format:"
 msgstr "音訊格式："
 
-#: videomass/vdms_panels/audiocuesplit.py:243
+#: videomass/vdms_panels/audiocuesplit.py:244
 msgid "Quality/Bitrate:"
 msgstr "品質/位元速率："
 
-#: videomass/vdms_panels/audiocuesplit.py:255
+#: videomass/vdms_panels/audiocuesplit.py:256
 msgid ""
 "Copy codec and format\n"
 "(very fast)"
@@ -2635,11 +2711,11 @@ msgstr ""
 "複製編碼器和格式\n"
 "(非常快)"
 
-#: videomass/vdms_panels/audiocuesplit.py:264
+#: videomass/vdms_panels/audiocuesplit.py:266
 msgid "Destination folder:"
 msgstr "目的地資料夾："
 
-#: videomass/vdms_panels/audiocuesplit.py:279
+#: videomass/vdms_panels/audiocuesplit.py:281
 msgid ""
 "Create collection folders\n"
 "(Author/Album)"
@@ -2647,39 +2723,35 @@ msgstr ""
 "建立收藏資料夾\n"
 "(作者/專輯)"
 
-#: videomass/vdms_panels/audiocuesplit.py:288
+#: videomass/vdms_panels/audiocuesplit.py:291
 msgid "Edit tags"
 msgstr "編輯標籤"
 
-#: videomass/vdms_panels/audiocuesplit.py:295
+#: videomass/vdms_panels/audiocuesplit.py:298
 msgid "CUE Tracklist"
 msgstr "CUE 曲目清單"
 
-#: videomass/vdms_panels/audiocuesplit.py:305
+#: videomass/vdms_panels/audiocuesplit.py:309
 msgid "Track"
 msgstr "曲目"
 
-#: videomass/vdms_panels/audiocuesplit.py:308 videomass/vdms_panels/filedrop.py:349
+#: videomass/vdms_panels/audiocuesplit.py:312 videomass/vdms_panels/filedrop.py:349
 msgid "Duration"
 msgstr "持續時間"
 
-#: videomass/vdms_panels/audiocuesplit.py:309
-msgid "Album"
-msgstr "專輯"
-
-#: videomass/vdms_panels/audiocuesplit.py:392
+#: videomass/vdms_panels/audiocuesplit.py:397
 msgid "Warning list"
 msgstr "警告清單"
 
-#: videomass/vdms_panels/audiocuesplit.py:393
+#: videomass/vdms_panels/audiocuesplit.py:398
 msgid "Skipped tracks or warnings"
 msgstr "略過的曲目或警告"
 
-#: videomass/vdms_panels/audiocuesplit.py:453
+#: videomass/vdms_panels/audiocuesplit.py:458
 msgid "Open a CUE sheet"
 msgstr "開啟 CUE 表單"
 
-#: videomass/vdms_panels/audiocuesplit.py:589
+#: videomass/vdms_panels/audiocuesplit.py:594
 msgid ""
 "Due to a known issue in FFmpeg with cutting FLAC files, Copy Codec and Format may lead to unexpected results.\n"
 "This issue appears to affect only the FLAC format, so we advise against proceeding."
@@ -2687,15 +2759,15 @@ msgstr ""
 "由於 FFmpeg 在剪下 FLAC 檔案時有已知問題，「複製編碼器和格式」可能導致非預期的結果。\n"
 "此問題似乎只影響 FLAC 格式，因此建議不要繼續。"
 
-#: videomass/vdms_panels/audiocuesplit.py:620
+#: videomass/vdms_panels/audiocuesplit.py:625
 msgid "Please load a valid CUE file first."
 msgstr "請先載入有效的 CUE 檔案。"
 
-#: videomass/vdms_panels/audiocuesplit.py:629
+#: videomass/vdms_panels/audiocuesplit.py:634
 msgid "The character encoding of the CUE file has not been applied yet. Please click the Apply button before proceeding."
 msgstr "尚未套用 CUE 檔案的字元編碼。請先按一下「套用」按鈕再繼續。"
 
-#: videomass/vdms_panels/audiocuesplit.py:645
+#: videomass/vdms_panels/audiocuesplit.py:650
 #, python-brace-format
 msgid ""
 "One or more destination files already exist in:\n"
@@ -2708,15 +2780,15 @@ msgstr ""
 "\n"
 "要覆寫它們嗎？"
 
-#: videomass/vdms_panels/audiocuesplit.py:663
+#: videomass/vdms_panels/audiocuesplit.py:668
 msgid "Yes"
 msgstr "是"
 
-#: videomass/vdms_panels/audiocuesplit.py:663
+#: videomass/vdms_panels/audiocuesplit.py:668
 msgid "No"
 msgstr "否"
 
-#: videomass/vdms_panels/audiocuesplit.py:703
+#: videomass/vdms_panels/audiocuesplit.py:708
 msgid ""
 "CUE file\n"
 "Tracks to extract\n"

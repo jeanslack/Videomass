@@ -59,7 +59,7 @@ class MediaStreams(wx.Dialog):
         self.file_select = wx.ListCtrl(
             self,
             wx.ID_ANY,
-            style=wx.LC_REPORT | wx.SUNKEN_BORDER | wx.LC_SINGLE_SEL,
+            style=wx.LC_REPORT | wx.BORDER_THEME | wx.LC_SINGLE_SEL,
         )
         sizerBase.Add(self.file_select, 0, wx.ALL | wx.EXPAND, 5)
 
@@ -72,7 +72,7 @@ class MediaStreams(wx.Dialog):
         self.format_ctrl = wx.ListCtrl(
             nb_panel_1,
             wx.ID_ANY,
-            style=wx.LC_REPORT | wx.SUNKEN_BORDER | wx.LC_SINGLE_SEL,
+            style=wx.LC_REPORT | wx.BORDER_THEME | wx.LC_SINGLE_SEL,
             name="format",
         )
         sizer_tab1 = wx.BoxSizer(wx.VERTICAL)
@@ -85,7 +85,7 @@ class MediaStreams(wx.Dialog):
         self.video_ctrl = wx.ListCtrl(
             nb_panel_2,
             wx.ID_ANY,
-            style=wx.LC_REPORT | wx.SUNKEN_BORDER | wx.LC_SINGLE_SEL,
+            style=wx.LC_REPORT | wx.BORDER_THEME | wx.LC_SINGLE_SEL,
             name="video",
         )
         sizer_tab2 = wx.BoxSizer(wx.VERTICAL)
@@ -97,7 +97,7 @@ class MediaStreams(wx.Dialog):
         self.audio_ctrl = wx.ListCtrl(
             nb_panel_3,
             wx.ID_ANY,
-            style=wx.LC_REPORT | wx.SUNKEN_BORDER | wx.LC_SINGLE_SEL,
+            style=wx.LC_REPORT | wx.BORDER_THEME | wx.LC_SINGLE_SEL,
             name="audio",
         )
         sizer_tab3 = wx.BoxSizer(wx.VERTICAL)
@@ -109,7 +109,7 @@ class MediaStreams(wx.Dialog):
         self.subt_ctrl = wx.ListCtrl(
             nb_panel_4,
             wx.ID_ANY,
-            style=wx.LC_REPORT | wx.SUNKEN_BORDER | wx.LC_SINGLE_SEL,
+            style=wx.LC_REPORT | wx.BORDER_THEME | wx.LC_SINGLE_SEL,
             name="subtitle",
         )
         sizer_tab4 = wx.BoxSizer(wx.VERTICAL)

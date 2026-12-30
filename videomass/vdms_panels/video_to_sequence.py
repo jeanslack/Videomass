@@ -42,7 +42,7 @@ from videomass.vdms_utils.utils import (
     trailing_name_with_prog_digit,
     update_timeseq_duration,
 )
-from videomass.vdms_utils.widget_utils import NormalTransientPopup
+from videomass.vdms_utils.widget_utils import NormalTransientPopup, set_widget_font
 
 
 class VideoToSequence(wx.Panel):
@@ -216,11 +216,7 @@ class VideoToSequence(wx.Panel):
         sizer_link2.Add(link5)
         sizer.Add(fgs1, 0, wx.ALL | wx.EXPAND, 5)
         self.SetSizer(sizer)
-
-        font_size = 11 if self.appdata["ostype"] == "Darwin" else 8
-        link_font = wx.Font(font_size, wx.SWISS, wx.NORMAL, wx.NORMAL)
-        lbl_msg1.SetFont(link_font)
-        lbl_msg2.SetFont(link_font)
+        [set_widget_font(x, size_prop=(12, 10)) for x in (lbl_msg1, lbl_msg2)]
 
         self.spin_rate.SetToolTip(
             _("Set FPS control from 0.1 to 30.0 fps. The higher this value, the more images will be extracted.")

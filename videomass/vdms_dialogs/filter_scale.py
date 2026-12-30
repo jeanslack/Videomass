@@ -39,7 +39,7 @@ from videomass.vdms_utils.utils import (
     split_args,
     time_to_integer,
 )
-from videomass.vdms_utils.widget_utils import NormalTransientPopup
+from videomass.vdms_utils.widget_utils import NormalTransientPopup, set_widget_font
 
 
 class Scale(wx.Dialog):
@@ -157,7 +157,10 @@ class Scale(wx.Dialog):
         )
         Flex_dar.Add(self.spin_setdarNum, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
         self.label_sepdar = wx.StaticText(sbox1, wx.ID_ANY, ("/"))
-        self.label_sepdar.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD, 0, ""))
+        # self.label_sepdar.SetFont(wx.Font(10, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD, 0, ""))
+
+        set_widget_font(self.label_sepdar, bold=True, size_prop=(12, 10))
+
         Flex_dar.Add(self.label_sepdar, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
         self.spin_setdarDen = wx.SpinCtrl(
             sbox1,
@@ -191,7 +194,8 @@ class Scale(wx.Dialog):
         )
         Flex_sar.Add(self.spin_setsarNum, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
         self.label_sepsar = wx.StaticText(sbox1, wx.ID_ANY, ("/"))
-        self.label_sepsar.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD, 0, ""))
+        # self.label_sepsar.SetFont(wx.Font(10, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD, 0, ""))
+        set_widget_font(self.label_sepsar, bold=True, size_prop=(12, 10))
         Flex_sar.Add(self.label_sepsar, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
         self.spin_setsarDen = wx.SpinCtrl(
             sbox1,
@@ -235,12 +239,11 @@ class Scale(wx.Dialog):
         self.spin_setsarNum.SetToolTip(setsar_str)
         self.spin_setsarDen.SetToolTip(setsar_str)
 
-        if Scale.appdata["ostype"] == "Darwin":
-            label_sdim.SetFont(wx.Font(11, wx.SWISS, wx.NORMAL, wx.NORMAL))
-        else:
-            label_sdim.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL))
+        if Scale.appdata["ostype"] != "Darwin":
             self.lab_dar.SetLabelMarkup(f"<b>{lab1}</b>")
             self.lab_sar.SetLabelMarkup(f"<b>{lab2}</b>")
+
+        set_widget_font(label_sdim, size_prop=(11, 8))
 
         # ----- Set Layout:
         self.SetSizer(sizerBase)

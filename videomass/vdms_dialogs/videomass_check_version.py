@@ -97,9 +97,9 @@ class CheckNewVersion(wx.Dialog):
         defmsg2 = _("\n\nThis is Videomass v.{0}\n\n").format(self.curvers)
 
         if CheckNewVersion.OS == "Darwin":
-            self.tctrl.SetFont(wx.Font(13, wx.SWISS, wx.NORMAL, wx.BOLD))
+            self.tctrl.SetFont(wx.Font(13, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD))
         else:
-            self.tctrl.SetFont(wx.Font(10, wx.SWISS, wx.NORMAL, wx.BOLD))
+            self.tctrl.SetFont(wx.Font(10, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD))
 
         self.tctrl.Clear()
         self.tctrl.SetDefaultStyle(wx.TextAttr(self.color["TXT0"]))

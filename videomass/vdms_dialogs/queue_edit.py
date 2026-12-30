@@ -27,6 +27,8 @@ This file is part of Videomass.
 
 import wx
 
+from videomass.vdms_utils.widget_utils import set_widget_font
+
 
 class Edit_Queue_Item(wx.Dialog):
     """
@@ -46,7 +48,6 @@ class Edit_Queue_Item(wx.Dialog):
         get = wx.GetApp()
         self.appdata = get.appset
         self.kwargs = kwargs
-        fontsize = 10 if self.appdata["ostype"] == "Darwin" else 8
 
         wx.Dialog.__init__(
             self,
@@ -68,9 +69,10 @@ class Edit_Queue_Item(wx.Dialog):
 
         self.pass_1_pre = wx.TextCtrl(self, wx.ID_ANY, "")
         size_base.Add(self.pass_1_pre, 0, wx.ALL | wx.EXPAND, 5)
-        self.pass_1_cmd.SetFont(wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
+
+        [set_widget_font(x, monospace=True, size_mono=(12, 10)) for x in (self.pass_1_cmd, self.pass_1_pre)]
+
         self.pass_1_cmd.SetToolTip(_("FFmpeg arguments for one-pass encoding"))
-        self.pass_1_pre.SetFont(wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
         tip = _(
             "Any optional arguments to add before input file on the "
             "one-pass encoding, e.g required names of some hardware "
@@ -91,10 +93,11 @@ class Edit_Queue_Item(wx.Dialog):
 
             self.pass_2_pre = wx.TextCtrl(self, wx.ID_ANY, "")
             size_base.Add(self.pass_2_pre, 0, wx.ALL | wx.EXPAND, 5)
-            self.pass_2_cmd.SetFont(wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
+
+            [set_widget_font(x, monospace=True, size_mono=(12, 10)) for x in (self.pass_2_cmd, self.pass_2_pre)]
+
             tip = _("FFmpeg arguments for two-pass encoding")
             self.pass_2_cmd.SetToolTip(tip)
-            self.pass_2_pre.SetFont(wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
             tip = _(
                 "Any optional arguments to add before input file on the "
                 "two-pass encoding, e.g required names of some hardware "

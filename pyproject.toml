@@ -202,7 +202,7 @@ select = [
     "I",   # Isort (ordinamento automatico degli import secondo PEP 8)
     "B",   # flake8-bugbear (bug comuni)
     #"D",   # Pydocstyle (convenzioni sulle docstring di PEP 257)
-    #"UP",  # Pyupgrade (suggerisce la sintassi Python più moderna)
+    "UP",  # Pyupgrade (suggerisce la sintassi Python più moderna)
     "SIM",  # flake8-simplify
     "RUF",  # regole specifiche di Ruff (inclusa RUF013)
 ]

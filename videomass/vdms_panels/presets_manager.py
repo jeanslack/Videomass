@@ -52,6 +52,7 @@ from videomass.vdms_utils.utils import (
     copydir_recursively,
     update_timeseq_duration,
 )
+from videomass.vdms_utils.widget_utils import set_widget_font
 
 
 class PrstPan(wx.Panel):
@@ -144,7 +145,7 @@ class PrstPan(wx.Panel):
         self.lctrl = wx.ListCtrl(
             boxprof_obj,
             wx.ID_ANY,
-            style=wx.LC_REPORT | wx.SUNKEN_BORDER | wx.LC_SINGLE_SEL,
+            style=wx.LC_REPORT | wx.BORDER_THEME | wx.LC_SINGLE_SEL,
         )
         grid_profiles = wx.FlexGridSizer(0, 4, 0, 5)
 
@@ -225,15 +226,8 @@ class PrstPan(wx.Panel):
         self.SetSizer(sizer_base)
         self.Layout()
 
-        mono_size = 10 if self.appdata["ostype"] == "Darwin" else 8
-        mono_font = wx.Font(mono_size, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL)
-        for ctrl in (
-            self.pass_1_pre,
-            self.pass_2_pre,
-            self.txt_1cmd,
-            self.txt_2cmd,
-        ):
-            ctrl.SetFont(mono_font)
+        for ctrl in (self.pass_1_pre, self.pass_2_pre, self.txt_1cmd, self.txt_2cmd):
+            set_widget_font(ctrl, monospace=True, size_mono=(12, 10))
 
         # Bindings
         self.Bind(wx.EVT_COMBOBOX, self.on_preset_selection, self.cmbx_prst)

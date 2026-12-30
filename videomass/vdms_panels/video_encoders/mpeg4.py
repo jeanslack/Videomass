@@ -30,6 +30,8 @@ from typing import Any, ClassVar
 import wx
 import wx.lib.scrolledpanel as scrolled
 
+from videomass.vdms_utils.widget_utils import set_widget_font
+
 
 class Mpeg_4(scrolled.ScrolledPanel):
     """
@@ -93,10 +95,7 @@ class Mpeg_4(scrolled.ScrolledPanel):
         sizerbase = wx.BoxSizer(wx.VERTICAL)
         self.labinfo = wx.StaticText(self, wx.ID_ANY, label="")
         sizerbase.Add(self.labinfo, 0, wx.ALL | wx.CENTER, 2)
-        if self.appdata["ostype"] == "Darwin":
-            self.labinfo.SetFont(wx.Font(14, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-        else:
-            self.labinfo.SetFont(wx.Font(11, wx.DEFAULT, wx.NORMAL, wx.BOLD))
+        set_widget_font(self.labinfo, bold=True, size_prop=(14, 12))
 
         boxset = wx.BoxSizer(wx.HORIZONTAL)
         self.btn_reset = wx.Button(self, wx.ID_ANY, _("Reload"), size=(-1, -1))

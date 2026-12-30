@@ -35,7 +35,7 @@ from videomass.vdms_dialogs.epilogue import Formula
 from videomass.vdms_io.checkup import check_files
 from videomass.vdms_main.state import AppState
 from videomass.vdms_utils.utils import integer_to_time
-from videomass.vdms_utils.widget_utils import NormalTransientPopup
+from videomass.vdms_utils.widget_utils import NormalTransientPopup, set_widget_font
 
 
 def compare_media_param(data):
@@ -149,10 +149,7 @@ class Conc_Demuxer(wx.Panel):
         sizer_link1.Add(link1)
         self.SetSizer(sizer)
 
-        font_size = 11 if self.appdata["ostype"] == "Darwin" else 8
-        link_font = wx.Font(font_size, wx.SWISS, wx.NORMAL, wx.NORMAL)
-        self.lbl_msg2.SetFont(link_font)
-        self.lbl_msg3.SetFont(link_font)
+        [set_widget_font(x, size_prop=(12, 10)) for x in (self.lbl_msg2, self.lbl_msg3)]
 
         self.Bind(wx.EVT_BUTTON, self.on_help, btn_quicktip)
 

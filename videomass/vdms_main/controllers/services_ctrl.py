@@ -248,6 +248,18 @@ def save_window_options(frame: wx.Frame) -> None:
     sett["filedrop_column_width"] = [fdrop.GetColumnWidth(i) for i in range(fdrop.GetColumnCount())]
 
     sett["ffplay_win_dim"] = frame.appdata["ffplay_win_dim"]
+
+    cuetracks = frame.AudioCueSplitter.tracklist
+    sett["cuetracks_column_width"] = [cuetracks.GetColumnWidth(i) for i in range(cuetracks.GetColumnCount())]
+    collection = frame.AudioCueSplitter.ckbx_collection
+    sett["cuetracks_colection"] = collection.GetValue()
+    cuecodcopy = frame.AudioCueSplitter.ckbx_codec_copy
+    sett["cuecodec_copy"] = cuecodcopy.GetValue()
+    cueformat = frame.AudioCueSplitter.cmbx_formats
+    sett["cueformat_sel"] = cueformat.GetSelection()
+    cuequality = frame.AudioCueSplitter.cmbx_quality
+    sett["cuequality_sel"] = cuequality.GetSelection()
+
     confmanager.write_options(**sett)
 
 

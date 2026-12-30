@@ -38,14 +38,18 @@ class Formula(wx.Dialog):
     """
 
     def __init__(self, parent, *args, **kwargs):
-
         get = wx.GetApp()  # get data from bootstrap
         self.appdata = get.appset
         colorscheme = self.appdata["colorscheme"]
         self.movetotrash = args[1]
         self.emptylist = args[2]
 
-        wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
+        super().__init__(
+            parent,
+            wx.ID_ANY,
+            title=_("Videomass - Batch Mode"),
+            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
+        )
         sizbase = wx.BoxSizer(wx.VERTICAL)
         panelscroll = scrolled.ScrolledPanel(
             self,
@@ -55,56 +59,49 @@ class Formula(wx.Dialog):
             name="panelscr",
         )
         sizbase.Add(panelscroll, 1, wx.ALL | wx.EXPAND, 5)
+
         label1 = wx.StaticText(panelscroll, wx.ID_ANY, kwargs["key"])
         label2 = wx.StaticText(panelscroll, wx.ID_ANY, kwargs["val"])
         panelscroll.SetBackgroundColour(colorscheme["BACKGRD"])
         label1.SetForegroundColour(colorscheme["TXT3"])
         label2.SetForegroundColour(colorscheme["TXT1"])
+
         grid_pan = wx.BoxSizer(wx.HORIZONTAL)
-        grid_pan.Add(
-            label1,
-            0,
-            wx.ALL | wx.ALIGN_CENTRE_VERTICAL | wx.ALIGN_CENTRE_HORIZONTAL,
-            5,
-        )
-        grid_pan.Add(
-            label2,
-            0,
-            wx.ALL | wx.ALIGN_CENTRE_VERTICAL | wx.ALIGN_CENTRE_HORIZONTAL,
-            5,
-        )
+        grid_pan.Add(label1, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
+        grid_pan.Add(label2, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
 
         panelscroll.SetSizer(grid_pan)
-        panelscroll.SetAutoLayout(1)
         panelscroll.SetupScrolling()
 
         lab = _("When finished, once the operations have been completed successfully:")
-        lbl = wx.StaticText(self, label=lab)
+        lbl = wx.StaticText(self, wx.ID_ANY, label=lab)
         sizbase.Add(lbl, 0, wx.LEFT | wx.TOP, 5)
+
         sizeropt = wx.BoxSizer(wx.HORIZONTAL)
         sizbase.Add(sizeropt, 0)
-        descr = _("Trash the source files")
-        self.ckbx_trash = wx.CheckBox(self, wx.ID_ANY, (descr))
+
+        self.ckbx_trash = wx.CheckBox(self, wx.ID_ANY, _("Trash the source files"))
         self.ckbx_trash.SetValue(self.movetotrash)
         sizeropt.Add(self.ckbx_trash, 0, wx.ALL, 5)
-        descr = _("Clear the File List")
-        self.ckbx_del = wx.CheckBox(self, wx.ID_ANY, (descr))
+
+        self.ckbx_del = wx.CheckBox(self, wx.ID_ANY, _("Clear the File List"))
         self.ckbx_del.SetValue(self.emptylist)
         if self.movetotrash:
             self.ckbx_del.Disable()
         sizeropt.Add(self.ckbx_del, 0, wx.ALL, 5)
+
         btncancel = wx.Button(self, wx.ID_CANCEL, "")
         btnok = wx.Button(self, wx.ID_OK, _("Run"))
         btngrid = wx.FlexGridSizer(1, 2, 0, 0)
         btngrid.Add(btncancel, 0)
         btngrid.Add(btnok, 0, wx.LEFT, 5)
-        sizbase.Add(btngrid, flag=wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT, border=5)
+        sizbase.Add(btngrid, flag=wx.ALL | wx.ALIGN_RIGHT, border=5)
 
-        self.SetTitle(_("Videomass - Batch Mode"))
         self.SetMinSize(args[0])
         self.SetSizer(sizbase)
         sizbase.Fit(self)
         self.Layout()
+
         # ----------------------Binders (EVT)--------------------#
         self.Bind(wx.EVT_CHECKBOX, self.on_file_to_trash, self.ckbx_trash)
         self.Bind(wx.EVT_CHECKBOX, self.on_empty_list, self.ckbx_del)
@@ -148,15 +145,13 @@ class Formula(wx.Dialog):
         """
         exit from formula dialog
         """
-        # self.Destroy()
-        event.Skip()
+        self.EndModal(wx.ID_CANCEL)
 
     def on_ok(self, event):
         """
         get confirmation to proceed
         """
-        # self.Destroy()
-        event.Skip()
+        self.EndModal(wx.ID_OK)
 
     def getvalue(self):
         """

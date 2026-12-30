@@ -71,7 +71,7 @@ class MainToolBar(wx.ToolBar):
         size_val = int(parent.appdata["toolbarsize"])
         bmp_size = (size_val, size_val)
         self.SetToolBitmapSize(bmp_size)
-        self.SetFont(wx.Font(9, wx.DEFAULT, wx.NORMAL, wx.NORMAL, 0, ""))
+        # self.SetFont(wx.Font(9, wx.DEFAULT, wx.NORMAL, wx.NORMAL, 0, ""))
 
         icons = parent.icons
         tools_spec = [
