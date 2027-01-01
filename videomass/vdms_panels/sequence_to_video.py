@@ -4,7 +4,7 @@ Name: sequence_to_video.py
 Purpose: A slideshow maker based on FFmpeg
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Dec.19.2026
 Code checker: ruff
@@ -43,7 +43,7 @@ from videomass.vdms_utils.utils import (
     time_to_integer,
     trailing_name_with_prog_digit,
 )
-from videomass.vdms_utils.widget_utils import NormalTransientPopup
+from videomass.vdms_utils.widget_utils import NormalTransientPopup, set_widget_font
 
 
 def compare_video_dimension(flist):
@@ -244,8 +244,7 @@ class SequenceToVideo(wx.Panel):
         sizer.Add(fgs1, 0, wx.ALL | wx.EXPAND, 5)
         self.SetSizer(sizer)
 
-        font_size = 11 if self.appdata["ostype"] == "Darwin" else 8
-        lbl_link.SetFont(wx.Font(font_size, wx.SWISS, wx.NORMAL, wx.NORMAL))
+        set_widget_font(lbl_link, size_prop=(12, 10))
 
         self.Bind(wx.EVT_BUTTON, self.on_help, btn_quicktip)
         self.Bind(wx.EVT_CHECKBOX, self.on_enable_audio, self.ckbx_audio)

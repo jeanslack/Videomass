@@ -4,7 +4,7 @@ FileName: acodecs.py
 Purpose: Contains audio functionality for A/V Conversions
 Compatibility: Python >= 3.11, wxPython4 Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Dec.10.2026
 Code checker: flake8, pylint, ruff
@@ -39,7 +39,7 @@ from videomass.vdms_main.state import AppState
 from videomass.vdms_utils.get_bmpfromsvg import get_bmp
 from videomass.vdms_utils.media_stream_utils import extract_audio_streams
 from videomass.vdms_utils.utils import get_volume_data
-from videomass.vdms_utils.widget_utils import NormalTransientPopup
+from videomass.vdms_utils.widget_utils import NormalTransientPopup, set_widget_font
 
 
 class AudioEncoders(scrolled.ScrolledPanel):
@@ -83,7 +83,7 @@ class AudioEncoders(scrolled.ScrolledPanel):
         """
         super().__init__(
             parent,
-            -1,
+            wx.ID_ANY,
             size=(1024, 1024),
             style=wx.TAB_TRAVERSAL | wx.BORDER_NONE,
             name="Audio Codecs scrolledpanel",
@@ -106,8 +106,7 @@ class AudioEncoders(scrolled.ScrolledPanel):
             style=wx.ALIGN_CENTRE_HORIZONTAL,
         )
         sizerbase.Add(self.labinfo, 0, wx.EXPAND | wx.ALL, 2)
-        title_size = 14 if self.appdata["ostype"] == "Darwin" else 11
-        self.labinfo.SetFont(wx.Font(title_size, wx.DEFAULT, wx.NORMAL, wx.BOLD))
+        set_widget_font(self.labinfo, bold=True, size_prop=(14, 12))
 
         self.rdb_a = wx.RadioBox(
             self,
@@ -283,10 +282,7 @@ class AudioEncoders(scrolled.ScrolledPanel):
         self.lab_help_ebu = wx.StaticText(self, wx.ID_ANY, "", style=wx.ALIGN_CENTRE_HORIZONTAL)
         sizer_a_normaliz.Add(self.lab_help_ebu, 0, wx.ALL | wx.CENTRE, 5)
 
-        help_size = 11 if self.appdata["ostype"] == "Darwin" else 8
-        help_font = wx.Font(help_size, wx.DEFAULT, wx.NORMAL, wx.NORMAL)
-        self.lab_help_norm.SetFont(help_font)
-        self.lab_help_ebu.SetFont(help_font)
+        [set_widget_font(x, size_prop=(10, 8)) for x in (self.lab_help_ebu, self.lab_help_norm)]
 
         self.SetSizer(sizerbase)
         self.SetAutoLayout(1)

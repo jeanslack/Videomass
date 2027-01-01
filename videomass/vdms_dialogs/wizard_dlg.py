@@ -4,10 +4,10 @@ Name: wizard_dlg.py
 Purpose: wizard setup dialog for Videomass
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Nov.19.2026
-Code checker: flake8, pylint, ruff
+Rev: Dec.31.2026
+Code checker: ruff
 
 This file is part of Videomass.
 
@@ -31,6 +31,7 @@ import wx
 
 from videomass.vdms_sys.settings_manager import ConfigManager
 from videomass.vdms_utils.utils import detect_binaries
+from videomass.vdms_utils.widget_utils import set_widget_font
 
 
 def write_changes(ffmpeg, ffplay, ffprobe, binfound):
@@ -62,16 +63,11 @@ class PageOne(wx.Panel):
 
     """
 
-    get = wx.GetApp()
-    OS = get.appset["ostype"]
-    MSG2 = _("Please take a moment to set up the application")
-    MSG3 = _('Click the "Next" button to get started')
-
     def __init__(self, parent, icon):
         """
         A simple welcome message is displayed
         """
-        wx.Panel.__init__(self, parent, -1, style=wx.BORDER_THEME)
+        super().__init__(parent, wx.ID_ANY, style=wx.BORDER_THEME)
 
         sizer_base = wx.BoxSizer(wx.VERTICAL)
         bitmap = wx.Bitmap(icon, wx.BITMAP_TYPE_ANY)
@@ -89,22 +85,17 @@ class PageOne(wx.Panel):
         lab2 = wx.StaticText(
             self,
             wx.ID_ANY,
-            PageOne.MSG2,
+            _("Please take a moment to set up the application"),
             style=wx.ALIGN_CENTRE_HORIZONTAL,
         )
         lab3 = wx.StaticText(
             self,
             wx.ID_ANY,
-            PageOne.MSG3,
+            _('Click the "Next" button to get started'),
             style=wx.ALIGN_CENTRE_HORIZONTAL,
         )
-
-        if PageOne.OS == "Darwin":
-            lab1.SetFont(wx.Font(14, wx.DEFAULT, wx.NORMAL, wx.BOLD, 0, ""))
-            lab2.SetFont(wx.Font(13, wx.DEFAULT, wx.ITALIC, wx.NORMAL, 0, ""))
-        else:
-            lab1.SetFont(wx.Font(12, wx.DEFAULT, wx.NORMAL, wx.BOLD, 0, ""))
-            lab2.SetFont(wx.Font(11, wx.DEFAULT, wx.ITALIC, wx.NORMAL, 0, ""))
+        set_widget_font(lab1, bold=True, size_prop=(14, 12))
+        set_widget_font(lab2, italic=True, size_prop=(13, 11))
 
         lab1.Wrap(450)
         lab2.Wrap(450)
@@ -133,23 +124,6 @@ class PageTwo(wx.Panel):
         - Manually set the user's preferred executables.
     """
 
-    get = wx.GetApp()
-    OS = get.appset["ostype"]
-    GETPATH = get.appset["getpath"]
-    FFMPEG_LOCALDIR = get.appset["FFMPEG_DIR"]
-
-    MSG0 = _("Videomass is an application based on FFmpeg\n")
-
-    MSG1 = _("If FFmpeg is not on your computer, this application will be unusable")
-
-    MSG2 = _('If you have already installed FFmpeg on your operating system,\nclick the "Auto-detection" button.')
-
-    MSG3 = _(
-        "If you want to use a version of FFmpeg located on your "
-        "filesystem\nbut not installed on your operating system,\n"
-        'click the "Locate" button.'
-    )
-
     def __init__(self, parent):
         """
         The purpose of this class is to get the FFmpeg
@@ -157,7 +131,12 @@ class PageTwo(wx.Panel):
         them to the values of `parent.ffmpeg/ffprobe/ffplay`
         attributes (see Wizard class).
         """
-        wx.Panel.__init__(self, parent, -1, style=wx.BORDER_THEME)
+        get = wx.GetApp()
+        self.ostype = get.appset["ostype"]
+        self.getffpath = get.appset["getpath"]
+        self.ffmpeglocaldir = get.appset["FFMPEG_DIR"]
+
+        super().__init__(parent, wx.ID_ANY, style=wx.BORDER_THEME)
 
         self.parent = parent
 
@@ -167,25 +146,29 @@ class PageTwo(wx.Panel):
         lab0 = wx.StaticText(
             self,
             wx.ID_ANY,
-            PageTwo.MSG0,
+            _("Videomass is an application based on FFmpeg\n"),
             style=wx.ALIGN_CENTRE_HORIZONTAL,
         )
         lab1 = wx.StaticText(
             self,
             wx.ID_ANY,
-            PageTwo.MSG1,
+            _("If FFmpeg is not on your computer, this application will be unusable"),
             style=wx.ALIGN_CENTRE_HORIZONTAL,
         )
         lab2 = wx.StaticText(
             self,
             wx.ID_ANY,
-            PageTwo.MSG2,
+            _('If you have already installed FFmpeg on your operating system,\nclick the "Auto-detection" button.'),
             style=wx.ALIGN_CENTRE_HORIZONTAL,
         )
         lab3 = wx.StaticText(
             self,
             wx.ID_ANY,
-            PageTwo.MSG3,
+            _(
+                "If you want to use a version of FFmpeg located on your "
+                "filesystem\nbut not installed on your operating system,\n"
+                'click the "Locate" button.'
+            ),
             style=wx.ALIGN_CENTRE_HORIZONTAL,
         )
         self.detectBtn = wx.Button(self, wx.ID_ANY, _("Auto-detection"), size=(-1, -1))
@@ -196,15 +179,10 @@ class PageTwo(wx.Panel):
             "",
             style=wx.ALIGN_CENTRE_HORIZONTAL,
         )
+        set_widget_font(lab0, italic=True, size_prop=(14, 12))
+        set_widget_font(lab1, italic=True, size_prop=(10, 8))
+        set_widget_font(self.labFFpath, bold=True, size_prop=(12, 10))
 
-        if PageTwo.OS == "Darwin":
-            lab0.SetFont(wx.Font(14, wx.DEFAULT, wx.ITALIC, wx.NORMAL, 0, ""))
-            lab1.SetFont(wx.Font(10, wx.SWISS, wx.ITALIC, wx.NORMAL, 0, ""))
-            self.labFFpath.SetFont(wx.Font(13, wx.MODERN, wx.NORMAL, wx.BOLD, 0, ""))
-        else:
-            lab0.SetFont(wx.Font(12, wx.DEFAULT, wx.ITALIC, wx.NORMAL, 0, ""))
-            lab1.SetFont(wx.Font(8, wx.SWISS, wx.ITALIC, wx.NORMAL, 0, ""))
-            self.labFFpath.SetFont(wx.Font(10, wx.MODERN, wx.NORMAL, wx.BOLD, 0, ""))
         lab1.Wrap(450)
 
         # layout con margini laterali (wx.LEFT | wx.RIGHT)
@@ -255,7 +233,7 @@ class PageTwo(wx.Panel):
         detect FFmpeg based on the OS environment variables.
 
         """
-        if PageTwo.OS == "Windows":
+        if self.ostype == "Windows":
             executable = ["ffmpeg.exe", "ffprobe.exe", "ffplay.exe"]
         else:
             executable = ["ffmpeg", "ffprobe", "ffplay"]
@@ -263,7 +241,7 @@ class PageTwo(wx.Panel):
         exiting = None
         path = []
         for exe in executable:
-            status = detect_binaries(exe, PageTwo.FFMPEG_LOCALDIR)
+            status = detect_binaries(exe, self.ffmpeglocaldir)
 
             if status[0] == "not installed":
                 wx.MessageBox(
@@ -297,13 +275,13 @@ class PageTwo(wx.Panel):
         ):
             return
 
-        self.parent.ffmpeg = PageTwo.GETPATH(path[0])
-        self.parent.ffprobe = PageTwo.GETPATH(path[1])
-        self.parent.ffplay = PageTwo.GETPATH(path[2])
+        self.parent.ffmpeg = self.getffpath(path[0])
+        self.parent.ffprobe = self.getffpath(path[1])
+        self.parent.ffplay = self.getffpath(path[2])
         self.parent.btnNext.Enable()
         self.detectBtn.Disable()
         self.locateBtn.Enable()
-        self.labFFpath.SetLabel(f'...Found: "{PageTwo.GETPATH(path[0])}"')
+        self.labFFpath.SetLabel(f'...Found: "{self.getffpath(path[0])}"')
         self._update_wizard()
 
 
@@ -314,28 +292,21 @@ class PageThree(wx.Panel):
 
     """
 
-    get = wx.GetApp()
-    OS = get.appset["ostype"]
-    GETPATH = get.appset["getpath"]
-
-    MSG0 = _("Locating FFmpeg executables\n")
-
-    MSG1 = _(
-        '"ffmpeg", "ffprobe" and "ffplay" are required. Complete all\n'
-        "the text boxes below by clicking on the respective buttons."
-    )
-
     def __init__(self, parent):
         """
         The purpose of this class is to get the FFmpeg
         executables manually as and set them to the values
         of `parent.ffmpeg/ffprobe/ffplay` attributes (see Wizard class).
         """
-        wx.Panel.__init__(self, parent, -1, style=wx.BORDER_THEME)
+        get = wx.GetApp()
+        ostype = get.appset["ostype"]
+        self.getffpath = get.appset["getpath"]
+
+        super().__init__(parent, wx.ID_ANY, style=wx.BORDER_THEME)
 
         self.parent = parent
 
-        if PageThree.OS == "Windows":
+        if ostype == "Windows":
             self.ffmpeg = "ffmpeg.exe"
             self.ffprobe = "ffprobe.exe"
             self.ffplay = "ffplay.exe"
@@ -350,13 +321,16 @@ class PageThree(wx.Panel):
         lab0 = wx.StaticText(
             self,
             wx.ID_ANY,
-            PageThree.MSG0,
+            _("Locating FFmpeg executables\n"),
             style=wx.ALIGN_CENTRE_HORIZONTAL,
         )
         lab1 = wx.StaticText(
             self,
             wx.ID_ANY,
-            PageThree.MSG1,
+            _(
+                '"ffmpeg", "ffprobe" and "ffplay" are required. Complete all\n'
+                "the text boxes below by clicking on the respective buttons."
+            ),
             style=wx.ALIGN_CENTRE_HORIZONTAL,
         )
 
@@ -384,10 +358,7 @@ class PageThree(wx.Panel):
         self.ffplayBtn = wx.Button(self, wx.ID_ANY, "ffplay")
         gridffplay.Add(self.ffplayBtn, 0, wx.RIGHT | wx.CENTER, 5)
 
-        if PageThree.OS == "Darwin":
-            lab0.SetFont(wx.Font(14, wx.DEFAULT, wx.ITALIC, wx.NORMAL, 0, ""))
-        else:
-            lab0.SetFont(wx.Font(12, wx.DEFAULT, wx.ITALIC, wx.NORMAL, 0, ""))
+        set_widget_font(lab0, italic=True, size_prop=(14, 12))
 
         # layout con margini laterali e inferiore bilanciati
         sizer_base.Add((0, 40), 0)
@@ -426,7 +397,7 @@ class PageThree(wx.Panel):
         ) as dlgfile:
             if dlgfile.ShowModal() == wx.ID_OK and os.path.basename(dlgfile.GetPath()) == self.ffmpeg:
                 self.ffmpegTxt.Clear()
-                ffmpegpath = PageThree.GETPATH(dlgfile.GetPath())
+                ffmpegpath = self.getffpath(dlgfile.GetPath())
                 self.ffmpegTxt.write(ffmpegpath)
                 self.parent.ffmpeg = ffmpegpath
                 self.check_text_fields()
@@ -447,7 +418,7 @@ class PageThree(wx.Panel):
         ) as dlgfile:
             if dlgfile.ShowModal() == wx.ID_OK and os.path.basename(dlgfile.GetPath()) == self.ffprobe:
                 self.ffprobeTxt.Clear()
-                ffprobepath = PageThree.GETPATH(dlgfile.GetPath())
+                ffprobepath = self.getffpath(dlgfile.GetPath())
                 self.ffprobeTxt.write(ffprobepath)
                 self.parent.ffprobe = ffprobepath
                 self.check_text_fields()
@@ -468,7 +439,7 @@ class PageThree(wx.Panel):
         ) as dlgfile:
             if dlgfile.ShowModal() == wx.ID_OK and os.path.basename(dlgfile.GetPath()) == self.ffplay:
                 self.ffplayTxt.Clear()
-                ffplaypath = PageThree.GETPATH(dlgfile.GetPath())
+                ffplaypath = self.getffpath(dlgfile.GetPath())
                 self.ffplayTxt.write(ffplaypath)
                 self.parent.ffplay = ffplaypath
                 self.check_text_fields()
@@ -492,32 +463,25 @@ class PageFinish(wx.Panel):
 
     """
 
-    get = wx.GetApp()
-    OS = get.appset["ostype"]
-    MSG0 = _("Wizard completed successfully!\n")
-    MSG1 = _("Remember that you can always change these settings later, through the Preferences dialog.")
-    MSG3 = _("Thank You!")
-    MSG2 = _('To exit click the "Finish" button')
-
     def __init__(self, parent):
         """
         A thank you message is displayed.
         """
-        wx.Panel.__init__(self, parent, -1, style=wx.BORDER_THEME)
+        super().__init__(parent, wx.ID_ANY, style=wx.BORDER_THEME)
+        msg0 = _("Wizard completed successfully!\n")
+        msg1 = _("Remember that you can always change these settings later, through the Preferences dialog.")
+        msg3 = _("Thank You!")
+        msg2 = _('To exit click the "Finish" button')
 
         sizer_base = wx.BoxSizer(wx.VERTICAL)
-        lab0 = wx.StaticText(self, wx.ID_ANY, PageFinish.MSG0, style=wx.ALIGN_CENTRE_HORIZONTAL)
-        lab1 = wx.StaticText(self, wx.ID_ANY, PageFinish.MSG1, style=wx.ALIGN_CENTRE_HORIZONTAL)
-        lab2 = wx.StaticText(self, wx.ID_ANY, PageFinish.MSG2, style=wx.ALIGN_CENTRE_HORIZONTAL)
-        lab3 = wx.StaticText(self, wx.ID_ANY, PageFinish.MSG3, style=wx.ALIGN_CENTRE_HORIZONTAL)
-        if PageFinish.OS == "Darwin":
-            lab0.SetFont(wx.Font(14, wx.DEFAULT, wx.NORMAL, wx.BOLD, 0, ""))
-            lab1.SetFont(wx.Font(10, wx.SWISS, wx.ITALIC, wx.NORMAL, 0, ""))
-            lab3.SetFont(wx.Font(14, wx.DEFAULT, wx.ITALIC, wx.NORMAL, 0, ""))
-        else:
-            lab0.SetFont(wx.Font(12, wx.DEFAULT, wx.NORMAL, wx.BOLD, 0, ""))
-            lab1.SetFont(wx.Font(8, wx.SWISS, wx.ITALIC, wx.NORMAL, 0, ""))
-            lab3.SetFont(wx.Font(12, wx.DEFAULT, wx.ITALIC, wx.NORMAL, 0, ""))
+        lab0 = wx.StaticText(self, wx.ID_ANY, msg0, style=wx.ALIGN_CENTRE_HORIZONTAL)
+        lab1 = wx.StaticText(self, wx.ID_ANY, msg1, style=wx.ALIGN_CENTRE_HORIZONTAL)
+        lab2 = wx.StaticText(self, wx.ID_ANY, msg2, style=wx.ALIGN_CENTRE_HORIZONTAL)
+        lab3 = wx.StaticText(self, wx.ID_ANY, msg3, style=wx.ALIGN_CENTRE_HORIZONTAL)
+
+        set_widget_font(lab0, bold=True, size_prop=(14, 12))
+        set_widget_font(lab1, italic=True, size_prop=(10, 8))
+        set_widget_font(lab3, italic=True, size_prop=(14, 12))
 
         # Imposta il font sopra PRIMA di chiamare Wrap()
         lab1.Wrap(450)
@@ -555,12 +519,13 @@ class Wizard(wx.Dialog):
         self.ffprobe = None
         self.ffplay = None
 
-        wx.Dialog.__init__(
-            self,
+        super().__init__(
             None,
-            -1,
+            wx.ID_ANY,
+            title=_("Videomass Wizard"),
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
         )
+
         mainSizer = wx.BoxSizer(wx.VERTICAL)  # sizer base global
         self.pageOne = PageOne(self, icon_videomass)  # start...
         self.pageTwo = PageTwo(self)  # choose ffmpeg modality
@@ -588,7 +553,6 @@ class Wizard(wx.Dialog):
         gridBtn.Add(gridchoices, 0, wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT, 0)
         mainSizer.Add(gridBtn, 0, wx.ALL | wx.EXPAND, 5)
         #  properties
-        self.SetTitle(_("Videomass Wizard"))
         icon = wx.Icon()
         icon.CopyFromBitmap(wx.Bitmap(icon_videomass, wx.BITMAP_TYPE_ANY))
         self.SetIcon(icon)

@@ -4,7 +4,7 @@ Name: filter_colorcorrection.py
 Purpose: Show dialog to set color correction data based on FFmpeg syntax
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Nov.13.2026
 Code checker: flake8, pylint, ruff
@@ -38,6 +38,7 @@ from videomass.vdms_utils.utils import (
     split_args,
     time_to_integer,
 )
+from videomass.vdms_utils.widget_utils import set_widget_font
 
 
 class ColorEQ(wx.Dialog):
@@ -49,15 +50,6 @@ class ColorEQ(wx.Dialog):
     for how to use this class.
     """
 
-    get = wx.GetApp()
-    OS = get.appset["ostype"]
-    TMPROOT = os.path.join(get.appset["cachedir"], "tmp", "ColorEQ")
-    TMPSRC = os.path.join(TMPROOT, "tmpsrc")
-    TMPEDIT = os.path.join(TMPROOT, "tmpedit")
-    os.makedirs(TMPSRC, mode=0o777, exist_ok=True)
-    os.makedirs(TMPEDIT, mode=0o777, exist_ok=True)
-    # BACKGROUND = '#1b0413'
-
     def __init__(self, parent, colorset, iconreset, **kwa):
         """
         colorset: previus data already saved.
@@ -67,11 +59,19 @@ class ColorEQ(wx.Dialog):
                into the list or the selected one if many.
         duration: Overall time duration of video.
         """
+        get = wx.GetApp()
+        self.appdata = get.appset
+        self.ostype = self.appdata["ostype"]
+        tmproot = os.path.join(self.appdata["cachedir"], "tmp", "ColorEQ")
+        tmpsrc = os.path.join(tmproot, "tmpsrc")
+        tmpedit = os.path.join(tmproot, "tmpedit")
+        os.makedirs(tmpsrc, mode=0o777, exist_ok=True)
+        os.makedirs(tmpedit, mode=0o777, exist_ok=True)
         self.filename = kwa["filename"]
         name = os.path.splitext(os.path.basename(self.filename))[0]
-        self.framesrc = os.path.join(ColorEQ.TMPSRC, f"{name}.png")
-        self.frameedit = os.path.join(ColorEQ.TMPEDIT, f"{name}.png")
-        self.fileclock = os.path.join(ColorEQ.TMPROOT, f"{name}.clock")
+        self.framesrc = os.path.join(tmpsrc, f"{name}.png")
+        self.frameedit = os.path.join(tmpedit, f"{name}.png")
+        self.fileclock = os.path.join(tmproot, f"{name}.clock")
         # resizing values preserving aspect ratio for monitors
         thr = 150 if kwa["height"] > kwa["width"] else 270
         self.h_ratio = int((kwa["height"] / kwa["width"]) * thr)
@@ -84,33 +84,43 @@ class ColorEQ(wx.Dialog):
         self.clock = tcheck["duration"]
         self.mills = tcheck["millis"]
 
-        wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE)
+        super().__init__(
+            parent,
+            wx.ID_ANY,
+            title=_("Color Correction EQ Tool"),
+            style=wx.DEFAULT_DIALOG_STYLE,
+        )
+
         sizerBase = wx.BoxSizer(wx.VERTICAL)
         sizerpanels = wx.FlexGridSizer(2, 2, 2, 2)
-        sizerBase.Add(sizerpanels, 0, wx.CENTER, 0)
+        sizerBase.Add(sizerpanels, 0, wx.ALIGN_CENTER_HORIZONTAL)
+
         self.panel_img1 = wx.Panel(self, wx.ID_ANY, size=(self.w_ratio, self.h_ratio))
-        sizerpanels.Add(self.panel_img1, 0, wx.ALL | wx.CENTER, 5)
+        sizerpanels.Add(self.panel_img1, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
         self.panel_img2 = wx.Panel(self, wx.ID_ANY, size=(self.w_ratio, self.h_ratio))
-        sizerpanels.Add(self.panel_img2, 0, wx.ALL | wx.CENTER, 5)
+        sizerpanels.Add(self.panel_img2, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
+
         self.lab_imgsrc = wx.StaticText(
             self,
             wx.ID_ANY,
             label=_("Before"),
             style=wx.ST_NO_AUTORESIZE | wx.ALIGN_CENTRE_HORIZONTAL,
         )
-        sizerpanels.Add(self.lab_imgsrc, 0, wx.CENTER | wx.EXPAND)
+        sizerpanels.Add(self.lab_imgsrc, 0, wx.EXPAND)
         self.lab_imgedit = wx.StaticText(
             self,
             wx.ID_ANY,
             label=_("After"),
             style=wx.ST_NO_AUTORESIZE | wx.ALIGN_CENTRE_HORIZONTAL,
         )
-        sizerpanels.Add(self.lab_imgedit, 0, wx.CENTER | wx.EXPAND)
-        sizerBase.Add(10, 10)
-        msg = _("Search for a specific frame")
-        stboxtime = wx.StaticBox(self, wx.ID_ANY, msg)
+        sizerpanels.Add(self.lab_imgedit, 0, wx.EXPAND)
+
+        sizerBase.AddSpacer(10)
+
+        stboxtime = wx.StaticBox(self, wx.ID_ANY, _("Search for a specific frame"))
         sizertime = wx.StaticBoxSizer(stboxtime, wx.HORIZONTAL)
-        sizerBase.Add(sizertime, 0, wx.ALL | wx.CENTER, 5)
+        sizerBase.Add(sizertime, 0, wx.ALL | wx.ALIGN_CENTER_HORIZONTAL, 5)
+
         self.sld_time = wx.Slider(
             stboxtime,
             wx.ID_ANY,
@@ -120,129 +130,57 @@ class ColorEQ(wx.Dialog):
             size=(250, -1),
             style=wx.SL_HORIZONTAL,
         )
-        sizertime.Add(self.sld_time, 0, wx.ALL | wx.CENTER, 5)
+        sizertime.Add(self.sld_time, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
         self.txttime = wx.StaticText(stboxtime, wx.ID_ANY, self.clock)
-        sizertime.Add(self.txttime, 0, wx.ALL | wx.CENTER, 5)
+        sizertime.Add(self.txttime, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
         self.btn_load = wx.Button(stboxtime, wx.ID_ANY, _("Load"))
         self.btn_load.Disable()
-        sizertime.Add(self.btn_load, 0, wx.ALL | wx.CENTER, 5)
-        boxcolor = wx.StaticBox(self, wx.ID_ANY, (_("Color EQ")))
+        sizertime.Add(self.btn_load, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
+
+        boxcolor = wx.StaticBox(self, wx.ID_ANY, _("Color EQ"))
         sizercolor = wx.StaticBoxSizer(boxcolor, wx.VERTICAL)
         sizerBase.Add(sizercolor, 0, wx.ALL | wx.EXPAND, 5)
+
+        def _make_slider(sizer, label_txt, val, min_v, max_v, tip, left_pad=0):
+            """
+            Helper locale per evitare di ripetere 4 volte la
+            configurazione degli slider
+            """
+            lbl = wx.StaticText(boxcolor, wx.ID_ANY, label_txt)
+            sizer.Add(lbl, 0, wx.LEFT | wx.ALIGN_CENTER_VERTICAL, left_pad)
+            sld = wx.Slider(
+                boxcolor,
+                wx.ID_ANY,
+                val,
+                min_v,
+                max_v,
+                size=(200, -1),
+                style=wx.SL_HORIZONTAL | wx.SL_AUTOTICKS | wx.SL_LABELS,
+            )
+            sld.SetToolTip(tip)
+            sizer.Add(sld, 0, wx.LEFT | wx.ALIGN_CENTER_VERTICAL, 10)
+            return sld
+
         sizerflex1 = wx.FlexGridSizer(0, 4, 0, 0)
-        sizercolor.Add(sizerflex1, 0, wx.ALL | wx.CENTRE, 5)
+        self.sld_contrast = _make_slider(sizerflex1, _("Contrast:"), 0, -100, 100, _("-100 to +100, default value 0"))
+        self.sld_brightness = _make_slider(
+            sizerflex1, _("Brightness:"), 0, -100, 100, _("-100 to +100, default value 0"), left_pad=20
+        )
+        sizercolor.Add(sizerflex1, 0, wx.ALL | wx.ALIGN_CENTER_HORIZONTAL, 5)
 
-        lbl_contrast = wx.StaticText(boxcolor, wx.ID_ANY, _("Contrast:"))
-        sizerflex1.Add(
-            lbl_contrast,
-            0,
-            wx.ALIGN_CENTRE_VERTICAL | wx.ALIGN_CENTRE_HORIZONTAL,
-            0,
-        )
-        self.sld_contrast = wx.Slider(
-            boxcolor,
-            wx.ID_ANY,
-            0,
-            -100,
-            100,
-            size=(200, -1),
-            style=wx.SL_HORIZONTAL | wx.SL_AUTOTICKS | wx.SL_LABELS,
-        )
-        self.sld_contrast.SetToolTip(_("-100 to +100, default value 0"))
-        sizerflex1.Add(
-            self.sld_contrast,
-            0,
-            wx.LEFT | wx.ALIGN_CENTRE_VERTICAL | wx.ALIGN_CENTRE_HORIZONTAL,
-            10,
-        )
-
-        lbl_brigh = wx.StaticText(boxcolor, wx.ID_ANY, _("Brightness:"))
-        sizerflex1.Add(
-            lbl_brigh,
-            0,
-            wx.LEFT | wx.ALIGN_CENTRE_VERTICAL | wx.ALIGN_CENTRE_HORIZONTAL,
-            20,
-        )
-        self.sld_brightness = wx.Slider(
-            boxcolor,
-            wx.ID_ANY,
-            0,
-            -100,
-            100,
-            size=(200, -1),
-            style=wx.SL_HORIZONTAL | wx.SL_AUTOTICKS | wx.SL_LABELS,
-        )
-        self.sld_brightness.SetToolTip(_("-100 to +100, default value 0"))
-        sizerflex1.Add(
-            self.sld_brightness,
-            0,
-            wx.LEFT | wx.ALIGN_CENTRE_VERTICAL | wx.ALIGN_CENTRE_HORIZONTAL,
-            10,
-        )
-        line = wx.StaticLine(
-            boxcolor,
-            wx.ID_ANY,
-            pos=wx.DefaultPosition,
-            size=wx.DefaultSize,
-            style=wx.LI_HORIZONTAL,
-            name=wx.StaticLineNameStr,
-        )
+        line = wx.StaticLine(boxcolor, wx.ID_ANY, style=wx.LI_HORIZONTAL)
         sizercolor.Add(line, 0, wx.ALL | wx.EXPAND, 5)
+
         sizerflex2 = wx.FlexGridSizer(0, 4, 0, 0)
-        lbl_sat = wx.StaticText(boxcolor, wx.ID_ANY, _("Saturation:"))
-        sizerflex2.Add(
-            lbl_sat,
-            0,
-            wx.ALIGN_CENTRE_VERTICAL | wx.ALIGN_CENTRE_HORIZONTAL,
-            0,
-        )
-        self.sld_saturation = wx.Slider(
-            boxcolor,
-            wx.ID_ANY,
-            100,
-            0,
-            300,
-            size=(200, -1),
-            style=wx.SL_HORIZONTAL | wx.SL_AUTOTICKS | wx.SL_LABELS,
-        )
-        self.sld_saturation.SetToolTip(_("0 to 300, default value 100"))
-        sizerflex2.Add(
-            self.sld_saturation,
-            0,
-            wx.LEFT | wx.ALIGN_CENTRE_VERTICAL | wx.ALIGN_CENTRE_HORIZONTAL,
-            10,
-        )
-        lbl_gam = wx.StaticText(boxcolor, wx.ID_ANY, _("Gamma:"))
-        sizerflex2.Add(
-            lbl_gam,
-            0,
-            wx.LEFT | wx.ALIGN_CENTRE_VERTICAL | wx.ALIGN_CENTRE_HORIZONTAL,
-            20,
-        )
-        self.sld_gamma = wx.Slider(
-            boxcolor,
-            wx.ID_ANY,
-            10,
-            0,
-            100,
-            size=(200, -1),
-            style=wx.SL_HORIZONTAL | wx.SL_AUTOTICKS | wx.SL_LABELS,
-        )
-        self.sld_gamma.SetToolTip(_("0 to 100, default value 10"))
-        sizerflex2.Add(
-            self.sld_gamma,
-            0,
-            wx.LEFT | wx.ALIGN_CENTRE_VERTICAL | wx.ALIGN_CENTRE_HORIZONTAL,
-            10,
-        )
-        sizercolor.Add(sizerflex2, 0, wx.ALL | wx.CENTRE, 5)
+        self.sld_saturation = _make_slider(sizerflex2, _("Saturation:"), 100, 0, 300, _("0 to 300, default value 100"))
+        self.sld_gamma = _make_slider(sizerflex2, _("Gamma:"), 10, 0, 100, _("0 to 100, default value 10"), left_pad=20)
+        sizercolor.Add(sizerflex2, 0, wx.ALL | wx.ALIGN_CENTER_HORIZONTAL, 5)
 
         # ----- confirm buttons section
         gridbtns = wx.GridSizer(1, 2, 0, 0)
-        gridhelp = wx.GridSizer(1, 1, 0, 0)
         btn_help = wx.Button(self, wx.ID_HELP, "")
-        gridhelp.Add(btn_help, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
-        gridbtns.Add(gridhelp)
+        gridbtns.Add(btn_help, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
+
         boxaff = wx.BoxSizer(wx.HORIZONTAL)
         self.btn_cancel = wx.Button(self, wx.ID_CANCEL, "")
         boxaff.Add(self.btn_cancel, 0)
@@ -251,18 +189,12 @@ class ColorEQ(wx.Dialog):
         self.btn_reset = wx.Button(self, wx.ID_ANY, _("Reset"))
         self.btn_reset.SetBitmap(iconreset, wx.LEFT)
         boxaff.Add(self.btn_reset, 0, wx.LEFT, 5)
-        gridbtns.Add(boxaff, 0, wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT, border=5)
+        gridbtns.Add(boxaff, 0, wx.ALL | wx.ALIGN_RIGHT, 5)
         sizerBase.Add(gridbtns, 0, wx.EXPAND)
 
         # ----------------------Properties-----------------------#
-        if ColorEQ.OS == "Darwin":
-            self.lab_imgsrc.SetFont(wx.Font(11, wx.SWISS, wx.NORMAL, wx.NORMAL))
-            self.lab_imgedit.SetFont(wx.Font(11, wx.SWISS, wx.NORMAL, wx.NORMAL))
-        else:
-            self.lab_imgsrc.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL))
-            self.lab_imgedit.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL))
-
-        self.SetTitle(_("Color Correction EQ Tool"))
+        set_widget_font(self.lab_imgsrc, size_prop=(10, 8))
+        set_widget_font(self.lab_imgedit, size_prop=(10, 8))
 
         # Disabilita i controlli finché l'anteprima non è pronta
         self._set_controls_enabled(False)
@@ -271,12 +203,13 @@ class ColorEQ(wx.Dialog):
         self.SetSizer(sizerBase)
         sizerBase.Fit(self)
         self.Layout()
+
         # ----------------------Binding (EVT)-------------------------#
 
         self.Bind(wx.EVT_COMMAND_SCROLL, self.on_seek_time, self.sld_time)
         self.Bind(wx.EVT_BUTTON, self.on_load_at_time, self.btn_load)
 
-        if ColorEQ.OS == "Windows":
+        if self.ostype == "Windows":
             self.Bind(wx.EVT_SCROLL_THUMBRELEASE, self.on_contrast, self.sld_contrast)
             self.Bind(wx.EVT_SCROLL_CHANGED, self.on_contrast, self.sld_contrast)
             self.Bind(
@@ -294,7 +227,7 @@ class ColorEQ(wx.Dialog):
             self.Bind(wx.EVT_SCROLL_THUMBRELEASE, self.on_gamma, self.sld_gamma)
             self.Bind(wx.EVT_SCROLL_CHANGED, self.on_gamma, self.sld_gamma)
 
-        if ColorEQ.OS == "Darwin":
+        if self.ostype == "Darwin":
             self.Bind(wx.EVT_SCROLL_THUMBRELEASE, self.on_contrast, self.sld_contrast)
             self.Bind(
                 wx.EVT_SCROLL_THUMBRELEASE,
@@ -356,12 +289,11 @@ class ColorEQ(wx.Dialog):
         """
         sseg = "" if not self.mills else f"-ss {self.clock}"
         eql = equalizer if equalizer else ""
-        appdata = ColorEQ.get.appset
 
         args = [
-            appdata["ffmpeg_cmd"],
-            *split_args(appdata["ffmpeg-default-args"]),
-            *split_args(appdata["ffmpeg_loglev"]),
+            self.appdata["ffmpeg_cmd"],
+            *split_args(self.appdata["ffmpeg-default-args"]),
+            *split_args(self.appdata["ffmpeg_loglev"]),
             *split_args(sseg),
             "-i",
             self.filename,

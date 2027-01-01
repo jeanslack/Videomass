@@ -4,7 +4,7 @@ Name: settings_manager.py
 Purpose: Read and write the configuration file
 Compatibility: Python >= 3.11
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Nov.26.2026
 Code checker: flake8, pylint, ruff
@@ -158,6 +158,9 @@ class ConfigManager:
     filedrop_column_width (list of int)
         column width in the File Drop panel.
 
+    cuetracks_column_width (int list)
+        column width in the audiocuelist.tracklist
+
     trash_size_limit: (int) default 2048,
         Trash folder size limit in MB. Note that if the value in
         MB is 0, the check will not be performed at all when the
@@ -165,7 +168,7 @@ class ConfigManager:
 
     """
 
-    VERSION = 9.3
+    VERSION = 9.4
     DEFAULT_OPTIONS: ClassVar[dict[str, Any]] = {
         "confversion": VERSION,
         "shutdown": False,
@@ -204,6 +207,11 @@ class ConfigManager:
         "timeline_window_show": True,
         "timeline_window_pos": [2, 2],
         "timeline_window_size": [920, 190],
+        "cuetracks_column_width": [60, 150, 208, 126, 265],
+        "cuetracks_colection": True,
+        "cuecodec_copy": False,
+        "cueformat_sel": 1,
+        "cuequality_sel": 6,
         "trash_size_limit": 2048,
     }
 
@@ -242,7 +250,7 @@ class ConfigManager:
         Returns: current options, `None` otherwise.
         Raise: json.JSONDecodeError
         """
-        with open(self.filename, "r", encoding="utf-8") as settings_file:
+        with open(self.filename, encoding="utf-8") as settings_file:
             try:
                 options = json.load(settings_file)
             except json.JSONDecodeError:

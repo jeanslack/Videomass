@@ -4,7 +4,7 @@ File Name: checkup.py
 Purpose: input/output file check
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Dec.01.2026
 Code checker: flake8, pylint, ruff
@@ -67,6 +67,9 @@ def check_inout(file_sources, file_dest):
 
     """
     # --------------- CHECK FOR MSSING INPUT FILES:
+    appdata = wx.GetApp().appset
+    colorscheme = appdata["colorscheme"]
+
     files_exist = []
 
     for fln in file_sources:
@@ -78,6 +81,7 @@ def check_inout(file_sources, file_dest):
             dict.fromkeys(files_exist, _("Not found")),
             caption=_("Error list"),
             header=_("File(s) not found"),
+            color_header=colorscheme["ERR0"],
             buttons="OK",
         ) as log:
             log.ShowModal()
@@ -111,6 +115,7 @@ def check_inout(file_sources, file_dest):
             dict.fromkeys(same_files, _("Same as input")),
             caption=_("Error list"),
             header=msg,
+            color_header=colorscheme["ERR0"],
             buttons="OK",
         ) as log:
             log.ShowModal()
@@ -129,6 +134,7 @@ def check_inout(file_sources, file_dest):
             dict.fromkeys(files_ow, _("Already exist")),
             caption=_("Please confirm"),
             header=msg,
+            color_header=colorscheme["WARN"],
             buttons="CONFIRM",
         ) as log:
             if log.ShowModal() != wx.ID_YES:

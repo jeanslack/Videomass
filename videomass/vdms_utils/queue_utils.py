@@ -4,7 +4,7 @@ Name: queue_utils.py
 Purpose: utils for queue managements
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Mar.23.2024
 Code checker: flake8, pylint, ruff .
@@ -69,7 +69,7 @@ def load_json_file_queue(newincoming=None):
                 return None
             newincoming = fdlg.GetPath()
     try:
-        with open(newincoming, "r", encoding="utf-8") as fln:
+        with open(newincoming, encoding="utf-8") as fln:
             newdata = json.load(fln)
 
     except json.decoder.JSONDecodeError as err:

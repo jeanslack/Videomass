@@ -4,7 +4,7 @@ Name: timeline.py
 Purpose: Time trimming settings
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Dec.10.2026
 Code checker: flake8, pylint, ruff
@@ -43,7 +43,7 @@ from videomass.vdms_utils.utils import (
     split_args,
     time_to_integer,
 )
-from videomass.vdms_utils.widget_utils import NormalTransientPopup
+from videomass.vdms_utils.widget_utils import NormalTransientPopup, set_widget_font
 
 
 def _build_palette(appset: dict) -> dict:
@@ -140,7 +140,7 @@ class Time_Selector(wx.Dialog):
 
         boxsiz1.Add(self.box_hour, 0, wx.ALL | wx.ALIGN_CENTER, 5)
         lab1 = wx.StaticText(boxs, wx.ID_ANY, (":"))
-        lab1.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD, 0, ""))
+        set_widget_font(lab1, bold=True, size_prop=(12, 10))
         boxsiz1.Add(lab1, 0, wx.ALIGN_CENTER, 5)
 
         self.box_min = wx.SpinCtrl(
@@ -154,7 +154,7 @@ class Time_Selector(wx.Dialog):
 
         boxsiz1.Add(self.box_min, 0, wx.ALL | wx.ALIGN_CENTER, 5)
         lab2 = wx.StaticText(boxs, wx.ID_ANY, (":"))
-        lab2.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD, 0, ""))
+        set_widget_font(lab2, bold=True, size_prop=(12, 10))
         boxsiz1.Add(lab2, 0, wx.ALIGN_CENTER, 5)
 
         self.box_sec = wx.SpinCtrl(
@@ -168,7 +168,7 @@ class Time_Selector(wx.Dialog):
 
         boxsiz1.Add(self.box_sec, 0, wx.ALL | wx.ALIGN_CENTER, 5)
         lab3 = wx.StaticText(boxs, wx.ID_ANY, ("."))
-        lab3.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD, 0, ""))
+        set_widget_font(lab3, bold=True, size_prop=(12, 10))
         boxsiz1.Add(lab3, 0, wx.ALIGN_CENTER, 5)
 
         self.box_mills = wx.SpinCtrl(
@@ -263,7 +263,7 @@ class Float_TL(wx.MiniFrame):
         """
         super().__init__(
             parent,
-            -1,
+            wx.ID_ANY,
             style=wx.CAPTION | wx.CLOSE_BOX | wx.SYSTEM_MENU | wx.FRAME_FLOAT_ON_PARENT | wx.RESIZE_BORDER,
         )
         app = wx.GetApp()
@@ -335,7 +335,7 @@ class Float_TL(wx.MiniFrame):
         sizer_btns.Add(self.btn_play, 0, wx.RIGHT | wx.CENTRE, 20)
 
         self.counterplay = wx.StaticText(self.panelbase, wx.ID_ANY, "00:00:00.000")
-        self.counterplay.SetFont(wx.Font(12, wx.DEFAULT, wx.NORMAL, wx.BOLD, 0, ""))
+        set_widget_font(self.counterplay, bold=True, size_prop=(12, 10))
         sizer_btns.Add(
             self.counterplay,
             0,

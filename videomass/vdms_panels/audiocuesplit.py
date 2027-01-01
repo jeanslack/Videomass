@@ -237,7 +237,8 @@ class CueSplitterGui(wx.Panel):
             choices=("wav", "flac", "opus", "mp3", "ogg"),
             style=wx.CB_DROPDOWN | wx.CB_READONLY,
         )
-        self.cmbx_formats.SetSelection(1)
+        # self.appdata["cueformat_sel"]
+        self.cmbx_formats.SetSelection(self.appdata["cueformat_sel"])
         fgs1.Add(self.cmbx_formats, 0, wx.ALL | wx.EXPAND, 5)
 
         self.lbl_quality = wx.StaticText(panelscroll, wx.ID_ANY, label=_("Quality/Bitrate:"))
@@ -249,10 +250,11 @@ class CueSplitterGui(wx.Panel):
             choices=list(items.keys()),
             style=wx.CB_DROPDOWN | wx.CB_READONLY,
         )
-        self.cmbx_quality.SetSelection(6)
+        self.cmbx_quality.SetSelection(self.appdata.get("cuequality_sel", 0))
         fgs1.Add(self.cmbx_quality, 0, wx.ALL | wx.EXPAND, 5)
 
         self.ckbx_codec_copy = wx.CheckBox(panelscroll, wx.ID_ANY, _("Copy codec and format\n(very fast)"))
+        self.ckbx_codec_copy.SetValue(self.appdata["cuecodec_copy"])
         fgs1.Add(self.ckbx_codec_copy, 0, wx.ALL, 5)
 
         fgs1.Add(
@@ -277,6 +279,7 @@ class CueSplitterGui(wx.Panel):
         sizer_outdir.Add(self.btn_out, 0, wx.ALIGN_CENTER_VERTICAL, 0)
 
         self.ckbx_collection = wx.CheckBox(panelscroll, wx.ID_ANY, _("Create collection folders\n(Author/Album)"))
+        self.ckbx_collection.SetValue(self.appdata["cuetracks_colection"])
         fgs1.Add(self.ckbx_collection, 0, wx.ALL, 5)
 
         fgs1.Add(
@@ -299,14 +302,15 @@ class CueSplitterGui(wx.Panel):
         self.tracklist = wx.ListCtrl(
             box_list_sb,
             wx.ID_ANY,
-            style=wx.LC_REPORT | wx.SUNKEN_BORDER | wx.LC_SINGLE_SEL,
+            style=wx.LC_REPORT | wx.BORDER_THEME | wx.LC_SINGLE_SEL,
         )
         boxlistctrl.Add(self.tracklist, 1, wx.ALL | wx.EXPAND, 5)
-        self.tracklist.InsertColumn(0, _("Track"), width=60)
-        self.tracklist.InsertColumn(1, _("Author"), width=150)
-        self.tracklist.InsertColumn(2, _("Title"), width=180)
-        self.tracklist.InsertColumn(3, _("Length"), width=80)
-        self.tracklist.InsertColumn(4, _("Album"), width=180)
+        w_trklist = self.appdata["cuetracks_column_width"]
+        self.tracklist.InsertColumn(0, _("Track"), width=w_trklist[0])
+        self.tracklist.InsertColumn(1, _("Author"), width=w_trklist[1])
+        self.tracklist.InsertColumn(2, _("Title"), width=w_trklist[2])
+        self.tracklist.InsertColumn(3, _("Duration"), width=w_trklist[3])
+        self.tracklist.InsertColumn(4, _("Album"), width=w_trklist[4])
 
         self.SetSizer(sizer_base)
         self.Layout()
@@ -324,6 +328,7 @@ class CueSplitterGui(wx.Panel):
 
         self.Bind(wx.EVT_SHOW, self.on_panel_show)
         self.on_file_save(self.appdata["outputdir"])
+        self.on_codec_copy(None)
 
         pub.subscribe(self.on_file_save, "OUTPUT_DIR_CHANGED")
 
@@ -391,6 +396,7 @@ class CueSplitterGui(wx.Panel):
                 warnings,
                 caption=_("Warning list"),
                 header=_("Skipped tracks or warnings"),
+                color_header=self.appdata["colorscheme"]["ERR0"],
                 buttons="OK",
             ) as dlg:
                 dlg.ShowModal()

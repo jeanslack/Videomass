@@ -8,7 +8,7 @@ Purpose:
     of the state/queue counter.
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Dec.09.2026
 Code checker: flake8, pylint, ruff
@@ -71,7 +71,7 @@ class MainToolBar(wx.ToolBar):
         size_val = int(parent.appdata["toolbarsize"])
         bmp_size = (size_val, size_val)
         self.SetToolBitmapSize(bmp_size)
-        self.SetFont(wx.Font(9, wx.DEFAULT, wx.NORMAL, wx.NORMAL, 0, ""))
+        # self.SetFont(wx.Font(9, wx.DEFAULT, wx.NORMAL, wx.NORMAL, 0, ""))
 
         icons = parent.icons
         tools_spec = [

@@ -4,9 +4,9 @@ Name: showlogs.py
 Purpose: show logs data
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Nov.01.2026
+Rev: Dec.30.2026
 Code checker: flake8, pylint, ruff
 
 This file is part of Videomass.
@@ -30,15 +30,16 @@ import os
 import wx
 from pubsub import pub
 
+from videomass.vdms_utils.widget_utils import set_widget_font
+
 
 class ShowLogs(wx.Dialog):
     """
     Displays log data files defined in `applognames` attribute.
-    This class accept a `dirlog` string objetc (the log location
+    This class accept a `dirlog` string object (the log location
     directory) and an optional `speclogname` string object
     (a specific log name to display, from those defined in
     `applognames` attribute).
-
     """
 
     def __init__(self, parent, dirlog, speclogname=None):
@@ -48,7 +49,6 @@ class ShowLogs(wx.Dialog):
         self.logdata > dict object {KEY=file name.log: VAL=log data, ...}
         self.selected > None if item on listctrl is not selected
         self.applognames > Supported lognames list
-
         """
         self.dirlog = dirlog
         self.logdata = {}
@@ -56,12 +56,12 @@ class ShowLogs(wx.Dialog):
         get = wx.GetApp()  # get data from bootstrap
         colorscheme = get.appset["colorscheme"]
         vidicon = get.iconset["videomass"]
-        ostype = get.appset["ostype"]
         self.applognames = get.appset["applognames"]  # valid lognames
 
-        wx.Dialog.__init__(
-            self,
+        super().__init__(
             None,
+            wx.ID_ANY,
+            title=_("Log messages"),
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER | wx.DIALOG_NO_PARENT,
         )
         # ----------------------Layout----------------------#
@@ -69,13 +69,15 @@ class ShowLogs(wx.Dialog):
         self.log_select = wx.ListCtrl(
             self,
             wx.ID_ANY,
-            style=wx.LC_REPORT | wx.SUNKEN_BORDER | wx.LC_SINGLE_SEL,
+            style=wx.LC_REPORT | wx.BORDER_THEME | wx.LC_SINGLE_SEL,
         )
         self.log_select.SetMinSize((600, 200))
         self.log_select.InsertColumn(0, _("Log file list"), width=300)
         sizer_base.Add(self.log_select, 0, wx.ALL | wx.EXPAND, 5)
-        lablog = wx.StaticText(self, label=_("Log messages"))
+
+        lablog = wx.StaticText(self, wx.ID_ANY, label=_("Log messages"))
         sizer_base.Add(lablog, 0, wx.ALL, 5)
+
         self.textdata = wx.TextCtrl(
             self,
             wx.ID_ANY,
@@ -85,13 +87,9 @@ class ShowLogs(wx.Dialog):
         self.textdata.SetMinSize((600, 200))
         self.textdata.SetBackgroundColour(colorscheme["BACKGRD"])
         self.textdata.SetDefaultStyle(wx.TextAttr(colorscheme["TXT3"]))
-
-        if ostype == "Darwin":
-            self.textdata.SetFont(wx.Font(12, wx.MODERN, wx.NORMAL, wx.NORMAL))
-        else:
-            self.textdata.SetFont(wx.Font(9, wx.MODERN, wx.NORMAL, wx.NORMAL))
-
+        set_widget_font(self.textdata, monospace=True)
         sizer_base.Add(self.textdata, 1, wx.ALL | wx.EXPAND, 5)
+
         # ----- confirm buttons section
         grdBtn = wx.GridSizer(1, 2, 0, 0)
         grid_funcbtn = wx.BoxSizer(wx.HORIZONTAL)
@@ -100,24 +98,26 @@ class ShowLogs(wx.Dialog):
         button_clear = wx.Button(self, wx.ID_CLEAR, _("Clear log messages"))
         grid_funcbtn.Add(button_clear, 0, wx.LEFT, 5)
         grdBtn.Add(grid_funcbtn, 0, wx.ALL, 5)
+
         grdexit = wx.BoxSizer(wx.HORIZONTAL)
         button_close = wx.Button(self, wx.ID_CLOSE, "")
         grdexit.Add(button_close, 0)
-        grdBtn.Add(grdexit, flag=wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT, border=5)
-        sizer_base.Add(grdBtn, 0, wx.ALL | wx.EXPAND, 0)
-        # set caption and min size
-        self.SetTitle(_("Log messages"))
+        grdBtn.Add(grdexit, flag=wx.ALL | wx.ALIGN_RIGHT, border=5)
+        sizer_base.Add(grdBtn, 0, wx.EXPAND)
+
+        # set icon and min size
         self.SetMinSize((700, 500))
         icon = wx.Icon()
         icon.CopyFromBitmap(wx.Bitmap(vidicon, wx.BITMAP_TYPE_ANY))
         self.SetIcon(icon)
+
         # ------ set sizer
         self.SetSizer(sizer_base)
         self.Fit()
         self.Layout()
 
         # populate ListCtrl and set self.logdata dict
-        self.on_update(self)
+        self.on_update(None)
 
         # displays speclogname if any
         if speclogname:
@@ -131,13 +131,9 @@ class ShowLogs(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.on_close, button_close)
         self.Bind(wx.EVT_CLOSE, self.on_close)
 
-    # ----------------------Event handler (callback)----------------------#
-
     def on_flog_select(self, logfile):
         """
         Auto-Select a specified logfile name.
-        FindItem method:
-        <https://docs.wxpython.org/wx.ListCtrl.html#wx.ListCtrl.FindItem>
         """
         if not logfile:
             return
@@ -145,22 +141,20 @@ class ShowLogs(wx.Dialog):
         if logname in self.applognames:
             idx = self.log_select.FindItem(-1, logname)
             if idx != -1:
-                self.log_select.Focus(idx)  # make the line the current line
-                self.log_select.Select(idx, on=1)  # default event selection
-                self.on_select(self)
-
-    # --------------------------------------------------------------------#
+                self.log_select.Focus(idx)
+                self.log_select.Select(idx, on=True)
 
     def on_clear(self, event):
         """
-        clear data logging from selected log file
-
+        Clear data logging from selected log file.
         """
         if not self.selected:
             wx.MessageBox(_("Select a log file"), "Videomass", wx.ICON_INFORMATION)
             return
 
         index = self.log_select.GetFocusedItem()
+        if index == -1:
+            return
         name = self.log_select.GetItemText(index, 0)
 
         if (
@@ -177,14 +171,11 @@ class ShowLogs(wx.Dialog):
         with open(os.path.join(self.dirlog, name), "w", encoding="utf-8") as log:
             log.write("")
 
-        self.on_update(self)
+        self.on_update(None)
 
-    # --------------------------------------------------------------------#
-
-    def on_update(self, event):
+    def on_update(self, event=None):
         """
-        update data with new incoming
-
+        Update data with new incoming logs.
         """
         sel = self.log_select.GetFocusedItem()
         selitem = sel if sel != -1 else 0
@@ -192,45 +183,42 @@ class ShowLogs(wx.Dialog):
         self.logdata.clear()
         self.log_select.DeleteAllItems()
         index = 0
-        for f in os.listdir(self.dirlog):
-            if os.path.basename(f) in self.applognames:  # append listed only
-                with open(os.path.join(self.dirlog, f), "r", encoding="utf-8") as log:
-                    self.logdata[f] = log.read()  # set value
+        for f in sorted(os.listdir(self.dirlog)):
+            if os.path.basename(f) in self.applognames:
+                with open(os.path.join(self.dirlog, f), encoding="utf-8") as log:
+                    self.logdata[f] = log.read()
                     self.log_select.InsertItem(index, f)
                 index += 1
 
         if index:
-            self.log_select.Focus(selitem)  # make the line the current line
-            self.log_select.Select(selitem, on=1)  # default event selection
-            self.on_select(self)
-
-    # --------------------------------------------------------------------#
+            target = min(selitem, index - 1)
+            self.log_select.Focus(target)
+            self.log_select.Select(target, on=True)
+            # Se target era già 0 e Select non scatena l'evento su alcune piattaforme:
+            if not self.selected:
+                self.on_select(None)
 
     def on_deselect(self, event):
         """
-        Reset on de-selected
-
+        Reset on de-selected.
         """
         self.textdata.Clear()
         self.selected = None
 
-    # ------------------------------------------------------------------#
-
-    def on_select(self, event):
+    def on_select(self, event=None):
         """
-        show data during items selection
-
+        Show data during items selection.
         """
-        self.textdata.Clear()  # delete previous append:
+        self.textdata.Clear()
         index = self.log_select.GetFocusedItem()
+        if index == -1:
+            return
         name = self.log_select.GetItemText(index, 0)
         self.selected = name
-        self.textdata.AppendText(self.logdata.get(name))
-
-    # ------------------------------------------------------------------#
+        self.textdata.AppendText(self.logdata.get(name, ""))
 
     def on_close(self, event):
         """
-        Destroy this window
+        Destroy this window.
         """
         pub.sendMessage("DESTROY_ORPHANED_WINDOWS", msg="ShowLogs")

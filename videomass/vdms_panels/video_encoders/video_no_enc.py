@@ -4,7 +4,7 @@ FileName: video_no_enc.py
 Purpose: Contains text messages for A/V Conversions
 Compatibility: Python >= 3.11, wxPython4 Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Mar.05.2024
 Code checker: flake8, pylint, ruff
@@ -28,6 +28,8 @@ This file is part of Videomass.
 import wx
 import wx.lib.scrolledpanel as scrolled
 
+from videomass.vdms_utils.widget_utils import set_widget_font
+
 
 class Video_No_Enc(scrolled.ScrolledPanel):
     """
@@ -42,10 +44,9 @@ class Video_No_Enc(scrolled.ScrolledPanel):
         get = wx.GetApp()
         self.appdata = get.appset
         self.parent = parent  # parent is the `nb_Video` here.
-        scrolled.ScrolledPanel.__init__(
-            self,
+        super().__init__(
             parent,
-            -1,
+            wx.ID_ANY,
             size=(1024, 1024),
             style=wx.TAB_TRAVERSAL | wx.BORDER_NONE,
             name="Text messages scrolledpanel",
@@ -60,12 +61,9 @@ class Video_No_Enc(scrolled.ScrolledPanel):
             style=wx.ST_ELLIPSIZE_END | wx.ALIGN_CENTRE_HORIZONTAL,
         )
         sizerbase.Add(self.labsubinfo, 0, wx.ALL | wx.CENTER, 2)
-        if self.appdata["ostype"] == "Darwin":
-            self.labinfo.SetFont(wx.Font(14, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            self.labsubinfo.SetFont(wx.Font(12, wx.DEFAULT, wx.NORMAL, wx.NORMAL))
-        else:
-            self.labinfo.SetFont(wx.Font(11, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            self.labsubinfo.SetFont(wx.Font(9, wx.DEFAULT, wx.NORMAL, wx.NORMAL))
+        set_widget_font(self.labinfo, bold=True, size_prop=(14, 12))
+        set_widget_font(self.labsubinfo, size_prop=(12, 8))
+
         self.SetSizer(sizerbase)  # set panel
         self.SetAutoLayout(1)
         self.SetupScrolling()

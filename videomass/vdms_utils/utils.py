@@ -4,7 +4,7 @@ Name: utils.py
 Purpose: It groups useful functions that are called several times
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Nov.04.2026
 Code checker: flake8, pylint, ruff .
@@ -609,7 +609,7 @@ def clockset(duration, fileclock):
         clock = {"duration": "00:00:00", "millis": 0}
     else:
         if os.path.exists(fileclock):
-            with open(fileclock, "r", encoding="utf-8") as atime:
+            with open(fileclock, encoding="utf-8") as atime:
                 clockread = atime.read().strip()
                 if time_to_integer(clockread) <= millis:
                     clock = {"duration": clockread, "millis": millis}

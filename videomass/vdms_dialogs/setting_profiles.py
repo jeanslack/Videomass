@@ -4,10 +4,10 @@ Name: setting_profiles.py
 Purpose: profiles storing and profiles editing dialog
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Nov.01.2026
-Code checker: flake8, pylint, ruff
+Code checker: ruff
 
 This file is part of Videomass.
 
@@ -33,225 +33,241 @@ from videomass.vdms_utils.presets_manager_utils import (
     edit_existing_profile,
     write_new_profile,
 )
+from videomass.vdms_utils.widget_utils import set_widget_font
 
 
 class SettingProfile(wx.Dialog):
     """
     Show dialog to store and edit profiles of a selected preset.
-
     """
 
-    PASS_1 = _("One-Pass, Do not start with `ffmpeg -i filename`; do not end with `output-filename`")
-    PASS_2 = _("Two-Pass (optional), Do not start with `ffmpeg -i filename`; do not end with `output-filename`")
-    SUPFORMAT = _("Supported Formats list (optional). Do not include the `.`")
-    OUTFORMAT = _("Output Format. Empty to copy format and codec. Do not include the `.`")
-    # ------------------------------------------------------------------
-
-    def __init__(self, parent, arg, filename, array, title):
+    def __init__(self, parent, arg: str, filename: str, array: list, title: str):
         """
-        arg: evaluate if this dialog is used for add new profile or
-             edit a existing profiles from three message strings:
+        arg: evaluate if this dialog is used for adding a new profile or
+             editing an existing profile from three message strings:
         arg = 'newprofile'  from preset manager
         arg = 'edit' from preset manager
         arg = 'addprofile' from video and audio conversions
-
         """
         get = wx.GetApp()
         self.appdata = get.appset
         self.filename = filename
-        self.arg = arg  # evaluate if 'edit', 'newprofile', 'addprofile'
-        self.array = array  # param list [name,descript,cmd1,cmd2,supp,ext,..]
+        self.arg = arg
+        self.array = array
 
-        wx.Dialog.__init__(
-            self,
+        super().__init__(
             parent,
-            -1,
-            title,
+            wx.ID_ANY,
+            title=title,
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
         )
 
         size_base = wx.BoxSizer(wx.VERTICAL)
+
+        # --- Profile Name & Description ---
         labname = wx.StaticText(self, wx.ID_ANY, _("Profile Name"))
-        size_base.Add(labname, 0, wx.ALL | wx.EXPAND, 5)
+        size_base.Add(labname, 0, wx.LEFT | wx.RIGHT | wx.TOP | wx.EXPAND, 8)
         self.txt_name = wx.TextCtrl(self, wx.ID_ANY, "")
-        size_base.Add(self.txt_name, 0, wx.ALL | wx.EXPAND, 5)
-        labdescr = wx.StaticText(self, wx.ID_ANY, _("Description"))
-        size_base.Add(labdescr, 0, wx.ALL | wx.EXPAND, 5)
-        self.txt_descript = wx.TextCtrl(self, wx.ID_ANY, "", size=(-1, 80), style=wx.TE_MULTILINE)
-        size_base.Add(self.txt_descript, 0, wx.ALL | wx.EXPAND, 5)
-        labpass1 = wx.StaticText(self, wx.ID_ANY, SettingProfile.PASS_1)
-        size_base.Add(labpass1, 0, wx.ALL | wx.EXPAND, 5)
-        self.pass_1_cmd = wx.TextCtrl(self, wx.ID_ANY, "", style=wx.TE_MULTILINE)
-        size_base.Add(self.pass_1_cmd, 1, wx.ALL | wx.EXPAND, 5)
-        labpass2 = wx.StaticText(self, wx.ID_ANY, SettingProfile.PASS_2)
-        size_base.Add(labpass2, 0, wx.ALL | wx.EXPAND, 5)
-        self.pass_2_cmd = wx.TextCtrl(self, wx.ID_ANY, "", style=wx.TE_MULTILINE)
-        size_base.Add(self.pass_2_cmd, 1, wx.ALL | wx.EXPAND, 5)
-        boxpre1 = wx.BoxSizer(wx.VERTICAL)
-        msg = _("Pre-input arguments for One-Pass (optional)")
-        labpre1 = wx.StaticText(self, wx.ID_ANY, msg)
-        boxpre1.Add(labpre1, 0, wx.ALL | wx.EXPAND, 5)
-        self.pass_1_pre = wx.TextCtrl(self, wx.ID_ANY, "")
-        boxpre1.Add(self.pass_1_pre, 1, wx.ALL | wx.EXPAND, 5)
-        boxpre2 = wx.BoxSizer(wx.VERTICAL)
-        msg = _("Pre-input arguments for Two-Pass (optional)")
-        labpre2 = wx.StaticText(self, wx.ID_ANY, msg)
-        boxpre2.Add(labpre2, 0, wx.ALL | wx.EXPAND, 5)
-        self.pass_2_pre = wx.TextCtrl(self, wx.ID_ANY, "")
-        boxpre2.Add(self.pass_2_pre, 1, wx.ALL | wx.EXPAND, 5)
-        boxpre = wx.BoxSizer(wx.HORIZONTAL)
-        boxpre.Add(boxpre1, 1, wx.ALL | wx.EXPAND, 0)
-        boxpre.Add(boxpre2, 1, wx.ALL | wx.EXPAND, 0)
-        size_base.Add(boxpre, 0, wx.ALL | wx.EXPAND, 0)
-        boxsupp = wx.BoxSizer(wx.VERTICAL)
-        labsupp = wx.StaticText(self, wx.ID_ANY, SettingProfile.SUPFORMAT)
-        boxsupp.Add(labsupp, 0, wx.ALL | wx.EXPAND, 5)
-        self.txt_supp = wx.TextCtrl(self, wx.ID_ANY, size=(350, -1), value="")
-        boxsupp.Add(self.txt_supp, 0, wx.ALL, 5)
-        boxext = wx.BoxSizer(wx.VERTICAL)
-        labext = wx.StaticText(self, wx.ID_ANY, SettingProfile.OUTFORMAT)
-        boxext.Add(labext, 0, wx.ALL | wx.EXPAND, 5)
-        self.txt_ext = wx.TextCtrl(self, wx.ID_ANY, "")
-        boxext.Add(self.txt_ext, 0, wx.ALL | wx.SHAPED, 5)
-        boxbot = wx.BoxSizer(wx.HORIZONTAL)
-        boxbot.Add(boxsupp, 1, wx.ALL | wx.EXPAND, 0)
-        boxbot.Add(boxext, 1, wx.ALL | wx.EXPAND, 0)
-        size_base.Add(boxbot, 0, wx.ALL | wx.EXPAND, 0)
-        # ----- confirm buttons section
-        grdBtn = wx.GridSizer(1, 2, 0, 0)
-        grdhelp = wx.GridSizer(1, 1, 0, 0)
-        btn_help = wx.Button(self, wx.ID_HELP, "")
-        grdhelp.Add(btn_help, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
-        grdBtn.Add(grdhelp)
-        grdexit = wx.BoxSizer(wx.HORIZONTAL)
-        btn_canc = wx.Button(self, wx.ID_CANCEL, "")
-        grdexit.Add(btn_canc, 0, wx.ALIGN_CENTER_VERTICAL)
-        btn_save = wx.Button(self, wx.ID_OK)
-        grdexit.Add(btn_save, 0, wx.LEFT | wx.ALIGN_CENTER_VERTICAL, 5)
-        grdBtn.Add(grdexit, 0, wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT, border=5)
-        size_base.Add(grdBtn, 0, wx.EXPAND)
-
-        # ----- set_properties:
-        fontsize = 10 if self.appdata["ostype"] == "Darwin" else 8
-
-        self.pass_1_cmd.SetFont(wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
-        self.pass_2_cmd.SetFont(wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
-        self.pass_1_pre.SetFont(wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
-        self.pass_2_pre.SetFont(wx.Font(fontsize, wx.FONTFAMILY_TELETYPE, wx.NORMAL, wx.NORMAL))
-
         self.txt_name.SetToolTip(_("A short profile name"))
+        size_base.Add(self.txt_name, 0, wx.ALL | wx.EXPAND, 8)
+
+        labdescr = wx.StaticText(self, wx.ID_ANY, _("Description"))
+        size_base.Add(labdescr, 0, wx.LEFT | wx.RIGHT | wx.EXPAND, 8)
+        self.txt_descript = wx.TextCtrl(self, wx.ID_ANY, "", size=(-1, 75), style=wx.TE_MULTILINE)
         self.txt_descript.SetToolTip(_("A long description of the profile"))
+        size_base.Add(self.txt_descript, 0, wx.ALL | wx.EXPAND, 8)
+
+        # --- One-Pass & Two-Pass Commands ---
+        labpass1 = wx.StaticText(
+            self,
+            wx.ID_ANY,
+            _("One-Pass, Do not start with `ffmpeg -i filename`; do not end with `output-filename`"),
+        )
+        size_base.Add(labpass1, 0, wx.LEFT | wx.RIGHT | wx.EXPAND, 8)
+        self.pass_1_cmd = wx.TextCtrl(self, wx.ID_ANY, "", style=wx.TE_MULTILINE)
         self.pass_1_cmd.SetToolTip(_("FFmpeg arguments for one-pass encoding"))
+        size_base.Add(self.pass_1_cmd, 1, wx.ALL | wx.EXPAND, 8)
+
+        labpass2 = wx.StaticText(
+            self,
+            wx.ID_ANY,
+            _("Two-Pass (optional), Do not start with `ffmpeg -i filename`; do not end with `output-filename`"),
+        )
+        size_base.Add(labpass2, 0, wx.LEFT | wx.RIGHT | wx.EXPAND, 8)
+        self.pass_2_cmd = wx.TextCtrl(self, wx.ID_ANY, "", style=wx.TE_MULTILINE)
         self.pass_2_cmd.SetToolTip(_("FFmpeg arguments for two-pass encoding"))
+        size_base.Add(self.pass_2_cmd, 1, wx.ALL | wx.EXPAND, 8)
+
+        # --- Pre-input Arguments Row (One-Pass & Two-Pass side-by-side) ---
+        box_pre = wx.BoxSizer(wx.HORIZONTAL)
+
+        box_pre1 = wx.BoxSizer(wx.VERTICAL)
+        labpre1 = wx.StaticText(self, wx.ID_ANY, _("Pre-input arguments for One-Pass (optional)"))
+        self.pass_1_pre = wx.TextCtrl(self, wx.ID_ANY, "")
+        self.pass_1_pre.SetToolTip(
+            _(
+                "Any optional arguments to add before input file on the "
+                "one-pass encoding, e.g required names of some hardware "
+                "accelerations like -hwaccel to use with CUDA."
+            )
+        )
+        box_pre1.Add(labpre1, 0, wx.BOTTOM | wx.EXPAND, 4)
+        box_pre1.Add(self.pass_1_pre, 0, wx.EXPAND)
+
+        box_pre2 = wx.BoxSizer(wx.VERTICAL)
+        labpre2 = wx.StaticText(self, wx.ID_ANY, _("Pre-input arguments for Two-Pass (optional)"))
+        self.pass_2_pre = wx.TextCtrl(self, wx.ID_ANY, "")
+        self.pass_2_pre.SetToolTip(
+            _(
+                "Any optional arguments to add before input file on the "
+                "two-pass encoding, e.g required names of some hardware "
+                "accelerations like -hwaccel to use with CUDA."
+            )
+        )
+        box_pre2.Add(labpre2, 0, wx.BOTTOM | wx.EXPAND, 4)
+        box_pre2.Add(self.pass_2_pre, 0, wx.EXPAND)
+
+        box_pre.Add(box_pre1, 1, wx.RIGHT | wx.EXPAND, 8)
+        box_pre.Add(box_pre2, 1, wx.LEFT | wx.EXPAND, 8)
+        size_base.Add(box_pre, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM | wx.EXPAND, 8)
+
+        # --- Supported Formats & Output Extension Row ---
+        box_bot = wx.BoxSizer(wx.HORIZONTAL)
+
+        box_supp = wx.BoxSizer(wx.VERTICAL)
+        labsupp = wx.StaticText(self, wx.ID_ANY, _("Supported Formats list (optional). Do not include the `.`"))
+        self.txt_supp = wx.TextCtrl(self, wx.ID_ANY, "")
         self.txt_supp.SetToolTip(_("One or more comma-separated format names compatible with this profile"))
+        box_supp.Add(labsupp, 0, wx.BOTTOM | wx.EXPAND, 4)
+        box_supp.Add(self.txt_supp, 0, wx.EXPAND)
+
+        box_ext = wx.BoxSizer(wx.VERTICAL)
+        labext = wx.StaticText(
+            self,
+            wx.ID_ANY,
+            _("Output Format. Empty to copy format and codec. Do not include the `.`"),
+        )
+        self.txt_ext = wx.TextCtrl(self, wx.ID_ANY, "", size=(180, -1))
         self.txt_ext.SetToolTip(_("Output format extension. Leave empty to copy codec and format"))
+        box_ext.Add(labext, 0, wx.BOTTOM | wx.EXPAND, 4)
+        box_ext.Add(self.txt_ext, 0)
 
-        tip = _(
-            "Any optional arguments to add before input file on the "
-            "one-pass encoding, e.g required names of some hardware "
-            "accelerations like -hwaccel to use with CUDA."
-        )
-        self.pass_1_pre.SetToolTip(tip)
-        tip = _(
-            "Any optional arguments to add before input file on the "
-            "two-pass encoding, e.g required names of some hardware "
-            "accelerations like -hwaccel to use with CUDA."
-        )
-        self.pass_2_pre.SetToolTip(tip)
-        # ------ Set Layout
-        self.SetMinSize((850, 600))
-        self.SetSizer(size_base)
-        self.Fit()
-        self.Layout()
+        box_bot.Add(box_supp, 1, wx.RIGHT | wx.EXPAND, 8)
+        box_bot.Add(box_ext, 1, wx.LEFT | wx.EXPAND, 8)
+        size_base.Add(box_bot, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM | wx.EXPAND, 8)
 
-        # ----------------------Binder (EVT)----------------------#
+        # --- Bottom Action Buttons ---
+        btn_sizer = wx.BoxSizer(wx.HORIZONTAL)
+        btn_help = wx.Button(self, wx.ID_HELP)
+        btn_canc = wx.Button(self, wx.ID_CANCEL)
+        btn_save = wx.Button(self, wx.ID_OK)
+
+        btn_sizer.Add(btn_help, 0, wx.ALIGN_CENTER_VERTICAL)
+        btn_sizer.AddStretchSpacer(1)
+        btn_sizer.Add(btn_canc, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 5)
+        btn_sizer.Add(btn_save, 0, wx.ALIGN_CENTER_VERTICAL)
+        size_base.Add(btn_sizer, 0, wx.ALL | wx.EXPAND, 10)
+
+        # --- Monospace Fonts ---
+        for ctrl in (self.pass_1_cmd, self.pass_2_cmd, self.pass_1_pre, self.pass_2_pre):
+            set_widget_font(ctrl, monospace=True, size_mono=(12, 10))
+
+        # --- Layout & Sizing ---
+        self.SetSizerAndFit(size_base)
+        self.SetMinSize((850, 620))
+        self.SetSize((850, 620))
+
+        # --- Event Binding ---
         self.Bind(wx.EVT_TEXT, self.on_Name, self.txt_name)
         self.Bind(wx.EVT_TEXT, self.on_Descript, self.txt_descript)
         self.Bind(wx.EVT_BUTTON, self.on_close, btn_canc)
         self.Bind(wx.EVT_BUTTON, self.on_help, btn_help)
         self.Bind(wx.EVT_BUTTON, self.on_apply, btn_save)
 
-        # -------------------Binder (EVT) End --------------------#
+        # --- Initial Data Population ---
         if arg == "edit":
             self.array[5] = "" if array[5] == "copy" else array[5]
             self.change()
         elif arg == "addprofile":
-            self.pass_1_cmd.AppendText(self.array[0])  # command or param
-            self.pass_2_cmd.AppendText(self.array[1])
-            self.txt_ext.AppendText(self.array[2])  # extension
+            self.pass_1_cmd.ChangeValue(self.array[0])
+            self.pass_2_cmd.ChangeValue(self.array[1])
+            self.txt_ext.ChangeValue(self.array[2])
 
     def change(self):
         """
-        In edit mode only, paste the array items on text boxes
-
+        In edit mode only, populate the text boxes with existing profile items.
         """
-        self.txt_name.AppendText(self.array[0])  # name
-        self.txt_descript.AppendText(self.array[1])  # descript
-        self.pass_1_cmd.AppendText(self.array[2])  # command 1
-        self.pass_2_cmd.AppendText(self.array[3])  # command 2
-        self.txt_supp.AppendText(self.array[4])  # file supportted
-        self.txt_ext.AppendText(self.array[5])  # extension
-        self.pass_1_pre.AppendText(self.array[6])  # input 1
-        self.pass_2_pre.AppendText(self.array[7])  # input 2
+        fields = (
+            self.txt_name,
+            self.txt_descript,
+            self.pass_1_cmd,
+            self.pass_2_cmd,
+            self.txt_supp,
+            self.txt_ext,
+            self.pass_1_pre,
+            self.pass_2_pre,
+        )
+        for widget, value in zip(fields, self.array, strict=True):
+            widget.ChangeValue(value)
 
     # ---------------------Callbacks (event handler)----------------------#
 
-    def on_Name(self, event):
-        """Set default background"""
-        if self.txt_name.GetBackgroundColour() == (152, 131, 19, 255):
-            # html: ('#988313') == rgb: (152, 131, 19, 255) =
-            self.txt_name.SetBackgroundColour(wx.NullColour)
+    def _reset_warning_bg(self, widget: wx.TextCtrl):
+        """Reset warning background color to system default when typing."""
+        if widget.GetBackgroundColour() == wx.Colour("#988313"):
+            widget.SetBackgroundColour(wx.NullColour)
 
-    # ------------------------------------------------------------------#
+    def on_Name(self, event):
+        """Set default background."""
+        self._reset_warning_bg(self.txt_name)
 
     def on_Descript(self, event):
-        """Set default background"""
-        if self.txt_descript.GetBackgroundColour() == (152, 131, 19, 255):
-            # html: ('#988313') == rgb: (152, 131, 19, 255) =
-            self.txt_descript.SetBackgroundColour(wx.NullColour)
+        """Set default background."""
+        self._reset_warning_bg(self.txt_descript)
 
-    # ------------------------------------------------------------------#
+    def on_Pass1(self, event):
+        """Set default background."""
+        self._reset_warning_bg(self.pass_1_cmd)
 
     def on_help(self, event):
         """
         Open default web browser via Python Web-browser controller.
-        see <https://docs.python.org/3.8/library/webbrowser.html>
         """
         page = "https://jeanslack.github.io/Videomass/User-guide/Presets_Manager_en.pdf"
-
         webbrowser.open(page)
-
-    # ------------------------------------------------------------------#
 
     def on_close(self, event):
         """
-        Close this dialog without saving anything
+        Close this dialog without saving anything.
         """
         event.Skip()
 
-    # ------------------------------------------------------------------#
-
     def on_apply(self, event):
         """
-        Apply changes
+        Validate fields and save or update the profile.
         """
         name = self.txt_name.GetValue()
         descript = self.txt_descript.GetValue()
         pass_1 = self.pass_1_cmd.GetValue()
         pass_2 = self.pass_2_cmd.GetValue()
         file_support = self.txt_supp.GetValue().strip()
-        extens = self.txt_ext.GetValue().strip()
-        extens = extens if extens else "copy"
+        extens = self.txt_ext.GetValue().strip() or "copy"
         preinput1 = self.pass_1_pre.GetValue()
         preinput2 = self.pass_2_pre.GetValue()
 
-        # ---------------------------------------------------------------
-        if [txt for txt in [name, descript] if txt.strip() == ""]:
-            if not name.strip():
-                self.txt_name.SetBackgroundColour("#988313")
-            if not descript.strip():
-                self.txt_descript.SetBackgroundColour("#988313")
+        # 1. Check mandatory fields (Name, Description, One-Pass command)
+        mandatory = (
+            (self.txt_name, name),
+            (self.txt_descript, descript),
+            (self.pass_1_cmd, pass_1),
+        )
+        missing = False
+        for widget, val in mandatory:
+            if not val.strip():
+                widget.SetBackgroundColour("#988313")
+                missing = True
 
+        if missing:
             wx.MessageBox(
                 _("Incomplete profile assignments"),
                 "Videomass",
@@ -260,9 +276,10 @@ class SettingProfile(wx.Dialog):
             )
             return
 
-        if len(file_support.split()) > 1:
-            supp = "".join(file_support.split())
-            if [i for i in supp.split() if "," not in i]:
+        # 2. Validate comma-separated formats list (e.g. "mp4, mkv" ok; "mp4 mkv" invalid)
+        if file_support:
+            tokens = [item.strip() for item in file_support.split(",")]
+            if any(not tok or " " in tok for tok in tokens):
                 wx.MessageBox(
                     _("Formats must be comma-separated"),
                     "Videomass",
@@ -271,63 +288,44 @@ class SettingProfile(wx.Dialog):
                 )
                 return
 
+        # 3. Store or update profile
+        profile_kwargs = {
+            "Name": name.strip(),
+            "Description": descript,
+            "First_pass": pass_1,
+            "Second_pass": pass_2,
+            "Supported_list": file_support,
+            "Output_extension": extens,
+            "Preinput_1": preinput1,
+            "Preinput_2": preinput2,
+        }
+
         if self.arg in ("newprofile", "addprofile"):
-            writenewprf = write_new_profile(
-                self.filename,
-                Name=name.strip(),
-                Description=descript,
-                First_pass=pass_1,
-                Second_pass=pass_2,
-                Supported_list=file_support,
-                Output_extension=extens,
-                Preinput_1=preinput1,
-                Preinput_2=preinput2,
-            )
-            if writenewprf == "invalid JSON file":
-                msg = _("ERROR: Keys mismatched for requested data.\nInvalid file: «{0}»").format(self.filename)
-                wx.MessageBox(
-                    msg,
-                    "Videomass",
-                    wx.STAY_ON_TOP | wx.ICON_ERROR | wx.OK,
-                    self,
-                )
-                return
-            if writenewprf == "already exist":
-                wx.MessageBox(
-                    _("Profile already stored with same name"),
-                    "Videomass",
-                    wx.ICON_INFORMATION,
-                    self,
-                )
-                return
-            if writenewprf is not None:
-                wx.MessageBox(writenewprf, "Videomass", wx.ICON_ERROR, self)
-                return
-
-            wx.MessageBox(_("Profile stored successfully!"))
-
+            res = write_new_profile(self.filename, **profile_kwargs)
+            success_msg = _("Profile stored successfully!")
         elif self.arg == "edit":
-            editprf = edit_existing_profile(
-                self.filename,
-                self.array[0],
-                Name=name.strip(),
-                Description=descript,
-                First_pass=pass_1,
-                Second_pass=pass_2,
-                Supported_list=file_support,
-                Output_extension=extens,
-                Preinput_1=preinput1,
-                Preinput_2=preinput2,
-            )
-            if editprf == "already exist":
-                wx.MessageBox(
-                    _("Profile already stored with same name"),
-                    "Videomass",
-                    wx.ICON_INFORMATION,
-                    self,
-                )
-                return
-            wx.MessageBox(_("Profile change successful!"))
-            # self.Destroy() # con ID_OK e ID_CANCEL non serve
+            res = edit_existing_profile(self.filename, self.array[0], **profile_kwargs)
+            success_msg = _("Profile change successful!")
+        else:
+            return
 
+        if res == "invalid JSON file":
+            msg = _("ERROR: Keys mismatched for requested data.\nInvalid file: «{0}»").format(self.filename)
+            wx.MessageBox(msg, "Videomass", wx.STAY_ON_TOP | wx.ICON_ERROR | wx.OK, self)
+            return
+
+        if res == "already exist":
+            wx.MessageBox(
+                _("Profile already stored with same name"),
+                "Videomass",
+                wx.ICON_INFORMATION,
+                self,
+            )
+            return
+
+        if res is not None:
+            wx.MessageBox(res, "Videomass", wx.ICON_ERROR, self)
+            return
+
+        wx.MessageBox(success_msg, "Videomass", wx.ICON_INFORMATION, self)
         event.Skip()

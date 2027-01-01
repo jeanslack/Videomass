@@ -4,10 +4,10 @@ Name: preferences.py
 Purpose: videomass setup dialog
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Nov.01.2026
-Code checker: flake8, pylint, ruff
+Rev: Dec.31.2026
+Code checker: ruff
 
 This file is part of Videomass.
 
@@ -27,7 +27,7 @@ This file is part of Videomass.
 
 import os
 import webbrowser
-from typing import Any, ClassVar
+from typing import ClassVar
 
 import wx
 
@@ -35,6 +35,7 @@ from videomass.vdms_io import io_tools
 from videomass.vdms_sys.app_const import supLang
 from videomass.vdms_sys.settings_manager import ConfigManager
 from videomass.vdms_utils.utils import detect_binaries
+from videomass.vdms_utils.widget_utils import set_widget_font
 
 
 class SetUp(wx.Dialog):
@@ -43,28 +44,26 @@ class SetUp(wx.Dialog):
     storing of the program.
     """
 
-    FFPLAY_LOGLEV: ClassVar[dict[str, Any]] = [
-        ("quiet (Show nothing at all)"),
-        ("fatal (Only show fatal errors)"),
-        ("error (Show all errors)"),
-        ("warning (Show all warnings and errors)"),
-        ("info (Show informative messages during processing)"),
+    FFPLAY_LOGLEV: ClassVar[list[str]] = [
+        "quiet (Show nothing at all)",
+        "fatal (Only show fatal errors)",
+        "error (Show all errors)",
+        "warning (Show all warnings and errors)",
+        "info (Show informative messages during processing)",
     ]
-    FFMPEG_LOGLEV: ClassVar[dict[str, Any]] = [
-        ("error (Show all errors)"),
-        ("warning (Show all warnings and errors)"),
-        ("info (Show informative messages during processing)"),
-        ("verbose (Same as `info`, except more verbose)"),
-        ("debug (Show everything, including debugging info)"),
+    FFMPEG_LOGLEV: ClassVar[list[str]] = [
+        "error (Show all errors)",
+        "warning (Show all warnings and errors)",
+        "info (Show informative messages during processing)",
+        "verbose (Same as `info`, except more verbose)",
+        "debug (Show everything, including debugging info)",
     ]
-    # -----------------------------------------------------------------
 
     def __init__(self, parent):
         """
         self.appdata: (dict) default settings already loaded.
         self.confmanager: instance to ConfigManager class
         self.settings: (dict) current user settings from file conf.
-
         """
         get = wx.GetApp()
         self.appdata = get.appset
@@ -72,140 +71,122 @@ class SetUp(wx.Dialog):
         self.settings = self.confmanager.read_options()
         self.retcode = None
 
-        if self.appdata["ostype"] == "Windows":
-            self.ffmpeg = "ffmpeg.exe"
-            self.ffprobe = "ffprobe.exe"
-            self.ffplay = "ffplay.exe"
-        else:
-            self.ffmpeg = "ffmpeg"
-            self.ffprobe = "ffprobe"
-            self.ffplay = "ffplay"
+        ext = ".exe" if self.appdata["ostype"] == "Windows" else ""
+        self.ffmpeg = f"ffmpeg{ext}"
+        self.ffprobe = f"ffprobe{ext}"
+        self.ffplay = f"ffplay{ext}"
 
-        wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
+        super().__init__(
+            parent,
+            wx.ID_ANY,
+            title=_("Preferences"),
+            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
+        )
 
-        # ----------------------------set notebook
         sizer_base = wx.BoxSizer(wx.VERTICAL)
-        notebook = wx.Notebook(self, wx.ID_ANY, style=0)
+        notebook = wx.Notebook(self, wx.ID_ANY)
         sizer_base.Add(notebook, 1, wx.ALL | wx.EXPAND, 5)
 
-        # -----tab 1
-        tabOne = wx.Panel(notebook, wx.ID_ANY)
-        sizerFiles = wx.BoxSizer(wx.VERTICAL)
-        sizerFiles.Add((0, 10))
-        msg = _("Where do you prefer to save your transcodes?")
-        labfile = wx.StaticText(tabOne, wx.ID_ANY, msg)
-        sizerFiles.Add(labfile, 0, wx.ALL | wx.EXPAND, 5)
-        sizerFiles.Add((0, 10))
-        sizeFFdirdest = wx.BoxSizer(wx.HORIZONTAL)
-        sizerFiles.Add(sizeFFdirdest, 0, wx.EXPAND)
-        self.txtctrl_FFpath = wx.TextCtrl(tabOne, wx.ID_ANY, "", style=wx.TE_READONLY)
-        sizeFFdirdest.Add(self.txtctrl_FFpath, 1, wx.ALL, 5)
-        self.txtctrl_FFpath.AppendText(self.appdata["outputdir"])
-        self.btn_fsave = wx.Button(tabOne, wx.ID_ANY, _("Change"))
-        sizeFFdirdest.Add(self.btn_fsave, 0, wx.RIGHT | wx.ALIGN_CENTER, 5)
-        descr = _("Same destination paths as source files")
-        self.ckbx_same_dest = wx.CheckBox(tabOne, wx.ID_ANY, (descr))
-        sizerFiles.Add(self.ckbx_same_dest, 0, wx.ALL, 5)
-        sizeSamedest = wx.BoxSizer(wx.HORIZONTAL)
-        sizerFiles.Add(sizeSamedest, 0, wx.EXPAND)
-        descr = _("Assign optional suffix to destination file names:")
-        self.lab_suffix = wx.StaticText(tabOne, wx.ID_ANY, (descr))
-        sizeSamedest.Add(self.lab_suffix, 0, wx.LEFT | wx.ALIGN_CENTER, 5)
-        self.text_suffix = wx.TextCtrl(tabOne, wx.ID_ANY, "", size=(90, -1))
-        sizeSamedest.Add(self.text_suffix, 1, wx.ALL | wx.CENTER, 5)
-        descr = _("Always apply the optional suffix to all output files")
-        self.ckbx_always_suffix = wx.CheckBox(tabOne, wx.ID_ANY, (descr))
-        sizerFiles.Add(self.ckbx_always_suffix, 0, wx.ALL, 5)
-        sizerFiles.Add((0, 20))
-        msg = _("File removal preferences")
-        labrem = wx.StaticText(tabOne, wx.ID_ANY, msg)
-        sizerFiles.Add(labrem, 0, wx.ALL | wx.EXPAND, 5)
-        sizerFiles.Add((0, 10))
-        descr = _("Trash the source files after successful encoding")
-        self.ckbx_trash = wx.CheckBox(tabOne, wx.ID_ANY, (descr))
-        sizerFiles.Add(self.ckbx_trash, 0, wx.ALL, 5)
-        sizetrash = wx.BoxSizer(wx.HORIZONTAL)
-        sizerFiles.Add(sizetrash, 0, wx.EXPAND)
-        self.txtctrl_trash = wx.TextCtrl(tabOne, wx.ID_ANY, "", style=wx.TE_READONLY)
-        sizetrash.Add(self.txtctrl_trash, 1, wx.ALL, 5)
-        self.txtctrl_trash.AppendText(self.appdata["trashdir_loc"])
-        self.btn_trash = wx.Button(tabOne, wx.ID_ANY, _("Change"))
-        sizetrash.Add(self.btn_trash, 0, wx.RIGHT | wx.ALIGN_CENTER, 5)
-        tabOne.SetSizer(sizerFiles)
-        notebook.AddPage(tabOne, _("File Preferences"))
+        # ========================== TAB 1: File Preferences ==========================
+        tab_files = wx.Panel(notebook, wx.ID_ANY)
+        sizer_files = wx.BoxSizer(wx.VERTICAL)
 
-        # -----tab 2
-        tabTwo = wx.Panel(notebook, wx.ID_ANY)
-        sizerFFmpeg = wx.BoxSizer(wx.VERTICAL)
-        sizerFFmpeg.Add((0, 10))
-        labFFexec = wx.StaticText(tabTwo, wx.ID_ANY, _("Location of executables"))
-        sizerFFmpeg.Add(labFFexec, 0, wx.ALL | wx.EXPAND, 5)
-        msg = _(
-            "FFmpeg can be built by enabling/disabling its options "
-            "and this depends on your needs.\nFor some use cases it "
-            "is possible to provide a custom build of FFmpeg where you "
-            "can specify\nit in this preferences tab."
+        labfile = wx.StaticText(tab_files, wx.ID_ANY, _("Where do you prefer to save your transcodes?"))
+        sizer_files.Add(labfile, 0, wx.TOP | wx.LEFT | wx.RIGHT | wx.EXPAND, 10)
+
+        row_dest = wx.BoxSizer(wx.HORIZONTAL)
+        self.txtctrl_FFpath = wx.TextCtrl(tab_files, wx.ID_ANY, self.appdata["outputdir"], style=wx.TE_READONLY)
+        self.btn_fsave = wx.Button(tab_files, wx.ID_ANY, _("Change"))
+        row_dest.Add(self.txtctrl_FFpath, 1, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 5)
+        row_dest.Add(self.btn_fsave, 0, wx.ALIGN_CENTER_VERTICAL)
+        sizer_files.Add(row_dest, 0, wx.ALL | wx.EXPAND, 10)
+
+        self.ckbx_same_dest = wx.CheckBox(tab_files, wx.ID_ANY, _("Same destination paths as source files"))
+        sizer_files.Add(self.ckbx_same_dest, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, 10)
+
+        row_suffix = wx.BoxSizer(wx.HORIZONTAL)
+        self.lab_suffix = wx.StaticText(tab_files, wx.ID_ANY, _("Assign optional suffix to destination file names:"))
+        self.text_suffix = wx.TextCtrl(tab_files, wx.ID_ANY, "", size=(120, -1))
+        row_suffix.Add(self.lab_suffix, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 8)
+        row_suffix.Add(self.text_suffix, 1, wx.ALIGN_CENTER_VERTICAL)
+        sizer_files.Add(row_suffix, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM | wx.EXPAND, 10)
+
+        self.ckbx_always_suffix = wx.CheckBox(
+            tab_files, wx.ID_ANY, _("Always apply the optional suffix to all output files")
         )
-        labffdescr = wx.StaticText(tabTwo, wx.ID_ANY, msg)
-        sizerFFmpeg.Add(labffdescr, 0, wx.ALL | wx.EXPAND, 5)
-        sizerFFmpeg.Add((0, 20))
-        msg = _("Enable a custom location to run FFmpeg")
-        self.ckbx_exeFFmpeg = wx.CheckBox(tabTwo, wx.ID_ANY, (msg))
-        self.btn_ffmpeg = wx.Button(tabTwo, wx.ID_ANY, _("Change"))
-        self.txtctrl_ffmpeg = wx.TextCtrl(tabTwo, wx.ID_ANY, "", style=wx.TE_READONLY)
-        sizerFFmpeg.Add(self.ckbx_exeFFmpeg, 0, wx.LEFT, 5)
-        gridFFmpeg = wx.BoxSizer(wx.HORIZONTAL)
-        sizerFFmpeg.Add(gridFFmpeg, 0, wx.EXPAND)
-        gridFFmpeg.Add(self.txtctrl_ffmpeg, 1, wx.ALL, 5)
-        gridFFmpeg.Add(self.btn_ffmpeg, 0, wx.RIGHT | wx.CENTER, 5)
-        sizerFFmpeg.Add((0, 15))
-        msg = _("Enable a custom location to run FFprobe")
-        self.ckbx_exeFFprobe = wx.CheckBox(tabTwo, wx.ID_ANY, (msg))
-        self.btn_ffprobe = wx.Button(tabTwo, wx.ID_ANY, _("Change"))
-        self.txtctrl_ffprobe = wx.TextCtrl(tabTwo, wx.ID_ANY, "", style=wx.TE_READONLY)
-        sizerFFmpeg.Add(self.ckbx_exeFFprobe, 0, wx.LEFT, 5)
-        gridFFprobe = wx.BoxSizer(wx.HORIZONTAL)
-        sizerFFmpeg.Add(gridFFprobe, 0, wx.EXPAND)
-        gridFFprobe.Add(self.txtctrl_ffprobe, 1, wx.ALL, 5)
-        gridFFprobe.Add(self.btn_ffprobe, 0, wx.RIGHT | wx.CENTER, 5)
-        sizerFFmpeg.Add((0, 15))
-        msg = _("Enable a custom location to run FFplay")
-        self.ckbx_exeFFplay = wx.CheckBox(tabTwo, wx.ID_ANY, (msg))
-        self.btn_ffplay = wx.Button(tabTwo, wx.ID_ANY, _("Change"))
-        self.txtctrl_ffplay = wx.TextCtrl(tabTwo, wx.ID_ANY, "", style=wx.TE_READONLY)
-        sizerFFmpeg.Add(self.ckbx_exeFFplay, 0, wx.LEFT, 5)
-        gridFFplay = wx.BoxSizer(wx.HORIZONTAL)
-        sizerFFmpeg.Add(gridFFplay, 0, wx.EXPAND)
-        gridFFplay.Add(self.txtctrl_ffplay, 1, wx.ALL, 5)
-        gridFFplay.Add(self.btn_ffplay, 0, wx.RIGHT | wx.CENTER, 5)
-        tabTwo.SetSizer(sizerFFmpeg)
-        notebook.AddPage(tabTwo, _("FFmpeg"))
+        sizer_files.Add(self.ckbx_always_suffix, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, 10)
 
-        # -----tab 3
-        tabThree = wx.Panel(notebook, wx.ID_ANY)
-        sizerAppearance = wx.BoxSizer(wx.VERTICAL)
-        sizerAppearance.Add((0, 10))
-        msg = _("Look and Feel (requires application restart)")
-        labappe = wx.StaticText(tabThree, wx.ID_ANY, msg)
-        sizerAppearance.Add(labappe, 0, wx.ALL | wx.EXPAND, 5)
-        sizerAppearance.Add((0, 10))
-        sizericon = wx.BoxSizer(wx.HORIZONTAL)
-        labTheme = wx.StaticText(tabThree, wx.ID_ANY, _("Icon themes"))
-        sizericon.Add(labTheme, 0, wx.LEFT | wx.TOP, 5)
+        sizer_files.Add((0, 15))
+        labrem = wx.StaticText(tab_files, wx.ID_ANY, _("File removal preferences"))
+        sizer_files.Add(labrem, 0, wx.ALL | wx.EXPAND, 10)
+
+        self.ckbx_trash = wx.CheckBox(tab_files, wx.ID_ANY, _("Trash the source files after successful encoding"))
+        sizer_files.Add(self.ckbx_trash, 0, wx.LEFT | wx.RIGHT, 10)
+
+        row_trash = wx.BoxSizer(wx.HORIZONTAL)
+        self.txtctrl_trash = wx.TextCtrl(tab_files, wx.ID_ANY, self.appdata["trashdir_loc"], style=wx.TE_READONLY)
+        self.btn_trash = wx.Button(tab_files, wx.ID_ANY, _("Change"))
+        row_trash.Add(self.txtctrl_trash, 1, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 5)
+        row_trash.Add(self.btn_trash, 0, wx.ALIGN_CENTER_VERTICAL)
+        sizer_files.Add(row_trash, 0, wx.ALL | wx.EXPAND, 10)
+
+        tab_files.SetSizer(sizer_files)
+        notebook.AddPage(tab_files, _("File Preferences"))
+
+        # ========================== TAB 2: FFmpeg ==========================
+        tab_ffmpeg = wx.Panel(notebook, wx.ID_ANY)
+        sizer_ffmpeg = wx.BoxSizer(wx.VERTICAL)
+
+        labFFexec = wx.StaticText(tab_ffmpeg, wx.ID_ANY, _("Location of executables"))
+        sizer_ffmpeg.Add(labFFexec, 0, wx.TOP | wx.LEFT | wx.RIGHT | wx.EXPAND, 10)
+
+        msg = _(
+            "FFmpeg can be built by enabling/disabling its options and this depends "
+            "on your needs. For some use cases it is possible to provide a custom "
+            "build of FFmpeg where you can specify it in this preferences tab."
+        )
+        labffdescr = wx.StaticText(tab_ffmpeg, wx.ID_ANY, msg)
+        labffdescr.Wrap(680)
+        sizer_ffmpeg.Add(labffdescr, 0, wx.ALL | wx.EXPAND, 10)
+
+        self.ckbx_exeFFmpeg, self.txtctrl_ffmpeg, self.btn_ffmpeg = self._add_exec_selector(
+            tab_ffmpeg, sizer_ffmpeg, _("Enable a custom location to run FFmpeg")
+        )
+        self.ckbx_exeFFprobe, self.txtctrl_ffprobe, self.btn_ffprobe = self._add_exec_selector(
+            tab_ffmpeg, sizer_ffmpeg, _("Enable a custom location to run FFprobe")
+        )
+        self.ckbx_exeFFplay, self.txtctrl_ffplay, self.btn_ffplay = self._add_exec_selector(
+            tab_ffmpeg, sizer_ffmpeg, _("Enable a custom location to run FFplay")
+        )
+
+        tab_ffmpeg.SetSizer(sizer_ffmpeg)
+        notebook.AddPage(tab_ffmpeg, _("FFmpeg"))
+
+        # ========================== TAB 3: Look and Language ==========================
+        tab_look = wx.Panel(notebook, wx.ID_ANY)
+        sizer_look = wx.BoxSizer(wx.VERTICAL)
+
+        labappe = wx.StaticText(tab_look, wx.ID_ANY, _("Look and Feel (requires application restart)"))
+        sizer_look.Add(labappe, 0, wx.ALL | wx.EXPAND, 10)
+
+        row_icon = wx.BoxSizer(wx.HORIZONTAL)
+        labTheme = wx.StaticText(tab_look, wx.ID_ANY, _("Icon themes"))
         self.cmbx_icons = wx.ComboBox(
-            tabThree,
+            tab_look,
             wx.ID_ANY,
             choices=[
-                ("Default"),
-                ("Black and White"),
-                ("Ubuntu Aubergine"),
-                ("Windows dark theme"),
+                "Default",
+                "Black and White",
+                "Ubuntu Aubergine",
+                "Windows dark theme",
             ],
             size=(200, -1),
             style=wx.CB_DROPDOWN | wx.CB_READONLY,
         )
-        sizericon.Add(self.cmbx_icons, 0, wx.LEFT, 5)
-        sizerAppearance.Add(sizericon, 0, wx.ALL, 5)
+        row_icon.Add(labTheme, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 8)
+        row_icon.Add(self.cmbx_icons, 0, wx.ALIGN_CENTER_VERTICAL)
+        sizer_look.Add(row_icon, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, 10)
+
         tbchoice = [
             _("At the top of window (default)"),
             _("At the bottom of window"),
@@ -213,259 +194,232 @@ class SetUp(wx.Dialog):
             _("At the left of window"),
         ]
         self.rdbTBpref = wx.RadioBox(
-            tabThree,
+            tab_look,
             wx.ID_ANY,
-            (_("Place the toolbar")),
+            _("Place the toolbar"),
             choices=tbchoice,
             majorDimension=1,
             style=wx.RA_SPECIFY_COLS,
         )
-        sizerAppearance.Add(self.rdbTBpref, 0, wx.ALL | wx.EXPAND, 5)
-        gridTBsize = wx.FlexGridSizer(0, 2, 0, 5)
-        sizerAppearance.Add(gridTBsize, 0, wx.ALL, 5)
-        lab1_appearance = wx.StaticText(tabThree, wx.ID_ANY, _("Toolbar's icons size:"))
-        gridTBsize.Add(lab1_appearance, 0, wx.LEFT | wx.TOP | wx.ALIGN_CENTER_VERTICAL, 5)
+        sizer_look.Add(self.rdbTBpref, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM | wx.EXPAND, 10)
+
+        row_tbsize = wx.BoxSizer(wx.HORIZONTAL)
+        lab1_appearance = wx.StaticText(tab_look, wx.ID_ANY, _("Toolbar's icons size:"))
         self.cmbx_iconsSize = wx.ComboBox(
-            tabThree,
+            tab_look,
             wx.ID_ANY,
-            choices=[("16"), ("24"), ("32"), ("64")],
+            choices=["16", "24", "32", "64"],
             size=(120, -1),
             style=wx.CB_DROPDOWN | wx.CB_READONLY,
         )
-        gridTBsize.Add(self.cmbx_iconsSize, 0, wx.TOP | wx.ALIGN_CENTER_VERTICAL, 5)
-        sizerAppearance.Add((0, 10))
-        msg = _("Application Language (requires application restart)")
-        lablang = wx.StaticText(tabThree, wx.ID_ANY, msg)
-        sizerAppearance.Add(lablang, 0, wx.ALL | wx.EXPAND, 5)
-        sizerAppearance.Add((0, 10))
+        row_tbsize.Add(lab1_appearance, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 8)
+        row_tbsize.Add(self.cmbx_iconsSize, 0, wx.ALIGN_CENTER_VERTICAL)
+        sizer_look.Add(row_tbsize, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, 10)
+
+        sizer_look.Add((0, 10))
+        lablang = wx.StaticText(tab_look, wx.ID_ANY, _("Application Language (requires application restart)"))
+        sizer_look.Add(lablang, 0, wx.ALL | wx.EXPAND, 10)
+
         langs = [lang[1] for lang in supLang.values()]
         self.cmbx_lang = wx.ComboBox(
-            tabThree,
+            tab_look,
             wx.ID_ANY,
             choices=langs,
-            size=(-1, -1),
             style=wx.CB_DROPDOWN | wx.CB_READONLY,
         )
-        sizerAppearance.Add(self.cmbx_lang, 0, wx.ALL, 5)
-        tabThree.SetSizer(sizerAppearance)  # aggiungo il sizer su tab 4
-        notebook.AddPage(tabThree, _("Look and Language"))
+        sizer_look.Add(self.cmbx_lang, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, 10)
 
-        # -----tab 4
-        tabFour = wx.Panel(notebook, wx.ID_ANY)
-        sizerexitopt = wx.BoxSizer(wx.VERTICAL)
-        sizerexitopt.Add((0, 10))
-        msg = _("Upon exiting the application")
-        labexitopt = wx.StaticText(tabFour, wx.ID_ANY, msg)
-        sizerexitopt.Add(labexitopt, 0, wx.ALL | wx.EXPAND, 5)
-        sizerexitopt.Add((0, 10))
-        self.ckbx_exitconfirm = wx.CheckBox(tabFour, wx.ID_ANY, _("Always ask me to confirm"))
-        sizerexitopt.Add(self.ckbx_exitconfirm, 0, wx.LEFT, 5)
-        msg = _("Clean the log files")
-        self.ckbx_logclr = wx.CheckBox(tabFour, wx.ID_ANY, (msg))
-        sizerexitopt.Add(self.ckbx_logclr, 0, wx.LEFT, 5)
-        msg = _("Remove cached files")
-        self.ckbx_cacheclr = wx.CheckBox(tabFour, wx.ID_ANY, (msg))
-        sizerexitopt.Add(self.ckbx_cacheclr, 0, wx.LEFT, 5)
-        sizerexitopt.Add((0, 20))
-        msg = _("On operations completion")
-        labendop = wx.StaticText(tabFour, wx.ID_ANY, msg)
-        sizerexitopt.Add(labendop, 0, wx.ALL | wx.EXPAND, 5)
+        tab_look.SetSizer(sizer_look)
+        notebook.AddPage(tab_look, _("Look and Language"))
+
+        # ========================== TAB 4: Exit and Shutdown ==========================
+        tab_exit = wx.Panel(notebook, wx.ID_ANY)
+        sizer_exit = wx.BoxSizer(wx.VERTICAL)
+
+        labexitopt = wx.StaticText(tab_exit, wx.ID_ANY, _("Upon exiting the application"))
+        sizer_exit.Add(labexitopt, 0, wx.ALL | wx.EXPAND, 10)
+
+        self.ckbx_exitconfirm = wx.CheckBox(tab_exit, wx.ID_ANY, _("Always ask me to confirm"))
+        self.ckbx_logclr = wx.CheckBox(tab_exit, wx.ID_ANY, _("Clean the log files"))
+        self.ckbx_cacheclr = wx.CheckBox(tab_exit, wx.ID_ANY, _("Remove cached files"))
+
+        for cb in (self.ckbx_exitconfirm, self.ckbx_logclr, self.ckbx_cacheclr):
+            sizer_exit.Add(cb, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, 8)
+
+        sizer_exit.Add((0, 15))
+        labendop = wx.StaticText(tab_exit, wx.ID_ANY, _("On operations completion"))
+        sizer_exit.Add(labendop, 0, wx.TOP | wx.LEFT | wx.RIGHT | wx.EXPAND, 10)
+
         msg = _(
-            "These settings will remain active until the application is "
-            "closed, If necessary, remember to reactivate them."
+            "These settings will remain active until the application is closed. "
+            "If necessary, remember to reactivate them."
         )
-        labendopdescr = wx.StaticText(tabFour, wx.ID_ANY, (msg))
-        sizerexitopt.Add(labendopdescr, 0, wx.ALL, 5)
-        sizerexitopt.Add((0, 10))
-        msg = _("Exit the application")
-        self.ckbx_exitapp = wx.CheckBox(tabFour, wx.ID_ANY, (msg))
-        sizerexitopt.Add(self.ckbx_exitapp, 0, wx.LEFT, 5)
-        msg = _("Shutdown the system")
-        self.ckbx_turnoff = wx.CheckBox(tabFour, wx.ID_ANY, (msg))
-        sizerexitopt.Add(self.ckbx_turnoff, 0, wx.LEFT, 5)
-        sizersudo = wx.BoxSizer(wx.HORIZONTAL)
-        self.labsudo = wx.StaticText(tabFour, wx.ID_ANY, _("SUDO password:"))
-        self.labsudo.Disable()
-        sizersudo.Add(self.labsudo, 0, wx.LEFT | wx.TOP, 5)
-        self.txtctrl_sudo = wx.TextCtrl(tabFour, wx.ID_ANY, "", style=wx.TE_PASSWORD, size=(300, -1))
-        self.txtctrl_sudo.Disable()
-        sizersudo.Add(self.txtctrl_sudo, 0, wx.ALL, 5)
-        sizerexitopt.Add(sizersudo, 0, wx.LEFT, 5)
-        tabFour.SetSizer(sizerexitopt)
-        notebook.AddPage(tabFour, _("Exit and Shutdown"))
+        labendopdescr = wx.StaticText(tab_exit, wx.ID_ANY, msg)
+        labendopdescr.Wrap(680)
+        sizer_exit.Add(labendopdescr, 0, wx.ALL | wx.EXPAND, 10)
 
-        # -----tab 5
-        tabFive = wx.Panel(notebook, wx.ID_ANY)
-        sizeradv = wx.BoxSizer(wx.VERTICAL)
-        sizeradv.Add((0, 10))
-        msg = _("Specify the character encoding format")
-        labenctitle = wx.StaticText(tabFive, wx.ID_ANY, msg)
-        sizeradv.Add(labenctitle, 0, wx.ALL | wx.EXPAND, 5)
+        self.ckbx_exitapp = wx.CheckBox(tab_exit, wx.ID_ANY, _("Exit the application"))
+        self.ckbx_turnoff = wx.CheckBox(tab_exit, wx.ID_ANY, _("Shutdown the system"))
+        sizer_exit.Add(self.ckbx_exitapp, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, 8)
+        sizer_exit.Add(self.ckbx_turnoff, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, 8)
+
+        row_sudo = wx.BoxSizer(wx.HORIZONTAL)
+        self.labsudo = wx.StaticText(tab_exit, wx.ID_ANY, _("SUDO password:"))
+        self.labsudo.Disable()
+        self.txtctrl_sudo = wx.TextCtrl(tab_exit, wx.ID_ANY, "", style=wx.TE_PASSWORD, size=(300, -1))
+        self.txtctrl_sudo.Disable()
+        row_sudo.Add(self.labsudo, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 8)
+        row_sudo.Add(self.txtctrl_sudo, 0, wx.ALIGN_CENTER_VERTICAL)
+
+        sizer_exit.Add(row_sudo, 0, wx.LEFT | wx.RIGHT | wx.TOP, 10)
+        tab_exit.SetSizer(sizer_exit)
+        notebook.AddPage(tab_exit, _("Exit and Shutdown"))
+
+        # ========================== TAB 5: Advanced ==========================
+        tab_adv = wx.Panel(notebook, wx.ID_ANY)
+        sizer_adv = wx.BoxSizer(wx.VERTICAL)
+        labenctitle = wx.StaticText(tab_adv, wx.ID_ANY, _("Specify the character encoding format"))
+        sizer_adv.Add(labenctitle, 0, wx.TOP | wx.LEFT | wx.RIGHT | wx.EXPAND, 10)
+
         msg = _(
             "Although UTF-8 is the default and most widely used standard "
             "encoding format, it is not the only encoding format "
-            "available.\nSome file metadata may still contain non-UTF-8 "
+            "available. Some file metadata may still contain non-UTF-8 "
             "character encodings resulting in the error \"'utf-8' codec "
-            "can't decode bytes...\".\nIf you know the encoding format "
+            "can't decode bytes...\". If you know the encoding format "
             "the file was written in, you can try specifying it here, "
             "e.g. ISO 8859-1, ISO 8859-16, etc."
         )
-        labencgen = wx.StaticText(tabFive, wx.ID_ANY, (msg))
-        sizeradv.Add(labencgen, 0, wx.ALL, 5)
-        sizerenc = wx.BoxSizer(wx.HORIZONTAL)
-        labenc = wx.StaticText(tabFive, wx.ID_ANY, _("Character encoding:"))
-        sizerenc.Add(labenc, 0, wx.LEFT | wx.TOP, 5)
+        labencgen = wx.StaticText(tab_adv, wx.ID_ANY, msg)
+        labencgen.Wrap(680)
+        sizer_adv.Add(labencgen, 0, wx.ALL | wx.EXPAND, 10)
+
+        row_enc = wx.BoxSizer(wx.HORIZONTAL)
+        labenc = wx.StaticText(tab_adv, wx.ID_ANY, _("Character encoding:"))
         self.txtctrl_charenc = wx.TextCtrl(
-            tabFive,
+            tab_adv,
             wx.ID_ANY,
             self.appdata["encoding"].strip(),
             size=(150, -1),
         )
-        sizerenc.Add(self.txtctrl_charenc, 0, wx.ALL, 5)
-        sizeradv.Add(sizerenc, 0, wx.LEFT, 5)
-        sizeradv.Add((0, 20))
-        msg = _("Default application directories")
-        labdirtitle = wx.StaticText(tabFive, wx.ID_ANY, msg)
-        sizeradv.Add(labdirtitle, 0, wx.ALL | wx.EXPAND, 5)
-        labconf = wx.StaticText(tabFive, wx.ID_ANY, _("Configuration directory"))
-        self.btn_conf = wx.Button(tabFive, wx.ID_ANY, "...", size=(35, -1), name="config dir")
-        self.txtctrl_conf = wx.TextCtrl(
-            tabFive,
-            wx.ID_ANY,
-            self.appdata["confdir"],
-            size=(500, -1),
-            style=wx.TE_READONLY,
-        )
-        griddefdirs = wx.FlexGridSizer(3, 3, 5, 0)
-        griddefdirs.Add(labconf, 0, wx.LEFT | wx.TOP, 5)
-        griddefdirs.Add(self.txtctrl_conf, 1, wx.RIGHT | wx.TOP | wx.LEFT | wx.EXPAND, 5)
-        griddefdirs.Add(self.btn_conf, 0, wx.RIGHT | wx.TOP, 5)
-        labcache = wx.StaticText(tabFive, wx.ID_ANY, _("Cache directory"))
-        self.btn_cache = wx.Button(tabFive, wx.ID_ANY, "...", size=(35, -1), name="cache dir")
-        self.txtctrl_cache = wx.TextCtrl(
-            tabFive,
-            wx.ID_ANY,
-            self.appdata["cachedir"],
-            size=(500, -1),
-            style=wx.TE_READONLY,
-        )
-        griddefdirs.Add(labcache, 0, wx.LEFT | wx.TOP, 5)
-        griddefdirs.Add(self.txtctrl_cache, 1, wx.RIGHT | wx.TOP | wx.LEFT | wx.EXPAND, 5)
-        griddefdirs.Add(self.btn_cache, 0, wx.RIGHT | wx.TOP, 5)
-        lablog = wx.StaticText(tabFive, wx.ID_ANY, _("Log directory"))
-        self.btn_log = wx.Button(tabFive, wx.ID_ANY, "...", size=(35, -1), name="log dir")
-        self.txtctrl_log = wx.TextCtrl(
-            tabFive,
-            wx.ID_ANY,
-            self.appdata["logdir"],
-            size=(500, -1),
-            style=wx.TE_READONLY,
-        )
-        griddefdirs.Add(lablog, 0, wx.LEFT | wx.TOP, 5)
-        griddefdirs.Add(self.txtctrl_log, 1, wx.RIGHT | wx.TOP | wx.LEFT | wx.EXPAND, 5)
-        griddefdirs.Add(self.btn_log, 0, wx.RIGHT | wx.TOP, 5)
-        sizeradv.Add(griddefdirs, 0, wx.LEFT | wx.EXPAND, 5)
-        tabFive.SetSizer(sizeradv)
-        notebook.AddPage(tabFive, _("Advanced"))
+        row_enc.Add(labenc, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 8)
+        row_enc.Add(self.txtctrl_charenc, 0, wx.ALIGN_CENTER_VERTICAL)
+        sizer_adv.Add(row_enc, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, 10)
 
-        # -----tab 6
-        tabSix = wx.Panel(notebook, wx.ID_ANY)
-        sizerLog = wx.BoxSizer(wx.VERTICAL)
-        sizerLog.Add((0, 10))
-        msglog = _(
-            "The following settings affect output messages and "
-            "the log messages during transcoding processes.\n"
-            "Be careful, by changing these settings some functions "
-            "of the application may not work correctly,\n"
-            "change only if you know what you are doing.\n"
+        sizer_adv.Add((0, 10))
+        labdirtitle = wx.StaticText(tab_adv, wx.ID_ANY, _("Default application directories"))
+        sizer_adv.Add(labdirtitle, 0, wx.ALL | wx.EXPAND, 10)
+
+        grid_dirs = wx.FlexGridSizer(3, 3, 8, 8)
+        grid_dirs.AddGrowableCol(1, 1)
+        self.txtctrl_conf, self.btn_conf = self._add_dir_row(
+            tab_adv,
+            grid_dirs,
+            _("Configuration directory"),
+            self.appdata["confdir"],
+            "config dir",
         )
-        labLog = wx.StaticText(tabSix, wx.ID_ANY, (msglog))
-        sizerLog.Add(labLog, 0, wx.ALL, 5)
-        msg = _("Set logging level flags used by FFmpeg")
+        self.txtctrl_cache, self.btn_cache = self._add_dir_row(
+            tab_adv,
+            grid_dirs,
+            _("Cache directory"),
+            self.appdata["cachedir"],
+            "cache dir",
+        )
+        self.txtctrl_log, self.btn_log = self._add_dir_row(
+            tab_adv,
+            grid_dirs,
+            _("Log directory"),
+            self.appdata["logdir"],
+            "log dir",
+        )
+        sizer_adv.Add(grid_dirs, 0, wx.LEFT | wx.RIGHT | wx.EXPAND, 10)
+        tab_adv.SetSizer(sizer_adv)
+        notebook.AddPage(tab_adv, _("Advanced"))
+
+        # ========================== TAB 6: FFmpeg logging levels ==========================
+        tab_log = wx.Panel(notebook, wx.ID_ANY)
+        sizer_log = wx.BoxSizer(wx.VERTICAL)
+        msglog = _(
+            "The following settings affect output messages and the log messages "
+            "during transcoding processes. Be careful, by changing these settings "
+            "some functions of the application may not work correctly, change only "
+            "if you know what you are doing."
+        )
+        labLog = wx.StaticText(tab_log, wx.ID_ANY, msglog)
+        labLog.Wrap(680)
+        sizer_log.Add(labLog, 0, wx.ALL | wx.EXPAND, 10)
+
         self.rdbFFmpeg = wx.RadioBox(
-            tabSix,
+            tab_log,
             wx.ID_ANY,
-            (msg),
+            _("Set logging level flags used by FFmpeg"),
             choices=SetUp.FFMPEG_LOGLEV,
             majorDimension=1,
             style=wx.RA_SPECIFY_COLS,
         )
-        sizerLog.Add(self.rdbFFmpeg, 0, wx.ALL | wx.EXPAND, 5)
-        msg = _("Set logging level flags used by FFplay")
+        sizer_log.Add(self.rdbFFmpeg, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM | wx.EXPAND, 10)
+
         self.rdbFFplay = wx.RadioBox(
-            tabSix,
+            tab_log,
             wx.ID_ANY,
-            (msg),
+            _("Set logging level flags used by FFplay"),
             choices=SetUp.FFPLAY_LOGLEV,
             majorDimension=1,
             style=wx.RA_SPECIFY_COLS,
         )
-        sizerLog.Add(self.rdbFFplay, 0, wx.ALL | wx.EXPAND, 5)
-        tabSix.SetSizer(sizerLog)
-        notebook.AddPage(tabSix, _("FFmpeg logging levels"))
+        sizer_log.Add(self.rdbFFplay, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM | wx.EXPAND, 10)
+        tab_log.SetSizer(sizer_log)
+        notebook.AddPage(tab_log, _("FFmpeg logging levels"))
 
-        # ----- confirm buttons section
-        grdBtn = wx.GridSizer(1, 2, 0, 0)
-        grdhelp = wx.GridSizer(1, 1, 0, 0)
-        btn_help = wx.Button(self, wx.ID_HELP, "")
-        grdhelp.Add(btn_help, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
-        grdBtn.Add(grdhelp)
-        grdexit = wx.BoxSizer(wx.HORIZONTAL)
-        btn_cancel = wx.Button(self, wx.ID_CANCEL, "")
-        grdexit.Add(btn_cancel, 0, wx.ALIGN_CENTER_VERTICAL)
-        btn_ok = wx.Button(self, wx.ID_OK, "")
-        grdexit.Add(btn_ok, 0, wx.LEFT | wx.ALIGN_CENTER_VERTICAL, 5)
-        grdBtn.Add(grdexit, flag=wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT, border=5)
-        sizer_base.Add(grdBtn, 0, wx.EXPAND)
+        # ========================== Bottom Action Buttons ==========================
+        btn_sizer = wx.BoxSizer(wx.HORIZONTAL)
+        btn_help = wx.Button(self, wx.ID_HELP)
+        btn_cancel = wx.Button(self, wx.ID_CANCEL)
+        btn_ok = wx.Button(self, wx.ID_OK)
+        btn_sizer.Add(btn_help, 0, wx.ALIGN_CENTER_VERTICAL)
+        btn_sizer.AddStretchSpacer(1)
+        btn_sizer.Add(btn_cancel, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 5)
+        btn_sizer.Add(btn_ok, 0, wx.ALIGN_CENTER_VERTICAL)
+        sizer_base.Add(btn_sizer, 0, wx.ALL | wx.EXPAND, 10)
 
-        # ----- Properties
-        if self.appdata["ostype"] == "Darwin":
-            lablang.SetFont(wx.Font(13, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labdirtitle.SetFont(wx.Font(13, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labexitopt.SetFont(wx.Font(13, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labendop.SetFont(wx.Font(13, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labendopdescr.SetFont(wx.Font(11, wx.SWISS, wx.NORMAL, wx.NORMAL))
-            labfile.SetFont(wx.Font(13, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labFFexec.SetFont(wx.Font(13, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labffdescr.SetFont(wx.Font(11, wx.SWISS, wx.NORMAL, wx.NORMAL))
-            labappe.SetFont(wx.Font(13, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labLog.SetFont(wx.Font(11, wx.SWISS, wx.NORMAL, wx.NORMAL))
-            labrem.SetFont(wx.Font(13, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labenctitle.SetFont(wx.Font(13, wx.SWISS, wx.NORMAL, wx.BOLD))
-            labencgen.SetFont(wx.Font(11, wx.SWISS, wx.NORMAL, wx.NORMAL))
-        else:
-            lablang.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labdirtitle.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labexitopt.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labendop.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labendopdescr.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL))
-            labfile.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labFFexec.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labffdescr.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL))
-            labappe.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labLog.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL))
-            labrem.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-            labenctitle.SetFont(wx.Font(10, wx.SWISS, wx.NORMAL, wx.BOLD))
-            labencgen.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL))
-
-        tip = _(
-            "Supported dynamic tokens:\n"
-            "  {datetime} - YYYYMMDD_HHMMSS\n"
-            "  {date} - YYYY-MM-DD\n"
-            "  {time} - HHMMSS\n"
-            "  {uuid} - 8-char unique ID\n"
-            "  {username} - current system user"
+        # ========================== Fonts & ToolTips ==========================
+        section_titles = (
+            lablang,
+            labdirtitle,
+            labexitopt,
+            labendop,
+            labfile,
+            labFFexec,
+            labappe,
+            labrem,
+            labenctitle,
         )
-        self.text_suffix.SetToolTip(tip)
-        tip = _("Type sudo password here, only for Unix-like operating systems, not for MS Windows")
-        self.txtctrl_sudo.SetToolTip(tip)
-        self.SetTitle(_("Preferences"))
+        for title_ctrl in section_titles:
+            set_widget_font(title_ctrl, bold=True, size_prop=(14, 12))
 
-        # ------ set sizer
-        self.SetMinSize((750, 550))
-        self.SetSizer(sizer_base)
-        sizer_base.Fit(self)
-        self.Layout()
+        descriptions = (labendopdescr, labffdescr, labLog, labencgen)
+        for desc_ctrl in descriptions:
+            set_widget_font(desc_ctrl, size_prop=(10, 8))
+
+        self.text_suffix.SetToolTip(
+            _(
+                "Supported dynamic tokens:\n"
+                "  {datetime} - YYYYMMDD_HHMMSS\n"
+                "  {date} - YYYY-MM-DD\n"
+                "  {time} - HHMMSS\n"
+                "  {uuid} - 8-char unique ID\n"
+                "  {username} - current system user"
+            )
+        )
+        self.txtctrl_sudo.SetToolTip(
+            _("Type sudo password here, only for Unix-like operating systems, not for MS Windows")
+        )
+
+        # ========================== Layout & Sizing ==========================
+        self.SetSizerAndFit(sizer_base)
+        self.SetMinSize((750, 560))
+        self.SetSize((750, 560))
 
         # ----------------------Binding (EVT)----------------------#
         self.Bind(wx.EVT_COMBOBOX, self.on_set_lang, self.cmbx_lang)
@@ -498,19 +452,44 @@ class SetUp(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.on_help, btn_help)
         self.Bind(wx.EVT_BUTTON, self.on_cancel, btn_cancel)
         self.Bind(wx.EVT_BUTTON, self.on_ok, btn_ok)
-        # --------------------------------------------#
 
         self.general_current_settings()
         self.ffmpeg_current_settings()
 
+    # ----------------------UI Builder Helpers----------------------#
+
+    def _add_exec_selector(self, parent, parent_sizer, label: str):
+        """Helper to create checkbox + TextCtrl + Change button on FFmpeg tab."""
+        chk = wx.CheckBox(parent, wx.ID_ANY, label)
+        txt = wx.TextCtrl(parent, wx.ID_ANY, "", style=wx.TE_READONLY)
+        btn = wx.Button(parent, wx.ID_ANY, _("Change"))
+
+        parent_sizer.Add(chk, 0, wx.TOP | wx.LEFT | wx.RIGHT, 10)
+        row = wx.BoxSizer(wx.HORIZONTAL)
+        row.Add(txt, 1, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 5)
+        row.Add(btn, 0, wx.ALIGN_CENTER_VERTICAL)
+        parent_sizer.Add(row, 0, wx.ALL | wx.EXPAND, 10)
+        return chk, txt, btn
+
+    def _add_dir_row(self, parent, grid_sizer, label: str, path_val: str, btn_name: str):
+        """Helper to add a directory row on Advanced tab."""
+        lbl = wx.StaticText(parent, wx.ID_ANY, label)
+        txt = wx.TextCtrl(parent, wx.ID_ANY, path_val, style=wx.TE_READONLY)
+        btn = wx.Button(parent, wx.ID_ANY, "...", size=(35, -1), name=btn_name)
+
+        grid_sizer.Add(lbl, 0, wx.ALIGN_CENTER_VERTICAL)
+        grid_sizer.Add(txt, 1, wx.EXPAND | wx.ALIGN_CENTER_VERTICAL)
+        grid_sizer.Add(btn, 0, wx.ALIGN_CENTER_VERTICAL)
+        return txt, btn
+
+    # ----------------------Settings Initialization----------------------#
+
     def general_current_settings(self):
         """
-        Performs the current settings for preferences dialog
+        Performs the current settings for preferences dialog.
         """
-        if self.appdata["locale_name"] in supLang:
-            lang = supLang[self.appdata["locale_name"]][1]
-        else:
-            lang = supLang["en_US"][1]
+        locale_key = self.appdata["locale_name"]
+        lang = supLang[locale_key][1] if locale_key in supLang else supLang["en_US"][1]
         self.cmbx_lang.SetValue(lang)
 
         self.cmbx_icons.SetValue(self.appdata["icon_color_theme"])
@@ -525,143 +504,115 @@ class SetUp(wx.Dialog):
         self.ckbx_turnoff.SetValue(self.appdata["shutdown"])
         self.txtctrl_sudo.SetValue(self.appdata.get("sudo_password", ""))
         if self.ckbx_turnoff.GetValue() and self.appdata["ostype"] != "Windows":
-            self.labsudo.Enable(), self.txtctrl_sudo.Enable()
+            self.labsudo.Enable()
+            self.txtctrl_sudo.Enable()
 
         if not self.settings["move_file_to_trash"]:
             self.txtctrl_trash.Disable()
             self.btn_trash.Disable()
 
-        if not self.appdata["outputdir_asinput"]:
-            self.ckbx_same_dest.SetValue(False)
-        else:
+        if self.appdata["outputdir_asinput"]:
             self.ckbx_same_dest.SetValue(True)
             self.btn_fsave.Disable()
             self.txtctrl_FFpath.Disable()
+        else:
+            self.ckbx_same_dest.SetValue(False)
 
         self.ckbx_always_suffix.SetValue(self.appdata["always_apply_suffix"])
-        if self.appdata["filesuffix"] != "":
+        if self.appdata["filesuffix"]:
             self.text_suffix.ChangeValue(self.appdata["filesuffix"])
         else:
             self.ckbx_always_suffix.SetValue(False)
             self.ckbx_always_suffix.Disable()
 
-    # --------------------------------------------------------------------#
-
     def ffmpeg_current_settings(self):
         """
         Performs the current settings for the FFmpeg tab in
-        the preferences dialog
+        the preferences dialog.
         """
-        for strs in range(self.rdbFFplay.GetCount()):
-            if self.appdata["ffplay_loglevel"].split()[1] in self.rdbFFplay.GetString(strs).split()[0]:
-                self.rdbFFplay.SetSelection(strs)
+        ffplay_lvl = self.appdata["ffplay_loglevel"].split()[1]
+        for idx in range(self.rdbFFplay.GetCount()):
+            if ffplay_lvl in self.rdbFFplay.GetString(idx).split()[0]:
+                self.rdbFFplay.SetSelection(idx)
+                break
 
-        for strs in range(self.rdbFFmpeg.GetCount()):
-            if self.appdata["ffmpeg_loglev"].split()[1] in self.rdbFFmpeg.GetString(strs).split()[0]:
-                self.rdbFFmpeg.SetSelection(strs)
+        ffmpeg_lvl = self.appdata["ffmpeg_loglev"].split()[1]
+        for idx in range(self.rdbFFmpeg.GetCount()):
+            if ffmpeg_lvl in self.rdbFFmpeg.GetString(idx).split()[0]:
+                self.rdbFFmpeg.SetSelection(idx)
+                break
 
-        if not self.appdata["ffmpeg_islocal"]:
-            self.btn_ffmpeg.Disable()
-            self.txtctrl_ffmpeg.Disable()
-            self.txtctrl_ffmpeg.AppendText(self.appdata["ffmpeg_cmd"])
-            self.ckbx_exeFFmpeg.SetValue(False)
-        else:
-            self.txtctrl_ffmpeg.AppendText(self.appdata["ffmpeg_cmd"])
-            self.ckbx_exeFFmpeg.SetValue(True)
+        exec_configs = (
+            ("ffmpeg_islocal", "ffmpeg_cmd", self.ckbx_exeFFmpeg, self.txtctrl_ffmpeg, self.btn_ffmpeg),
+            ("ffprobe_islocal", "ffprobe_cmd", self.ckbx_exeFFprobe, self.txtctrl_ffprobe, self.btn_ffprobe),
+            ("ffplay_islocal", "ffplay_cmd", self.ckbx_exeFFplay, self.txtctrl_ffplay, self.btn_ffplay),
+        )
+        for islocal_key, cmd_key, chk, txt, btn in exec_configs:
+            is_local = bool(self.appdata[islocal_key])
+            chk.SetValue(is_local)
+            txt.SetValue(self.appdata[cmd_key])
+            txt.Enable(is_local)
+            btn.Enable(is_local)
 
-        if not self.appdata["ffprobe_islocal"]:
-            self.btn_ffprobe.Disable()
-            self.txtctrl_ffprobe.Disable()
-            self.txtctrl_ffprobe.AppendText(self.appdata["ffprobe_cmd"])
-            self.ckbx_exeFFprobe.SetValue(False)
-        else:
-            self.txtctrl_ffprobe.AppendText(self.appdata["ffprobe_cmd"])
-            self.ckbx_exeFFprobe.SetValue(True)
-
-        if not self.appdata["ffplay_islocal"]:
-            self.btn_ffplay.Disable()
-            self.txtctrl_ffplay.Disable()
-            self.txtctrl_ffplay.AppendText(self.appdata["ffplay_cmd"])
-            self.ckbx_exeFFplay.SetValue(False)
-        else:
-            self.txtctrl_ffplay.AppendText(self.appdata["ffplay_cmd"])
-            self.ckbx_exeFFplay.SetValue(True)
-
-    # --------------------------------------------------------------------#
+    # ----------------------Event Handlers----------------------#
 
     def opendir(self, event):
         """
-        Open the configuration folder with file manager
+        Open the configuration folder with file manager.
         """
-        name = event.GetEventObject().GetName()
-        if name == "config dir":
-            io_tools.openpath(self.appdata["confdir"])
-        elif name == "log dir":
-            io_tools.openpath(self.appdata["logdir"])
-        elif name == "cache dir":
-            io_tools.openpath(self.appdata["cachedir"])
-
-    # -------------------------------------------------------------------#
+        dir_map = {
+            "config dir": self.appdata["confdir"],
+            "log dir": self.appdata["logdir"],
+            "cache dir": self.appdata["cachedir"],
+        }
+        target_dir = dir_map.get(event.GetEventObject().GetName())
+        if target_dir:
+            io_tools.openpath(target_dir)
 
     def on_set_lang(self, event):
         """
-        Set up the application language
+        Set up the application language.
         """
-        lang = "Default"
-        for key, val in supLang.items():
-            if val[1] == self.cmbx_lang.GetValue():
-                lang = key
+        selected = self.cmbx_lang.GetValue()
+        lang = next((key for key, val in supLang.items() if val[1] == selected), "Default")
         self.settings["locale_name"] = lang
-
-    # --------------------------------------------------------------------#
 
     def on_outputdir(self, event):
         """
         Set up a custom directory path for exporting files.
         """
-        dlg = wx.DirDialog(
+        with wx.DirDialog(
             self,
             _("Choose Destination"),
             self.appdata["outputdir"],
             wx.DD_DEFAULT_STYLE,
-        )
-        if dlg.ShowModal() == wx.ID_OK:
-            self.txtctrl_FFpath.Clear()
-            getpath = self.appdata["getpath"](dlg.GetPath())
-            self.txtctrl_FFpath.AppendText(getpath)
-            self.settings["outputdir"] = getpath
-            dlg.Destroy()
-
-    # --------------------------------------------------------------------#
+        ) as dlg:
+            if dlg.ShowModal() == wx.ID_OK:
+                getpath = self.appdata["getpath"](dlg.GetPath())
+                self.txtctrl_FFpath.SetValue(getpath)
+                self.settings["outputdir"] = getpath
 
     def same_dir_dest(self, event):
         """
-        Save the output files in the same source folder
+        Save the output files in the same source folder.
         """
-        if self.ckbx_same_dest.IsChecked():
-            self.btn_fsave.Disable()
-            self.txtctrl_FFpath.Disable()
-            self.settings["outputdir_asinput"] = True
-        else:
-            self.btn_fsave.Enable()
-            self.txtctrl_FFpath.Enable()
-            self.settings["outputdir_asinput"] = False
+        same_dest = self.ckbx_same_dest.IsChecked()
+        self.btn_fsave.Enable(not same_dest)
+        self.txtctrl_FFpath.Enable(not same_dest)
+        self.settings["outputdir_asinput"] = same_dest
 
-    # --------------------------------------------------------------------#
     def on_always_suffix(self, event):
         """
         Set whether the suffix should always be applied.
         """
         self.settings["always_apply_suffix"] = self.ckbx_always_suffix.GetValue()
 
-    # --------------------------------------------------------------------#
-
     def on_set_suffix(self, event):
         """
         Reset warning background color on typing and enable/disable
         the 'always apply suffix' checkbox based on text presence.
         """
-        if self.text_suffix.GetBackgroundColour() == (152, 131, 19, 255):
+        if self.text_suffix.GetBackgroundColour() == wx.Colour("#988313"):
             self.text_suffix.SetBackgroundColour(wx.NullColour)
 
         has_suffix = bool(self.text_suffix.GetValue().strip())
@@ -670,8 +621,6 @@ class SetUp(wx.Dialog):
         if not has_suffix:
             self.ckbx_always_suffix.SetValue(False)
             self.settings["always_apply_suffix"] = False
-
-    # --------------------------------------------------------------------#
 
     def validate_suffix_tokens(self):
         """
@@ -715,298 +664,210 @@ class SetUp(wx.Dialog):
         self.settings["filesuffix"] = suffix
         return True
 
-    # --------------------------------------------------------------------#
-
     def on_file_to_trash(self, event):
         """
-        enable/disable "Move file to trash" after successful encoding
+        Enable/disable "Move file to trash" after successful encoding.
         """
-        if self.ckbx_trash.IsChecked():
-            self.settings["move_file_to_trash"] = True
-            self.settings["trashdir_loc"] = self.appdata["trashdir_default"]
-            self.txtctrl_trash.Enable()
-            self.btn_trash.Enable()
-            if not os.path.exists(self.appdata["trashdir_default"]):
-                os.mkdir(self.appdata["trashdir_default"], mode=0o777)
-        else:
-            self.txtctrl_trash.Clear()
-            self.txtctrl_trash.AppendText(self.appdata["trashdir_default"])
-            self.txtctrl_trash.Disable()
-            self.btn_trash.Disable()
-            self.settings["move_file_to_trash"] = False
-            self.settings["trashdir_loc"] = self.appdata["trashdir_default"]
+        to_trash = self.ckbx_trash.IsChecked()
+        self.settings["move_file_to_trash"] = to_trash
+        self.settings["trashdir_loc"] = self.appdata["trashdir_default"]
+        self.txtctrl_trash.Enable(to_trash)
+        self.btn_trash.Enable(to_trash)
 
-    # --------------------------------------------------------------------#
+        if to_trash:
+            os.makedirs(self.appdata["trashdir_default"], mode=0o777, exist_ok=True)
+        else:
+            self.txtctrl_trash.SetValue(self.appdata["trashdir_default"])
 
     def on_browse_trash(self, event):
         """
         Browse to set a trash folder.
         """
-        dlg = wx.DirDialog(
+        with wx.DirDialog(
             self,
             _("Choose Destination"),
             self.appdata["trashdir_loc"],
             wx.DD_DEFAULT_STYLE,
-        )
-
-        if dlg.ShowModal() == wx.ID_OK:
-            self.txtctrl_trash.Clear()
-            newtrash = self.appdata["getpath"](dlg.GetPath())
-            self.txtctrl_trash.AppendText(newtrash)
-            self.settings["trashdir_loc"] = newtrash
-            if not os.path.exists(newtrash):
-                os.makedirs(newtrash, mode=0o777)
-            dlg.Destroy()
-
-    # --------------------------------------------------------------------#
+        ) as dlg:
+            if dlg.ShowModal() == wx.ID_OK:
+                newtrash = self.appdata["getpath"](dlg.GetPath())
+                self.txtctrl_trash.SetValue(newtrash)
+                self.settings["trashdir_loc"] = newtrash
+                os.makedirs(newtrash, mode=0o777, exist_ok=True)
 
     def logging_ffplay(self, event):
         """
-        specifies loglevel type for ffplay.
+        Specifies loglevel type for ffplay.
         """
         strn = self.rdbFFplay.GetStringSelection().split()[0]
         self.settings["ffplay_loglevel"] = f"-loglevel {strn}"
 
-    # --------------------------------------------------------------------#
-
     def logging_ffmpeg(self, event):
         """
-        specifies loglevel type for ffmpeg
+        Specifies loglevel type for ffmpeg.
         """
         strn = self.rdbFFmpeg.GetStringSelection().split()[0]
         self.settings["ffmpeg_loglev"] = f"-loglevel {strn}"
 
-    # --------------------------------------------------------------------#
+    # ----------------------FFmpeg Binaries Handlers----------------------#
+
+    def _toggle_custom_exec(self, chk, btn, txt, binary_name: str, islocal_key: str, cmd_key: str):
+        """Shared logic to enable/disable custom FFmpeg/FFprobe/FFplay binary."""
+        is_checked = chk.IsChecked()
+        btn.Enable(is_checked)
+        txt.Enable(is_checked)
+        self.settings[islocal_key] = is_checked
+
+        if not is_checked:
+            status = detect_binaries(binary_name, self.appdata["FFMPEG_DIR"])
+            if status[0] == "not installed":
+                txt.SetValue("Not found")
+                self.settings[cmd_key] = ""
+            else:
+                getpath = self.appdata["getpath"](status[1])
+                txt.SetValue(getpath)
+                self.settings[cmd_key] = getpath
+
+    def _browse_exec_path(self, txt, binary_name: str, cmd_key: str):
+        """Shared file dialog to pick a custom FFmpeg/FFprobe/FFplay binary."""
+        wildcard = f"{binary_name} binary (*{binary_name})|*{binary_name}|All files (*.*)|*.*"
+        with wx.FileDialog(
+            self,
+            _("{} location").format(binary_name),
+            "",
+            "",
+            wildcard,
+            wx.FD_OPEN | wx.FD_FILE_MUST_EXIST,
+        ) as fdlg:
+            if fdlg.ShowModal() == wx.ID_OK and os.path.basename(fdlg.GetPath()) == binary_name:
+                getpath = self.appdata["getpath"](fdlg.GetPath())
+                txt.SetValue(getpath)
+                self.settings[cmd_key] = getpath
 
     def exeFFmpeg(self, event):
-        """Enable or disable ffmpeg local binary"""
-        if self.ckbx_exeFFmpeg.IsChecked():
-            self.btn_ffmpeg.Enable()
-            self.txtctrl_ffmpeg.Enable()
-            self.settings["ffmpeg_islocal"] = True
-        else:
-            self.btn_ffmpeg.Disable()
-            self.txtctrl_ffmpeg.Disable()
-            self.settings["ffmpeg_islocal"] = False
-
-            status = detect_binaries(self.ffmpeg, self.appdata["FFMPEG_DIR"])
-            if status[0] == "not installed":
-                self.txtctrl_ffmpeg.Clear()
-                self.txtctrl_ffmpeg.write("Not found")
-                self.settings["ffmpeg_cmd"] = ""
-            else:
-                self.txtctrl_ffmpeg.Clear()
-                getpath = self.appdata["getpath"](status[1])
-                self.txtctrl_ffmpeg.write(getpath)
-                self.settings["ffmpeg_cmd"] = getpath
-
-    # --------------------------------------------------------------------#
+        """Enable or disable ffmpeg local binary."""
+        self._toggle_custom_exec(
+            self.ckbx_exeFFmpeg,
+            self.btn_ffmpeg,
+            self.txtctrl_ffmpeg,
+            self.ffmpeg,
+            "ffmpeg_islocal",
+            "ffmpeg_cmd",
+        )
 
     def open_path_ffmpeg(self, event):
-        """Indicates a new ffmpeg path-name"""
-        with wx.FileDialog(
-            self,
-            _("{} location").format(self.ffmpeg),
-            "",
-            "",
-            f"ffmpeg binary (*{self.ffmpeg})|*{self.ffmpeg}| All files (*.*)|*.*",
-            wx.FD_OPEN | wx.FD_FILE_MUST_EXIST,
-        ) as fdlg:
-            if fdlg.ShowModal() == wx.ID_OK and os.path.basename(fdlg.GetPath()) == self.ffmpeg:
-                self.txtctrl_ffmpeg.Clear()
-                getpath = self.appdata["getpath"](fdlg.GetPath())
-                self.txtctrl_ffmpeg.write(getpath)
-                self.settings["ffmpeg_cmd"] = getpath
-
-    # --------------------------------------------------------------------#
+        """Indicates a new ffmpeg path-name."""
+        self._browse_exec_path(self.txtctrl_ffmpeg, self.ffmpeg, "ffmpeg_cmd")
 
     def exeFFprobe(self, event):
-        """Enable or disable ffprobe local binary"""
-        if self.ckbx_exeFFprobe.IsChecked():
-            self.btn_ffprobe.Enable()
-            self.txtctrl_ffprobe.Enable()
-            self.settings["ffprobe_islocal"] = True
-
-        else:
-            self.btn_ffprobe.Disable()
-            self.txtctrl_ffprobe.Disable()
-            self.settings["ffprobe_islocal"] = False
-
-            status = detect_binaries(self.ffprobe, self.appdata["FFMPEG_DIR"])
-            if status[0] == "not installed":
-                self.txtctrl_ffprobe.Clear()
-                self.txtctrl_ffprobe.write("Not found")
-                self.settings["ffprobe_cmd"] = ""
-            else:
-                self.txtctrl_ffprobe.Clear()
-                getpath = self.appdata["getpath"](status[1])
-                self.txtctrl_ffprobe.write(getpath)
-                self.settings["ffprobe_cmd"] = getpath
-
-    # --------------------------------------------------------------------#
+        """Enable or disable ffprobe local binary."""
+        self._toggle_custom_exec(
+            self.ckbx_exeFFprobe,
+            self.btn_ffprobe,
+            self.txtctrl_ffprobe,
+            self.ffprobe,
+            "ffprobe_islocal",
+            "ffprobe_cmd",
+        )
 
     def open_path_ffprobe(self, event):
-        """Indicates a new ffprobe path-name"""
-        with wx.FileDialog(
-            self,
-            _("{} location").format(self.ffprobe),
-            "",
-            "",
-            f"ffprobe binary (*{self.ffprobe})|*{self.ffprobe}| All files (*.*)|*.*",
-            wx.FD_OPEN | wx.FD_FILE_MUST_EXIST,
-        ) as fdlg:
-            if fdlg.ShowModal() == wx.ID_OK and os.path.basename(fdlg.GetPath()) == self.ffprobe:
-                self.txtctrl_ffprobe.Clear()
-                getpath = self.appdata["getpath"](fdlg.GetPath())
-                self.txtctrl_ffprobe.write(getpath)
-                self.settings["ffprobe_cmd"] = getpath
-
-    # --------------------------------------------------------------------#
+        """Indicates a new ffprobe path-name."""
+        self._browse_exec_path(self.txtctrl_ffprobe, self.ffprobe, "ffprobe_cmd")
 
     def exeFFplay(self, event):
-        """Enable or disable ffplay local binary"""
-        if self.ckbx_exeFFplay.IsChecked():
-            self.btn_ffplay.Enable()
-            self.txtctrl_ffplay.Enable()
-            self.settings["ffplay_islocal"] = True
-
-        else:
-            self.btn_ffplay.Disable()
-            self.txtctrl_ffplay.Disable()
-            self.settings["ffplay_islocal"] = False
-
-            status = detect_binaries(self.ffplay, self.appdata["FFMPEG_DIR"])
-            if status[0] == "not installed":
-                self.txtctrl_ffplay.Clear()
-                self.txtctrl_ffplay.write("Not found")
-                self.settings["ffplay_cmd"] = ""
-            else:
-                self.txtctrl_ffplay.Clear()
-                getpath = self.appdata["getpath"](status[1])
-                self.txtctrl_ffplay.write(getpath)
-                self.settings["ffplay_cmd"] = getpath
-
-    # --------------------------------------------------------------------#
+        """Enable or disable ffplay local binary."""
+        self._toggle_custom_exec(
+            self.ckbx_exeFFplay,
+            self.btn_ffplay,
+            self.txtctrl_ffplay,
+            self.ffplay,
+            "ffplay_islocal",
+            "ffplay_cmd",
+        )
 
     def open_path_ffplay(self, event):
-        """Indicates a new ffplay path-name"""
-        with wx.FileDialog(
-            self,
-            _("{} location").format(self.ffplay),
-            "",
-            "",
-            f"ffplay binary (*{self.ffplay})|*{self.ffplay}| All files (*.*)|*.*",
-            wx.FD_OPEN | wx.FD_FILE_MUST_EXIST,
-        ) as fdlg:
-            if fdlg.ShowModal() == wx.ID_OK and os.path.basename(fdlg.GetPath()) == self.ffplay:
-                self.txtctrl_ffplay.Clear()
-                getpath = self.appdata["getpath"](fdlg.GetPath())
-                self.txtctrl_ffplay.write(getpath)
-                self.settings["ffplay_cmd"] = getpath
+        """Indicates a new ffplay path-name."""
+        self._browse_exec_path(self.txtctrl_ffplay, self.ffplay, "ffplay_cmd")
 
-    # ---------------------------------------------------------------------#
+    # ----------------------Appearance & Exit Handlers----------------------#
 
     def on_Iconthemes(self, event):
         """
-        Set themes of icons
+        Set themes of icons.
         """
         self.settings["icon_color_theme"] = self.cmbx_icons.GetStringSelection()
 
-    # --------------------------------------------------------------------#
-
     def on_toolbarSize(self, event):
         """
-        Set the size of the toolbar buttons and the size of its icons
+        Set the size of the toolbar buttons and the size of its icons.
         """
-        size = self.cmbx_iconsSize.GetStringSelection()
-        self.settings["toolbarsize"] = size
-
-    # --------------------------------------------------------------------#
+        self.settings["toolbarsize"] = int(self.cmbx_iconsSize.GetStringSelection())
 
     def on_toolbarPos(self, event):
         """
-        Set toolbar position on main frame
+        Set toolbar position on main frame.
         """
         self.settings["toolbarpos"] = self.rdbTBpref.GetSelection()
 
-    # --------------------------------------------------------------------#
-
     def on_exit_after(self, event):
         """
-        Exit the app At the end of the operations
+        Exit the app at the end of the operations.
         """
         if self.ckbx_exitapp.GetValue() and self.ckbx_turnoff.IsChecked():
             self.ckbx_turnoff.SetValue(False)
             self.on_shutdown_after(None)
 
-    # --------------------------------------------------------------------#
-
     def on_shutdown_after(self, event):
         """
-        At the end of the processes operations
+        At the end of the processes operations.
         """
         if self.ckbx_turnoff.GetValue():
             if self.ckbx_exitapp.IsChecked():
                 self.ckbx_exitapp.SetValue(False)
             if self.appdata["ostype"] != "Windows":
-                self.txtctrl_sudo.Enable(), self.labsudo.Enable()
+                self.txtctrl_sudo.Enable()
+                self.labsudo.Enable()
         else:
-            self.txtctrl_sudo.SetValue(""), self.txtctrl_sudo.Disable()
+            self.txtctrl_sudo.SetValue("")
+            self.txtctrl_sudo.Disable()
             self.labsudo.Disable()
-
-    # --------------------------------------------------------------------#
 
     def exit_warn(self, event):
         """
-        Enable or disable the warning message before
-        exiting the program
+        Enable or disable the warning message before exiting the program.
         """
         self.settings["warnexiting"] = self.ckbx_exitconfirm.GetValue()
 
-    # --------------------------------------------------------------------#
-
     def clear_Cache(self, event):
         """
-        if checked, set to clear cached data on exit
+        If checked, set to clear cached data on exit.
         """
         self.settings["clearcache"] = self.ckbx_cacheclr.GetValue()
 
-    # --------------------------------------------------------------------#
-
     def clear_logs(self, event):
         """
-        if checked, set to clear all log files on exit
+        If checked, set to clear all log files on exit.
         """
         self.settings["clearlogfiles"] = self.ckbx_logclr.GetValue()
 
-    # --------------------------------------------------------------------#
-
     def on_char_encoding(self, event):
         """
-        TextCtrl event to set character encoding
+        TextCtrl event to set character encoding.
         """
         self.settings["encoding"] = self.txtctrl_charenc.GetValue().strip()
-
-    # --------------------------------------------------------------------#
 
     def on_help(self, event):
         """
         Open default web browser via Python Web-browser controller.
-        see <https://docs.python.org/3.8/library/webbrowser.html>
         """
         page = "https://jeanslack.github.io/Videomass/User-guide/Startup_and_Setup_en.pdf"
-
         webbrowser.open(page)
-
-    # --------------------------------------------------------------------#
 
     def on_cancel(self, event):
         """
-        Close event
+        Close event.
         """
         event.Skip()
-
-    # --------------------------------------------------------------------#
 
     def on_ok(self, event):
         """
@@ -1018,10 +879,11 @@ class SetUp(wx.Dialog):
 
         if not self.settings["trashdir_loc"].strip():
             self.settings["trashdir_loc"] = self.appdata["trashdir_default"]
+
         self.retcode = (
             self.settings["locale_name"] == self.appdata["locale_name"],
             self.settings["icon_color_theme"] == self.appdata["icon_color_theme"],
-            self.settings["toolbarsize"] == self.appdata["toolbarsize"],
+            str(self.settings["toolbarsize"]) == str(self.appdata["toolbarsize"]),
             self.settings["toolbarpos"] == self.appdata["toolbarpos"],
         )
         self.confmanager.write_options(**self.settings)
@@ -1032,11 +894,9 @@ class SetUp(wx.Dialog):
         self.appdata["sudo_password"] = self.txtctrl_sudo.GetValue()
         event.Skip()
 
-    # --------------------------------------------------------------------#
-
     def getvalue(self):
         """
-        This method return values via the getvalue() interface
-        from the caller. See the caller for more info and usage.
+        This method returns values via the getvalue() interface
+        from the caller.
         """
         return self.retcode

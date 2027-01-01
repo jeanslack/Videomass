@@ -7,9 +7,8 @@ License: GPL3
 Change Log:
 
 +------------------------------------+
-Wed, 23 December 2026 v6.1.41
+Fri, 01 Jan 2026 v6.1.50
 
-  * Fixed insane line length in translation files #472 issue #471
   * Removed any arbitrary strings marked as "fuzzy" in all `*.po` files #472
   * Fixed the `update_po-files_babel.sh` file to optionally remove lines
     marked as "fuzzy."
@@ -19,6 +18,17 @@ Wed, 23 December 2026 v6.1.41
   * Fixed button label overlapping on icons in the Home panel when using
     languages with long strings (such as Russian/German on Linux/GTK). #473
   * Centered the Home panel main section vertically. #473
+  * Russian (ru_RU) translation updated, thanks to chourS #474
+  * Fixed `Back` button on toolbar using `Audio CUE Splitter` panel #474.
+  * Fixed the text displayed in the `Audio CD Info` dialog box for better
+    readability. #474
+  * Increased the font size for text displayed in Preset Manager text boxes to
+    10 pixels (from 8 pixels). #474
+  * The settings values of the `Audio Cue Splitter` panel are saved on
+    configuration file when the app is closed. #474
+  * Fixed all characters hardcoded to a more modernize set family. #474
+  * Removed wx.GetApp from class attributes. #474
+  * Removed translation strings from class attributes. #474
 +------------------------------------+
 Mon, 21 December 2026 v6.1.40
 

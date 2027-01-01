@@ -4,10 +4,10 @@ Name: ffmpeg_formats.py
 Purpose: Show the available formats on the FFmpeg
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Feb.13.2023
-Code checker: flake8, pylint, ruff
+Rev: Dec.30.2026
+Code checker: ruff
 
 This file is part of Videomass.
 
@@ -36,21 +36,16 @@ class FFmpegFormats(wx.Dialog):
 
     """
 
-    def __init__(self, dict_formats, OS):
+    def __init__(self, dict_formats):
         """
-        with 'None' not depend from parent:
-        wx.Dialog.__init__(self, None, style=wx.DEFAULT_DIALOG_STYLE)
-
-        With parent, -1:
-        wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE)
-        if close videomass also close parent window:
-
+        Closing videomass also close parents window
         """
         get = wx.GetApp()  # get data from bootstrap
         vidicon = get.iconset["videomass"]
-        wx.Dialog.__init__(
-            self,
+        super().__init__(
             None,
+            wx.ID_ANY,
+            title=_("FFmpeg file formats"),
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER | wx.DIALOG_NO_PARENT,
         )
         # add panel
@@ -62,120 +57,75 @@ class FFmpegFormats(wx.Dialog):
         sizer_base = wx.BoxSizer(wx.VERTICAL)
         notebook = wx.Notebook(self.panel, wx.ID_ANY)
         sizer_base.Add(notebook, 1, wx.ALL | wx.EXPAND, 5)
-        # ----- nb1
-        notebook_pane_1 = wx.Panel(notebook, wx.ID_ANY)
-        dmx = wx.ListCtrl(
-            notebook_pane_1,
-            wx.ID_ANY,
-            style=wx.LC_REPORT | wx.SUNKEN_BORDER,
+
+        flag_tabs = (
+            ("demux", _("Demuxing only")),
+            ("mux", _("Muxing only")),
+            ("demux/mux", _("Demuxing/Muxing support")),
         )
-        sizer_tab1 = wx.BoxSizer(wx.VERTICAL)
-        sizer_tab1.Add(dmx, 1, wx.ALL | wx.EXPAND, 5)
-        notebook_pane_1.SetSizer(sizer_tab1)
-        notebook.AddPage(notebook_pane_1, (_("Demuxing only")))
-        # ----- nb2
-        notebook_pane_2 = wx.Panel(notebook, wx.ID_ANY)
-        mx = wx.ListCtrl(
-            notebook_pane_2,
-            wx.ID_ANY,
-            style=wx.LC_REPORT | wx.SUNKEN_BORDER,
+        col_fmt = _("supported formats")
+        col_desc = _("description")
+        lists = {}
+
+        for key, title_tab in flag_tabs:
+            nb_panel = wx.Panel(notebook, wx.ID_ANY)
+            lctrl = wx.ListCtrl(
+                nb_panel,
+                wx.ID_ANY,
+                style=wx.LC_REPORT | wx.BORDER_THEME,
+            )
+            lctrl.InsertColumn(0, col_fmt, width=180)
+            lctrl.InsertColumn(1, col_desc, width=450)
+
+            sizer_tab = wx.BoxSizer(wx.VERTICAL)
+            sizer_tab.Add(lctrl, 1, wx.ALL | wx.EXPAND, 5)
+            nb_panel.SetSizer(sizer_tab)
+            notebook.AddPage(nb_panel, title_tab)
+            lists[key] = lctrl
+
+        dmx, mx, dmx_mx = (
+            lists["demux"],
+            lists["mux"],
+            lists["demux/mux"],
         )
-        sizer_tab2 = wx.BoxSizer(wx.VERTICAL)
-        sizer_tab2.Add(mx, 1, wx.ALL | wx.EXPAND, 5)
-        notebook_pane_2.SetSizer(sizer_tab2)
-        notebook.AddPage(notebook_pane_2, (_("Muxing only")))
-        # ----- nb3
-        notebook_pane_3 = wx.Panel(notebook, wx.ID_ANY)
-        dmx_mx = wx.ListCtrl(
-            notebook_pane_3,
-            wx.ID_ANY,
-            style=wx.LC_REPORT | wx.SUNKEN_BORDER,
-        )
-        sizer_tab3 = wx.BoxSizer(wx.VERTICAL)
-        sizer_tab3.Add(dmx_mx, 1, wx.ALL | wx.EXPAND, 5)
-        notebook_pane_3.SetSizer(sizer_tab3)
-        notebook.AddPage(notebook_pane_3, (_("Demuxing/Muxing support")))
 
         # ----- btns
         button_close = wx.Button(self.panel, wx.ID_CLOSE, "")
         grid_buttons = wx.GridSizer(1, 1, 0, 0)
-        grid_buttons.Add(button_close, 1, wx.ALL, 5)
-        sizer_base.Add(grid_buttons, flag=wx.ALIGN_RIGHT | wx.RIGHT, border=0)
+        grid_buttons.Add(button_close, 0, wx.ALL, 5)
+        sizer_base.Add(grid_buttons, flag=wx.ALIGN_RIGHT)
 
         icon = wx.Icon()
         icon.CopyFromBitmap(wx.Bitmap(vidicon, wx.BITMAP_TYPE_ANY))
         self.SetIcon(icon)
-        self.SetTitle(_("FFmpeg file formats"))
-        self.SetMinSize((500, 400))
-        dmx.SetMinSize((500, 400))
+        self.SetMinSize((680, 450))
+        dmx.SetMinSize((650, 350))
+
         self.panel.SetSizer(sizer_base)
-        sizer_base.Fit(self)
+        dlg_sizer = wx.BoxSizer(wx.VERTICAL)
+        dlg_sizer.Add(self.panel, 1, wx.EXPAND)
+        self.SetSizer(dlg_sizer)
+        dlg_sizer.Fit(self)
         self.Layout()
-        # ----------------------Properties----------------------#
-        dmx.InsertColumn(0, _("supported formats"), width=180)
-        dmx.InsertColumn(1, _("description"), width=450)
-        # mx.SetMinSize((500, 400))
-        mx.InsertColumn(0, _("supported formats"), width=180)
-        mx.InsertColumn(1, _("description"), width=450)
-        # dmx_mx.SetMinSize((500, 400))
-        dmx_mx.InsertColumn(0, _("supported formats"), width=180)
-        dmx_mx.InsertColumn(1, _("description"), width=450)
 
-        if OS == "Darwin":
-            dmx.SetFont(wx.Font(12, wx.MODERN, wx.NORMAL, wx.NORMAL))
-            mx.SetFont(wx.Font(12, wx.MODERN, wx.NORMAL, wx.NORMAL))
-            dmx_mx.SetFont(wx.Font(12, wx.MODERN, wx.NORMAL, wx.NORMAL))
-        else:
-            dmx.SetFont(wx.Font(9, wx.MODERN, wx.NORMAL, wx.NORMAL))
-            mx.SetFont(wx.Font(9, wx.MODERN, wx.NORMAL, wx.NORMAL))
-            dmx_mx.SetFont(wx.Font(9, wx.MODERN, wx.NORMAL, wx.NORMAL))
+        # populate listctrls output:
+        formats_map = (
+            (dmx, dict_formats.get("Demuxing Supported")),
+            (mx, dict_formats.get("Muxing Supported")),
+            (dmx_mx, dict_formats.get("Mux/Demux Supported")),
+        )
 
-        # delete previous append:
-        dmx.DeleteAllItems()
-        mx.DeleteAllItems()
-        dmx_mx.DeleteAllItems()
-
-        # populate dmx listctrl output:
-        index = 0
-        ds = dict_formats["Demuxing Supported"]
-        if ds:
-            for a in ds:
-                s = " ".join(a.split()).split(None, 1)
-                if len(s) == 1:
-                    key, value = s[0], ""
-                else:
-                    key, value = s[0], s[1]
-                dmx.InsertItem(index, key)
-                dmx.SetItem(index, 1, value)
-                index = 0
-
-        # populate mx listctrl output:
-        index = 0
-        ms = dict_formats["Muxing Supported"]
-        if ms:
-            for a in ms:
-                s = " ".join(a.split()).split(None, 1)
-                if len(s) == 1:
-                    key, value = s[0], ""
-                else:
-                    key, value = s[0], s[1]
-                mx.InsertItem(index, key)
-                mx.SetItem(index, 1, value)
-                index = 0
-
-        # populate dmx_mx listctrl output:
-        index = 0
-        mds = dict_formats["Mux/Demux Supported"]
-        if mds:
-            for a in mds:
-                s = " ".join(a.split()).split(None, 1)
-                if len(s) == 1:
-                    key, value = s[0], ""
-                else:
-                    key, value = s[0], s[1]
-                dmx_mx.InsertItem(index, key)
-                dmx_mx.SetItem(index, 1, value)
-                index = 0
+        for lctrl, items in formats_map:
+            if not items:
+                continue
+            for idx, line in enumerate(items):
+                parts = line.split(None, 1)
+                if not parts:
+                    continue
+                key = parts[0]
+                value = parts[1] if len(parts) > 1 else ""
+                lctrl.InsertItem(idx, key)
+                lctrl.SetItem(idx, 1, value)
 
         # ----------------------Binding (EVT)----------------------#
         self.Bind(wx.EVT_BUTTON, self.on_close, button_close)

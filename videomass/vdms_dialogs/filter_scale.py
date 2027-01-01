@@ -4,7 +4,7 @@ Name: filter_scale.py
 Purpose: Show dialog to get scale data based on FFmpeg syntax
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Nov.13.2026
 Code checker: flake8, pylint, ruff
@@ -39,30 +39,28 @@ from videomass.vdms_utils.utils import (
     split_args,
     time_to_integer,
 )
-from videomass.vdms_utils.widget_utils import NormalTransientPopup
+from videomass.vdms_utils.widget_utils import NormalTransientPopup, set_widget_font
 
 
 class Scale(wx.Dialog):
     """
     A dialog tool to get scale, setdar and setsar video filters
     data based on FFmpeg syntax.
-
     """
-
-    get = wx.GetApp()
-    COLOR_INFO = get.appset["colorscheme"]["INFO"]
-    appdata = get.appset
-    TMPROOT = os.path.join(appdata["cachedir"], "tmp", "Scale")
-    TMPSRC = os.path.join(TMPROOT, "tmpsrc")
-    os.makedirs(TMPSRC, mode=0o777, exist_ok=True)
 
     def __init__(self, parent, *args, **kwa):
         """
         setdar and setsar values only will be returned if `Constrain
         proportions` is not checked. All strings with "0" will disable
         any related filter even in reference to a single value.
-
         """
+        get = wx.GetApp()
+        self.appdata = get.appset
+        color_info = self.appdata["colorscheme"]["INFO"]
+        tmproot = os.path.join(self.appdata["cachedir"], "tmp", "Scale")
+        tmpsrc = os.path.join(tmproot, "tmpsrc")
+        os.makedirs(tmpsrc, mode=0o777, exist_ok=True)
+
         self.width = "0"
         self.height = "0"
         self.darNum = "0"
@@ -71,147 +69,129 @@ class Scale(wx.Dialog):
         self.sarDen = "0"
         self.filename = kwa["filename"]  # selected filename on file list
         name = os.path.splitext(os.path.basename(self.filename))[0]
-        self.frame = os.path.join(f"{Scale.TMPSRC}", f"{name}.png")  # image
+        self.frame = os.path.join(tmpsrc, f"{name}.png")  # image
         self.mills = time_to_integer(kwa["duration"].split(".")[0])
 
-        wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE)
+        super().__init__(
+            parent,
+            wx.ID_ANY,
+            title=_("Resize Tool"),
+            style=wx.DEFAULT_DIALOG_STYLE,
+        )
+
+        def _make_spin(box, min_val, max_val):
+            """Helper function to create SpinCtrl for DAR e SAR"""
+            return wx.SpinCtrl(
+                box,
+                wx.ID_ANY,
+                "0",
+                min=min_val,
+                max=max_val,
+                style=wx.TE_PROCESS_ENTER | wx.SP_ARROW_KEYS,
+            )
+
         sizerBase = wx.BoxSizer(wx.VERTICAL)
         grid_opt = wx.BoxSizer(wx.HORIZONTAL)
         sizerBase.Add(grid_opt, 0)
+
         self.btn_quicktip = wx.Button(self, wx.ID_ANY, _("?"), size=(40, -1))
         font = self.btn_quicktip.GetFont()
         font.SetWeight(wx.FONTWEIGHT_BOLD)
         self.btn_quicktip.SetFont(font)
-        self.btn_quicktip.SetForegroundColour(wx.Colour(Scale.COLOR_INFO))
-        grid_opt.Add(self.btn_quicktip, 0, wx.CENTER | wx.ALL, 5)
+        self.btn_quicktip.SetForegroundColour(wx.Colour(color_info))
+        grid_opt.Add(self.btn_quicktip, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
 
         btn_view = wx.Button(self, wx.ID_ANY, _("View result"))
-        grid_opt.Add(btn_view, 0, wx.ALL, 5)
+        grid_opt.Add(btn_view, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
+
         # ----- Scale section:
-        sbox0 = wx.StaticBox(self, wx.ID_ANY, (_("New size in pixels")))
+        sbox0 = wx.StaticBox(self, wx.ID_ANY, _("New size in pixels"))
         box_scale = wx.StaticBoxSizer(sbox0, wx.VERTICAL)
         sizerBase.Add(box_scale, 0, wx.ALL | wx.EXPAND, 5)
+
         Flex_scale = wx.FlexGridSizer(1, 4, 0, 0)
-        box_scale.Add(Flex_scale, 0, wx.ALL | wx.CENTER, 5)
-        label_width = wx.StaticText(sbox0, wx.ID_ANY, (_("Width:")))
+        box_scale.Add(Flex_scale, 0, wx.ALL | wx.ALIGN_CENTER_HORIZONTAL, 5)
+
+        label_width = wx.StaticText(sbox0, wx.ID_ANY, _("Width:"))
         Flex_scale.Add(label_width, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
-        self.spin_scale_width = wx.SpinCtrl(
-            sbox0,
-            wx.ID_ANY,
-            "0",
-            min=-2,
-            max=9000,
-            style=wx.TE_PROCESS_ENTER | wx.SP_ARROW_KEYS,
-        )
+        self.spin_scale_width = _make_spin(sbox0, -2, 9000)
         Flex_scale.Add(self.spin_scale_width, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
-        label_height = wx.StaticText(sbox0, wx.ID_ANY, (_("Height:")))
+
+        label_height = wx.StaticText(sbox0, wx.ID_ANY, _("Height:"))
         Flex_scale.Add(label_height, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
-        self.spin_scale_height = wx.SpinCtrl(
-            sbox0,
-            wx.ID_ANY,
-            "0",
-            min=-2,
-            max=9000,
-            style=wx.TE_PROCESS_ENTER | wx.SP_ARROW_KEYS,
-        )
+        self.spin_scale_height = _make_spin(sbox0, -2, 9000)
         Flex_scale.Add(self.spin_scale_height, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
+
         dim = _("Source size: {0} x {1} pixels").format(kwa["width"], kwa["height"])
         label_sdim = wx.StaticText(sbox0, wx.ID_ANY, dim)
-        box_scale.Add(label_sdim, 0, wx.BOTTOM | wx.CENTER, 10)
+        box_scale.Add(label_sdim, 0, wx.BOTTOM | wx.ALIGN_CENTER_HORIZONTAL, 10)
+
         # ----- options
         box_scale.Add((5, 5))
         lab = _("Constrain proportions (keep aspect ratio)")
         self.ckbx_keep = wx.CheckBox(sbox0, wx.ID_ANY, lab)
-        box_scale.Add(self.ckbx_keep, 0, wx.CENTER, 0)
-        # grid_opt.Add((30, 0), 0, wx.ALL, 5)
+        box_scale.Add(self.ckbx_keep, 0, wx.ALIGN_CENTER_HORIZONTAL)
+
         self.rdb_scale = wx.RadioBox(
             sbox0,
             wx.ID_ANY,
-            (_("Which dimension to adjust?")),
+            _("Which dimension to adjust?"),
             choices=[_("Width"), _("Height")],
             majorDimension=1,
             style=wx.RA_SPECIFY_ROWS,
         )
         self.rdb_scale.Disable()
-        box_scale.Add(self.rdb_scale, 0, wx.ALL | wx.CENTER, 10)
+        box_scale.Add(self.rdb_scale, 0, wx.ALL | wx.ALIGN_CENTER_HORIZONTAL, 10)
+
         # ----- setdar section:
         sizerBase.Add((15, 0), 0, wx.ALL, 5)
-        sbox1 = wx.StaticBox(self, wx.ID_ANY, (_("Aspect Ratio")))
+        sbox1 = wx.StaticBox(self, wx.ID_ANY, _("Aspect Ratio"))
         box_ar = wx.StaticBoxSizer(sbox1, wx.VERTICAL)
         sizerBase.Add(box_ar, 1, wx.ALL | wx.EXPAND, 5)
+
         lab1 = _("Setdar filter (display aspect ratio) example 16/9, 4/3 ")
-        self.lab_dar = wx.StaticText(sbox1, wx.ID_ANY, (lab1))
-        box_ar.Add(self.lab_dar, 0, wx.ALL | wx.CENTRE, 5)
+        self.lab_dar = wx.StaticText(sbox1, wx.ID_ANY, lab1)
+        box_ar.Add(self.lab_dar, 0, wx.ALL | wx.ALIGN_CENTER_HORIZONTAL, 5)
+
         Flex_dar = wx.FlexGridSizer(1, 5, 0, 0)
-        box_ar.Add(Flex_dar, 0, wx.ALL | wx.CENTRE, 5)
-        self.label_num = wx.StaticText(sbox1, wx.ID_ANY, (_("Numerator")))
+        box_ar.Add(Flex_dar, 0, wx.ALL | wx.ALIGN_CENTER_HORIZONTAL, 5)
+        self.label_num = wx.StaticText(sbox1, wx.ID_ANY, _("Numerator"))
         Flex_dar.Add(self.label_num, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
-        self.spin_setdarNum = wx.SpinCtrl(
-            sbox1,
-            wx.ID_ANY,
-            "0",
-            min=0,
-            max=99,
-            style=wx.TE_PROCESS_ENTER | wx.SP_ARROW_KEYS,
-            size=(-1, -1),
-        )
+        self.spin_setdarNum = _make_spin(sbox1, 0, 99)
         Flex_dar.Add(self.spin_setdarNum, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
-        self.label_sepdar = wx.StaticText(sbox1, wx.ID_ANY, ("/"))
-        self.label_sepdar.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD, 0, ""))
+        self.label_sepdar = wx.StaticText(sbox1, wx.ID_ANY, "/")
+        set_widget_font(self.label_sepdar, bold=True, size_prop=(12, 10))
         Flex_dar.Add(self.label_sepdar, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
-        self.spin_setdarDen = wx.SpinCtrl(
-            sbox1,
-            wx.ID_ANY,
-            "0",
-            min=0,
-            max=99,
-            style=wx.TE_PROCESS_ENTER | wx.SP_ARROW_KEYS,
-            size=(-1, -1),
-        )
+        self.spin_setdarDen = _make_spin(sbox1, 0, 99)
         Flex_dar.Add(self.spin_setdarDen, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
-        self.label_den = wx.StaticText(sbox1, wx.ID_ANY, (_("Denominator")))
+        self.label_den = wx.StaticText(sbox1, wx.ID_ANY, _("Denominator"))
         Flex_dar.Add(self.label_den, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
+
         # ----- setsar section:
         box_ar.Add((15, 0), 0, wx.ALL, 5)
         lab2 = _("Setsar filter (sample aspect ratio) example 1/1")
-        self.lab_sar = wx.StaticText(sbox1, wx.ID_ANY, (lab2))
-        box_ar.Add(self.lab_sar, 0, wx.ALL | wx.CENTRE, 5)
+        self.lab_sar = wx.StaticText(sbox1, wx.ID_ANY, lab2)
+        box_ar.Add(self.lab_sar, 0, wx.ALL | wx.ALIGN_CENTER_HORIZONTAL, 5)
+
         Flex_sar = wx.FlexGridSizer(1, 5, 0, 0)
-        box_ar.Add(Flex_sar, 0, wx.ALL | wx.CENTRE, 5)
-        self.label_num1 = wx.StaticText(sbox1, wx.ID_ANY, (_("Numerator")))
+        box_ar.Add(Flex_sar, 0, wx.ALL | wx.ALIGN_CENTER_HORIZONTAL, 5)
+        self.label_num1 = wx.StaticText(sbox1, wx.ID_ANY, _("Numerator"))
         Flex_sar.Add(self.label_num1, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
-        self.spin_setsarNum = wx.SpinCtrl(
-            sbox1,
-            wx.ID_ANY,
-            "0",
-            min=0,
-            max=99,
-            style=wx.TE_PROCESS_ENTER | wx.SP_ARROW_KEYS,
-            size=(-1, -1),
-        )
+        self.spin_setsarNum = _make_spin(sbox1, 0, 99)
         Flex_sar.Add(self.spin_setsarNum, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
-        self.label_sepsar = wx.StaticText(sbox1, wx.ID_ANY, ("/"))
-        self.label_sepsar.SetFont(wx.Font(10, wx.DEFAULT, wx.NORMAL, wx.BOLD, 0, ""))
+        self.label_sepsar = wx.StaticText(sbox1, wx.ID_ANY, "/")
+        set_widget_font(self.label_sepsar, bold=True, size_prop=(12, 10))
         Flex_sar.Add(self.label_sepsar, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
-        self.spin_setsarDen = wx.SpinCtrl(
-            sbox1,
-            wx.ID_ANY,
-            "0",
-            min=0,
-            max=99,
-            style=wx.TE_PROCESS_ENTER | wx.SP_ARROW_KEYS,
-            size=(-1, -1),
-        )
+        self.spin_setsarDen = _make_spin(sbox1, 0, 99)
         Flex_sar.Add(self.spin_setsarDen, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
-        self.label_den1 = wx.StaticText(sbox1, wx.ID_ANY, (_("Denominator")))
+        self.label_den1 = wx.StaticText(sbox1, wx.ID_ANY, _("Denominator"))
         Flex_sar.Add(self.label_den1, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
 
         # ----- confirm buttons section
         gridbtns = wx.GridSizer(1, 2, 0, 0)
-        gridhelp = wx.GridSizer(1, 1, 0, 0)
         self.btn_help = wx.Button(self, wx.ID_HELP, "")
-        gridhelp.Add(self.btn_help, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
-        gridbtns.Add(gridhelp)
+        gridbtns.Add(self.btn_help, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
+
         boxaff = wx.BoxSizer(wx.HORIZONTAL)
         self.btn_cancel = wx.Button(self, wx.ID_CANCEL, "")
         boxaff.Add(self.btn_cancel, 0)
@@ -220,11 +200,10 @@ class Scale(wx.Dialog):
         btn_reset = wx.Button(self, wx.ID_ANY, _("Reset"))
         btn_reset.SetBitmap(args[3], wx.LEFT)
         boxaff.Add(btn_reset, 0, wx.LEFT, 5)
-        gridbtns.Add(boxaff, 0, wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT, border=5)
+        gridbtns.Add(boxaff, 0, wx.ALL | wx.ALIGN_RIGHT, 5)
         sizerBase.Add(gridbtns, 0, wx.EXPAND)
 
         # ----- Properties
-        self.SetTitle(_("Resize Tool"))
         scale_str = _("Scale filter, set to 0 to disable")
         self.spin_scale_width.SetToolTip(scale_str)
         self.spin_scale_height.SetToolTip(scale_str)
@@ -235,12 +214,14 @@ class Scale(wx.Dialog):
         self.spin_setsarNum.SetToolTip(setsar_str)
         self.spin_setsarDen.SetToolTip(setsar_str)
 
-        if Scale.appdata["ostype"] == "Darwin":
-            label_sdim.SetFont(wx.Font(11, wx.SWISS, wx.NORMAL, wx.NORMAL))
-        else:
-            label_sdim.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL))
+        if self.appdata["ostype"] != "Darwin":
             self.lab_dar.SetLabelMarkup(f"<b>{lab1}</b>")
             self.lab_sar.SetLabelMarkup(f"<b>{lab2}</b>")
+        else:
+            set_widget_font(self.lab_dar, bold=True)
+            set_widget_font(self.lab_sar, bold=True)
+
+        set_widget_font(label_sdim, size_prop=(10, 8))
 
         # ----- Set Layout:
         self.SetSizer(sizerBase)
@@ -350,8 +331,6 @@ class Scale(wx.Dialog):
         filter. Note that the trim start point on this process is
         set to the total length of the movie divided by two.
         """
-        appdata = Scale.get.appset
-
         if not self.mills:
             sseg = ""
         else:
@@ -366,9 +345,9 @@ class Scale(wx.Dialog):
         self.frame = os.path.join(dname, f"{fname}_{unique_id}.png")
 
         args = [
-            appdata["ffmpeg_cmd"],
-            *split_args(appdata["ffmpeg-default-args"]),
-            *split_args(appdata["ffmpeg_loglev"]),
+            self.appdata["ffmpeg_cmd"],
+            *split_args(self.appdata["ffmpeg-default-args"]),
+            *split_args(self.appdata["ffmpeg_loglev"]),
             *split_args(sseg),
             "-i",
             self.filename,

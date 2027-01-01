@@ -5,7 +5,7 @@ Name: ffplay_file.py
 Purpose: playback media file via ffplay
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Nov.07.2026
 Code checker: flake8, pylint, ruff

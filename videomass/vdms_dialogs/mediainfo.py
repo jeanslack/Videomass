@@ -4,9 +4,9 @@ Name: mediainfo.py
 Purpose: show media streams information through ffprobe data
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Nov.01.2026
+Rev: Dec.31.2026
 Code checker: flake8, pylint, ruff
 
 This file is part of Videomass.
@@ -36,350 +36,247 @@ class MediaStreams(wx.Dialog):
 
     def __init__(self, data, selindx: int = 0):
         """
-        list(data):
-            contains ffprobe data from `MainFrame.self.state.data_files`.
+        data (list): contains ffprobe data from `MainFrame.self.state.data_files`.
         """
         self.data = data
-        get = wx.GetApp()  # get data from bootstrap
-        if get.appset["IS_DARK_THEME"] is True:
+        self.typelist = None
+
+        get = wx.GetApp()
+        dark_theme = get.appset.get("IS_DARK_THEME")
+        if dark_theme is True:
             self.mark = "#174573"
-        elif get.appset["IS_DARK_THEME"] is False:
+        elif dark_theme is False:
             self.mark = "#3bbbe6"
         else:
             self.mark = "#808080"
+
         self.colorscheme = get.appset["colorscheme"]
         vidicon = get.iconset["videomass"]
 
-        wx.Dialog.__init__(
-            self,
+        super().__init__(
             None,
+            wx.ID_ANY,
+            title=_("Source Stream Properties"),
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER | wx.DIALOG_NO_PARENT,
         )
-        sizerBase = wx.BoxSizer(wx.VERTICAL)
+
+        # Imposta icona finestra in modo diretto
+        self.SetIcon(wx.Icon(vidicon, wx.BITMAP_TYPE_ANY))
+
+        sizer_base = wx.BoxSizer(wx.VERTICAL)
+
         self.file_select = wx.ListCtrl(
             self,
             wx.ID_ANY,
-            style=wx.LC_REPORT | wx.SUNKEN_BORDER | wx.LC_SINGLE_SEL,
+            style=wx.LC_REPORT | wx.BORDER_THEME | wx.LC_SINGLE_SEL,
         )
-        sizerBase.Add(self.file_select, 0, wx.ALL | wx.EXPAND, 5)
+        self.file_select.InsertColumn(0, _("FILE SELECTION"), width=650)
+        self.file_select.SetMinSize((-1, 130))
+        sizer_base.Add(self.file_select, 0, wx.ALL | wx.EXPAND, 10)
 
-        notebook = wx.Notebook(self, wx.ID_ANY)
-        grid_notebook = wx.GridSizer(1, 1, 0, 0)
-        grid_notebook.Add(notebook, 1, wx.ALL | wx.EXPAND, 5)
-        sizerBase.Add(grid_notebook, 1, wx.EXPAND, 0)
-        #  tab format
-        nb_panel_1 = wx.Panel(notebook, wx.ID_ANY)
-        self.format_ctrl = wx.ListCtrl(
-            nb_panel_1,
-            wx.ID_ANY,
-            style=wx.LC_REPORT | wx.SUNKEN_BORDER | wx.LC_SINGLE_SEL,
-            name="format",
-        )
-        sizer_tab1 = wx.BoxSizer(wx.VERTICAL)
-        sizer_tab1.Add(self.format_ctrl, 1, wx.ALL | wx.EXPAND, 5)
-        nb_panel_1.SetSizer(sizer_tab1)
-        notebook.AddPage(nb_panel_1, (_("Format")))
-        #  tab video
-        nb_panel_2 = wx.Panel(notebook, wx.ID_ANY)
+        # Notebook e creazione tab tramite helper
+        self.notebook = wx.Notebook(self, wx.ID_ANY)
+        self.format_ctrl = self._create_stream_tab(self.notebook, _("Format"), "format")
+        self.video_ctrl = self._create_stream_tab(self.notebook, _("Video Stream"), "video")
+        self.audio_ctrl = self._create_stream_tab(self.notebook, _("Audio Streams"), "audio")
+        self.subt_ctrl = self._create_stream_tab(self.notebook, _("Subtitle Streams"), "subtitle")
 
-        self.video_ctrl = wx.ListCtrl(
-            nb_panel_2,
-            wx.ID_ANY,
-            style=wx.LC_REPORT | wx.SUNKEN_BORDER | wx.LC_SINGLE_SEL,
-            name="video",
-        )
-        sizer_tab2 = wx.BoxSizer(wx.VERTICAL)
-        sizer_tab2.Add(self.video_ctrl, 1, wx.ALL | wx.EXPAND, 5)
-        nb_panel_2.SetSizer(sizer_tab2)
-        notebook.AddPage(nb_panel_2, (_("Video Stream")))
-        #  tab audio
-        nb_panel_3 = wx.Panel(notebook, wx.ID_ANY)
-        self.audio_ctrl = wx.ListCtrl(
-            nb_panel_3,
-            wx.ID_ANY,
-            style=wx.LC_REPORT | wx.SUNKEN_BORDER | wx.LC_SINGLE_SEL,
-            name="audio",
-        )
-        sizer_tab3 = wx.BoxSizer(wx.VERTICAL)
-        sizer_tab3.Add(self.audio_ctrl, 1, wx.ALL | wx.EXPAND, 5)
-        nb_panel_3.SetSizer(sizer_tab3)
-        notebook.AddPage(nb_panel_3, (_("Audio Streams")))
-        #  tab subtitle
-        nb_panel_4 = wx.Panel(notebook, wx.ID_ANY)
-        self.subt_ctrl = wx.ListCtrl(
-            nb_panel_4,
-            wx.ID_ANY,
-            style=wx.LC_REPORT | wx.SUNKEN_BORDER | wx.LC_SINGLE_SEL,
-            name="subtitle",
-        )
-        sizer_tab4 = wx.BoxSizer(wx.VERTICAL)
-        sizer_tab4.Add(self.subt_ctrl, 1, wx.ALL | wx.EXPAND, 5)
-        nb_panel_4.SetSizer(sizer_tab4)
-        notebook.AddPage(nb_panel_4, (_("Subtitle Streams")))
-        # ----- confirm buttons section
-        gridbtns = wx.GridSizer(1, 2, 0, 0)
-        gridclip = wx.GridSizer(1, 1, 0, 0)
+        sizer_base.Add(self.notebook, 1, wx.LEFT | wx.RIGHT | wx.EXPAND, 10)
+
+        # Barra pulsanti inferiore (Copy a sinistra, Close a destra)
+        btn_sizer = wx.BoxSizer(wx.HORIZONTAL)
         self.btn_copyclip = wx.Button(self, wx.ID_ANY, _("Copy to clipboard"))
         self.btn_copyclip.Disable()
-        gridclip.Add(self.btn_copyclip, 0, wx.ALL, 5)
-        gridbtns.Add(gridclip)
-        boxaff = wx.BoxSizer(wx.HORIZONTAL)
-        btn_close = wx.Button(self, wx.ID_CLOSE, "")
-        boxaff.Add(btn_close, 0)
-        gridbtns.Add(boxaff, 0, wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT, border=5)
-        sizerBase.Add(gridbtns, 0, wx.EXPAND)
+        btn_close = wx.Button(self, wx.ID_CLOSE)
 
-        # ----------------------Properties----------------------#
-        self.file_select.InsertColumn(0, _("FILE SELECTION"), width=600)
+        btn_sizer.Add(self.btn_copyclip, 0, wx.ALIGN_CENTER_VERTICAL)
+        btn_sizer.AddStretchSpacer(1)
+        btn_sizer.Add(btn_close, 0, wx.ALIGN_CENTER_VERTICAL)
 
-        self.format_ctrl.InsertColumn(0, _("Properties"), width=200)
-        self.format_ctrl.InsertColumn(1, _("Values"), width=400)
+        sizer_base.Add(btn_sizer, 0, wx.ALL | wx.EXPAND, 10)
 
-        self.video_ctrl.InsertColumn(0, _("Properties"), width=200)
-        self.video_ctrl.InsertColumn(1, _("Values"), width=400)
-
-        self.audio_ctrl.InsertColumn(0, _("Properties"), width=200)
-        self.audio_ctrl.InsertColumn(1, _("Values"), width=400)
-
-        self.subt_ctrl.InsertColumn(0, _("Properties"), width=200)
-        self.subt_ctrl.InsertColumn(1, _("Values"), width=400)
-
-        # set layout
-        self.SetTitle(_("Source Stream Properties"))
+        # Layout
+        self.SetSizer(sizer_base)
         self.SetMinSize((700, 600))
-        # self.file_select.SetMinSize((-1, 150))
-        self.SetSizer(sizerBase)
-        # sizerBase.Fit(self)
-        icon = wx.Icon()
-        icon.CopyFromBitmap(wx.Bitmap(vidicon, wx.BITMAP_TYPE_ANY))
-        self.SetIcon(icon)
-        self.Fit()
-        self.Layout()
+        self.SetSize((700, 600))
         self.CentreOnScreen()
 
-        flist = [x["format"]["filename"] for x in self.data if x["format"]["filename"]]
+        # Populate file list
+        flist = [x["format"]["filename"] for x in self.data if x.get("format", {}).get("filename")]
+        for index, filename in enumerate(flist):
+            self.file_select.InsertItem(index, filename)
 
-        for index, files in enumerate(flist):
-            self.file_select.InsertItem(index, files)
-
-        # ----------------------Binding (EVT)----------------------#
+        # Event Binding
+        self.Bind(wx.EVT_NOTEBOOK_PAGE_CHANGED, self.on_page_changed, self.notebook)
         self.Bind(wx.EVT_LIST_ITEM_SELECTED, self.on_select, self.file_select)
-
-        self.format_ctrl.Bind(wx.EVT_LIST_ITEM_SELECTED, self.on_selected)
-        self.video_ctrl.Bind(wx.EVT_LIST_ITEM_SELECTED, self.on_selected)
-        self.audio_ctrl.Bind(wx.EVT_LIST_ITEM_SELECTED, self.on_selected)
-        self.subt_ctrl.Bind(wx.EVT_LIST_ITEM_SELECTED, self.on_selected)
-
-        self.format_ctrl.Bind(wx.EVT_LIST_ITEM_DESELECTED, self.on_deselected)
-        self.video_ctrl.Bind(wx.EVT_LIST_ITEM_DESELECTED, self.on_deselected)
-        self.audio_ctrl.Bind(wx.EVT_LIST_ITEM_DESELECTED, self.on_deselected)
-        self.subt_ctrl.Bind(wx.EVT_LIST_ITEM_DESELECTED, self.on_deselected)
-
         self.Bind(wx.EVT_BUTTON, self.on_copy_to_clipboard, self.btn_copyclip)
         self.Bind(wx.EVT_BUTTON, self.on_close, btn_close)
-        self.Bind(wx.EVT_CLOSE, self.on_close)  # controlla la chiusura (x)
+        self.Bind(wx.EVT_CLOSE, self.on_close)
 
-        if data:
-            self.file_select.Focus(selindx)  # make the line the current line
-            self.file_select.Select(selindx, on=1)  # default event selection
+        # Initial selection
+        if 0 <= selindx < len(flist):
+            self.file_select.Focus(selindx)
+            self.file_select.Select(selindx, on=True)
 
-        self.typelist = None
+    def _create_stream_tab(self, parent_nb: wx.Notebook, title: str, name: str) -> wx.ListCtrl:
+        """
+        Helper function to create a Notebook page containing a standard
+        wx.ListCtrl and to bind the selection/deselection events.
+        """
+        panel = wx.Panel(parent_nb, wx.ID_ANY)
+        list_ctrl = wx.ListCtrl(
+            panel,
+            wx.ID_ANY,
+            style=wx.LC_REPORT | wx.BORDER_THEME | wx.LC_SINGLE_SEL,
+            name=name,
+        )
+        list_ctrl.InsertColumn(0, _("Properties"), width=200)
+        list_ctrl.InsertColumn(1, _("Values"), width=430)
+
+        list_ctrl.Bind(wx.EVT_LIST_ITEM_SELECTED, self.on_selected)
+        list_ctrl.Bind(wx.EVT_LIST_ITEM_DESELECTED, self.on_deselected)
+
+        sizer = wx.BoxSizer(wx.VERTICAL)
+        sizer.Add(list_ctrl, 1, wx.ALL | wx.EXPAND, 5)
+        panel.SetSizer(sizer)
+
+        parent_nb.AddPage(panel, title)
+        return list_ctrl
 
     # ----------------------Event handler (callbacks)----------------------#
 
+    def on_page_changed(self, event):
+        """
+        Update copy button state when switching notebook tabs.
+        """
+        page = self.notebook.GetCurrentPage()
+        # Recupera il wx.ListCtrl figlio del pannello attivo
+        list_ctrl = next(
+            (child for child in page.GetChildren() if isinstance(child, wx.ListCtrl)),
+            None,
+        )
+        if list_ctrl and list_ctrl.GetFirstSelected() != -1:
+            self.typelist = list_ctrl.GetName()
+            self.btn_copyclip.Enable()
+        else:
+            self.typelist = None
+            self.btn_copyclip.Disable()
+
+        event.Skip()
+
     def on_deselected(self, event):
         """
-        Event on deselecting an item on the list
+        Event on deselecting an item on the list.
         """
         self.btn_copyclip.Disable()
         self.typelist = None
-
-    # ----------------------------------------------------------------------
 
     def on_selected(self, event):
         """
-        Event on selecting an item on the list
+        Event on selecting an item on the list.
         """
         if not event.GetText():
             self.typelist = None
+            self.btn_copyclip.Disable()
             return
-        self.typelist = event.GetEventObject().Name
-        self.btn_copyclip.Enable()
 
-    # ----------------------------------------------------------------------
+        self.typelist = event.GetEventObject().GetName()
+        self.btn_copyclip.Enable()
 
     def on_copy_to_clipboard(self, event):
         """
-        Click on copy to clipboard button, evaluate which
-        checklist you are using, then call the appropriate method.
+        Copy selected property and value from the active tab to the clipboard.
         """
-        if self.typelist == "format":
-            self.on_format()
-        elif self.typelist == "video":
-            self.on_video()
-        elif self.typelist == "audio":
-            self.on_audio()
-        elif self.typelist == "subtitle":
-            self.on_sub()
+        ctrl_map = {
+            "format": (self.format_ctrl, _("Format")),
+            "video": (self.video_ctrl, _("Video Stream")),
+            "audio": (self.audio_ctrl, _("Audio Streams")),
+            "subtitle": (self.subt_ctrl, _("Subtitle Streams")),
+        }
 
-    # ----------------------------------------------------------------------
+        target = ctrl_map.get(self.typelist)
+        if not target:
+            return
 
-    def on_format(self):
-        """
-        Copy selected item to clipboard
-        """
-        item = self.format_ctrl.GetFocusedItem()
+        list_ctrl, tab_label = target
+        item = list_ctrl.GetFocusedItem()
         if item == -1:
             return
-        col0 = self.format_ctrl.GetItemText(item, col=0)
-        col1 = self.format_ctrl.GetItemText(item, col=1)
+
+        col0 = list_ctrl.GetItemText(item, col=0)
+        col1 = list_ctrl.GetItemText(item, col=1)
         text = f"{col0}: {col1}"
+
         if wx.TheClipboard.Open():
-            data_object = wx.TextDataObject(text)
-            wx.TheClipboard.SetData(data_object)
-            wx.TheClipboard.Close()
+            try:
+                wx.TheClipboard.SetData(wx.TextDataObject(text))
+            finally:
+                wx.TheClipboard.Close()
         else:
             wx.MessageBox(
-                _("Unable to open the clipboard on Format tab"),
+                _("Unable to open the clipboard on {} tab").format(tab_label),
                 "Videomass",
                 wx.ICON_ERROR,
                 self,
             )
-
-    # ----------------------------------------------------------------------
-
-    def on_video(self):
-        """
-        Copy selected item to clipboard
-        """
-        item = self.video_ctrl.GetFocusedItem()
-        if item == -1:
-            return
-        col0 = self.video_ctrl.GetItemText(item, col=0)
-        col1 = self.video_ctrl.GetItemText(item, col=1)
-        text = f"{col0}: {col1}"
-        if wx.TheClipboard.Open():
-            data_object = wx.TextDataObject(text)
-            wx.TheClipboard.SetData(data_object)
-            wx.TheClipboard.Close()
-        else:
-            wx.MessageBox(
-                _("Unable to open the clipboard on Video Streams tab"),
-                "Videomass",
-                wx.ICON_ERROR,
-                self,
-            )
-
-    # ----------------------------------------------------------------------
-
-    def on_audio(self):
-        """
-        Copy selected item to clipboard
-        """
-        item = self.audio_ctrl.GetFocusedItem()
-        if item == -1:
-            return
-        col0 = self.audio_ctrl.GetItemText(item, col=0)
-        col1 = self.audio_ctrl.GetItemText(item, col=1)
-        text = f"{col0}: {col1}"
-        if wx.TheClipboard.Open():
-            data_object = wx.TextDataObject(text)
-            wx.TheClipboard.SetData(data_object)
-            wx.TheClipboard.Close()
-        else:
-            wx.MessageBox(
-                _("Unable to open the clipboard on Audio Streams tab"),
-                "Videomass",
-                wx.ICON_ERROR,
-                self,
-            )
-
-    # ----------------------------------------------------------------------
-
-    def on_sub(self):
-        """
-        Copy selected item to clipboard
-        """
-        item = self.subt_ctrl.GetFocusedItem()
-        if item == -1:
-            return
-        col0 = self.subt_ctrl.GetItemText(item, col=0)
-        col1 = self.subt_ctrl.GetItemText(item, col=1)
-        text = f"{col0}: {col1}"
-        if wx.TheClipboard.Open():
-            data_object = wx.TextDataObject(text)
-            wx.TheClipboard.SetData(data_object)
-            wx.TheClipboard.Close()
-        else:
-            wx.MessageBox(
-                _("Unable to open the clipboard on Subtitle Streams tab"),
-                "Videomass",
-                wx.ICON_ERROR,
-                self,
-            )
-
-    # ----------------------------------------------------------------------
 
     def on_select(self, event):
         """
-        Update and populate all listctrls during items selection
-        on self.file_select list control
+        Update and populate all listctrls during item selection
+        on self.file_select list control.
         """
-        # delete previous append:
-        self.format_ctrl.DeleteAllItems()
-        self.video_ctrl.DeleteAllItems()
-        self.audio_ctrl.DeleteAllItems()
-        self.subt_ctrl.DeleteAllItems()
+        stream_ctrls = {
+            "video": self.video_ctrl,
+            "audio": self.audio_ctrl,
+            "subtitle": self.subt_ctrl,
+        }
+        all_ctrls = [self.format_ctrl, *stream_ctrls.values()]
 
-        index = self.file_select.GetFocusedItem()
-        item = self.file_select.GetItemText(index)
+        for ctrl in all_ctrls:
+            ctrl.Freeze()
+            ctrl.DeleteAllItems()
 
-        index = 0
+        try:
+            sel_idx = self.file_select.GetFocusedItem()
+            if sel_idx == -1:
+                return
 
-        for x in self.data:
-            if x.get("format").get("filename") == item:
-                select = self.data[self.data.index(x)]
-                for k, v in x.get("format").items():
-                    self.format_ctrl.InsertItem(index, str(k))
-                    self.format_ctrl.SetItem(index, 1, str(v))
-                    index += 1
+            selected_filename = self.file_select.GetItemText(sel_idx)
 
-        if select.get("streams"):
-            index = 0
-            for t in select.get("streams"):
-                if t.get("codec_type") == "video":
-                    for k, v in t.items():
-                        self.video_ctrl.InsertItem(index, str(k))
-                        self.video_ctrl.SetItem(index, 1, str(v))
-                        if k == "index":
-                            self.video_ctrl.SetItemBackgroundColour(index, self.mark)
-                        index += 1
-            index = 0
-            for t in select.get("streams"):
-                if t.get("codec_type") == "audio":
-                    for k, v in t.items():
-                        self.audio_ctrl.InsertItem(index, str(k))
-                        self.audio_ctrl.SetItem(index, 1, str(v))
-                        if k == "index":
-                            self.audio_ctrl.SetItemBackgroundColour(index, self.mark)
-                        index += 1
-            index = 0
-            for t in select.get("streams"):
-                if t.get("codec_type") == "subtitle":
-                    for k, v in t.items():
-                        self.subt_ctrl.InsertItem(index, str(k))
-                        self.subt_ctrl.SetItem(index, 1, str(v))
-                        if k == "index":
-                            self.subt_ctrl.SetItemBackgroundColour(index, self.mark)
-                        index += 1
+            # Find the dictionary corresponding to the selected file
+            file_data = next(
+                (x for x in self.data if x.get("format", {}).get("filename") == selected_filename),
+                None,
+            )
+            if not file_data:
+                return
+
+            # Populate tab Format
+            for row, (k, v) in enumerate(file_data.get("format", {}).items()):
+                self.format_ctrl.InsertItem(row, str(k))
+                self.format_ctrl.SetItem(row, 1, str(v))
+
+            # Populate tab Video, Audio, Subtitle
+            for stream in file_data.get("streams", []):
+                target_ctrl = stream_ctrls.get(stream.get("codec_type"))
+                if not target_ctrl:
+                    continue
+
+                for k, v in stream.items():
+                    row = target_ctrl.GetItemCount()
+                    target_ctrl.InsertItem(row, str(k))
+                    target_ctrl.SetItem(row, 1, str(v))
+                    if k == "index":
+                        target_ctrl.SetItemBackgroundColour(row, self.mark)
+        finally:
+            for ctrl in all_ctrls:
+                ctrl.Thaw()
 
         self.btn_copyclip.Disable()
         self.typelist = None
 
-    # ----------------------------------------------------------------------
-
     def on_close(self, event):
         """
-        Destroy this dialog
+        Destroy this dialog via pubsub message.
         """
         pub.sendMessage("DESTROY_ORPHANED_WINDOWS", msg="MediaStreams")

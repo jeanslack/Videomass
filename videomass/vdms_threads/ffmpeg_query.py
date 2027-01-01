@@ -4,7 +4,7 @@ Name: ffmpeg_query.py
 Purpose: Run FFmpeg capability queries in a worker thread
 Compatibility: Python >= 3.11, wxPython4 Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Dec.03.2026
 Code checker: flake8, pylint, ruff

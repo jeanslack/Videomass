@@ -4,9 +4,9 @@ Name: panel_switcher.py
 Purpose: Panel visibility and navigation manager for MainFrame.
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Dec.09.2026
+Rev: Dec.27.2026
 Code checker: flake8, pylint, ruff
 
 This file is part of Videomass.
@@ -108,7 +108,10 @@ PANEL_CONFIGS: dict[str, PanelConfig] = {
             ToolID.PROPERTIES,
             ToolID.RUN,
         ),
-        disabled_tools=(ToolID.STOP, ToolID.ADD_QUEUE),
+        disabled_tools=(
+            ToolID.STOP,
+            ToolID.ADD_QUEUE,
+        ),
     ),
     "video_to_pictures": PanelConfig(
         panel_attr="toPictures",
@@ -122,7 +125,10 @@ PANEL_CONFIGS: dict[str, PanelConfig] = {
             ToolID.PROPERTIES,
             ToolID.RUN,
         ),
-        disabled_tools=(ToolID.STOP, ToolID.ADD_QUEUE),
+        disabled_tools=(
+            ToolID.STOP,
+            ToolID.ADD_QUEUE,
+        ),
     ),
     "slideshow_maker": PanelConfig(
         panel_attr="toSlideshow",
@@ -136,7 +142,10 @@ PANEL_CONFIGS: dict[str, PanelConfig] = {
             ToolID.PROPERTIES,
             ToolID.RUN,
         ),
-        disabled_tools=(ToolID.STOP, ToolID.ADD_QUEUE),
+        disabled_tools=(
+            ToolID.STOP,
+            ToolID.ADD_QUEUE,
+        ),
     ),
     "audio_cue": PanelConfig(
         panel_attr="AudioCueSplitter",
@@ -144,13 +153,13 @@ PANEL_CONFIGS: dict[str, PanelConfig] = {
         topic="Audio CUE Splitter",
         go_items=(1, 1, 1, 1, 1, 1, 0, 1),
         enabled_tools=(
+            ToolID.BACK,
             ToolID.FORWARD,
             ToolID.HOME,
             ToolID.RUN,
         ),
         disabled_tools=(
             ToolID.PROPERTIES,
-            ToolID.BACK,
             ToolID.STOP,
             ToolID.ADD_QUEUE,
         ),

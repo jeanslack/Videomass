@@ -4,7 +4,7 @@ Name: filter_transpose.py
 Purpose: Show a dialog to get video transpose data based on FFmpeg syntax
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Nov.12.2026
 Code checker: flake8, pylint, ruff
@@ -37,6 +37,7 @@ from videomass.vdms_utils.utils import (
     split_args,
     time_to_integer,
 )
+from videomass.vdms_utils.widget_utils import set_widget_font
 
 
 class Transpose(wx.Dialog):
@@ -132,10 +133,8 @@ class Transpose(wx.Dialog):
         # ----------------------Properties--------------------------------#
         self.SetTitle(_("Transpose Tool"))
         self.panelimg.SetBackgroundColour(wx.Colour(Transpose.BACKGROUND))
-        if Transpose.appdata["ostype"] == "Darwin":
-            self.statictxt.SetFont(wx.Font(11, wx.SWISS, wx.ITALIC, wx.NORMAL))
-        else:
-            self.statictxt.SetFont(wx.Font(8, wx.SWISS, wx.NORMAL, wx.NORMAL))
+
+        set_widget_font(self.statictxt, size_prop=(11, 8))
 
         # Disabilita i controlli finché l'anteprima non è pronta
         self._set_controls_enabled(False)

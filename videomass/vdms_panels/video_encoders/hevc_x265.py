@@ -4,7 +4,7 @@ FileName: hevc_x265.py
 Purpose: Contains H.265 functionalities for A/V Conversions
 Compatibility: Python >= 3.11, wxPython4 Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Oct.31.2026
 Code checker: flake8, pylint, ruff
@@ -29,6 +29,8 @@ from typing import Any, ClassVar
 
 import wx
 import wx.lib.scrolledpanel as scrolled
+
+from videomass.vdms_utils.widget_utils import set_widget_font
 
 
 class Hevc_X265(scrolled.ScrolledPanel):
@@ -166,10 +168,9 @@ class Hevc_X265(scrolled.ScrolledPanel):
         self.appdata = get.appset
         self.parent = parent  # parent is the `nb_Video` here.
         self.opt = opt
-        scrolled.ScrolledPanel.__init__(
-            self,
+        super().__init__(
             parent,
-            -1,
+            wx.ID_ANY,
             size=(1024, 1024),
             style=wx.TAB_TRAVERSAL | wx.BORDER_NONE,
             name="HEVC x265 scrolledpanel",
@@ -177,10 +178,7 @@ class Hevc_X265(scrolled.ScrolledPanel):
         sizerbase = wx.BoxSizer(wx.VERTICAL)
         self.labinfo = wx.StaticText(self, wx.ID_ANY, label="")
         sizerbase.Add(self.labinfo, 0, wx.ALL | wx.CENTER, 2)
-        if self.appdata["ostype"] == "Darwin":
-            self.labinfo.SetFont(wx.Font(14, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-        else:
-            self.labinfo.SetFont(wx.Font(11, wx.DEFAULT, wx.NORMAL, wx.BOLD))
+        set_widget_font(self.labinfo, bold=True, size_prop=(14, 12))
 
         boxset = wx.BoxSizer(wx.HORIZONTAL)
         self.btn_reset = wx.Button(self, wx.ID_ANY, _("Reload"), size=(-1, -1))

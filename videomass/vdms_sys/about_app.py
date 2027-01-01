@@ -4,7 +4,7 @@ Name: about_app.py
 Purpose: Gets information about the program
 Compatibility: Python >= 3.11, Python2
 author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 lic: GPL3
 Rev: July.17.2025
 Code checker: flake8, pylint, ruff
@@ -27,9 +27,9 @@ This file is part of Videomass.
 
 PRGNAME = "videomass"
 RELNAME = "Videomass"
-VERSION = "6.1.41"
+VERSION = "6.1.50"
 RELSTATE = "released"
-COPYRIGHT = "2015-2026"
+COPYRIGHT = "2015-2027"
 WEBSITE = "http://jeanslack.github.io/Videomass/"
 AUTHOR = ("Gianluca Pernigotto", "(aka jeanslack)")
 MAIL = "jeanlucperni@gmail.com"

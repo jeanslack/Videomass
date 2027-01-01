@@ -8,16 +8,17 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Videomass 6.1.20\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-22 10:30+0100\n"
-"PO-Revision-Date: 2026-12-22 10:23+0100\n"
-"Last-Translator: Olesya Gerasimenko <goa@altlinux.org>\n"
-"Language: ru_RU\n"
+"POT-Creation-Date: 2027-01-01 14:36+0100\n"
+"PO-Revision-Date: 2027-01-01 17:11+0100\n"
+"Last-Translator: ChourS <ChourS2008@yandex.ru>\n"
 "Language-Team: Basealt Translation Team\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Language: ru_RU\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
+"X-Generator: Poedit 3.6\n"
 
 #: videomass/gui_app.py:157
 #, python-brace-format
@@ -78,24 +79,24 @@ msgstr "Битрейт звука влияет на сжатие файла и, 
 msgid "Bit depth is the number of bits of information in each sample, and it directly corresponds to the resolution of each sample. Bit depth is only meaningful in reference to a PCM digital signal. Non-PCM formats, such as lossy compression formats, do not have associated bit depths."
 msgstr "Битовая глубина — это количество бит информации в каждом образце, и она напрямую соответствует разрешению каждого образца. Битовая глубина имеет значение только в отношении цифрового сигнала с импульсно-кодовой модуляцией. Форматы без неё, такие как форматы сжатия с потерями, не имеют связанной битовой глубины."
 
-#: videomass/vdms_dialogs/avconv_cmd_line.py:44
+#: videomass/vdms_dialogs/avconv_cmd_line.py:51
 msgid "First pass command"
 msgstr "Команда первого прохода"
 
-#: videomass/vdms_dialogs/avconv_cmd_line.py:45
+#: videomass/vdms_dialogs/avconv_cmd_line.py:52
 msgid "Second pass command"
 msgstr "Команда второго прохода"
 
-#: videomass/vdms_dialogs/avconv_cmd_line.py:60
+#: videomass/vdms_dialogs/avconv_cmd_line.py:57
 msgid "Videomass - RAW Commands"
 msgstr "Videomass — Команды RAW"
 
-#: videomass/vdms_dialogs/avconv_cmd_line.py:68 videomass/vdms_dialogs/ffmpeg_help.py:196 videomass/vdms_dialogs/filter_scale.py:81 videomass/vdms_dialogs/shownormlist.py:98 videomass/vdms_dialogs/shownormlist.py:111 videomass/vdms_dialogs/shownormlist.py:124 videomass/vdms_miniframes/timeline.py:362 videomass/vdms_panels/audio_encoders/acodecs.py:165 videomass/vdms_panels/av_conversions.py:261
-#: videomass/vdms_panels/concatenate.py:123 videomass/vdms_panels/sequence_to_video.py:115 videomass/vdms_panels/video_to_sequence.py:71
+#: videomass/vdms_dialogs/avconv_cmd_line.py:65 videomass/vdms_dialogs/ffmpeg_help.py:191 videomass/vdms_dialogs/filter_scale.py:97 videomass/vdms_dialogs/shownormlist.py:94 videomass/vdms_miniframes/timeline.py:362 videomass/vdms_panels/audio_encoders/acodecs.py:164 videomass/vdms_panels/av_conversions.py:261 videomass/vdms_panels/concatenate.py:123 videomass/vdms_panels/sequence_to_video.py:115
+#: videomass/vdms_panels/video_to_sequence.py:71
 msgid "?"
 msgstr "?"
 
-#: videomass/vdms_dialogs/avconv_cmd_line.py:245
+#: videomass/vdms_dialogs/avconv_cmd_line.py:194
 msgid ""
 "The RAW commands reflect the user settings made on\n"
 "AV-Conversions interface and apply only to the individual\n"
@@ -106,7 +107,7 @@ msgid ""
 "values given by the output of the first command."
 msgstr ""
 "Команды RAW отражают пользовательские настройки,\n"
-"сделанные в интерфейсе «Преобразования аудио и видео»,\n"
+"сделанные в разделе «Преобразования аудио и видео»,\n"
 "и применяются только к отдельному выбранному файлу.\n"
 "\n"
 "Пожалуйста, обратите внимание, что при использовании \n"
@@ -114,135 +115,140 @@ msgstr ""
 "красным цветом, должны быть заменены значениями, \n"
 "полученными в результате выполнения первой команды."
 
-#: videomass/vdms_dialogs/epilogue.py:81 videomass/vdms_dialogs/queuedlg.py:120
-msgid "When finished, once the operations have been completed successfully:"
-msgstr "По завершении, как только операции будут успешно завершены:"
-
-#: videomass/vdms_dialogs/epilogue.py:86 videomass/vdms_dialogs/queuedlg.py:125
-msgid "Trash the source files"
-msgstr "Удалить исходные файлы в корзину"
-
-#: videomass/vdms_dialogs/epilogue.py:90 videomass/vdms_dialogs/queuedlg.py:129
-msgid "Clear the File List"
-msgstr "Очистить список файлов"
-
-#: videomass/vdms_dialogs/epilogue.py:97 videomass/vdms_dialogs/queuedlg.py:141 videomass/vdms_main/ui/tool_bar.py:108
-msgid "Run"
-msgstr "Запуск"
-
-#: videomass/vdms_dialogs/epilogue.py:103
+#: videomass/vdms_dialogs/epilogue.py:50
 msgid "Videomass - Batch Mode"
 msgstr "Videomass — Пакетный режим"
 
-#: videomass/vdms_dialogs/ffmpeg_codecs.py:49
+#: videomass/vdms_dialogs/epilogue.py:76 videomass/vdms_dialogs/queuedlg.py:134
+msgid "When finished, once the operations have been completed successfully:"
+msgstr "По завершении, как только операции будут успешно завершены:"
+
+#: videomass/vdms_dialogs/epilogue.py:83 videomass/vdms_dialogs/queuedlg.py:139
+msgid "Trash the source files"
+msgstr "Удалить исходные файлы в корзину"
+
+#: videomass/vdms_dialogs/epilogue.py:87 videomass/vdms_dialogs/queuedlg.py:142
+msgid "Clear the File List"
+msgstr "Очистить список файлов"
+
+#: videomass/vdms_dialogs/epilogue.py:94 videomass/vdms_dialogs/queuedlg.py:158 videomass/vdms_main/ui/tool_bar.py:108
+msgid "Run"
+msgstr "Запуск"
+
+#: videomass/vdms_dialogs/ffmpeg_codecs.py:44
 msgid "FFmpeg encoders"
 msgstr "Кодировщики FFmpeg"
 
-#: videomass/vdms_dialogs/ffmpeg_codecs.py:50
+#: videomass/vdms_dialogs/ffmpeg_codecs.py:45
 msgid "supported encoders"
 msgstr "поддерживаемые кодировщики"
 
-#: videomass/vdms_dialogs/ffmpeg_codecs.py:52
+#: videomass/vdms_dialogs/ffmpeg_codecs.py:47
 msgid "FFmpeg decoders"
 msgstr "Декодеры FFmpeg"
 
-#: videomass/vdms_dialogs/ffmpeg_codecs.py:53
+#: videomass/vdms_dialogs/ffmpeg_codecs.py:48
 msgid "supported decoders"
 msgstr "поддерживаемые декодеры"
 
-#: videomass/vdms_dialogs/ffmpeg_codecs.py:84 videomass/vdms_panels/av_conversions.py:301
+#: videomass/vdms_dialogs/ffmpeg_codecs.py:73 videomass/vdms_panels/av_conversions.py:301
 msgid "Video"
 msgstr "Видео"
 
-#: videomass/vdms_dialogs/ffmpeg_codecs.py:95 videomass/vdms_panels/av_conversions.py:313
+#: videomass/vdms_dialogs/ffmpeg_codecs.py:74 videomass/vdms_panels/av_conversions.py:313
 msgid "Audio"
 msgstr "Аудио"
 
-#: videomass/vdms_dialogs/ffmpeg_codecs.py:106
+#: videomass/vdms_dialogs/ffmpeg_codecs.py:75
 msgid "Subtitle"
 msgstr "Субтитры"
 
-#: videomass/vdms_dialogs/ffmpeg_codecs.py:123 videomass/vdms_dialogs/ffmpeg_codecs.py:132 videomass/vdms_dialogs/ffmpeg_codecs.py:141 videomass/vdms_dialogs/ffmpeg_formats.py:116 videomass/vdms_dialogs/ffmpeg_formats.py:119 videomass/vdms_dialogs/ffmpeg_formats.py:122
+#: videomass/vdms_dialogs/ffmpeg_codecs.py:109 videomass/vdms_dialogs/ffmpeg_formats.py:67
 msgid "description"
 msgstr "описание"
 
-#: videomass/vdms_dialogs/ffmpeg_conf.py:82
-msgid "Informations"
-msgstr "Информация"
-
-#: videomass/vdms_dialogs/ffmpeg_conf.py:93
-msgid "Flags settings"
-msgstr "Настройки флагов"
-
-#: videomass/vdms_dialogs/ffmpeg_conf.py:104
-msgid "Flags enabled"
-msgstr "Флаги включены"
-
-#: videomass/vdms_dialogs/ffmpeg_conf.py:115
-msgid "Flags disabled"
-msgstr "Флаги отключены"
-
-#: videomass/vdms_dialogs/ffmpeg_conf.py:127
+#: videomass/vdms_dialogs/ffmpeg_conf.py:51
 msgid "FFmpeg configuration"
 msgstr "Конфигурация FFmpeg"
 
-#: videomass/vdms_dialogs/ffmpeg_conf.py:135
+#: videomass/vdms_dialogs/ffmpeg_conf.py:69
+msgid "Information"
+msgstr "Информация"
+
+#: videomass/vdms_dialogs/ffmpeg_conf.py:73
+msgid "Flags settings"
+msgstr "Настройки флагов"
+
+#: videomass/vdms_dialogs/ffmpeg_conf.py:74
+msgid "Flags enabled"
+msgstr "Флаги включены"
+
+#: videomass/vdms_dialogs/ffmpeg_conf.py:75
+msgid "Flags disabled"
+msgstr "Флаги отключены"
+
+#: videomass/vdms_dialogs/ffmpeg_conf.py:115
 msgid "flags"
 msgstr "флаги"
 
-#: videomass/vdms_dialogs/ffmpeg_conf.py:136 videomass/vdms_dialogs/ffmpeg_conf.py:140 videomass/vdms_dialogs/ffmpeg_conf.py:144
+#: videomass/vdms_dialogs/ffmpeg_conf.py:116 videomass/vdms_dialogs/ffmpeg_conf.py:119 videomass/vdms_dialogs/ffmpeg_conf.py:122
 msgid "options"
 msgstr "параметры"
 
-#: videomass/vdms_dialogs/ffmpeg_conf.py:139 videomass/vdms_dialogs/ffmpeg_conf.py:143
+#: videomass/vdms_dialogs/ffmpeg_conf.py:118 videomass/vdms_dialogs/ffmpeg_conf.py:121
 msgid "status"
 msgstr "состояние"
 
-#: videomass/vdms_dialogs/ffmpeg_conf.py:172
-msgid "FFprobe   ...not found !"
-msgstr "FFprobe   ...не найдено!"
+#: videomass/vdms_dialogs/ffmpeg_conf.py:131
+#, fuzzy
+msgid "not found!"
+msgstr "Не найдено"
 
-#: videomass/vdms_dialogs/ffmpeg_conf.py:177
-msgid "FFplay   ...not found !"
-msgstr "FFplay   ...не найдено!"
+#: videomass/vdms_dialogs/ffmpeg_conf.py:138
+msgid "Path to executables:"
+msgstr ""
 
-#: videomass/vdms_dialogs/ffmpeg_conf.py:209 videomass/vdms_panels/sequence_to_video.py:674 videomass/vdms_panels/video_to_sequence.py:541
+#: videomass/vdms_dialogs/ffmpeg_conf.py:158 videomass/vdms_panels/sequence_to_video.py:673 videomass/vdms_panels/video_to_sequence.py:537
 msgid "Enabled"
 msgstr "Включено"
 
-#: videomass/vdms_dialogs/ffmpeg_conf.py:220 videomass/vdms_panels/av_conversions.py:963 videomass/vdms_panels/sequence_to_video.py:674 videomass/vdms_panels/video_to_sequence.py:545
+#: videomass/vdms_dialogs/ffmpeg_conf.py:165 videomass/vdms_panels/av_conversions.py:963 videomass/vdms_panels/sequence_to_video.py:673 videomass/vdms_panels/video_to_sequence.py:541
 msgid "Disabled"
 msgstr "Отключено"
 
-#: videomass/vdms_dialogs/ffmpeg_formats.py:75
-msgid "Demuxing only"
-msgstr "Только демультиплексирование"
-
-#: videomass/vdms_dialogs/ffmpeg_formats.py:86
-msgid "Muxing only"
-msgstr "Только мультиплексирование"
-
-#: videomass/vdms_dialogs/ffmpeg_formats.py:97
-msgid "Demuxing/Muxing support"
-msgstr "Поддержка демультиплексирования/мультиплексирования"
-
-#: videomass/vdms_dialogs/ffmpeg_formats.py:108
+#: videomass/vdms_dialogs/ffmpeg_formats.py:48
 msgid "FFmpeg file formats"
 msgstr "Форматы файлов FFmpeg"
 
-#: videomass/vdms_dialogs/ffmpeg_formats.py:115 videomass/vdms_dialogs/ffmpeg_formats.py:118 videomass/vdms_dialogs/ffmpeg_formats.py:121
+#: videomass/vdms_dialogs/ffmpeg_formats.py:62
+msgid "Demuxing only"
+msgstr "Только демультиплексирование"
+
+#: videomass/vdms_dialogs/ffmpeg_formats.py:63
+msgid "Muxing only"
+msgstr "Только мультиплексирование"
+
+#: videomass/vdms_dialogs/ffmpeg_formats.py:64
+msgid "Demuxing/Muxing support"
+msgstr "Поддержка демультиплексирования/мультиплексирования"
+
+#: videomass/vdms_dialogs/ffmpeg_formats.py:66
 msgid "supported formats"
 msgstr "поддерживаемые форматы"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:50
+#: videomass/vdms_dialogs/ffmpeg_help.py:85
 msgid ""
 "Contextual help based on the argument entered in the additional text field.\n"
 "Each argument consists of the type and a type-specific name (confirm by pressing the Enter key).\n"
 "\n"
 "Some examples selecting 'Help topic':"
 msgstr ""
+"Контекстная справка, основанная на аргументе, введенном в дополнительное текстовое поле.\n"
+"Каждый аргумент состоит из типа и имени, относящегося к конкретному типу (подтвердите это нажатием клавиши Enter).\n"
+"\n"
+"Несколько примеров выбора из \"Раздела справки\":"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:65
+#: videomass/vdms_dialogs/ffmpeg_help.py:91
 msgid ""
 "\n"
 "\n"
@@ -254,92 +260,101 @@ msgid ""
 "\tView -> FFmpeg -> Decoders\n"
 "\tView -> FFmpeg -> Muxers and Demuxers"
 msgstr ""
+"\n"
+"\n"
+"Для получения дополнительной информации ознакомьтесь со списками вашей\n"
+"конфигурации сборки FFmpeg, доступными в строке меню:\n"
+"\n"
+"\tView -> FFmpeg -> Показать конфигурацию\n"
+"\tView -> FFmpeg -> Кодеры\n"
+"\tView -> FFmpeg -> Декодеры\n"
+"\tView -> FFmpeg -> Мультиплексоры и демультиплексоры"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:73 videomass/vdms_dialogs/ffmpeg_help.py:116 videomass/vdms_dialogs/ffmpeg_help.py:283 videomass/vdms_dialogs/ffmpeg_help.py:306
+#: videomass/vdms_dialogs/ffmpeg_help.py:99 videomass/vdms_dialogs/ffmpeg_help.py:275 videomass/vdms_dialogs/ffmpeg_help.py:298
 msgid "Help topic"
 msgstr "Раздел справки"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:74
+#: videomass/vdms_dialogs/ffmpeg_help.py:100
 msgid "List basic options"
 msgstr "Список основных опций"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:75
+#: videomass/vdms_dialogs/ffmpeg_help.py:101
 msgid "List more options"
 msgstr "Список дополнительных опций"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:76
+#: videomass/vdms_dialogs/ffmpeg_help.py:102
 msgid "List all options (very long)"
 msgstr "Список всех опций (очень длинный)"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:77
+#: videomass/vdms_dialogs/ffmpeg_help.py:103
 msgid "Show available devices"
 msgstr "Показать доступные устройства"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:78
+#: videomass/vdms_dialogs/ffmpeg_help.py:104
 msgid "Show available bit stream filters"
 msgstr "Показать доступные фильтры битового потока"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:79
+#: videomass/vdms_dialogs/ffmpeg_help.py:105
 msgid "Show available protocols"
 msgstr "Показать доступные протоколы"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:80
+#: videomass/vdms_dialogs/ffmpeg_help.py:106
 msgid "Show available filters"
 msgstr "Показать доступные фильтры"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:81
+#: videomass/vdms_dialogs/ffmpeg_help.py:107
 msgid "Show available pixel formats"
 msgstr "Показать доступные форматы пикселей"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:82
+#: videomass/vdms_dialogs/ffmpeg_help.py:108
 msgid "Show available audio sample formats"
 msgstr "Показать доступные форматы аудиообразцов"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:83
+#: videomass/vdms_dialogs/ffmpeg_help.py:109
 msgid "Show available color names"
 msgstr "Показать доступные названия цветов"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:84
+#: videomass/vdms_dialogs/ffmpeg_help.py:110
 msgid "List sources of the input device"
 msgstr "Список источников устройства ввода"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:85
+#: videomass/vdms_dialogs/ffmpeg_help.py:111
 msgid "List sinks of the output device"
 msgstr "Список конечных точек выходного устройства"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:86
+#: videomass/vdms_dialogs/ffmpeg_help.py:112
 msgid "Show available HW acceleration methods"
 msgstr "Показать доступные методы аппаратного ускорения"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:87
+#: videomass/vdms_dialogs/ffmpeg_help.py:113
 msgid "Show license"
 msgstr "Показать лицензию"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:155
-msgid "help topic list"
-msgstr "список разделов справки"
-
-#: videomass/vdms_dialogs/ffmpeg_help.py:178
-msgid "Type the argument here and confirm with the enter key on your keyboard"
-msgstr "Введите здесь аргумент и подтвердите нажатием клавиши ввода на клавиатуре"
-
-#: videomass/vdms_dialogs/ffmpeg_help.py:187
-msgid "The search function allows you to find entries in the current topic"
-msgstr "Функция поиска позволяет находить записи в текущем разделе"
-
-#: videomass/vdms_dialogs/ffmpeg_help.py:189
-msgid "Ignore case"
-msgstr "Игнорировать регистр"
-
-#: videomass/vdms_dialogs/ffmpeg_help.py:190
-msgid "Ignore case distinctions: characters with different case will match."
-msgstr "Не обращать внимания на различия в регистре: символы с другим регистром будут соответствовать."
-
-#: videomass/vdms_dialogs/ffmpeg_help.py:208
+#: videomass/vdms_dialogs/ffmpeg_help.py:123
 msgid "FFmpeg help topics"
 msgstr "Разделы справки FFmpeg"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:255
+#: videomass/vdms_dialogs/ffmpeg_help.py:150
+msgid "help topic list"
+msgstr "список разделов справки"
+
+#: videomass/vdms_dialogs/ffmpeg_help.py:173
+msgid "Type the argument here and confirm with the enter key on your keyboard"
+msgstr "Введите здесь аргумент и подтвердите нажатием клавиши ввода на клавиатуре"
+
+#: videomass/vdms_dialogs/ffmpeg_help.py:182
+msgid "The search function allows you to find entries in the current topic"
+msgstr "Функция поиска позволяет находить записи в текущем разделе"
+
+#: videomass/vdms_dialogs/ffmpeg_help.py:184
+msgid "Ignore case"
+msgstr "Игнорировать регистр"
+
+#: videomass/vdms_dialogs/ffmpeg_help.py:185
+msgid "Ignore case distinctions: characters with different case will match."
+msgstr "Не обращать внимания на различия в регистре: символы с другим регистром будут соответствовать."
+
+#: videomass/vdms_dialogs/ffmpeg_help.py:247
 msgid ""
 "This is a multifunctional search tool useful for local help searches\n"
 "on multiple FFmpeg topics and options. The search control, to\n"
@@ -359,7 +374,7 @@ msgstr ""
 "Если вы не найдете поддержку определённого кодека или другой функции, \n"
 "вероятно, ваша версия FFmpeg устарела или не поддерживает эти функции."
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:333 videomass/vdms_dialogs/ffmpeg_help.py:413
+#: videomass/vdms_dialogs/ffmpeg_help.py:325 videomass/vdms_dialogs/ffmpeg_help.py:405
 msgid ""
 "\n"
 "  ..Nothing available"
@@ -367,7 +382,7 @@ msgstr ""
 "\n"
 "  ...Данные недоступны"
 
-#: videomass/vdms_dialogs/ffmpeg_help.py:428
+#: videomass/vdms_dialogs/ffmpeg_help.py:420
 msgid ""
 "\n"
 "  ..Not found"
@@ -375,70 +390,70 @@ msgstr ""
 "\n"
 "  ...Не найдено"
 
-#: videomass/vdms_dialogs/filter_colorcorrection.py:98
+#: videomass/vdms_dialogs/filter_colorcorrection.py:90
+msgid "Color Correction EQ Tool"
+msgstr "Эквалайзер для цветокоррекции"
+
+#: videomass/vdms_dialogs/filter_colorcorrection.py:106
 msgid "Before"
 msgstr "До"
 
-#: videomass/vdms_dialogs/filter_colorcorrection.py:105
+#: videomass/vdms_dialogs/filter_colorcorrection.py:113
 msgid "After"
 msgstr "После"
 
-#: videomass/vdms_dialogs/filter_colorcorrection.py:110 videomass/vdms_dialogs/filter_crop.py:258
+#: videomass/vdms_dialogs/filter_colorcorrection.py:120 videomass/vdms_dialogs/filter_crop.py:268
 msgid "Search for a specific frame"
 msgstr "Поиск определённого кадра"
 
-#: videomass/vdms_dialogs/filter_colorcorrection.py:126 videomass/vdms_dialogs/filter_crop.py:274
+#: videomass/vdms_dialogs/filter_colorcorrection.py:136 videomass/vdms_dialogs/filter_crop.py:284
 msgid "Load"
 msgstr "Загрузить"
 
-#: videomass/vdms_dialogs/filter_colorcorrection.py:129
+#: videomass/vdms_dialogs/filter_colorcorrection.py:140
 msgid "Color EQ"
 msgstr "Цветовой эквалайзер"
 
-#: videomass/vdms_dialogs/filter_colorcorrection.py:135
+#: videomass/vdms_dialogs/filter_colorcorrection.py:165
 msgid "Contrast:"
 msgstr "Контраст:"
 
-#: videomass/vdms_dialogs/filter_colorcorrection.py:151 videomass/vdms_dialogs/filter_colorcorrection.py:175
+#: videomass/vdms_dialogs/filter_colorcorrection.py:165 videomass/vdms_dialogs/filter_colorcorrection.py:167
 msgid "-100 to +100, default value 0"
 msgstr "от -100 до +100, значение по умолчанию — 0"
 
-#: videomass/vdms_dialogs/filter_colorcorrection.py:159
+#: videomass/vdms_dialogs/filter_colorcorrection.py:167
 msgid "Brightness:"
 msgstr "Яркость:"
 
-#: videomass/vdms_dialogs/filter_colorcorrection.py:192
+#: videomass/vdms_dialogs/filter_colorcorrection.py:175
 msgid "Saturation:"
 msgstr "Насыщенность:"
 
-#: videomass/vdms_dialogs/filter_colorcorrection.py:208
+#: videomass/vdms_dialogs/filter_colorcorrection.py:175
 msgid "0 to 300, default value 100"
 msgstr "от 0 до 300, значение по умолчанию — 100"
 
-#: videomass/vdms_dialogs/filter_colorcorrection.py:215
+#: videomass/vdms_dialogs/filter_colorcorrection.py:176
 msgid "Gamma:"
 msgstr "Гамма:"
 
-#: videomass/vdms_dialogs/filter_colorcorrection.py:231
+#: videomass/vdms_dialogs/filter_colorcorrection.py:176
 msgid "0 to 100, default value 10"
 msgstr "от 0 до 100, значение по умолчанию — 10"
 
 # Перевод всех отмеченных изменений на значение по умолчанию
-#: videomass/vdms_dialogs/filter_colorcorrection.py:251 videomass/vdms_dialogs/filter_crop.py:349 videomass/vdms_dialogs/filter_deinterlace.py:226 videomass/vdms_dialogs/filter_denoisers.py:128 videomass/vdms_dialogs/filter_scale.py:220 videomass/vdms_dialogs/filter_stab.py:317 videomass/vdms_dialogs/filter_transpose.py:126
+#: videomass/vdms_dialogs/filter_colorcorrection.py:189 videomass/vdms_dialogs/filter_crop.py:361 videomass/vdms_dialogs/filter_deinterlace.py:215 videomass/vdms_dialogs/filter_denoisers.py:111 videomass/vdms_dialogs/filter_scale.py:200 videomass/vdms_dialogs/filter_stab.py:272 videomass/vdms_dialogs/filter_transpose.py:127
 msgid "Reset"
 msgstr "Сброс"
 
-#: videomass/vdms_dialogs/filter_colorcorrection.py:265
-msgid "Color Correction EQ Tool"
-msgstr "Эквалайзер для цветокоррекции"
-
 # изменено 21-2-2021
 # оставлено 19-3-2021
-#: videomass/vdms_dialogs/filter_colorcorrection.py:329 videomass/vdms_dialogs/filter_colorcorrection.py:330 videomass/vdms_dialogs/filter_colorcorrection.py:389 videomass/vdms_dialogs/filter_colorcorrection.py:407 videomass/vdms_dialogs/filter_crop.py:488 videomass/vdms_dialogs/filter_transpose.py:216
+#: videomass/vdms_dialogs/filter_colorcorrection.py:262 videomass/vdms_dialogs/filter_colorcorrection.py:263 videomass/vdms_dialogs/filter_colorcorrection.py:321 videomass/vdms_dialogs/filter_colorcorrection.py:339 videomass/vdms_dialogs/filter_crop.py:498 videomass/vdms_dialogs/filter_transpose.py:215
 msgid "Preview unavailable"
 msgstr "Предварительный просмотр недоступен"
 
-#: videomass/vdms_dialogs/filter_colorcorrection.py:373 videomass/vdms_dialogs/filter_crop.py:483 videomass/vdms_dialogs/filter_scale.py:380 videomass/vdms_dialogs/filter_transpose.py:199
+#: videomass/vdms_dialogs/filter_colorcorrection.py:305 videomass/vdms_dialogs/filter_crop.py:493 videomass/vdms_dialogs/filter_scale.py:359 videomass/vdms_dialogs/filter_transpose.py:198
 msgid ""
 "Please wait...\n"
 "Loading image."
@@ -446,92 +461,92 @@ msgstr ""
 "Пожалуйста, подождите...\n"
 "Загрузка изображения."
 
-#: videomass/vdms_dialogs/filter_crop.py:248 videomass/vdms_dialogs/filter_scale.py:118
+#: videomass/vdms_dialogs/filter_crop.py:248
+msgid "Crop Tool"
+msgstr "Инструмент обрезки"
+
+#: videomass/vdms_dialogs/filter_crop.py:257 videomass/vdms_dialogs/filter_scale.py:125
 #, python-brace-format
 msgid "Source size: {0} x {1} pixels"
 msgstr "Размер источника: {0} x {1} пикселей"
 
-#: videomass/vdms_dialogs/filter_crop.py:256
+#: videomass/vdms_dialogs/filter_crop.py:265
 msgid "Crop color"
 msgstr "Цвет обрезки"
 
-#: videomass/vdms_dialogs/filter_crop.py:277
+#: videomass/vdms_dialogs/filter_crop.py:288
 msgid "Cropping area selection "
 msgstr "Выбор области обрезки "
 
-#: videomass/vdms_dialogs/filter_crop.py:282 videomass/vdms_dialogs/filter_scale.py:131
+#: videomass/vdms_dialogs/filter_crop.py:295 videomass/vdms_dialogs/filter_scale.py:139
 msgid "Height"
 msgstr "Высота"
 
-#: videomass/vdms_dialogs/filter_crop.py:310
+#: videomass/vdms_dialogs/filter_crop.py:323
 msgid "Center"
 msgstr "Центр"
 
-#: videomass/vdms_dialogs/filter_crop.py:323 videomass/vdms_dialogs/filter_scale.py:131
+#: videomass/vdms_dialogs/filter_crop.py:336 videomass/vdms_dialogs/filter_scale.py:139
 msgid "Width"
 msgstr "Ширина"
 
-#: videomass/vdms_dialogs/filter_crop.py:375
-msgid "Crop Tool"
-msgstr "Инструмент обрезки"
-
-#: videomass/vdms_dialogs/filter_crop.py:376
+#: videomass/vdms_dialogs/filter_crop.py:387
 msgid "Choose the color to draw the cropping area"
 msgstr "Выбрать цвет, чтобы нарисовать область обрезки"
 
-#: videomass/vdms_dialogs/filter_crop.py:377
+#: videomass/vdms_dialogs/filter_crop.py:388
 msgid "Crop to width"
 msgstr "Обрезать по ширине"
 
-#: videomass/vdms_dialogs/filter_crop.py:378
+#: videomass/vdms_dialogs/filter_crop.py:389
 msgid "Move vertically (set to -1 to center the vertical axis)"
 msgstr "Переместить по вертикали (установите значение -1 для центрирования вертикальной оси)"
 
-#: videomass/vdms_dialogs/filter_crop.py:379
+#: videomass/vdms_dialogs/filter_crop.py:390
 msgid "Move horizontally (set to -1 to center the horizontal axis)"
 msgstr "Переместить по горизонтали (установите значение -1, чтобы центрировать горизонтальную ось)"
 
-#: videomass/vdms_dialogs/filter_crop.py:380
+#: videomass/vdms_dialogs/filter_crop.py:391
 msgid "Crop to height"
 msgstr "Обрезать по высоте"
+
+#: videomass/vdms_dialogs/filter_deinterlace.py:54
+msgid "Deinterlacing and Interlacing"
+msgstr "Деинтерлейсинг (прогрессивная) и чересстрочная развёртка"
 
 #: videomass/vdms_dialogs/filter_deinterlace.py:58
 msgid "Advanced Options"
 msgstr "Расширенные настройки"
 
-#: videomass/vdms_dialogs/filter_deinterlace.py:59 videomass/vdms_panels/av_conversions.py:284
+#: videomass/vdms_dialogs/filter_deinterlace.py:61 videomass/vdms_panels/av_conversions.py:284
 msgid "Deinterlace"
 msgstr "Деинтерлейсинг"
 
-#: videomass/vdms_dialogs/filter_deinterlace.py:62
+#: videomass/vdms_dialogs/filter_deinterlace.py:64
 msgid "Deinterlaces with w3fdif filter"
 msgstr "Деинтерлейсинг с фильтром «w3fdif»"
 
-#: videomass/vdms_dialogs/filter_deinterlace.py:79
+#: videomass/vdms_dialogs/filter_deinterlace.py:82
 msgid "Deinterlaces with yadif filter"
 msgstr "Деинтерлейсинг c фильтром «yadif»"
 
-#: videomass/vdms_dialogs/filter_deinterlace.py:110
+#: videomass/vdms_dialogs/filter_deinterlace.py:115
 msgid "Interlace"
 msgstr "Чересстрочная"
 
-#: videomass/vdms_dialogs/filter_deinterlace.py:112
+#: videomass/vdms_dialogs/filter_deinterlace.py:118
 msgid "Interlaces with interlace filter"
 msgstr "Чересстрочная с фильтром «interlace»"
 
-#: videomass/vdms_dialogs/filter_deinterlace.py:130
-msgid "Deinterlacing and Interlacing"
-msgstr "Деинтерлейсинг (прогрессивная) и чересстрочная развёртка"
-
-#: videomass/vdms_dialogs/filter_deinterlace.py:156
+#: videomass/vdms_dialogs/filter_deinterlace.py:155
 msgid "Deinterlace the input video with `w3fdif` filter"
 msgstr "Деинтерлейсинг входного видео с помощью фильтра «w3fdif»"
 
-#: videomass/vdms_dialogs/filter_deinterlace.py:157
+#: videomass/vdms_dialogs/filter_deinterlace.py:156
 msgid "Set the interlacing filter coefficients."
 msgstr "Установить коэффициенты чересстрочного фильтра."
 
-#: videomass/vdms_dialogs/filter_deinterlace.py:158 videomass/vdms_dialogs/filter_deinterlace.py:164
+#: videomass/vdms_dialogs/filter_deinterlace.py:157 videomass/vdms_dialogs/filter_deinterlace.py:163
 msgid "Specify which frames to deinterlace."
 msgstr "Указать кадры для деинтерлейсинга."
 
@@ -555,7 +570,7 @@ msgstr ""
 "parity\n"
 "Предполагаемая чётность поля изображения для входного чересстрочного видео."
 
-#: videomass/vdms_dialogs/filter_deinterlace.py:165
+#: videomass/vdms_dialogs/filter_deinterlace.py:164
 msgid "Simple interlacing filter from progressive contents."
 msgstr "Простой фильтр с чересстрочной разверткой из прогрессивного содержимого."
 
@@ -567,7 +582,7 @@ msgstr ""
 "scan:\n"
 "определяет, взят ли чересстрочный кадр из чётных (tff — по умолчанию) или нечётных (bff) строк прогрессивного кадра."
 
-#: videomass/vdms_dialogs/filter_deinterlace.py:173
+#: videomass/vdms_dialogs/filter_deinterlace.py:174
 msgid ""
 "lowpass:\n"
 "Enable (default) or disable the vertical lowpass filter to avoid twitter interlacing and reduce moire patterns.\n"
@@ -577,33 +592,33 @@ msgstr ""
 "Включить (по умолчанию) или отключить вертикальный фильтр нижних частот, чтобы избежать чересстрочной развёртки твиттера и уменьшить муаровые узоры.\n"
 "По умолчанию настройка отсутствует."
 
-#: videomass/vdms_dialogs/filter_denoisers.py:59
+#: videomass/vdms_dialogs/filter_denoisers.py:52
+msgid "Denoiser Tool"
+msgstr "Инструмент шумоподавления"
+
+#: videomass/vdms_dialogs/filter_denoisers.py:57
 msgid "Denoiser Filters"
 msgstr "Фильтры шумоподавления"
 
-#: videomass/vdms_dialogs/filter_denoisers.py:62
+#: videomass/vdms_dialogs/filter_denoisers.py:64
 msgid "Enable nlmeans denoiser"
 msgstr "Включить фильтр «nlmeans»"
 
 # Особенности русской фразы
-#: videomass/vdms_dialogs/filter_denoisers.py:80
+#: videomass/vdms_dialogs/filter_denoisers.py:76
 msgid "nlmeans options"
 msgstr "Параметры фильтра nlmeans"
 
-#: videomass/vdms_dialogs/filter_denoisers.py:91
+#: videomass/vdms_dialogs/filter_denoisers.py:83
 msgid "Enable hqdn3d denoiser"
 msgstr "Включить фильтр «hqdn3d»"
 
 # Особенности русской фразы
-#: videomass/vdms_dialogs/filter_denoisers.py:106
+#: videomass/vdms_dialogs/filter_denoisers.py:94
 msgid "hqdn3d options"
 msgstr "Параметры фильтра hqdn3d"
 
-#: videomass/vdms_dialogs/filter_denoisers.py:134
-msgid "Denoiser Tool"
-msgstr "Инструмент шумоподавления"
-
-#: videomass/vdms_dialogs/filter_denoisers.py:136
+#: videomass/vdms_dialogs/filter_denoisers.py:120
 msgid ""
 "nlmeans:\n"
 "Denoise frames using Non-Local Means algorithm is capable of restoring video sequences, even with strong noise. It is ideal for enhancing the quality of old VHS tapes."
@@ -611,7 +626,7 @@ msgstr ""
 "nlmeans:\n"
 "Удаление шума из кадров с использованием алгоритма нелокальных средств позволяет восстанавливать видеопоследовательности даже с сильным шумом. Он идеально подходит для улучшения качества старых кассет VHS."
 
-#: videomass/vdms_dialogs/filter_denoisers.py:143
+#: videomass/vdms_dialogs/filter_denoisers.py:128
 msgid ""
 "hqdn3d:\n"
 "This is a high precision/quality 3d denoise filter. It aims to reduce image noise, producing smooth images and making still images really still. It should enhance compressibility."
@@ -619,63 +634,63 @@ msgstr ""
 "hqdn3d:\n"
 "Это высокоточный и качественный трёхмерный шумоподавляющий фильтр. Стремится уменьшить шум изображения, что позволяет получить чистые изображения и сделать статичные изображения действительно неподвижными. Понятно, что это должно улучшить визуальное качество."
 
-#: videomass/vdms_dialogs/filter_scale.py:88
-msgid "View result"
-msgstr "Посмотреть результат"
-
-#: videomass/vdms_dialogs/filter_scale.py:91
-msgid "New size in pixels"
-msgstr "Новый размер в пикселях"
-
-#: videomass/vdms_dialogs/filter_scale.py:96
-msgid "Width:"
-msgstr "Ширина:"
-
-#: videomass/vdms_dialogs/filter_scale.py:107
-msgid "Height:"
-msgstr "Высота:"
-
-#: videomass/vdms_dialogs/filter_scale.py:123
-msgid "Constrain proportions (keep aspect ratio)"
-msgstr "Сохранить пропорции (сохранить соотношение сторон)"
-
-#: videomass/vdms_dialogs/filter_scale.py:130
-msgid "Which dimension to adjust?"
-msgstr "Какой размер отрегулировать?"
-
-#: videomass/vdms_dialogs/filter_scale.py:139
-msgid "Aspect Ratio"
-msgstr "Пропорции"
-
-#: videomass/vdms_dialogs/filter_scale.py:142
-msgid "Setdar filter (display aspect ratio) example 16/9, 4/3 "
-msgstr "Setdar (соотношение сторон экрана), например 16/9, 4/3 "
-
-#: videomass/vdms_dialogs/filter_scale.py:147 videomass/vdms_dialogs/filter_scale.py:181
-msgid "Numerator"
-msgstr "Числитель"
-
-#: videomass/vdms_dialogs/filter_scale.py:172 videomass/vdms_dialogs/filter_scale.py:206
-msgid "Denominator"
-msgstr "Знаменатель"
-
-#: videomass/vdms_dialogs/filter_scale.py:176
-msgid "Setsar filter (sample aspect ratio) example 1/1"
-msgstr "Setsar (соотношение сторон образца), например 1/1"
-
-#: videomass/vdms_dialogs/filter_scale.py:227
+#: videomass/vdms_dialogs/filter_scale.py:78
 msgid "Resize Tool"
 msgstr "Инструмент изменения размера"
 
-#: videomass/vdms_dialogs/filter_scale.py:228
+#: videomass/vdms_dialogs/filter_scale.py:104
+msgid "View result"
+msgstr "Посмотреть результат"
+
+#: videomass/vdms_dialogs/filter_scale.py:108
+msgid "New size in pixels"
+msgstr "Новый размер в пикселях"
+
+#: videomass/vdms_dialogs/filter_scale.py:115
+msgid "Width:"
+msgstr "Ширина:"
+
+#: videomass/vdms_dialogs/filter_scale.py:120
+msgid "Height:"
+msgstr "Высота:"
+
+#: videomass/vdms_dialogs/filter_scale.py:131
+msgid "Constrain proportions (keep aspect ratio)"
+msgstr "Сохранить пропорции (сохранить соотношение сторон)"
+
+#: videomass/vdms_dialogs/filter_scale.py:138
+msgid "Which dimension to adjust?"
+msgstr "Какой размер отрегулировать?"
+
+#: videomass/vdms_dialogs/filter_scale.py:148
+msgid "Aspect Ratio"
+msgstr "Пропорции"
+
+#: videomass/vdms_dialogs/filter_scale.py:152
+msgid "Setdar filter (display aspect ratio) example 16/9, 4/3 "
+msgstr "Setdar (соотношение сторон экрана), например 16/9, 4/3 "
+
+#: videomass/vdms_dialogs/filter_scale.py:158 videomass/vdms_dialogs/filter_scale.py:178
+msgid "Numerator"
+msgstr "Числитель"
+
+#: videomass/vdms_dialogs/filter_scale.py:167 videomass/vdms_dialogs/filter_scale.py:187
+msgid "Denominator"
+msgstr "Знаменатель"
+
+#: videomass/vdms_dialogs/filter_scale.py:172
+msgid "Setsar filter (sample aspect ratio) example 1/1"
+msgstr "Setsar (соотношение сторон образца), например 1/1"
+
+#: videomass/vdms_dialogs/filter_scale.py:207
 msgid "Scale filter, set to 0 to disable"
 msgstr "Масштабный фильтр, установите значение 0, чтобы отключить"
 
-#: videomass/vdms_dialogs/filter_scale.py:231
+#: videomass/vdms_dialogs/filter_scale.py:210
 msgid "Display Aspect Ratio. Set to 0 to disable"
 msgstr "Соотношение сторон экрана. Установите значение 0, чтобы отключить"
 
-#: videomass/vdms_dialogs/filter_scale.py:234
+#: videomass/vdms_dialogs/filter_scale.py:213
 msgid ""
 "Sample (aka Pixel) Aspect Ratio.\n"
 "Set to 0 to disable"
@@ -683,7 +698,7 @@ msgstr ""
 "Соотношение сторон образца (то есть пикселя).\n"
 "Установите значение 0, чтобы отключить"
 
-#: videomass/vdms_dialogs/filter_scale.py:394
+#: videomass/vdms_dialogs/filter_scale.py:373
 msgid ""
 "If you want to maintain the aspect ratio, select \"Constrain proportions\" below and specify only one dimension, width or height, and set the other dimension to -1 or -2.\n"
 "\n"
@@ -705,157 +720,157 @@ msgstr ""
 "\n"
 "Нажмите кнопку «Справка» для получения полной документации по этому фильтру."
 
-#: videomass/vdms_dialogs/filter_stab.py:86
+#: videomass/vdms_dialogs/filter_stab.py:82
+msgid "Video Stabilizer Tool"
+msgstr "Инструмент стабилизации видео"
+
+#: videomass/vdms_dialogs/filter_stab.py:116
 msgid "Enable stabilizer"
 msgstr "Включить стабилизатор"
 
-#: videomass/vdms_dialogs/filter_stab.py:88
+#: videomass/vdms_dialogs/filter_stab.py:118
 msgid "Create a side-by-side comparison video"
 msgstr "Создать видео для параллельного сравнения"
 
-#: videomass/vdms_dialogs/filter_stab.py:92
+#: videomass/vdms_dialogs/filter_stab.py:122
 msgid "Create a snapshot"
 msgstr "Создать снимок"
 
-#: videomass/vdms_dialogs/filter_stab.py:112
+#: videomass/vdms_dialogs/filter_stab.py:141
 msgid "Preview"
 msgstr "Предпросмотр"
 
-#: videomass/vdms_dialogs/filter_stab.py:115
+#: videomass/vdms_dialogs/filter_stab.py:144
 msgid "Duration seconds:"
 msgstr "Продолжительность в секундах:"
 
-#: videomass/vdms_dialogs/filter_stab.py:127
+#: videomass/vdms_dialogs/filter_stab.py:150
 msgid "Video Detect"
 msgstr "Обнаружение видео"
 
-#: videomass/vdms_dialogs/filter_stab.py:183
+#: videomass/vdms_dialogs/filter_stab.py:176
 msgid "[TRIPOD] Enable tripod mode if checked"
 msgstr "[TRIPOD] включить режим штатива, если флажок установлен"
 
-#: videomass/vdms_dialogs/filter_stab.py:188
+#: videomass/vdms_dialogs/filter_stab.py:180
 msgid "Video transform"
 msgstr "Преобразование видео"
 
-#: videomass/vdms_dialogs/filter_stab.py:208
+#: videomass/vdms_dialogs/filter_stab.py:193
 msgid "[OPTALGO] optimization algorithm"
 msgstr "[OPTALGO] алгоритм оптимизации"
 
-#: videomass/vdms_dialogs/filter_stab.py:229
+#: videomass/vdms_dialogs/filter_stab.py:207
 msgid "[CROP] Specify how to deal with borders at movement compensation"
 msgstr "[CROP] указать, как работать с границами при компенсации движения"
 
-#: videomass/vdms_dialogs/filter_stab.py:235
+#: videomass/vdms_dialogs/filter_stab.py:214
 msgid "[INVERT] Invert transforms if checked"
 msgstr "[INVERT] инвертировать преобразования, если флажок установлен"
 
-#: videomass/vdms_dialogs/filter_stab.py:238
+#: videomass/vdms_dialogs/filter_stab.py:217
 msgid "[RELATIVE] Consider transforms as relative to previous frame if checked, absolute if unchecked"
 msgstr "[RELATIVE] считать преобразования относительно предыдущего кадра, если флажок установлен; абсолютные, если не установлен"
 
-#: videomass/vdms_dialogs/filter_stab.py:285
+#: videomass/vdms_dialogs/filter_stab.py:239
 msgid "Specify type of interpolation"
 msgstr "Указать тип интерполяции"
 
-#: videomass/vdms_dialogs/filter_stab.py:292
+#: videomass/vdms_dialogs/filter_stab.py:247
 msgid "[TRIPOD2] virtual tripod mode, equivalent to relative=unchecked:smoothing=0"
 msgstr "[TRIPOD2] режим виртуального штатива, эквивалентный relative=unchecked:smoothing=0"
 
-#: videomass/vdms_dialogs/filter_stab.py:297
+#: videomass/vdms_dialogs/filter_stab.py:254
 msgid "Unsharp filter:"
 msgstr "Фильтр нерезкости:"
 
-#: videomass/vdms_dialogs/filter_stab.py:324
+#: videomass/vdms_dialogs/filter_stab.py:279
 msgid "Seek to a position on the video."
 msgstr "Найти позицию на видео."
 
-#: videomass/vdms_dialogs/filter_stab.py:326
+#: videomass/vdms_dialogs/filter_stab.py:281
 msgid "Make a snapshot of the video with the settings made."
 msgstr "Сделать снимок видео со сделанными настройками."
 
-#: videomass/vdms_dialogs/filter_stab.py:328
+#: videomass/vdms_dialogs/filter_stab.py:283
 msgid "Set the snapshot duration from 3 to 15 seconds from the seek position, default is 5 seconds."
 msgstr "Установить продолжительность снимка от 3 до 15 секунд от позиции поиска, по умолчанию 5 секунд."
 
-#: videomass/vdms_dialogs/filter_stab.py:332
+#: videomass/vdms_dialogs/filter_stab.py:287
 msgid "Set how shaky the video is and how quick the camera is. A value of 1 means little shakiness, a value of 10 means strong shakiness. Default value is 5."
 msgstr "Установить, насколько тряским будет видео и насколько быстрой камера. Значение 1 означает небольшую неустойчивость, значение 10 означает сильную неустойчивость. Значение по умолчанию — 5."
 
-#: videomass/vdms_dialogs/filter_stab.py:338
+#: videomass/vdms_dialogs/filter_stab.py:293
 msgid "Set the accuracy of the detection process. A value of 1 means low accuracy, a value of 15 means high accuracy. Default value is 15."
 msgstr "Установить точность процесса обнаружения. Значение 1 означает низкую точность, значение 15 означает высокую точность. Значение по умолчанию — 15."
 
-#: videomass/vdms_dialogs/filter_stab.py:344
+#: videomass/vdms_dialogs/filter_stab.py:299
 msgid "Set stepsize of the search process. The region around minimum is scanned with 1 pixel resolution. Default value is 6."
 msgstr "Установить размер шага процесса поиска. Область около минимума сканируется с разрешением 1 пиксель. Значение по умолчанию — 6."
 
-#: videomass/vdms_dialogs/filter_stab.py:350
+#: videomass/vdms_dialogs/filter_stab.py:305
 msgid "Set minimum contrast. Below this value a local measurement field is discarded. The range is 0-1. Default value is 0.25."
 msgstr "Установить минимальный контраст. Ниже этого значения локальное поле измерения отбрасывается. Диапазон 0-1. Значение по умолчанию — 0,25."
 
-#: videomass/vdms_dialogs/filter_stab.py:355
+#: videomass/vdms_dialogs/filter_stab.py:310
 msgid "Set reference frame number for tripod mode. If enabled, the motion of the frames is compared to a reference frame in the filtered stream, identified by the specified number. The idea is to compensate all movements in a more-or-less static scene and keep the camera view absolutely still. The frames are counted starting from 1."
 msgstr "Установить номер опорного кадра для режима штатива. Если этот параметр включён, движение кадров сравнивается с опорным кадром в отфильтрованном потоке (кадр идентифицируется по указанному номеру). Идея состоит в том, чтобы компенсировать все движения в более или менее статичной сцене и сохранять неподвижность обзора камеры. Кадры считаются начиная с 1."
 
-#: videomass/vdms_dialogs/filter_stab.py:366
+#: videomass/vdms_dialogs/filter_stab.py:321
 msgid ""
 "Set the number of frames (value*2 + 1) used for lowpass filtering the camera movements. Default value is 15. For example a number of 10 means that 21 frames are used (10 in the past and 10 in the future) to smoothen the motion in the video. A larger value leads to a smoother video, but limits the acceleration of the camera (pan/tilt movements). 0 is a special case where a static camera is "
 "simulated."
 msgstr ""
-"Установить количество кадров (значение * 2 + 1), используемых для фильтрации нижних частот движений камеры. Значение по умолчанию — 15. Например, число 10 означает, что для сглаживания движения в видео используется 21 кадр (10 в прошлом и 10 в будущем). Большее значение приводит к получению более плавного видео, но ограничивает ускорение камеры (движения панорамирования/наклона). 0 — это особый"
-" случай, когда моделируется статичная камера."
+"Установить количество кадров (значение * 2 + 1), используемых для фильтрации нижних частот движений камеры. Значение по умолчанию — 15. Например, число 10 означает, что для сглаживания движения в видео используется 21 кадр (10 в прошлом и 10 в будущем). Большее значение приводит к получению более плавного видео, но ограничивает ускорение камеры (движения панорамирования/наклона). 0 — это особый "
+"случай, когда моделируется статичная камера."
 
-#: videomass/vdms_dialogs/filter_stab.py:376
+#: videomass/vdms_dialogs/filter_stab.py:331
 msgid "Set the camera path optimization algorithm. Values are: `gauss`: gaussian kernel low-pass filter on camera motion (default), and `avg`: averaging on transformations"
 msgstr "Установить алгоритм оптимизации пути камеры. Значения: «gauss» — фильтр нижних частот ядра Гаусса при движении камеры (по умолчанию), «avg» — усреднение при преобразованиях"
 
-#: videomass/vdms_dialogs/filter_stab.py:381
+#: videomass/vdms_dialogs/filter_stab.py:336
 msgid "Set maximal angle in radians (degree*PI/180) to rotate frames. Default value is -1, meaning no limit."
 msgstr "Установить максимальный угол в радианах (градусы * PI / 180) для поворота кадров. Значение по умолчанию — -1, что означает отсутствие ограничений."
 
-#: videomass/vdms_dialogs/filter_stab.py:384
+#: videomass/vdms_dialogs/filter_stab.py:339
 msgid "Specify how to deal with borders that may be visible due to movement compensation. Values are: `keep` keep image information from previous frame (default), `black` fill the border black"
 msgstr "Указать, как работать с границами, которые могут быть видны из-за компенсации движения. Возможные значения: «keep» — сохранить информацию об изображении из предыдущего кадра (по умолчанию), «black» — заполнить границу чёрным"
 
-#: videomass/vdms_dialogs/filter_stab.py:390
+#: videomass/vdms_dialogs/filter_stab.py:345
 msgid "Invert transforms if checked. Default is unchecked."
 msgstr "Инвертировать преобразования, если флажок установлен. По умолчанию флажок не установлен."
 
-#: videomass/vdms_dialogs/filter_stab.py:393
+#: videomass/vdms_dialogs/filter_stab.py:348
 msgid "Consider transforms as relative to previous frame if checked, absolute if unchecked. Default is checked."
 msgstr "Считать преобразования относительно предыдущего кадра, если этот флажок установлен, и абсолютными, если он не установлен. По умолчанию флажок установлен."
 
-#: videomass/vdms_dialogs/filter_stab.py:397
+#: videomass/vdms_dialogs/filter_stab.py:352
 msgid "Set percentage to zoom. A positive value will result in a zoom-in effect, a negative value in a zoom-out effect. Default value is 0 (no zoom)."
 msgstr "Установить процент для увеличения. Положительное значение приведёт к эффекту увеличения, отрицательное значение — к эффекту уменьшения. Значение по умолчанию — 0 (без увеличения)."
 
-#: videomass/vdms_dialogs/filter_stab.py:403
+#: videomass/vdms_dialogs/filter_stab.py:358
 msgid "Set optimal zooming to avoid borders. Accepted values are: `0` disabled, `1` optimal static zoom value is determined (only very strong movements will lead to visible borders) (default), `2` optimal adaptive zoom value is determined (no borders will be visible), see zoomspeed. Note that the value given at zoom is added to the one calculated here."
 msgstr ""
 "Установить оптимальное масштабирование, чтобы избежать границ. Допустимые значения: «0» — отключено, «1» — определяется оптимальное значение статичного масштабирования (только очень сильные движения приведут к видимым границам) (по умолчанию), «2» — определяется оптимальное значение адаптивного масштабирования (границы не видны), см. zoomspeed. Обратите внимание, что значение, указанное при "
 "увеличении, добавляется к рассчитанному здесь."
 
-#: videomass/vdms_dialogs/filter_stab.py:412
+#: videomass/vdms_dialogs/filter_stab.py:367
 msgid "Set percent to zoom maximally each frame (enabled when optzoom is set to 2). Range is from 0 to 5, default value is 0.25."
 msgstr "Установить процент для максимального увеличения каждого кадра (активируется, когда для optzoom установлено значение 2). Диапазон от 0 до 5, значение по умолчанию — 0,25."
 
-#: videomass/vdms_dialogs/filter_stab.py:418
+#: videomass/vdms_dialogs/filter_stab.py:373
 msgid "Specify type of interpolation. Available values are: `no` no interpolation, `linear` linear only horizontal, `bilinear` linear in both directions (default), `bicubic` cubic in both directions (slow)"
 msgstr "Указать тип интерполяции. Доступные значения: «no» — без интерполяции, «linear» — линейный, только горизонтальный, «bilinear» — линейный в обоих направлениях (по умолчанию), «bicubic» — кубический в обоих направлениях (медленно)."
 
-#: videomass/vdms_dialogs/filter_stab.py:425
+#: videomass/vdms_dialogs/filter_stab.py:380
 msgid "Enable virtual tripod mode if checked, which is equivalent to relative=0:smoothing=0. Default is unchecked. Use also tripod option of vidstabdetect."
 msgstr "Включить режим виртуального штатива, если этот флажок установлен, что эквивалентно relative=0:smoothing=0. По умолчанию флажок не установлен. Используйте также опцию штатива в vidstabdetect."
 
-#: videomass/vdms_dialogs/filter_stab.py:431
+#: videomass/vdms_dialogs/filter_stab.py:386
 msgid "Sharpen or blur the input video. Note the use of the unsharp filter which is always recommended."
 msgstr "Увеличить резкость или размыть входное видео. Обратите внимание на использование фильтра нерезкости, который всегда рекомендуется."
 
-#: videomass/vdms_dialogs/filter_stab.py:434
-msgid "Video Stabilizer Tool"
-msgstr "Инструмент стабилизации видео"
-
-#: videomass/vdms_dialogs/filter_stab.py:603
+#: videomass/vdms_dialogs/filter_stab.py:556
 msgid ""
 "Please wait,\n"
 "This process will take a few seconds."
@@ -863,310 +878,281 @@ msgstr ""
 "Пожалуйста, подождите.\n"
 "Этот процесс займёт несколько секунд."
 
-#: videomass/vdms_dialogs/filter_transpose.py:95
+#: videomass/vdms_dialogs/filter_transpose.py:96
 msgid "Loading preview..."
 msgstr "Загружается предварительный просмотр..."
 
-#: videomass/vdms_dialogs/filter_transpose.py:100
+#: videomass/vdms_dialogs/filter_transpose.py:101
 msgid "Rotation setting"
 msgstr "Настройка вращения"
 
-#: videomass/vdms_dialogs/filter_transpose.py:107
+#: videomass/vdms_dialogs/filter_transpose.py:108
 msgid "90° (left)"
 msgstr "90° (влево)"
 
-#: videomass/vdms_dialogs/filter_transpose.py:109
+#: videomass/vdms_dialogs/filter_transpose.py:110
 msgid "90° (right)"
 msgstr "90° (вправо)"
 
-#: videomass/vdms_dialogs/filter_transpose.py:112
+#: videomass/vdms_dialogs/filter_transpose.py:113
 msgid "180°"
 msgstr "180°"
 
-#: videomass/vdms_dialogs/filter_transpose.py:133
+#: videomass/vdms_dialogs/filter_transpose.py:134
 msgid "Transpose Tool"
 msgstr "Инструмент поворота кадра"
 
-#: videomass/vdms_dialogs/filter_transpose.py:300
+#: videomass/vdms_dialogs/filter_transpose.py:299
 msgid "Rotate 90 degrees right"
 msgstr "Повернуть на 90 градусов вправо"
 
-#: videomass/vdms_dialogs/filter_transpose.py:308
+#: videomass/vdms_dialogs/filter_transpose.py:307
 msgid "Rotate 180 degrees"
 msgstr "Повернуть на 180 градусов"
 
-#: videomass/vdms_dialogs/filter_transpose.py:316
+#: videomass/vdms_dialogs/filter_transpose.py:315
 msgid "Rotate 90 degrees left"
 msgstr "Повернуть на 90 градусов влево"
 
-#: videomass/vdms_dialogs/filter_transpose.py:324
+#: videomass/vdms_dialogs/filter_transpose.py:323
 msgid "Default position"
 msgstr "Положение по умолчанию"
 
-#: videomass/vdms_dialogs/mediainfo.py:81
-msgid "Format"
-msgstr "Формат"
-
-#: videomass/vdms_dialogs/mediainfo.py:94
-msgid "Video Stream"
-msgstr "Видеопоток"
-
-#: videomass/vdms_dialogs/mediainfo.py:106
-msgid "Audio Streams"
-msgstr "Аудиопотоки"
-
-#: videomass/vdms_dialogs/mediainfo.py:118
-msgid "Subtitle Streams"
-msgstr "Потоки субтитров"
-
-#: videomass/vdms_dialogs/mediainfo.py:122
-msgid "Copy to clipboard"
-msgstr "Скопировать в буфер обмена"
-
-#: videomass/vdms_dialogs/mediainfo.py:133
-msgid "FILE SELECTION"
-msgstr "ВЫБОР ФАЙЛА"
-
-#: videomass/vdms_dialogs/mediainfo.py:135 videomass/vdms_dialogs/mediainfo.py:138 videomass/vdms_dialogs/mediainfo.py:141 videomass/vdms_dialogs/mediainfo.py:144 videomass/vdms_main/ui/tool_bar.py:101
-msgid "Properties"
-msgstr "Характеристики"
-
-#: videomass/vdms_dialogs/mediainfo.py:136 videomass/vdms_dialogs/mediainfo.py:139 videomass/vdms_dialogs/mediainfo.py:142 videomass/vdms_dialogs/mediainfo.py:145
-msgid "Values"
-msgstr "Значения"
-
-#: videomass/vdms_dialogs/mediainfo.py:148
+#: videomass/vdms_dialogs/mediainfo.py:59
 msgid "Source Stream Properties"
 msgstr "Свойства исходного потока"
 
-#: videomass/vdms_dialogs/mediainfo.py:243
-msgid "Unable to open the clipboard on Format tab"
-msgstr "Невозможно открыть буфер обмена на вкладке «Формат»"
+#: videomass/vdms_dialogs/mediainfo.py:73
+msgid "FILE SELECTION"
+msgstr "ВЫБОР ФАЙЛА"
 
-#: videomass/vdms_dialogs/mediainfo.py:267
-msgid "Unable to open the clipboard on Video Streams tab"
-msgstr "Невозможно открыть буфер обмена на вкладке «Видеопоток»"
+#: videomass/vdms_dialogs/mediainfo.py:79 videomass/vdms_dialogs/mediainfo.py:191
+msgid "Format"
+msgstr "Формат"
 
-#: videomass/vdms_dialogs/mediainfo.py:291
-msgid "Unable to open the clipboard on Audio Streams tab"
-msgstr "Невозможно открыть буфер обмена на вкладке «Аудиопотоки»"
+#: videomass/vdms_dialogs/mediainfo.py:80 videomass/vdms_dialogs/mediainfo.py:192
+msgid "Video Stream"
+msgstr "Видеопоток"
 
-#: videomass/vdms_dialogs/mediainfo.py:315
-msgid "Unable to open the clipboard on Subtitle Streams tab"
-msgstr "Невозможно открыть буфер обмена на вкладке «Потоки субтитров»"
+#: videomass/vdms_dialogs/mediainfo.py:81 videomass/vdms_dialogs/mediainfo.py:193
+msgid "Audio Streams"
+msgstr "Аудиопотоки"
 
-#: videomass/vdms_dialogs/preferences.py:95
+#: videomass/vdms_dialogs/mediainfo.py:82 videomass/vdms_dialogs/mediainfo.py:194
+msgid "Subtitle Streams"
+msgstr "Потоки субтитров"
+
+#: videomass/vdms_dialogs/mediainfo.py:88
+msgid "Copy to clipboard"
+msgstr "Скопировать в буфер обмена"
+
+#: videomass/vdms_dialogs/mediainfo.py:133 videomass/vdms_main/ui/tool_bar.py:101
+msgid "Properties"
+msgstr "Характеристики"
+
+#: videomass/vdms_dialogs/mediainfo.py:134
+msgid "Values"
+msgstr "Значения"
+
+#: videomass/vdms_dialogs/mediainfo.py:217
+#, python-brace-format
+msgid "Unable to open the clipboard on {} tab"
+msgstr "Невозможно открыть буфер обмена на вкладке «{}»"
+
+#: videomass/vdms_dialogs/preferences.py:82
+msgid "Preferences"
+msgstr "Настройки"
+
+#: videomass/vdms_dialogs/preferences.py:94
 msgid "Where do you prefer to save your transcodes?"
 msgstr "Где вы предпочитаете сохранять перекодировки?"
 
-#: videomass/vdms_dialogs/preferences.py:104 videomass/vdms_dialogs/preferences.py:132 videomass/vdms_dialogs/preferences.py:154 videomass/vdms_dialogs/preferences.py:164 videomass/vdms_dialogs/preferences.py:174 videomass/vdms_panels/filedrop.py:363
+#: videomass/vdms_dialogs/preferences.py:99 videomass/vdms_dialogs/preferences.py:128 videomass/vdms_dialogs/preferences.py:465 videomass/vdms_panels/filedrop.py:365
 msgid "Change"
 msgstr "Изменить"
 
-#: videomass/vdms_dialogs/preferences.py:106 videomass/vdms_panels/audiocuesplit.py:343 videomass/vdms_panels/audiocuesplit.py:701 videomass/vdms_panels/av_conversions.py:957 videomass/vdms_panels/filedrop.py:588 videomass/vdms_panels/presets_manager.py:987
+#: videomass/vdms_dialogs/preferences.py:104 videomass/vdms_panels/audiocuesplit.py:348 videomass/vdms_panels/audiocuesplit.py:707 videomass/vdms_panels/av_conversions.py:957 videomass/vdms_panels/filedrop.py:588 videomass/vdms_panels/presets_manager.py:981
 msgid "Same destination paths as source files"
 msgstr "Те же пути назначения, что и у исходных файлов"
 
-#: videomass/vdms_dialogs/preferences.py:111
+#: videomass/vdms_dialogs/preferences.py:108
 msgid "Assign optional suffix to destination file names:"
 msgstr "Присвоить необязательный суффикс именам файлов назначения:"
 
-#: videomass/vdms_dialogs/preferences.py:116
+#: videomass/vdms_dialogs/preferences.py:115
 msgid "Always apply the optional suffix to all output files"
-msgstr ""
+msgstr "Всегда применяйте необязательный суффикс ко всем выходным файлам"
 
 #: videomass/vdms_dialogs/preferences.py:120
 msgid "File removal preferences"
 msgstr "Настройки удаления файлов"
 
-#: videomass/vdms_dialogs/preferences.py:124
+#: videomass/vdms_dialogs/preferences.py:123
 msgid "Trash the source files after successful encoding"
 msgstr "Удалить исходные файлы после успешного кодирования"
 
 # Изменил 14-5-2021
-#: videomass/vdms_dialogs/preferences.py:135
+#: videomass/vdms_dialogs/preferences.py:134
 msgid "File Preferences"
 msgstr "Файл"
 
-#: videomass/vdms_dialogs/preferences.py:141
+#: videomass/vdms_dialogs/preferences.py:140
 msgid "Location of executables"
 msgstr "Расположение исполняемых файлов"
 
 #: videomass/vdms_dialogs/preferences.py:144
-msgid ""
-"FFmpeg can be built by enabling/disabling its options and this depends on your needs.\n"
-"For some use cases it is possible to provide a custom build of FFmpeg where you can specify\n"
-"it in this preferences tab."
-msgstr ""
-"FFmpeg можно собрать, включив/отключив его параметры в зависимости от ваших потребностей.\n"
-"Для некоторых случаев использования можно предоставить собственную сборку FFmpeg, \n"
-"которую вы можете указать на этой вкладке настроек."
+msgid "FFmpeg can be built by enabling/disabling its options and this depends on your needs. For some use cases it is possible to provide a custom build of FFmpeg where you can specify it in this preferences tab."
+msgstr "FFmpeg можно собрать, включив/отключив его параметры в зависимости от ваших потребностей. Для некоторых случаев использования можно предоставить собственную сборку FFmpeg, которую вы можете указать на этой вкладке настроек."
 
-#: videomass/vdms_dialogs/preferences.py:152
+#: videomass/vdms_dialogs/preferences.py:153
 msgid "Enable a custom location to run FFmpeg"
 msgstr "Включить пользовательское местоположение для запуска FFmpeg"
 
-#: videomass/vdms_dialogs/preferences.py:162
+#: videomass/vdms_dialogs/preferences.py:156
 msgid "Enable a custom location to run FFprobe"
 msgstr "Включить пользовательское местоположение для запуска FFprobe"
 
-#: videomass/vdms_dialogs/preferences.py:172
+#: videomass/vdms_dialogs/preferences.py:159
 msgid "Enable a custom location to run FFplay"
 msgstr "Включить пользовательское местоположение для запуска FFplay"
 
-#: videomass/vdms_dialogs/preferences.py:182
+#: videomass/vdms_dialogs/preferences.py:163
 msgid "FFmpeg"
 msgstr "FFmpeg"
 
-#: videomass/vdms_dialogs/preferences.py:188
+#: videomass/vdms_dialogs/preferences.py:169
 msgid "Look and Feel (requires application restart)"
 msgstr "Внешний вид (требуется перезапуск Videomass)"
 
-#: videomass/vdms_dialogs/preferences.py:193
+#: videomass/vdms_dialogs/preferences.py:173
 msgid "Icon themes"
 msgstr "Темы значков"
 
-#: videomass/vdms_dialogs/preferences.py:210
+#: videomass/vdms_dialogs/preferences.py:191
 msgid "At the top of window (default)"
 msgstr "Вверху (по умолчанию)"
 
-#: videomass/vdms_dialogs/preferences.py:211
+#: videomass/vdms_dialogs/preferences.py:192
 msgid "At the bottom of window"
 msgstr "Внизу"
 
-#: videomass/vdms_dialogs/preferences.py:212
+#: videomass/vdms_dialogs/preferences.py:193
 msgid "At the right of window"
 msgstr "Справа"
 
 # слева от окна или в левой части окна?
-#: videomass/vdms_dialogs/preferences.py:213
+#: videomass/vdms_dialogs/preferences.py:194
 msgid "At the left of window"
 msgstr "Слева"
 
-#: videomass/vdms_dialogs/preferences.py:218
+#: videomass/vdms_dialogs/preferences.py:199
 msgid "Place the toolbar"
 msgstr "Разместить панель инструментов"
 
-#: videomass/vdms_dialogs/preferences.py:226
+#: videomass/vdms_dialogs/preferences.py:207
 msgid "Toolbar's icons size:"
 msgstr "Размер значков панели инструментов:"
 
-#: videomass/vdms_dialogs/preferences.py:237
+#: videomass/vdms_dialogs/preferences.py:220
 msgid "Application Language (requires application restart)"
 msgstr "Язык приложения (требуется перезапуск Videomass)"
 
-#: videomass/vdms_dialogs/preferences.py:251
+#: videomass/vdms_dialogs/preferences.py:233
 msgid "Look and Language"
 msgstr "Внешний вид и язык"
 
-#: videomass/vdms_dialogs/preferences.py:257
+#: videomass/vdms_dialogs/preferences.py:239
 msgid "Upon exiting the application"
 msgstr "При выходе из приложения"
 
-#: videomass/vdms_dialogs/preferences.py:261
+#: videomass/vdms_dialogs/preferences.py:242
 msgid "Always ask me to confirm"
 msgstr "Всегда запрашивать подтверждение"
 
-#: videomass/vdms_dialogs/preferences.py:263
+#: videomass/vdms_dialogs/preferences.py:243
 msgid "Clean the log files"
 msgstr "Очистить файлы журнала"
 
-#: videomass/vdms_dialogs/preferences.py:266
+#: videomass/vdms_dialogs/preferences.py:244
 msgid "Remove cached files"
 msgstr "Удалить кэшированные файлы"
 
 # Особенности русской фразы
-#: videomass/vdms_dialogs/preferences.py:270
+#: videomass/vdms_dialogs/preferences.py:250
 msgid "On operations completion"
 msgstr "По завершении операции"
 
-#: videomass/vdms_dialogs/preferences.py:274
-msgid "These settings will remain active until the application is closed, If necessary, remember to reactivate them."
-msgstr ""
-"Эти настройки будут оставаться активными до тех пор, пока приложение не будет закрыто. \n"
-"При необходимости не забудьте повторно активировать их."
+#: videomass/vdms_dialogs/preferences.py:254
+msgid "These settings will remain active until the application is closed. If necessary, remember to reactivate them."
+msgstr "Эти настройки будут оставаться активными до тех пор, пока приложение не будет закрыто. При необходимости не забудьте повторно активировать их."
 
-#: videomass/vdms_dialogs/preferences.py:280
+#: videomass/vdms_dialogs/preferences.py:261
 msgid "Exit the application"
 msgstr "Выйти из приложения"
 
-#: videomass/vdms_dialogs/preferences.py:283
+#: videomass/vdms_dialogs/preferences.py:262
 msgid "Shutdown the system"
 msgstr "Завершить работу систему"
 
-#: videomass/vdms_dialogs/preferences.py:287
+#: videomass/vdms_dialogs/preferences.py:267
 msgid "SUDO password:"
 msgstr "Пароль SUDO:"
 
-#: videomass/vdms_dialogs/preferences.py:295
+#: videomass/vdms_dialogs/preferences.py:276
 msgid "Exit and Shutdown"
 msgstr "Выход и завершение работы"
 
-#: videomass/vdms_dialogs/preferences.py:301
+#: videomass/vdms_dialogs/preferences.py:281
 msgid "Specify the character encoding format"
 msgstr "Указать формат кодировки символов"
 
-#: videomass/vdms_dialogs/preferences.py:305
-msgid ""
-"Although UTF-8 is the default and most widely used standard encoding format, it is not the only encoding format available.\n"
-"Some file metadata may still contain non-UTF-8 character encodings resulting in the error \"'utf-8' codec can't decode bytes...\".\n"
-"If you know the encoding format the file was written in, you can try specifying it here, e.g. ISO 8859-1, ISO 8859-16, etc."
+#: videomass/vdms_dialogs/preferences.py:285
+msgid "Although UTF-8 is the default and most widely used standard encoding format, it is not the only encoding format available. Some file metadata may still contain non-UTF-8 character encodings resulting in the error \"'utf-8' codec can't decode bytes...\". If you know the encoding format the file was written in, you can try specifying it here, e.g. ISO 8859-1, ISO 8859-16, etc."
 msgstr ""
-"Хотя UTF-8 является стандартным форматом кодировки по умолчанию и используется \n"
-"наиболее широко, это не единственный доступный формат кодировки.\n"
-"Некоторые метаданные файла могут всё ещё содержать кодировки символов, \n"
-"отличные от UTF-8, что приводит к ошибке «Кодек 'utf-8' не может декодировать байты...».\n"
-"Если вы знаете формат кодировки, в котором был записан файл, вы можете \n"
-"попробовать указать его здесь, например ИСО 8859-1, ИСО 8859-16 и т. д."
+"Хотя UTF-8 является стандартным форматом кодировки по умолчанию и используется наиболее широко, это не единственный доступный формат кодировки. Некоторые метаданные файла могут всё ещё содержать кодировки символов, отличные от UTF-8, что приводит к ошибке «Кодек 'utf-8' не может декодировать байты...». Если вы знаете формат кодировки, в котором был записан файл, вы можете попробовать указать "
+"его здесь, например ИСО 8859-1, ИСО 8859-16 и т. д."
 
-#: videomass/vdms_dialogs/preferences.py:316
+#: videomass/vdms_dialogs/preferences.py:298
 msgid "Character encoding:"
 msgstr "Кодировка символов:"
 
-#: videomass/vdms_dialogs/preferences.py:327
+#: videomass/vdms_dialogs/preferences.py:310
 msgid "Default application directories"
 msgstr "Каталоги приложения по умолчанию"
 
-#: videomass/vdms_dialogs/preferences.py:330
+#: videomass/vdms_dialogs/preferences.py:318
 msgid "Configuration directory"
 msgstr "Каталог конфигурации"
 
-#: videomass/vdms_dialogs/preferences.py:343
+#: videomass/vdms_dialogs/preferences.py:325
 msgid "Cache directory"
 msgstr "Каталог кэша"
 
-#: videomass/vdms_dialogs/preferences.py:355
+#: videomass/vdms_dialogs/preferences.py:332
 msgid "Log directory"
 msgstr "Каталог журнала"
 
-#: videomass/vdms_dialogs/preferences.py:369
+#: videomass/vdms_dialogs/preferences.py:338
 msgid "Advanced"
 msgstr "Расширенные настройки"
 
-#: videomass/vdms_dialogs/preferences.py:376
-msgid ""
-"The following settings affect output messages and the log messages during transcoding processes.\n"
-"Be careful, by changing these settings some functions of the application may not work correctly,\n"
-"change only if you know what you are doing.\n"
-msgstr ""
-"Следующие настройки влияют на выходные сообщения и сообщения журнала \n"
-"во время процессов перекодирования.\n"
-"Будьте внимательны, при изменении этих настроек некоторые функции приложения \n"
-"могут работать некорректно: изменяйте, только если вы знаете, что делаете.\n"
+#: videomass/vdms_dialogs/preferences.py:344
+msgid "The following settings affect output messages and the log messages during transcoding processes. Be careful, by changing these settings some functions of the application may not work correctly, change only if you know what you are doing."
+msgstr "Следующие настройки влияют на выходные сообщения и сообщения журнала во время процессов перекодирования. Будьте внимательны, при изменении этих настроек некоторые функции приложения могут работать некорректно: изменяйте, только если вы знаете, что делаете."
 
-#: videomass/vdms_dialogs/preferences.py:384
+#: videomass/vdms_dialogs/preferences.py:356
 msgid "Set logging level flags used by FFmpeg"
 msgstr "Установить флаги уровня ведения журнала, используемые FFmpeg"
 
-#: videomass/vdms_dialogs/preferences.py:394
+#: videomass/vdms_dialogs/preferences.py:366
 msgid "Set logging level flags used by FFplay"
 msgstr "Установить флаги уровня ведения журнала, используемые FFplay"
 
-#: videomass/vdms_dialogs/preferences.py:405
+#: videomass/vdms_dialogs/preferences.py:373
 msgid "FFmpeg logging levels"
 msgstr "Уровни ведения журнала FFmpeg"
 
-#: videomass/vdms_dialogs/preferences.py:452
+#: videomass/vdms_dialogs/preferences.py:407
 #, python-brace-format
 msgid ""
 "Supported dynamic tokens:\n"
@@ -1176,24 +1162,26 @@ msgid ""
 "  {uuid} - 8-char unique ID\n"
 "  {username} - current system user"
 msgstr ""
+"Поддерживаемые динамические маркеры:\n"
+"  {datetime} - YYYYMMDD_HHMMSS\n"
+"  {date} - YYYY-MM-DD\n"
+"  {time} - HHMMSS\n"
+"  {uuid} - уникальный код ID из 8 символов\n"
+"  {username} - текущий пользователь системы"
 
-#: videomass/vdms_dialogs/preferences.py:460
+#: videomass/vdms_dialogs/preferences.py:416
 msgid "Type sudo password here, only for Unix-like operating systems, not for MS Windows"
 msgstr "Введите здесь пароль sudo (только для Unix-подобных операционных систем, но не для MS Windows)"
 
-#: videomass/vdms_dialogs/preferences.py:462
-msgid "Preferences"
-msgstr "Настройки"
-
-#: videomass/vdms_dialogs/preferences.py:624 videomass/vdms_dialogs/preferences.py:747 videomass/vdms_main/controllers/services_ctrl.py:170 videomass/vdms_main/main_frame.py:568
+#: videomass/vdms_dialogs/preferences.py:586 videomass/vdms_dialogs/preferences.py:688 videomass/vdms_main/controllers/services_ctrl.py:170 videomass/vdms_main/main_frame.py:568
 msgid "Choose Destination"
 msgstr "Выберите папку назначения"
 
-#: videomass/vdms_dialogs/preferences.py:702
+#: videomass/vdms_dialogs/preferences.py:651
 msgid "Incorrect assignment suffix"
 msgstr "Неполные данные профиля"
 
-#: videomass/vdms_dialogs/preferences.py:704
+#: videomass/vdms_dialogs/preferences.py:653
 #, python-brace-format
 msgid ""
 "Enter only alphanumeric characters, hyphens ('-'), underscores ('_'), or valid tokens: {datetime}, {date}, {time}, {uuid}, {username}.\n"
@@ -1202,61 +1190,70 @@ msgid ""
 "\n"
 "Note that any spaces and tabs will silently ignored."
 msgstr ""
+"Вводите только буквенно-цифровые символы, дефисы ('-'), подчеркивания ('_') или допустимые маркеры: {datetime}, {date}, {time}, {uuid}, {username}.\n"
+"\n"
+"Например: '_codec_H264-{datetime}-{uuid}_'\n"
+"\n"
+"Обратите внимание, что любые пробелы и знаки табуляции будут автоматически проигнорированы."
 
-#: videomass/vdms_dialogs/preferences.py:809 videomass/vdms_dialogs/preferences.py:852 videomass/vdms_dialogs/preferences.py:895 videomass/vdms_dialogs/wizard_dlg.py:421 videomass/vdms_dialogs/wizard_dlg.py:442 videomass/vdms_dialogs/wizard_dlg.py:463
+#: videomass/vdms_dialogs/preferences.py:736 videomass/vdms_dialogs/wizard_dlg.py:392 videomass/vdms_dialogs/wizard_dlg.py:413 videomass/vdms_dialogs/wizard_dlg.py:434
 #, python-brace-format
 msgid "{} location"
 msgstr "{} исполняемый файл"
 
-#: videomass/vdms_dialogs/queue_edit.py:38 videomass/vdms_dialogs/setting_profiles.py:44
-msgid "One-Pass, Do not start with `ffmpeg -i filename`; do not end with `output-filename`"
-msgstr "Однопроходное кодирование. Не начинать с «ffmpeg -i filename»; не заканчивать на «output-filename»"
-
-#: videomass/vdms_dialogs/queue_edit.py:39 videomass/vdms_dialogs/setting_profiles.py:45
-msgid "Two-Pass (optional), Do not start with `ffmpeg -i filename`; do not end with `output-filename`"
-msgstr "Двухпроходное кодирование (необязательно). Не начинать с «ffmpeg -i filename»; не заканчивать на «output-filename»"
-
-#: videomass/vdms_dialogs/queue_edit.py:55
+#: videomass/vdms_dialogs/queue_edit.py:52
 msgid "Videomass - Edit the selected item in the queue"
 msgstr "Videomass — Редактировать выбранный элемент в очереди"
 
-#: videomass/vdms_dialogs/queue_edit.py:65 videomass/vdms_dialogs/setting_profiles.py:91
+#: videomass/vdms_dialogs/queue_edit.py:62 videomass/vdms_dialogs/setting_profiles.py:84
+msgid "One-Pass, Do not start with `ffmpeg -i filename`; do not end with `output-filename`"
+msgstr "Однопроходное кодирование. Не начинать с «ffmpeg -i filename»; не заканчивать на «output-filename»"
+
+#: videomass/vdms_dialogs/queue_edit.py:63 videomass/vdms_dialogs/setting_profiles.py:105
 msgid "Pre-input arguments for One-Pass (optional)"
 msgstr "Аргументы предварительного ввода для однопроходного кодирования (необязательно)"
 
-#: videomass/vdms_dialogs/queue_edit.py:72 videomass/vdms_dialogs/setting_profiles.py:144 videomass/vdms_panels/presets_manager.py:208
+#: videomass/vdms_dialogs/queue_edit.py:64 videomass/vdms_dialogs/setting_profiles.py:88 videomass/vdms_panels/presets_manager.py:209
 msgid "FFmpeg arguments for one-pass encoding"
 msgstr "Аргументы FFmpeg для однопроходного кодирования"
 
-#: videomass/vdms_dialogs/queue_edit.py:75 videomass/vdms_dialogs/setting_profiles.py:150 videomass/vdms_panels/presets_manager.py:212
+#: videomass/vdms_dialogs/queue_edit.py:66 videomass/vdms_dialogs/setting_profiles.py:109 videomass/vdms_panels/presets_manager.py:213
 msgid "Any optional arguments to add before input file on the one-pass encoding, e.g required names of some hardware accelerations like -hwaccel to use with CUDA."
 msgstr "Любые необязательные аргументы, добавляемые перед входным файлом при однопроходном кодировании, например, обязательные имена некоторых аппаратных ускорений, таких как -hwaccel, для использования с CUDA."
 
-#: videomass/vdms_dialogs/queue_edit.py:88 videomass/vdms_dialogs/setting_profiles.py:97
+#: videomass/vdms_dialogs/queue_edit.py:80 videomass/vdms_dialogs/setting_profiles.py:94
+msgid "Two-Pass (optional), Do not start with `ffmpeg -i filename`; do not end with `output-filename`"
+msgstr "Двухпроходное кодирование (необязательно). Не начинать с «ffmpeg -i filename»; не заканчивать на «output-filename»"
+
+#: videomass/vdms_dialogs/queue_edit.py:82 videomass/vdms_dialogs/setting_profiles.py:118
 msgid "Pre-input arguments for Two-Pass (optional)"
 msgstr "Аргументы предварительного ввода для двухпроходного режима (необязательно)"
 
-#: videomass/vdms_dialogs/queue_edit.py:95 videomass/vdms_dialogs/setting_profiles.py:145 videomass/vdms_panels/presets_manager.py:209
+#: videomass/vdms_dialogs/queue_edit.py:83 videomass/vdms_dialogs/setting_profiles.py:98 videomass/vdms_panels/presets_manager.py:210
 msgid "FFmpeg arguments for two-pass encoding"
 msgstr "Аргументы FFmpeg для двухпроходного кодирования"
 
-#: videomass/vdms_dialogs/queue_edit.py:99 videomass/vdms_dialogs/setting_profiles.py:156 videomass/vdms_panels/presets_manager.py:219
+#: videomass/vdms_dialogs/queue_edit.py:85 videomass/vdms_dialogs/setting_profiles.py:122 videomass/vdms_panels/presets_manager.py:220
 msgid "Any optional arguments to add before input file on the two-pass encoding, e.g required names of some hardware accelerations like -hwaccel to use with CUDA."
 msgstr "Любые необязательные аргументы, добавляемые перед входным файлом при двухпроходном кодировании, например, обязательные имена некоторых аппаратных ускорений, таких как -hwaccel, для использования с CUDA."
 
-#: videomass/vdms_dialogs/queuedlg.py:66 videomass/vdms_main/ui/menu_bar.py:111 videomass/vdms_panels/presets_manager.py:160 videomass/vdms_panels/video_to_sequence.py:162
+#: videomass/vdms_dialogs/queuedlg.py:65
+msgid "Videomass - Queue"
+msgstr "Videomass — Очередь"
+
+#: videomass/vdms_dialogs/queuedlg.py:73 videomass/vdms_main/ui/menu_bar.py:111 videomass/vdms_panels/presets_manager.py:161 videomass/vdms_panels/video_to_sequence.py:162
 msgid "Edit"
 msgstr "Редактировать"
 
-#: videomass/vdms_dialogs/queuedlg.py:68
+#: videomass/vdms_dialogs/queuedlg.py:74
 msgid "Remove"
 msgstr "Удалить"
 
-#: videomass/vdms_dialogs/queuedlg.py:70
+#: videomass/vdms_dialogs/queuedlg.py:75
 msgid "Remove all"
 msgstr "Удалить все"
 
-#: videomass/vdms_dialogs/queuedlg.py:72
+#: videomass/vdms_dialogs/queuedlg.py:76
 msgid ""
 "Export\n"
 "queue file"
@@ -1264,7 +1261,7 @@ msgstr ""
 "Экспортировать\n"
 "файл очереди"
 
-#: videomass/vdms_dialogs/queuedlg.py:74
+#: videomass/vdms_dialogs/queuedlg.py:77
 msgid ""
 "Import\n"
 "queue file"
@@ -1272,27 +1269,23 @@ msgstr ""
 "Импортировать\n"
 "файл очереди"
 
-#: videomass/vdms_dialogs/queuedlg.py:79 videomass/vdms_panels/filedrop.py:352
+#: videomass/vdms_dialogs/queuedlg.py:99 videomass/vdms_panels/filedrop.py:354
 msgid "Destination file name"
 msgstr "Имя файла назначения"
 
-#: videomass/vdms_dialogs/queuedlg.py:136
+#: videomass/vdms_dialogs/queuedlg.py:147
 msgid "Remove all items in the queue"
 msgstr "Удалить все элементы в очереди"
 
-#: videomass/vdms_dialogs/queuedlg.py:147
-msgid "Videomass - Queue"
-msgstr "Videomass — Очередь"
-
-#: videomass/vdms_dialogs/queuedlg.py:226
+#: videomass/vdms_dialogs/queuedlg.py:246
 msgid "Export queue file"
 msgstr "Экспортировать файл очереди"
 
-#: videomass/vdms_dialogs/queuedlg.py:295 videomass/vdms_panels/av_conversions.py:951 videomass/vdms_panels/presets_manager.py:981 videomass/vdms_panels/video_to_sequence.py:535
+#: videomass/vdms_dialogs/queuedlg.py:318 videomass/vdms_panels/av_conversions.py:951 videomass/vdms_panels/presets_manager.py:975 videomass/vdms_panels/video_to_sequence.py:531
 msgid "Same as source"
 msgstr "Так же, как источник"
 
-#: videomass/vdms_dialogs/queuedlg.py:301
+#: videomass/vdms_dialogs/queuedlg.py:324
 msgid ""
 "Source\n"
 "File destination\n"
@@ -1314,69 +1307,77 @@ msgstr ""
 msgid "# will be replaced by ascending numbers starting with:"
 msgstr "# будут заменены возрастающими числами, начинающимися с:"
 
-#: videomass/vdms_dialogs/set_timestamp.py:97
+#: videomass/vdms_dialogs/set_timestamp.py:80 videomass/vdms_main/ui/menu_bar.py:229
+msgid "Timestamp settings"
+msgstr "Настройки отметки времени"
+
+#: videomass/vdms_dialogs/set_timestamp.py:102
 msgid "Font Color"
 msgstr "Цвет шрифта"
 
-#: videomass/vdms_dialogs/set_timestamp.py:108
+#: videomass/vdms_dialogs/set_timestamp.py:113
 msgid "Shadow Color"
 msgstr "Цвет тени"
 
-#: videomass/vdms_dialogs/set_timestamp.py:119
+#: videomass/vdms_dialogs/set_timestamp.py:124
 msgid "Show text box"
 msgstr "Показать текстовое поле"
 
 # изменено 21-2-2021
 # Field color
-#: videomass/vdms_dialogs/set_timestamp.py:122
+#: videomass/vdms_dialogs/set_timestamp.py:127
 msgid "Box Color"
 msgstr "Цвет поля"
 
-#: videomass/vdms_dialogs/set_timestamp.py:142 videomass/vdms_main/ui/menu_bar.py:229
-msgid "Timestamp settings"
-msgstr "Настройки отметки времени"
-
-#: videomass/vdms_dialogs/setting_profiles.py:46
-msgid "Supported Formats list (optional). Do not include the `.`"
-msgstr "Список поддерживаемых форматов (необязательно). Не указывать точку «.»"
-
-#: videomass/vdms_dialogs/setting_profiles.py:47
-msgid "Output Format. Empty to copy format and codec. Do not include the `.`"
-msgstr "Выходной формат. Оставьте пустым для копирования формата и кодека. Не указывать точку «.»"
-
-#: videomass/vdms_dialogs/setting_profiles.py:74
+#: videomass/vdms_dialogs/setting_profiles.py:68
 msgid "Profile Name"
 msgstr "Имя профиля"
 
-#: videomass/vdms_dialogs/setting_profiles.py:78 videomass/vdms_panels/presets_manager.py:345
-msgid "Description"
-msgstr "Описание"
-
-#: videomass/vdms_dialogs/setting_profiles.py:142
+#: videomass/vdms_dialogs/setting_profiles.py:71
 msgid "A short profile name"
 msgstr "Краткое имя профиля"
 
-#: videomass/vdms_dialogs/setting_profiles.py:143
+#: videomass/vdms_dialogs/setting_profiles.py:74 videomass/vdms_panels/presets_manager.py:339
+msgid "Description"
+msgstr "Описание"
+
+#: videomass/vdms_dialogs/setting_profiles.py:77
 msgid "A long description of the profile"
 msgstr "Подробное описание профиля"
 
-#: videomass/vdms_dialogs/setting_profiles.py:146
+#: videomass/vdms_dialogs/setting_profiles.py:138
+msgid "Supported Formats list (optional). Do not include the `.`"
+msgstr "Список поддерживаемых форматов (необязательно). Не указывать точку «.»"
+
+#: videomass/vdms_dialogs/setting_profiles.py:140
 msgid "One or more comma-separated format names compatible with this profile"
 msgstr "Одно или несколько названий форматов, совместимых с этим профилем, через запятую"
 
-#: videomass/vdms_dialogs/setting_profiles.py:147
+#: videomass/vdms_dialogs/setting_profiles.py:148
+msgid "Output Format. Empty to copy format and codec. Do not include the `.`"
+msgstr "Выходной формат. Оставьте пустым для копирования формата и кодека. Не указывать точку «.»"
+
+#: videomass/vdms_dialogs/setting_profiles.py:151
 msgid "Output format extension. Leave empty to copy codec and format"
 msgstr "Расширение формата вывода. Оставьте пустым, чтобы скопировать кодек и формат"
 
-#: videomass/vdms_dialogs/setting_profiles.py:256
+#: videomass/vdms_dialogs/setting_profiles.py:272
 msgid "Incomplete profile assignments"
 msgstr "Неполные данные профиля"
 
-#: videomass/vdms_dialogs/setting_profiles.py:267
+#: videomass/vdms_dialogs/setting_profiles.py:284
 msgid "Formats must be comma-separated"
 msgstr "Форматы должны быть разделены запятыми"
 
-#: videomass/vdms_dialogs/setting_profiles.py:287 videomass/vdms_utils/queue_utils.py:99
+#: videomass/vdms_dialogs/setting_profiles.py:305
+msgid "Profile stored successfully!"
+msgstr "Профиль успешно сохранён!"
+
+#: videomass/vdms_dialogs/setting_profiles.py:308
+msgid "Profile change successful!"
+msgstr "Смена профиля прошла успешно!"
+
+#: videomass/vdms_dialogs/setting_profiles.py:313 videomass/vdms_utils/queue_utils.py:99
 #, python-brace-format
 msgid ""
 "ERROR: Keys mismatched for requested data.\n"
@@ -1385,92 +1386,84 @@ msgstr ""
 "ОШИБКА: ключи не соответствуют запрошенным данным.\n"
 "Неверный файл: «{0}»"
 
-#: videomass/vdms_dialogs/setting_profiles.py:297 videomass/vdms_dialogs/setting_profiles.py:324
+#: videomass/vdms_dialogs/setting_profiles.py:319
 msgid "Profile already stored with same name"
 msgstr "Профиль с таким именем уже сохранён"
 
-#: videomass/vdms_dialogs/setting_profiles.py:307
-msgid "Profile stored successfully!"
-msgstr "Профиль успешно сохранён!"
-
-#: videomass/vdms_dialogs/setting_profiles.py:330
-msgid "Profile change successful!"
-msgstr "Смена профиля прошла успешно!"
+#: videomass/vdms_dialogs/showlogs.py:64 videomass/vdms_dialogs/showlogs.py:78
+msgid "Log messages"
+msgstr "Сообщения журнала"
 
 #: videomass/vdms_dialogs/showlogs.py:75
 msgid "Log file list"
 msgstr "Список файлов журнала"
 
-#: videomass/vdms_dialogs/showlogs.py:77 videomass/vdms_dialogs/showlogs.py:109
-msgid "Log messages"
-msgstr "Сообщения журнала"
-
-#: videomass/vdms_dialogs/showlogs.py:98
+#: videomass/vdms_dialogs/showlogs.py:96
 msgid "Refresh log messages"
 msgstr "Обновить сообщения журнала"
 
-#: videomass/vdms_dialogs/showlogs.py:100
+#: videomass/vdms_dialogs/showlogs.py:98
 msgid "Clear log messages"
 msgstr "Очистить сообщения журнала"
 
-#: videomass/vdms_dialogs/showlogs.py:160
+#: videomass/vdms_dialogs/showlogs.py:152
 msgid "Select a log file"
 msgstr "Выберите файл журнала"
 
-#: videomass/vdms_dialogs/showlogs.py:168
+#: videomass/vdms_dialogs/showlogs.py:162
 msgid "Are you sure you want to clear the selected log file?"
 msgstr "Действительно удалить выбранный файл журнала?"
 
-#: videomass/vdms_dialogs/showlogs.py:169 videomass/vdms_dialogs/wizard_dlg.py:292 videomass/vdms_io/checkup.py:130 videomass/vdms_main/controllers/queue_ctrl.py:47 videomass/vdms_main/controllers/queue_ctrl.py:104 videomass/vdms_main/controllers/services_ctrl.py:116 videomass/vdms_panels/audiocuesplit.py:651 videomass/vdms_panels/presets_manager.py:298 videomass/vdms_panels/presets_manager.py:496
-#: videomass/vdms_panels/presets_manager.py:546 videomass/vdms_panels/presets_manager.py:602 videomass/vdms_panels/presets_manager.py:641 videomass/vdms_panels/presets_manager.py:721 videomass/vdms_panels/presets_manager.py:750 videomass/vdms_panels/presets_manager.py:830 videomass/vdms_panels/presets_manager.py:865
+#: videomass/vdms_dialogs/showlogs.py:163 videomass/vdms_dialogs/wizard_dlg.py:270 videomass/vdms_io/checkup.py:135 videomass/vdms_main/controllers/queue_ctrl.py:47 videomass/vdms_main/controllers/queue_ctrl.py:104 videomass/vdms_main/controllers/services_ctrl.py:116 videomass/vdms_panels/audiocuesplit.py:657 videomass/vdms_panels/presets_manager.py:292 videomass/vdms_panels/presets_manager.py:490
+#: videomass/vdms_panels/presets_manager.py:540 videomass/vdms_panels/presets_manager.py:596 videomass/vdms_panels/presets_manager.py:635 videomass/vdms_panels/presets_manager.py:715 videomass/vdms_panels/presets_manager.py:744 videomass/vdms_panels/presets_manager.py:824 videomass/vdms_panels/presets_manager.py:859
 msgid "Please confirm"
 msgstr "Пожалуйста, подтвердите"
 
-#: videomass/vdms_dialogs/shownormlist.py:86
+#: videomass/vdms_dialogs/shownormlist.py:75
 msgid "File name"
 msgstr "Имя файла"
 
-#: videomass/vdms_dialogs/shownormlist.py:87
+#: videomass/vdms_dialogs/shownormlist.py:76
 msgid "Max volume dBFS"
 msgstr "Максимальная громкость dBFS"
 
-#: videomass/vdms_dialogs/shownormlist.py:88
+#: videomass/vdms_dialogs/shownormlist.py:77
 msgid "Mean volume dBFS"
 msgstr "Средняя громкость dBFS"
 
-#: videomass/vdms_dialogs/shownormlist.py:89
+#: videomass/vdms_dialogs/shownormlist.py:78
 msgid "Offset dBFS"
 msgstr "Смещение dBFS"
 
-#: videomass/vdms_dialogs/shownormlist.py:90
+#: videomass/vdms_dialogs/shownormlist.py:79
 msgid "Result dBFS"
 msgstr "Результат dBFS"
 
-#: videomass/vdms_dialogs/shownormlist.py:93
+#: videomass/vdms_dialogs/shownormlist.py:82
 msgid "Post-normalization references:"
 msgstr "Эталонные значения после нормализации:"
 
-#: videomass/vdms_dialogs/shownormlist.py:104
+#: videomass/vdms_dialogs/shownormlist.py:89
 msgid "=  Clipped peaks"
 msgstr "=  Обрезанные пики"
 
-#: videomass/vdms_dialogs/shownormlist.py:117
+#: videomass/vdms_dialogs/shownormlist.py:90
 msgid "=  No changes"
 msgstr "=  Без изменений"
 
-#: videomass/vdms_dialogs/shownormlist.py:130
+#: videomass/vdms_dialogs/shownormlist.py:91
 msgid "=  Below max peak"
 msgstr "=  Ниже максимального пика"
 
-#: videomass/vdms_dialogs/shownormlist.py:177 videomass/vdms_panels/audio_encoders/acodecs.py:835
+#: videomass/vdms_dialogs/shownormlist.py:141 videomass/vdms_panels/audio_encoders/acodecs.py:831
 msgid "RMS-based volume statistics"
 msgstr "Статистика звука на основе RMS"
 
-#: videomass/vdms_dialogs/shownormlist.py:202 videomass/vdms_panels/audio_encoders/acodecs.py:832
+#: videomass/vdms_dialogs/shownormlist.py:152 videomass/vdms_panels/audio_encoders/acodecs.py:828
 msgid "PEAK-based volume statistics"
 msgstr "Статистика звука на основе PEAK"
 
-#: videomass/vdms_dialogs/shownormlist.py:229
+#: videomass/vdms_dialogs/shownormlist.py:166
 msgid ""
 "...It means the resulting audio will be clipped,\n"
 "because its volume is higher than the maximum 0 db\n"
@@ -1482,7 +1475,7 @@ msgstr ""
 "максимальный уровень 0 дБ. Это приводит к \n"
 "потере данных и искажению звука."
 
-#: videomass/vdms_dialogs/shownormlist.py:258
+#: videomass/vdms_dialogs/shownormlist.py:174
 msgid ""
 "...It means the resulting audio will not change,\n"
 "because it's equal to the source."
@@ -1490,7 +1483,7 @@ msgstr ""
 "...Это означает, что результирующий звук не\n"
 "изменится, потому что он равен источнику."
 
-#: videomass/vdms_dialogs/shownormlist.py:283
+#: videomass/vdms_dialogs/shownormlist.py:178
 msgid ""
 "...It means an audio signal will be produced with\n"
 "a lower volume than the source."
@@ -1498,15 +1491,15 @@ msgstr ""
 "...Это означает, что аудиосигнал будет воспроизводиться\n"
 "с меньшей громкостью, чем исходный."
 
-#: videomass/vdms_dialogs/videomass_check_version.py:64
-msgid "Get Latest Version"
-msgstr "Получить последнюю версию"
-
-#: videomass/vdms_dialogs/videomass_check_version.py:68
+#: videomass/vdms_dialogs/videomass_check_version.py:55
 msgid "Checking for newer version"
 msgstr "Проверка наличия новой версии"
 
-#: videomass/vdms_dialogs/videomass_check_version.py:96
+#: videomass/vdms_dialogs/videomass_check_version.py:66
+msgid "Get Latest Version"
+msgstr "Получить последнюю версию"
+
+#: videomass/vdms_dialogs/videomass_check_version.py:97
 msgid ""
 "\n"
 "\n"
@@ -1516,7 +1509,7 @@ msgstr ""
 "\n"
 "В новых выпусках исправлены ошибки и доступны новые функции."
 
-#: videomass/vdms_dialogs/videomass_check_version.py:97
+#: videomass/vdms_dialogs/videomass_check_version.py:98
 #, python-brace-format
 msgid ""
 "\n"
@@ -1571,33 +1564,33 @@ msgstr ""
 "щелчок правой кнопкой мыши\n"
 "двойной щелчок левой кнопкой мыши"
 
-#: videomass/vdms_dialogs/while_playing.py:94
+#: videomass/vdms_dialogs/while_playing.py:79
 msgid "Shortcut keys while playing with FFplay"
 msgstr "Сочетания клавиш во время воспроизведения с FFplay"
 
-#: videomass/vdms_dialogs/wizard_dlg.py:67
-msgid "Please take a moment to set up the application"
-msgstr "Пожалуйста, найдите время, чтобы настроить приложение"
-
-#: videomass/vdms_dialogs/wizard_dlg.py:68
-msgid "Click the \"Next\" button to get started"
-msgstr "Нажмите кнопку «Вперёд», чтобы начать"
-
-#: videomass/vdms_dialogs/wizard_dlg.py:86
+#: videomass/vdms_dialogs/wizard_dlg.py:82
 msgid "Welcome to the Videomass Wizard!"
 msgstr "Добро пожаловать в помощник Videomass!"
 
-#: videomass/vdms_dialogs/wizard_dlg.py:141
+#: videomass/vdms_dialogs/wizard_dlg.py:88
+msgid "Please take a moment to set up the application"
+msgstr "Пожалуйста, найдите время, чтобы настроить приложение"
+
+#: videomass/vdms_dialogs/wizard_dlg.py:94
+msgid "Click the \"Next\" button to get started"
+msgstr "Нажмите кнопку «Вперёд», чтобы начать"
+
+#: videomass/vdms_dialogs/wizard_dlg.py:149
 msgid "Videomass is an application based on FFmpeg\n"
 msgstr "Videomass — это приложение на основе FFmpeg\n"
 
-#: videomass/vdms_dialogs/wizard_dlg.py:143
+#: videomass/vdms_dialogs/wizard_dlg.py:155
 msgid "If FFmpeg is not on your computer, this application will be unusable"
 msgstr ""
 "Если FFmpeg отсутствует на вашем компьютере, это приложение\n"
 "будет невозможно использовать"
 
-#: videomass/vdms_dialogs/wizard_dlg.py:145
+#: videomass/vdms_dialogs/wizard_dlg.py:161
 msgid ""
 "If you have already installed FFmpeg on your operating system,\n"
 "click the \"Auto-detection\" button."
@@ -1605,7 +1598,7 @@ msgstr ""
 "Если вы уже установили FFmpeg в свою операционную систему, \n"
 "нажмите кнопку «Автоматическое определение»."
 
-#: videomass/vdms_dialogs/wizard_dlg.py:148
+#: videomass/vdms_dialogs/wizard_dlg.py:168
 msgid ""
 "If you want to use a version of FFmpeg located on your filesystem\n"
 "but not installed on your operating system,\n"
@@ -1614,24 +1607,24 @@ msgstr ""
 "Если следует использовать версию FFmpeg, расположенную в вашей файловой системе, \n"
 "но не установленную в вашей операционной системе, нажмите кнопку «Найти»."
 
-#: videomass/vdms_dialogs/wizard_dlg.py:191
+#: videomass/vdms_dialogs/wizard_dlg.py:174
 msgid "Auto-detection"
 msgstr "Автоматическое определение"
 
-#: videomass/vdms_dialogs/wizard_dlg.py:192
+#: videomass/vdms_dialogs/wizard_dlg.py:175
 msgid "Locate"
 msgstr "Найти"
 
-#: videomass/vdms_dialogs/wizard_dlg.py:249
+#: videomass/vdms_dialogs/wizard_dlg.py:227
 msgid "Click the \"Next\" button"
 msgstr "Нажмите кнопку «Вперёд»"
 
-#: videomass/vdms_dialogs/wizard_dlg.py:271
+#: videomass/vdms_dialogs/wizard_dlg.py:249
 #, python-brace-format
 msgid "'{}' is not installed on your computer. Install it or indicate another location by clicking the 'Locate' button."
 msgstr "«{}» не установлен на вашем компьютере. Установите его или укажите другое место, нажав кнопку «Найти»."
 
-#: videomass/vdms_dialogs/wizard_dlg.py:291
+#: videomass/vdms_dialogs/wizard_dlg.py:269
 msgid ""
 "Videomass already seems to include FFmpeg.\n"
 "\n"
@@ -1641,11 +1634,11 @@ msgstr ""
 "\n"
 "Использовать это?"
 
-#: videomass/vdms_dialogs/wizard_dlg.py:321
+#: videomass/vdms_dialogs/wizard_dlg.py:324
 msgid "Locating FFmpeg executables\n"
 msgstr "Поиск исполняемых файлов FFmpeg\n"
 
-#: videomass/vdms_dialogs/wizard_dlg.py:324
+#: videomass/vdms_dialogs/wizard_dlg.py:331
 msgid ""
 "\"ffmpeg\", \"ffprobe\" and \"ffplay\" are required. Complete all\n"
 "the text boxes below by clicking on the respective buttons."
@@ -1653,41 +1646,129 @@ msgstr ""
 "«ffmpeg», «ffprobe» и «ffplay» обязательны. Заполните все\n"
 "текстовые поля ниже, нажав соответствующие кнопки."
 
-#: videomass/vdms_dialogs/wizard_dlg.py:497
+#: videomass/vdms_dialogs/wizard_dlg.py:471
 msgid "Wizard completed successfully!\n"
 msgstr "Помощник успешно завершён!\n"
 
-#: videomass/vdms_dialogs/wizard_dlg.py:498
+#: videomass/vdms_dialogs/wizard_dlg.py:472
 msgid "Remember that you can always change these settings later, through the Preferences dialog."
 msgstr "Помните, что вы всегда можете изменить эти настройки позже через диалоговое окно «Настройки»."
 
-#: videomass/vdms_dialogs/wizard_dlg.py:499
+#: videomass/vdms_dialogs/wizard_dlg.py:473
 msgid "Thank You!"
 msgstr "Спасибо!"
 
-#: videomass/vdms_dialogs/wizard_dlg.py:500
+#: videomass/vdms_dialogs/wizard_dlg.py:474
 msgid "To exit click the \"Finish\" button"
 msgstr "Для выхода нажмите кнопку «Завершено»"
 
-#: videomass/vdms_dialogs/wizard_dlg.py:583
-msgid "< Previous"
-msgstr "< Назад"
-
-#: videomass/vdms_dialogs/wizard_dlg.py:586 videomass/vdms_dialogs/wizard_dlg.py:679
-msgid "Next >"
-msgstr "Вперёд >"
-
-#: videomass/vdms_dialogs/wizard_dlg.py:591
+#: videomass/vdms_dialogs/wizard_dlg.py:525
 msgid "Videomass Wizard"
 msgstr "Помощник Videomass"
 
-#: videomass/vdms_dialogs/wizard_dlg.py:630 videomass/vdms_dialogs/wizard_dlg.py:653 videomass/vdms_dialogs/wizard_dlg.py:658
+#: videomass/vdms_dialogs/wizard_dlg.py:548
+msgid "< Previous"
+msgstr "< Назад"
+
+#: videomass/vdms_dialogs/wizard_dlg.py:551 videomass/vdms_dialogs/wizard_dlg.py:643
+msgid "Next >"
+msgstr "Вперёд >"
+
+#: videomass/vdms_dialogs/wizard_dlg.py:594 videomass/vdms_dialogs/wizard_dlg.py:617 videomass/vdms_dialogs/wizard_dlg.py:622
 msgid "Finish"
 msgstr "Завершено"
 
-#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:56
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:58
 msgid "Audio CD Informations"
 msgstr "Информация"
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:100
+msgid "AUDIO CD METADATA"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:101
+msgid "CUE FILE PROPERTIES"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:102
+msgid "AUDIO FILE PROPERTIES"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:105
+msgid "Performer"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:106 videomass/vdms_panels/audiocuesplit.py:313
+msgid "Album"
+msgstr "Альбом"
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:107 videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:93
+msgid "Genre"
+msgstr "Жанр"
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:108
+msgid "Disc id"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:109 videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:102
+msgid "Date"
+msgstr "После"
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:110
+msgid "Disc Number"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:111
+msgid "Total Disc"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:112 videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:113
+msgid "Comment"
+msgstr "Центр"
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:113
+msgid "File Name"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:114
+msgid "Position"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:115
+msgid "Encoding"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:116
+msgid "Confidence"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:117
+msgid "Language"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:118
+msgid "Codec type"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:119
+msgid "Bit depth"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:120
+msgid "Sample rate (Hz)"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:121
+msgid "Channels"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:122
+msgid "Duration (hh:mm:ss)"
+msgstr ""
+
+#: videomass/vdms_dialogs/cuesplitter_dlgs/cd_datacue.py:123
+msgid "Total duration (s)"
+msgstr ""
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:56
 msgid "No track selected (?)"
@@ -1696,9 +1777,9 @@ msgstr "Сделать резервную копию выбранного пре
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:58
 #, python-brace-format
 msgid "Edit tag on track {}"
-msgstr ""
+msgstr "Редактировать тег на треке {}"
 
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:73 videomass/vdms_panels/audiocuesplit.py:306
+#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:73 videomass/vdms_panels/audiocuesplit.py:310
 msgid "Author"
 msgstr "Авто"
 
@@ -1706,42 +1787,30 @@ msgstr "Авто"
 msgid "Album Name"
 msgstr "Имя файла"
 
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:88 videomass/vdms_panels/audiocuesplit.py:307
+#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:88 videomass/vdms_panels/audiocuesplit.py:311
 msgid "Title"
 msgstr "Субтитры"
 
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:93
-msgid "Genre"
-msgstr ""
-
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:102
-msgid "Date"
-msgstr "После"
-
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:107
 msgid "Disc ID"
-msgstr ""
-
-#: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:113
-msgid "Comment"
-msgstr "Центр"
+msgstr "ID диска"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:119
 msgid "Apply album-level tags globally to all tracks"
-msgstr ""
+msgstr "Применяйте теги уровня альбома глобально ко всем трекам"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:127 videomass/vdms_panels/audiocuesplit.py:210
 msgid "Apply"
-msgstr ""
+msgstr "Применить"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:189
 #, python-brace-format
 msgid "Edit tag on track {} (EDITED)*"
-msgstr ""
+msgstr "Редактировать тег на треке {} (EDITED)*"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:194
 msgid "Do you really want to retag the entire album?"
-msgstr ""
+msgstr "Вы действительно хотите переименовать весь альбом?"
 
 #: videomass/vdms_dialogs/cuesplitter_dlgs/track_tag.py:196
 msgid "Do you really want to retag the selected audio track?"
@@ -1751,19 +1820,19 @@ msgstr "Действительно удалить выбранный файл ж
 msgid "Videomass - Confirm"
 msgstr "Videomass — Преобразование аудио и видео"
 
-#: videomass/vdms_io/checkup.py:78
+#: videomass/vdms_io/checkup.py:81
 msgid "Not found"
 msgstr "Не найдено"
 
-#: videomass/vdms_io/checkup.py:79 videomass/vdms_io/checkup.py:112 videomass/vdms_panels/filedrop.py:283
+#: videomass/vdms_io/checkup.py:82 videomass/vdms_io/checkup.py:116 videomass/vdms_panels/filedrop.py:284
 msgid "Error list"
 msgstr "Список ошибок"
 
-#: videomass/vdms_io/checkup.py:80
+#: videomass/vdms_io/checkup.py:83
 msgid "File(s) not found"
 msgstr "Файлов не найдено"
 
-#: videomass/vdms_io/checkup.py:91
+#: videomass/vdms_io/checkup.py:95
 #, python-brace-format
 msgid ""
 "Output folder does not exist:\n"
@@ -1774,21 +1843,23 @@ msgstr ""
 "\n"
 "«{}»\n"
 
-#: videomass/vdms_io/checkup.py:105
+#: videomass/vdms_io/checkup.py:109
 msgid ""
 "The output file cannot overwrite the source file.\n"
 "Please set a suffix in preferences or choose a different output folder."
 msgstr ""
+"Выходной файл не может перезаписать исходный файл.\n"
+"Пожалуйста, задайте суффикс в настройках или выберите другую выходную папку."
 
-#: videomass/vdms_io/checkup.py:111
+#: videomass/vdms_io/checkup.py:115
 msgid "Same as input"
 msgstr "Так же, как источник"
 
-#: videomass/vdms_io/checkup.py:126
+#: videomass/vdms_io/checkup.py:131
 msgid "Files already exist, do you want to overwrite them?"
 msgstr "Файлы уже существуют, перезаписать их?"
 
-#: videomass/vdms_io/checkup.py:129
+#: videomass/vdms_io/checkup.py:134
 msgid "Already exist"
 msgstr "Уже существуют"
 
@@ -1799,11 +1870,11 @@ msgstr ""
 "Пожалуйста, смотрите файл «{0}» для получения\n"
 "более подробной информации."
 
-#: videomass/vdms_io/io_tools.py:142 videomass/vdms_io/io_tools.py:207
+#: videomass/vdms_io/io_tools.py:149 videomass/vdms_io/io_tools.py:214
 msgid "Videomass - Loading..."
 msgstr "Videomass — Загрузка..."
 
-#: videomass/vdms_io/io_tools.py:208
+#: videomass/vdms_io/io_tools.py:215
 msgid ""
 "Wait....\n"
 "Audio peak analysis."
@@ -1811,11 +1882,11 @@ msgstr ""
 "Пожалуйста, подождите...\n"
 "Анализ звуковых пиков."
 
-#: videomass/vdms_io/io_tools.py:346
+#: videomass/vdms_io/io_tools.py:353
 msgid "Videomass - Downloading..."
 msgstr "Videomass — Загрузка..."
 
-#: videomass/vdms_main/main_frame.py:148 videomass/vdms_main/ui/panel_switcher.py:233 videomass/vdms_main/ui/panel_switcher.py:270
+#: videomass/vdms_main/main_frame.py:148 videomass/vdms_main/ui/panel_switcher.py:242 videomass/vdms_main/ui/panel_switcher.py:279
 msgid "Ready"
 msgstr "Готово"
 
@@ -1850,17 +1921,20 @@ msgid ""
 "Some changes require restarting the application.\n"
 "\n"
 "Do you want to restart the application now?"
-msgstr "Некоторые изменения требуют перезапуска приложения."
+msgstr ""
+"Некоторые изменения требуют перезапуска приложения.\n"
+"\n"
+"Вы хотите перезапустить приложение прямо сейчас?"
 
 #: videomass/vdms_main/main_frame.py:658
 msgid "Restart Videomass?"
 msgstr "Перезапустить Videomass?"
 
-#: videomass/vdms_main/main_frame.py:839 videomass/vdms_miniframes/timeline.py:464 videomass/vdms_panels/audio_encoders/acodecs.py:501 videomass/vdms_panels/av_conversions.py:604 videomass/vdms_panels/av_conversions.py:995 videomass/vdms_panels/filedrop.py:601 videomass/vdms_panels/sequence_to_video.py:321 videomass/vdms_panels/video_to_sequence.py:338
+#: videomass/vdms_main/main_frame.py:841 videomass/vdms_miniframes/timeline.py:464 videomass/vdms_panels/audio_encoders/acodecs.py:497 videomass/vdms_panels/av_conversions.py:604 videomass/vdms_panels/av_conversions.py:995 videomass/vdms_panels/filedrop.py:601 videomass/vdms_panels/sequence_to_video.py:320 videomass/vdms_panels/video_to_sequence.py:334
 msgid "Have to select an item in the file list first"
 msgstr "Сначала необходимо выбрать элемент в списке файлов"
 
-#: videomass/vdms_main/main_frame.py:898
+#: videomass/vdms_main/main_frame.py:900
 msgid "Please wait... interruption in progress"
 msgstr "Пожалуйста, подождите... происходит прерывание"
 
@@ -1921,11 +1995,11 @@ msgstr "Действительно очистить папку «Корзина�
 
 #: videomass/vdms_main/controllers/services_ctrl.py:148 videomass/vdms_main/controllers/services_ctrl.py:175 videomass/vdms_main/controllers/services_ctrl.py:209
 msgid "Please wait, retrieving information..."
-msgstr ""
+msgstr "Пожалуйста, подождите, пока я получу информацию..."
 
 #: videomass/vdms_main/controllers/services_ctrl.py:149 videomass/vdms_main/controllers/services_ctrl.py:210
 msgid "Videomass - Checking for updates"
-msgstr "Videomass — Выход!"
+msgstr "Videomass - Проверка наличия обновлений"
 
 #: videomass/vdms_main/controllers/services_ctrl.py:159
 #, python-brace-format
@@ -1968,16 +2042,16 @@ msgid "Congratulation! You are already using the latest version.\n"
 msgstr "Поздравляем! Вы уже используете последнюю версию.\n"
 
 # русское сокращение последнего слова
-#: videomass/vdms_main/controllers/services_ctrl.py:265
+#: videomass/vdms_main/controllers/services_ctrl.py:277
 #, python-brace-format
 msgid "The system will turn off in {0} seconds"
 msgstr "Система завершит работу через {0} сек."
 
-#: videomass/vdms_main/controllers/services_ctrl.py:266
+#: videomass/vdms_main/controllers/services_ctrl.py:278
 msgid "Videomass - Shutdown!"
 msgstr "Videomass — Завершение работы!"
 
-#: videomass/vdms_main/controllers/services_ctrl.py:272
+#: videomass/vdms_main/controllers/services_ctrl.py:284
 msgid "Error while shutting down. Please see file log for details."
 msgstr "Ошибка при завершении работы. Подробности смотрите в журнале файлов."
 
@@ -2097,7 +2171,7 @@ msgstr "Рабочие заметки\tCtrl+N"
 
 #: videomass/vdms_main/ui/menu_bar.py:144
 msgid "Read and write useful notes and reminders."
-msgstr "Чтение и запись полезных заметок и напоминаний"
+msgstr "Читайте и пишите полезные заметки и напоминания."
 
 #: videomass/vdms_main/ui/menu_bar.py:146
 msgid "Tools"
@@ -2235,19 +2309,19 @@ msgstr "Перейти на панель «Преобразование ауди
 
 #: videomass/vdms_main/ui/menu_bar.py:286
 msgid "Concatenate Demuxer\tCtrl+Shift+D"
-msgstr "Последовательное объединение\tCtrl+Shift+D"
+msgstr "Объединение медиафайлов\tCtrl+Shift+D"
 
 #: videomass/vdms_main/ui/menu_bar.py:287
 msgid "Go to the «Concatenate Demuxer» panel"
-msgstr "Перейти на панель «Последовательное объединение»"
+msgstr "Перейти на панель «Объединение медиафайлов»"
 
 #: videomass/vdms_main/ui/menu_bar.py:291
 msgid "Still Image Maker\tCtrl+Shift+I"
-msgstr "Создание статичных изображений\tCtrl+Shift+I"
+msgstr "Видео из картинок\tCtrl+Shift+I"
 
 #: videomass/vdms_main/ui/menu_bar.py:292
 msgid "Go to the «Still Image Maker» panel"
-msgstr "Перейти на панель «Создание статичных изображений»"
+msgstr "Перейти на панель «Видео из картинок»"
 
 #: videomass/vdms_main/ui/menu_bar.py:296
 msgid "From Movie to Pictures\tCtrl+Shift+S"
@@ -2259,11 +2333,11 @@ msgstr "Перейти на панель «Картинки из фильма»"
 
 #: videomass/vdms_main/ui/menu_bar.py:301
 msgid "Audio CUE splitter\tCtrl+Shift+C"
-msgstr "Начальная панель\tCtrl+Shift+H"
+msgstr "Аудио Разделитель(CUE splitter)\tCtrl+Shift+C"
 
 #: videomass/vdms_main/ui/menu_bar.py:302
 msgid "Go to the «Audio CUE splitter» panel"
-msgstr "Перейти на «Начальная панель»"
+msgstr "Перейти на панель «Аудио Разделитель(CUE splitter)»"
 
 #: videomass/vdms_main/ui/menu_bar.py:311
 msgid "Output monitor\tCtrl+Shift+O"
@@ -2287,7 +2361,7 @@ msgstr "Версия системы"
 
 #: videomass/vdms_main/ui/menu_bar.py:348
 msgid "Get version about your operating system, version of Python and wxPython."
-msgstr "Получить версию вашей операционной системы, версию Python и wxPython"
+msgstr "Получите информацию о вашей операционной системе, версии Python и wxPython."
 
 #: videomass/vdms_main/ui/menu_bar.py:351
 msgid "Show log files\tCtrl+L"
@@ -2319,7 +2393,7 @@ msgstr "Сделать пожертвование"
 
 #: videomass/vdms_main/ui/menu_bar.py:364
 msgid "Donate to the Videomass project."
-msgstr "Сделать пожертвование на развитие проекта Videomass"
+msgstr "Сделайте пожертвование на проект Videomass."
 
 #: videomass/vdms_main/ui/menu_bar.py:367
 msgid "Other projects by the developer"
@@ -2351,25 +2425,25 @@ msgstr "Videomass — Менеджер пресетов"
 
 #: videomass/vdms_main/ui/panel_switcher.py:101
 msgid "Videomass - Concatenate Demuxer"
-msgstr "Videomass — Последовательное объединение"
+msgstr "Videomass — Объединение медиафайлов"
 
-#: videomass/vdms_main/ui/panel_switcher.py:115
+#: videomass/vdms_main/ui/panel_switcher.py:118
 msgid "Videomass - From Movie to Pictures"
 msgstr "Videomass — Картинки из фильма"
 
-#: videomass/vdms_main/ui/panel_switcher.py:129
+#: videomass/vdms_main/ui/panel_switcher.py:135
 msgid "Videomass - Still Image Maker"
-msgstr "Videomass — Создание статичных изображений"
+msgstr "Videomass - Видео из картинок"
 
-#: videomass/vdms_main/ui/panel_switcher.py:143
+#: videomass/vdms_main/ui/panel_switcher.py:152
 msgid "Videomass - Audio CUE Splitter"
-msgstr "Videomass — Список файлов"
+msgstr "Videomass - Аудио Разделитель(CUE splitter)"
 
-#: videomass/vdms_main/ui/panel_switcher.py:271
+#: videomass/vdms_main/ui/panel_switcher.py:280
 msgid "Videomass - File List"
 msgstr "Videomass — Список файлов"
 
-#: videomass/vdms_main/ui/panel_switcher.py:276
+#: videomass/vdms_main/ui/panel_switcher.py:285
 msgid "Videomass - FFmpeg Message Monitoring"
 msgstr "Videomass — Мониторинг сообщений FFmpeg"
 
@@ -2405,7 +2479,7 @@ msgstr "Получить информативные данные об импор
 msgid "Start batch processing"
 msgstr "Начать пакетную обработку"
 
-#: videomass/vdms_main/ui/tool_bar.py:115 videomass/vdms_utils/widget_utils.py:151
+#: videomass/vdms_main/ui/tool_bar.py:115 videomass/vdms_utils/widget_utils.py:207
 msgid "Stop"
 msgstr "Стоп"
 
@@ -2592,15 +2666,15 @@ msgstr "Конец"
 
 #: videomass/vdms_panels/audiocuesplit.py:159
 msgid "CUE Sheet Source"
-msgstr "Так же, как источник"
+msgstr "Источник CUE sheet"
 
 #: videomass/vdms_panels/audiocuesplit.py:172
 msgid "Select a .cue file to inspect tracks..."
-msgstr ""
+msgstr "Выберите файл .cue для просмотра дорожек..."
 
 #: videomass/vdms_panels/audiocuesplit.py:176
 msgid "Import a CUE sheet file"
-msgstr "Импортировать файл очереди"
+msgstr "Импорт файла CUE sheet"
 
 #: videomass/vdms_panels/audiocuesplit.py:182
 msgid "Audio CD informations"
@@ -2615,8 +2689,10 @@ msgid ""
 "If invalid, type in this text field the correct encoding of the corresponding CUE file, for example:\n"
 "utf-8, ascii, iso-8859-15, cp1257, etc."
 msgstr ""
+"Если это неверно, введите в это текстовое поле правильную кодировку соответствующего CUE-файла, например:\n"
+"utf-8, ascii, iso-8859-15, cp1257,и т.д."
 
-#: videomass/vdms_panels/audio_encoders/acodecs.py:125 videomass/vdms_panels/audiocuesplit.py:219
+#: videomass/vdms_panels/audio_encoders/acodecs.py:124 videomass/vdms_panels/audiocuesplit.py:219
 msgid "Settings"
 msgstr "Настройки"
 
@@ -2624,73 +2700,75 @@ msgstr "Настройки"
 msgid "Audio format:"
 msgstr "Выходной формат:"
 
-#: videomass/vdms_panels/audiocuesplit.py:243
+#: videomass/vdms_panels/audiocuesplit.py:244
 msgid "Quality/Bitrate:"
-msgstr ""
+msgstr "Качество/Битрейт:"
 
-#: videomass/vdms_panels/audiocuesplit.py:255
+#: videomass/vdms_panels/audiocuesplit.py:256
 msgid ""
 "Copy codec and format\n"
 "(very fast)"
 msgstr ""
+"Копировать кодек и формат\n"
+"(очень быстро)"
 
-#: videomass/vdms_panels/audiocuesplit.py:264
+#: videomass/vdms_panels/audiocuesplit.py:266
 msgid "Destination folder:"
-msgstr "Открыть папку назначения"
+msgstr "Папка назначения:"
 
-#: videomass/vdms_panels/audiocuesplit.py:279
+#: videomass/vdms_panels/audiocuesplit.py:281
 msgid ""
 "Create collection folders\n"
 "(Author/Album)"
 msgstr ""
+"Создание папок для коллекции\n"
+"(Автор/Альбом)"
 
-#: videomass/vdms_panels/audiocuesplit.py:288
+#: videomass/vdms_panels/audiocuesplit.py:291
 msgid "Edit tags"
 msgstr "Редактировать"
 
-#: videomass/vdms_panels/audiocuesplit.py:295
+#: videomass/vdms_panels/audiocuesplit.py:298
 msgid "CUE Tracklist"
-msgstr "Сообщить о проблеме"
+msgstr "Список треков CUE"
 
-#: videomass/vdms_panels/audiocuesplit.py:305
+#: videomass/vdms_panels/audiocuesplit.py:309
 msgid "Track"
 msgstr "Назад"
 
-#: videomass/vdms_panels/audiocuesplit.py:308
-msgid "Length"
-msgstr ""
+#: videomass/vdms_panels/audiocuesplit.py:312 videomass/vdms_panels/filedrop.py:351
+msgid "Duration"
+msgstr "Продолжительность"
 
-#: videomass/vdms_panels/audiocuesplit.py:309
-msgid "Album"
-msgstr ""
-
-#: videomass/vdms_panels/audiocuesplit.py:392
+#: videomass/vdms_panels/audiocuesplit.py:397
 msgid "Warning list"
 msgstr "Предупреждение"
 
-#: videomass/vdms_panels/audiocuesplit.py:393
+#: videomass/vdms_panels/audiocuesplit.py:398
 msgid "Skipped tracks or warnings"
 msgstr "Предупреждение о папке корзины"
 
-#: videomass/vdms_panels/audiocuesplit.py:453
+#: videomass/vdms_panels/audiocuesplit.py:459
 msgid "Open a CUE sheet"
-msgstr "Открыть корзину"
+msgstr "Откройте CUE sheet"
 
-#: videomass/vdms_panels/audiocuesplit.py:589
+#: videomass/vdms_panels/audiocuesplit.py:595
 msgid ""
 "Due to a known issue in FFmpeg with cutting FLAC files, Copy Codec and Format may lead to unexpected results.\n"
 "This issue appears to affect only the FLAC format, so we advise against proceeding."
 msgstr ""
+"Из-за известной проблемы в FFmpeg с вырезанием файлов FLAC, копирование кодека и формата может привести к неожиданным результатам.\n"
+"Похоже, что эта проблема затрагивает только формат FLAC, поэтому мы не рекомендуем продолжать работу."
 
-#: videomass/vdms_panels/audiocuesplit.py:620
+#: videomass/vdms_panels/audiocuesplit.py:626
 msgid "Please load a valid CUE file first."
-msgstr ""
+msgstr "Пожалуйста, сначала загрузите действующий CUE-файл."
 
-#: videomass/vdms_panels/audiocuesplit.py:629
+#: videomass/vdms_panels/audiocuesplit.py:635
 msgid "The character encoding of the CUE file has not been applied yet. Please click the Apply button before proceeding."
-msgstr ""
+msgstr "Кодировка символов для файла CUE еще не была применена. Пожалуйста, нажмите кнопку Применить, прежде чем продолжить."
 
-#: videomass/vdms_panels/audiocuesplit.py:645
+#: videomass/vdms_panels/audiocuesplit.py:651
 #, python-brace-format
 msgid ""
 "One or more destination files already exist in:\n"
@@ -2698,16 +2776,20 @@ msgid ""
 "\n"
 "Do you want to overwrite them?"
 msgstr ""
+"Один или несколько целевых файлов уже существуют в:\n"
+"«{0}»\n"
+"\n"
+"Вы хотите их перезаписать?"
 
-#: videomass/vdms_panels/audiocuesplit.py:663
+#: videomass/vdms_panels/audiocuesplit.py:669
 msgid "Yes"
-msgstr ""
+msgstr "Да"
 
-#: videomass/vdms_panels/audiocuesplit.py:663
+#: videomass/vdms_panels/audiocuesplit.py:669
 msgid "No"
-msgstr ""
+msgstr "Нет"
 
-#: videomass/vdms_panels/audiocuesplit.py:703
+#: videomass/vdms_panels/audiocuesplit.py:709
 msgid ""
 "CUE file\n"
 "Tracks to extract\n"
@@ -2717,6 +2799,13 @@ msgid ""
 "Quality / Bitrate\n"
 "Collection folders (Author/Album)"
 msgstr ""
+"CUE файл\n"
+"Дорожки для извлечения\n"
+"Автор / Альбом\n"
+"Место назначения\n"
+"Выходной формат\n"
+"Качество / Битрейт\n"
+"Папки для коллекции (Автор/Альбом)"
 
 #: videomass/vdms_panels/av_conversions.py:156
 msgid "Target"
@@ -2794,7 +2883,7 @@ msgstr ""
 "\n"
 "Обратите внимание, что при использовании «Аудио» в качестве цели вы по-прежнему сможете работать с исходными видеофайлами, но сможете только извлекать аудиопотоки, конвертировать их и применять аудиофильтры, такие как нормализация."
 
-#: videomass/vdms_panels/audio_encoders/acodecs.py:333 videomass/vdms_panels/av_conversions.py:363
+#: videomass/vdms_panels/audio_encoders/acodecs.py:329 videomass/vdms_panels/av_conversions.py:363
 msgid "Quick tip"
 msgstr "Совет"
 
@@ -2812,7 +2901,7 @@ msgstr ""
 "\n"
 "Предпросмотр эффекта фильтра «Стабилизация» (vidstab) нельзя выполнить в реальном времени на временной шкале; вместо этого для проверки результата можно запустить быструю пробную обработку прямо внутри окна фильтра."
 
-#: videomass/vdms_panels/av_conversions.py:626 videomass/vdms_panels/sequence_to_video.py:342 videomass/vdms_panels/video_to_sequence.py:359
+#: videomass/vdms_panels/av_conversions.py:626 videomass/vdms_panels/sequence_to_video.py:341 videomass/vdms_panels/video_to_sequence.py:355
 msgid "The selected file is not a frame or a video file"
 msgstr "Выбранный файл не является кадром или видеофайлом"
 
@@ -2856,16 +2945,16 @@ msgstr ""
 "Начало сегмента\n"
 "Продолжительность клипа"
 
-#: videomass/vdms_panels/av_conversions.py:1016 videomass/vdms_panels/presets_manager.py:785
+#: videomass/vdms_panels/av_conversions.py:1016 videomass/vdms_panels/presets_manager.py:779
 #, python-brace-format
 msgid "Write profile on «{0}»"
 msgstr "Записать профиль в «{0}»"
 
-#: videomass/vdms_panels/av_conversions.py:1031 videomass/vdms_panels/presets_manager.py:454
+#: videomass/vdms_panels/av_conversions.py:1031 videomass/vdms_panels/presets_manager.py:448
 msgid "Enter name for new preset"
 msgstr "Введите имя для нового пресета"
 
-#: videomass/vdms_panels/av_conversions.py:1042 videomass/vdms_panels/presets_manager.py:465
+#: videomass/vdms_panels/av_conversions.py:1042 videomass/vdms_panels/presets_manager.py:459
 msgid "Invalid file name, make sure to provide a valid name including the «.json» extension"
 msgstr "Недопустимое имя файла. Обязательно укажите допустимое имя, включая расширение «.json»"
 
@@ -2903,65 +2992,65 @@ msgstr "Добро пожаловать в Videomass"
 msgid "Version {}"
 msgstr "Версия {}"
 
-#: videomass/vdms_panels/choose_topic.py:73
+#: videomass/vdms_panels/choose_topic.py:75
 msgid "Presets Manager"
 msgstr "Менеджер пресетов"
 
-#: videomass/vdms_panels/choose_topic.py:76
+#: videomass/vdms_panels/choose_topic.py:78
 msgid "Create, edit and use quickly your favorite FFmpeg presets and profiles with full formats support and codecs."
 msgstr "Создавайте, редактируйте и используйте свои любимые пресеты и профили FFmpeg с полной поддержкой форматов и кодеков."
 
-#: videomass/vdms_panels/choose_topic.py:83
+#: videomass/vdms_panels/choose_topic.py:85
 msgid "AV-Conversions"
 msgstr "Преобразование аудио и видео"
 
-#: videomass/vdms_panels/choose_topic.py:86
+#: videomass/vdms_panels/choose_topic.py:88
 msgid "A set of useful tools for audio and video conversions. Save your profiles and reuse them with Presets Manager."
 msgstr "Набор полезных инструментов для преобразования аудио и видео. Сохраняйте свои профили и повторно используйте их с помощью менеджера пресетов."
 
-#: videomass/vdms_panels/choose_topic.py:93
+#: videomass/vdms_panels/choose_topic.py:95
 msgid "Concatenate media files"
 msgstr "Объединение медиафайлов"
 
-#: videomass/vdms_panels/choose_topic.py:95
+#: videomass/vdms_panels/choose_topic.py:97
 msgid "Concatenate multiple media files based on import order without re-encoding"
-msgstr "Объединяйте несколько медиафайлов в соответствии с порядком импорта без перекодирования."
+msgstr "Объединение нескольких медиафайлов в соответствии с порядком импорта без перекодирования"
 
-#: videomass/vdms_panels/choose_topic.py:99
+#: videomass/vdms_panels/choose_topic.py:101
 msgid "Still Image Maker"
-msgstr "Создание статичных изображений"
+msgstr "Видео из картинок"
 
-#: videomass/vdms_panels/choose_topic.py:102
+#: videomass/vdms_panels/choose_topic.py:104
 msgid "Create video from a sequence of images, based on import order, with the ability to add an audio file."
 msgstr "Создавайте видео из последовательности изображений, основываясь на порядке импорта, с возможностью добавления аудиофайла."
 
-#: videomass/vdms_panels/choose_topic.py:108
+#: videomass/vdms_panels/choose_topic.py:110
 msgid "From Movie to Pictures"
 msgstr "Картинки из фильма"
 
-#: videomass/vdms_panels/choose_topic.py:110
+#: videomass/vdms_panels/choose_topic.py:112
 msgid "Extract images (frames) from your movies in JPG, PNG, BMP, GIF formats."
 msgstr "Извлекайте изображения (кадры) из ваших фильмов в форматы JPG, PNG, BMP, GIF."
 
-#: videomass/vdms_panels/choose_topic.py:138
+#: videomass/vdms_panels/choose_topic.py:133
 msgid "Audio CUE Splitter"
-msgstr ""
+msgstr "Аудио Разделитель(CUE Splitter)"
 
-#: videomass/vdms_panels/choose_topic.py:142
+#: videomass/vdms_panels/choose_topic.py:138
 msgid "Split single audio tracks (FLAC, WAV, APE, MP3, etc.) into individual tracks using an associated CUE sheet."
-msgstr ""
+msgstr "Разбивайте отдельно взятые звуковые дорожки (FLAC, WAV, APE, MP3 и т.д.) на индивидуальные треки используя связанный с ними CUE sheet."
 
-#: videomass/vdms_panels/choose_topic.py:155
+#: videomass/vdms_panels/choose_topic.py:151
 msgid "FFcuesplitter library is not installed on your system."
-msgstr ""
+msgstr "Библиотека FFcuesplitter не установлена в вашей системе."
 
-#: videomass/vdms_panels/choose_topic.py:163
+#: videomass/vdms_panels/choose_topic.py:160
 msgid "Click here to make a donation to the Videomass project."
 msgstr "Нажмите сюда, чтобы сделать пожертвование на развитие проекта Videomass."
 
-#: videomass/vdms_panels/choose_topic.py:167
+#: videomass/vdms_panels/choose_topic.py:164
 msgid "This is free and open-source software. If you find it useful, please consider making a donation to support its development. Thank you ❤️"
-msgstr "Это свободная программа с открытым исходным кодом. Если вы сочли её полезной, просим рассмотреть возможность сделать пожертвование на её развитие. Спасибо!"
+msgstr "Это бесплатное программное обеспечение с открытым исходным кодом. Если вы считаете его полезным, пожалуйста, подумайте о том, чтобы сделать пожертвование на его разработку. Спасибо ❤️"
 
 #: videomass/vdms_panels/concatenate.py:50
 msgid "At least two files are required to perform concatenation."
@@ -2969,7 +3058,7 @@ msgstr "Для объединения требуются как минимум �
 
 #: videomass/vdms_panels/concatenate.py:65
 msgid "Static images or files without a valid duration cannot be concatenated directly. Please, use \"Still Image Maker\" for this task."
-msgstr "Неподвижные изображения или файлы без корректной продолжительности нельзя объединить напрямую. Пожалуйста, воспользуйтесь функцией «Создание статичных изображений» для выполнения этой задачи."
+msgstr "Неподвижные изображения или файлы без корректной продолжительности нельзя объединить напрямую. Пожалуйста, воспользуйтесь функцией «Видео из картинок» для выполнения этой задачи."
 
 #: videomass/vdms_panels/concatenate.py:80
 msgid "Image formats (static or animated) cannot be concatenated with stream copy."
@@ -2991,7 +3080,7 @@ msgstr "Документация Videomass:"
 msgid "Official FFmpeg documentation:"
 msgstr "Официальная документация FFmpeg:"
 
-#: videomass/vdms_panels/concatenate.py:164
+#: videomass/vdms_panels/concatenate.py:161
 msgid ""
 "- The concatenation function works only with audio files or only with video files.\n"
 "\n"
@@ -3013,7 +3102,7 @@ msgstr ""
 "\n"
 "- Аудиофайлы должны иметь одинаковые форматы, одинаковые кодеки и одинаковую частоту дискретизации."
 
-#: videomass/vdms_panels/concatenate.py:263
+#: videomass/vdms_panels/concatenate.py:260
 msgid ""
 "Items to concatenate\n"
 "File destination\n"
@@ -3027,32 +3116,32 @@ msgstr ""
 "Тип вывода мультимедиа\n"
 "Продолжительность"
 
-#: videomass/vdms_panels/filedrop.py:68
+#: videomass/vdms_panels/filedrop.py:69
 msgid "File has illegal characters like:"
 msgstr "Файл содержит недопустимые символы, такие как:"
 
-#: videomass/vdms_panels/filedrop.py:69
+#: videomass/vdms_panels/filedrop.py:70
 msgid "Invalid character found in path name: (\")"
 msgstr "В имени пути обнаружен недопустимый символ: (\")"
 
-#: videomass/vdms_panels/filedrop.py:70
+#: videomass/vdms_panels/filedrop.py:71
 msgid "Directories are not allowed, just add files, please."
 msgstr "Каталоги не разрешены, добавьте просто файлы."
 
-#: videomass/vdms_panels/filedrop.py:72
+#: videomass/vdms_panels/filedrop.py:73
 msgid "File without format extension: please give an appropriate extension to the file name, example '.mkv', '.avi', '.mp3', etc."
 msgstr "Файл без расширения формата: укажите соответствующее расширение имени файла, например «.mkv», «.avi», «.mp3» и т. д."
 
-#: videomass/vdms_panels/filedrop.py:100
+#: videomass/vdms_panels/filedrop.py:101
 #, python-brace-format
 msgid "Name has illegal characters like: {0}"
 msgstr "Имя содержит недопустимые символы, такие как: {0}"
 
-#: videomass/vdms_panels/filedrop.py:101
+#: videomass/vdms_panels/filedrop.py:102
 msgid "Name already in use:"
 msgstr "Имя уже используется:"
 
-#: videomass/vdms_panels/filedrop.py:144
+#: videomass/vdms_panels/filedrop.py:145
 #, python-brace-format
 msgid ""
 "The file list has reached its maximum limit of {0} files.\n"
@@ -3061,20 +3150,20 @@ msgstr ""
 "Достигнут предельный размер списка файлов (количество файлов: {0}).\n"
 "Пожалуйста, удалите несколько элементов перед добавлением новых."
 
-#: videomass/vdms_panels/filedrop.py:163
+#: videomass/vdms_panels/filedrop.py:164
 msgid "Duplicate file, it has already been added to the list."
 msgstr "Дублирующий файл, он уже добавлен в список."
 
-#: videomass/vdms_panels/filedrop.py:172
+#: videomass/vdms_panels/filedrop.py:173
 #, python-brace-format
 msgid "Only {0} of {1} new files will be added to stay within the maximum limit of {2} files in the list."
 msgstr "Будут добавлены не все новые файлы (только {0} из {1}), чтобы соблюсти ограничение по максимальному количеству файлов в списке ({2})."
 
-#: videomass/vdms_panels/filedrop.py:284
+#: videomass/vdms_panels/filedrop.py:285
 msgid "Rejected files"
 msgstr "Отклонённые файлы"
 
-#: videomass/vdms_panels/filedrop.py:307
+#: videomass/vdms_panels/filedrop.py:309
 #, python-brace-format
 msgid ""
 "Too many files dropped at once ({0}).\n"
@@ -3086,27 +3175,23 @@ msgstr ""
 "для перетаскивания за раз — {1}."
 
 # Изменил 14-5-2021
-#: videomass/vdms_panels/filedrop.py:348
+#: videomass/vdms_panels/filedrop.py:350
 msgid "Source file"
 msgstr "Исходный файл"
 
-#: videomass/vdms_panels/filedrop.py:349
-msgid "Duration"
-msgstr "Продолжительность"
-
-#: videomass/vdms_panels/filedrop.py:350
+#: videomass/vdms_panels/filedrop.py:352
 msgid "Media type"
 msgstr "Тип медиа"
 
-#: videomass/vdms_panels/filedrop.py:351
+#: videomass/vdms_panels/filedrop.py:353
 msgid "Size"
 msgstr "Размер"
 
-#: videomass/vdms_panels/filedrop.py:354 videomass/vdms_panels/filedrop.py:447 videomass/vdms_panels/filedrop.py:448
+#: videomass/vdms_panels/filedrop.py:356 videomass/vdms_panels/filedrop.py:447 videomass/vdms_panels/filedrop.py:448
 msgid "Drag one or more files below"
 msgstr "Перетащите один или несколько файлов ниже"
 
-#: videomass/vdms_panels/filedrop.py:361
+#: videomass/vdms_panels/filedrop.py:363
 msgid "Save to:"
 msgstr "Сохранить в:"
 
@@ -3209,91 +3294,91 @@ msgstr ""
 msgid "...Finished"
 msgstr "...Завершено"
 
-#: videomass/vdms_panels/presets_manager.py:105
+#: videomass/vdms_panels/presets_manager.py:106
 msgid "Presets"
 msgstr "Пресеты"
 
-#: videomass/vdms_panels/presets_manager.py:120 videomass/vdms_panels/presets_manager.py:199
+#: videomass/vdms_panels/presets_manager.py:121 videomass/vdms_panels/presets_manager.py:200
 msgid "Create new preset"
 msgstr "Создать новый пресет"
 
-#: videomass/vdms_panels/presets_manager.py:121 videomass/vdms_panels/presets_manager.py:200
+#: videomass/vdms_panels/presets_manager.py:122 videomass/vdms_panels/presets_manager.py:201
 msgid "Remove selected preset"
 msgstr "Удалить выбранный пресет"
 
-#: videomass/vdms_panels/presets_manager.py:122 videomass/vdms_panels/presets_manager.py:201
+#: videomass/vdms_panels/presets_manager.py:123 videomass/vdms_panels/presets_manager.py:202
 msgid "Backup selected preset"
 msgstr "Сделать резервную копию выбранного пресета"
 
-#: videomass/vdms_panels/presets_manager.py:123 videomass/vdms_panels/presets_manager.py:202
+#: videomass/vdms_panels/presets_manager.py:124 videomass/vdms_panels/presets_manager.py:203
 msgid "Backup the presets folder"
 msgstr "Сделать резервную копию папки пресетов"
 
-#: videomass/vdms_panels/presets_manager.py:124 videomass/vdms_panels/presets_manager.py:203
+#: videomass/vdms_panels/presets_manager.py:125 videomass/vdms_panels/presets_manager.py:204
 msgid "Restore a preset"
 msgstr "Восстановить пресет"
 
-#: videomass/vdms_panels/presets_manager.py:125 videomass/vdms_panels/presets_manager.py:204
+#: videomass/vdms_panels/presets_manager.py:126 videomass/vdms_panels/presets_manager.py:205
 msgid "Restore a presets folder"
 msgstr "Восстановить папку пресетов"
 
-#: videomass/vdms_panels/presets_manager.py:126 videomass/vdms_panels/presets_manager.py:205
+#: videomass/vdms_panels/presets_manager.py:127 videomass/vdms_panels/presets_manager.py:206
 msgid "Resets the selected preset to default values"
 msgstr "Сбросить выбранный пресет к значениям по умолчанию"
 
-#: videomass/vdms_panels/presets_manager.py:127 videomass/vdms_panels/presets_manager.py:206
+#: videomass/vdms_panels/presets_manager.py:128 videomass/vdms_panels/presets_manager.py:207
 msgid "Reset all presets to default values"
 msgstr "Сбросить все пресеты к значениям по умолчанию"
 
-#: videomass/vdms_panels/presets_manager.py:128 videomass/vdms_panels/presets_manager.py:207
+#: videomass/vdms_panels/presets_manager.py:129 videomass/vdms_panels/presets_manager.py:208
 msgid "Refresh the presets list"
 msgstr "Обновить список пресетов"
 
-#: videomass/vdms_panels/presets_manager.py:142
+#: videomass/vdms_panels/presets_manager.py:143
 msgid "Profiles"
 msgstr "Профили"
 
-#: videomass/vdms_panels/presets_manager.py:151
+#: videomass/vdms_panels/presets_manager.py:152
 msgid "Write"
 msgstr "Записать"
 
-#: videomass/vdms_panels/presets_manager.py:155
+#: videomass/vdms_panels/presets_manager.py:156
 msgid "Delete"
 msgstr "Удалить"
 
-#: videomass/vdms_panels/presets_manager.py:165
+#: videomass/vdms_panels/presets_manager.py:166
 msgid "Duplicate"
 msgstr "Дублировать"
 
-#: videomass/vdms_panels/presets_manager.py:178
+#: videomass/vdms_panels/presets_manager.py:179
 msgid "One-Pass Encoding"
 msgstr "Однопроходное кодирование"
 
-#: videomass/vdms_panels/presets_manager.py:186
+#: videomass/vdms_panels/presets_manager.py:187
 msgid "Two-Pass Encoding"
 msgstr "Двухпроходное кодирование"
 
-#: videomass/vdms_panels/presets_manager.py:194
+#: videomass/vdms_panels/presets_manager.py:195
 msgid "Choose a preset and view its profiles"
 msgstr "Выбрать пресет и просмотреть его профили"
 
-#: videomass/vdms_panels/presets_manager.py:195
+#: videomass/vdms_panels/presets_manager.py:196
 msgid "Write a new profile and save it in the selected preset"
 msgstr "Записать новый профиль и сохранить его в выбранном пресете"
 
-#: videomass/vdms_panels/presets_manager.py:196
+#: videomass/vdms_panels/presets_manager.py:197
 msgid "Delete the selected profile"
 msgstr "Удалить выбранный профиль"
 
-#: videomass/vdms_panels/presets_manager.py:197
+#: videomass/vdms_panels/presets_manager.py:198
 msgid "Edit the selected profile"
 msgstr "Редактировать выбранный профиль"
 
-#: videomass/vdms_panels/presets_manager.py:198
+#: videomass/vdms_panels/presets_manager.py:199
 msgid "Duplicate the selected profile"
 msgstr "Дублировать выбранный профиль"
 
-#: videomass/vdms_panels/presets_manager.py:285
+#: videomass/vdms_panels/presets_manager.py:279
 #, python-brace-format
 msgid ""
 "Outdated presets version found: v{1}\n"
@@ -3317,28 +3402,28 @@ msgstr ""
 "\n"
 "Выполнить это обновление сейчас?"
 
-#: videomass/vdms_panels/presets_manager.py:344
+#: videomass/vdms_panels/presets_manager.py:338
 msgid "Name"
 msgstr "Имя"
 
-#: videomass/vdms_panels/presets_manager.py:346
+#: videomass/vdms_panels/presets_manager.py:340
 msgid "Output Format"
 msgstr "Выходной формат"
 
-#: videomass/vdms_panels/presets_manager.py:347
+#: videomass/vdms_panels/presets_manager.py:341
 msgid "Supported Format List"
 msgstr "Список поддерживаемых форматов"
 
-#: videomass/vdms_panels/presets_manager.py:471
+#: videomass/vdms_panels/presets_manager.py:465
 #, python-brace-format
 msgid "Cannot save current data in file '{}'."
 msgstr "Невозможно сохранить текущие данные в файл «{}»."
 
-#: videomass/vdms_panels/presets_manager.py:476
+#: videomass/vdms_panels/presets_manager.py:470
 msgid "You just successfully created a new preset!"
 msgstr "Вы только что успешно создали новый пресет!"
 
-#: videomass/vdms_panels/presets_manager.py:492
+#: videomass/vdms_panels/presets_manager.py:486
 #, python-brace-format
 msgid ""
 "Are you sure you want to remove \"{}\" preset?\n"
@@ -3349,7 +3434,7 @@ msgstr ""
 "\n"
 "Он будет перемещён в подпапку «Удалённые» внутри папки пресетов."
 
-#: videomass/vdms_panels/presets_manager.py:513
+#: videomass/vdms_panels/presets_manager.py:507
 #, python-brace-format
 msgid ""
 "{}\n"
@@ -3360,28 +3445,28 @@ msgstr ""
 "\n"
 "Извините, не удалось выполнить удаление, продолжение невозможно."
 
-#: videomass/vdms_panels/presets_manager.py:521
+#: videomass/vdms_panels/presets_manager.py:515
 #, python-brace-format
 msgid "The preset \"{0}\" was successfully removed"
 msgstr "Пресет «{0}» был успешно удалён"
 
-#: videomass/vdms_panels/presets_manager.py:536 videomass/vdms_panels/presets_manager.py:564
+#: videomass/vdms_panels/presets_manager.py:530 videomass/vdms_panels/presets_manager.py:558
 msgid "Open a destination folder"
 msgstr "Открыть папку назначения"
 
-#: videomass/vdms_panels/presets_manager.py:545
+#: videomass/vdms_panels/presets_manager.py:539
 msgid "A file with this name already exists, do you want to overwrite it?"
 msgstr "Файл с таким именем уже существует. Перезаписать его?"
 
-#: videomass/vdms_panels/presets_manager.py:558 videomass/vdms_panels/presets_manager.py:573
+#: videomass/vdms_panels/presets_manager.py:552 videomass/vdms_panels/presets_manager.py:567
 msgid "Backup completed successfully"
 msgstr "Резервное копирование успешно завершено"
 
-#: videomass/vdms_panels/presets_manager.py:582
+#: videomass/vdms_panels/presets_manager.py:576
 msgid "Open the preset you want to restore"
 msgstr "Открыть пресет, который следует восстановить"
 
-#: videomass/vdms_panels/presets_manager.py:597
+#: videomass/vdms_panels/presets_manager.py:591
 msgid ""
 "This preset already exists and is about to be updated. Don't worry, it will keep all your saved profiles.\n"
 "\n"
@@ -3391,11 +3476,11 @@ msgstr ""
 "\n"
 "Продолжить?"
 
-#: videomass/vdms_panels/presets_manager.py:618
+#: videomass/vdms_panels/presets_manager.py:612
 msgid "Restore successful"
 msgstr "Восстановление успешно завершено"
 
-#: videomass/vdms_panels/presets_manager.py:637
+#: videomass/vdms_panels/presets_manager.py:631
 msgid ""
 "This will update the presets database. Don't worry, it will keep all your saved profiles.\n"
 "\n"
@@ -3405,19 +3490,19 @@ msgstr ""
 "\n"
 "Продолжить?"
 
-#: videomass/vdms_panels/presets_manager.py:651
+#: videomass/vdms_panels/presets_manager.py:645
 msgid "Open the presets folder to restore"
 msgstr "Открыть папку пресетов, которую следует восстановить"
 
-#: videomass/vdms_panels/presets_manager.py:688
+#: videomass/vdms_panels/presets_manager.py:682
 msgid "The presets database has been successfully updated"
 msgstr "База данных пресетов успешно обновлена"
 
-#: videomass/vdms_panels/presets_manager.py:706
+#: videomass/vdms_panels/presets_manager.py:700
 msgid "The selected preset is not part of Videomass's default presets."
 msgstr "Выбранный пресет не является частью пресетов Videomass по умолчанию."
 
-#: videomass/vdms_panels/presets_manager.py:714
+#: videomass/vdms_panels/presets_manager.py:708
 msgid ""
 "Be careful! The selected preset will be overwritten with the default one. Your profiles may be deleted!\n"
 "\n"
@@ -3427,11 +3512,11 @@ msgstr ""
 "\n"
 "Продолжить?"
 
-#: videomass/vdms_panels/presets_manager.py:732 videomass/vdms_panels/presets_manager.py:768
+#: videomass/vdms_panels/presets_manager.py:726 videomass/vdms_panels/presets_manager.py:762
 msgid "Successful recovery"
 msgstr "Успешное восстановление"
 
-#: videomass/vdms_panels/presets_manager.py:743
+#: videomass/vdms_panels/presets_manager.py:737
 msgid ""
 "Be careful! This action will restore all presets to default ones. Your profiles may be deleted!\n"
 "\n"
@@ -3447,20 +3532,20 @@ msgstr ""
 "\n"
 "Продолжить?"
 
-#: videomass/vdms_panels/presets_manager.py:797
+#: videomass/vdms_panels/presets_manager.py:791
 #, python-brace-format
 msgid "Edit profile on «{0}»"
 msgstr "Редактировать профиль в «{0}»"
 
-#: videomass/vdms_panels/presets_manager.py:829
+#: videomass/vdms_panels/presets_manager.py:823
 msgid "Are you sure you want to delete the selected profile? It will no longer be possible to recover it."
 msgstr "Действительно удалить выбранный профиль? Восстановить его уже не удастся."
 
-#: videomass/vdms_panels/presets_manager.py:847
+#: videomass/vdms_panels/presets_manager.py:841
 msgid "First select a profile in the list"
 msgstr "Сначала необходимо выбрать профиль в списке"
 
-#: videomass/vdms_panels/presets_manager.py:857
+#: videomass/vdms_panels/presets_manager.py:851
 msgid ""
 "The selected profile command has been changed manually.\n"
 "Do you want to apply it during the conversion process?"
@@ -3468,11 +3553,11 @@ msgstr ""
 "Команда выбранного профиля изменена вручную.\n"
 "Применить её в процессе преобразования?"
 
-#: videomass/vdms_panels/presets_manager.py:868
+#: videomass/vdms_panels/presets_manager.py:862
 msgid "Don't show this dialog again"
 msgstr "Больше не показывать этот диалог"
 
-#: videomass/vdms_panels/presets_manager.py:992
+#: videomass/vdms_panels/presets_manager.py:986
 msgid ""
 "Batch processing items\n"
 "Destination\n"
@@ -3516,7 +3601,7 @@ msgstr "Включить аудиофайл"
 msgid "Play the video until audio track finishes"
 msgstr "Воспроизводить видео до окончания звуковой дорожки"
 
-#: videomass/vdms_panels/sequence_to_video.py:208 videomass/vdms_panels/sequence_to_video.py:419
+#: videomass/vdms_panels/sequence_to_video.py:208 videomass/vdms_panels/sequence_to_video.py:418
 msgid "Open audio file"
 msgstr "Открыть аудиофайл"
 
@@ -3524,7 +3609,7 @@ msgstr "Открыть аудиофайл"
 msgid "Additional arguments"
 msgstr "Дополнительные аргументы"
 
-#: videomass/vdms_panels/sequence_to_video.py:265
+#: videomass/vdms_panels/sequence_to_video.py:264
 #, python-brace-format
 msgid ""
 "1. Import one or more image files such as {} formats (even in mixed mode), then select one as your starting point.\n"
@@ -3547,7 +3632,7 @@ msgstr ""
 "\n"
 "Созданное видео получит имя выбранного на панели «Список файлов» файла и будет сохранено в папке с именем «Still_Images» с последовательной нумерацией по указанному вами пути."
 
-#: videomass/vdms_panels/sequence_to_video.py:436
+#: videomass/vdms_panels/sequence_to_video.py:435
 #, python-brace-format
 msgid ""
 "Invalid file: '{}'\n"
@@ -3558,7 +3643,7 @@ msgstr ""
 "\n"
 "Похоже, это не аудиофайл."
 
-#: videomass/vdms_panels/sequence_to_video.py:451
+#: videomass/vdms_panels/sequence_to_video.py:450
 #, python-brace-format
 msgid ""
 "Invalid file: '{}'\n"
@@ -3569,16 +3654,16 @@ msgstr ""
 "\n"
 "{}"
 
-#: videomass/vdms_panels/sequence_to_video.py:488
+#: videomass/vdms_panels/sequence_to_video.py:487
 msgid "Open Audio File"
 msgstr "Открытие аудиофайла"
 
-#: videomass/vdms_panels/sequence_to_video.py:564 videomass/vdms_panels/video_to_sequence.py:447
+#: videomass/vdms_panels/sequence_to_video.py:563 videomass/vdms_panels/video_to_sequence.py:443
 #, python-brace-format
 msgid "Invalid file: '{}'"
 msgstr "Недопустимый файл: «{}»"
 
-#: videomass/vdms_panels/sequence_to_video.py:573
+#: videomass/vdms_panels/sequence_to_video.py:572
 #, python-brace-format
 msgid ""
 "File does not exist:\n"
@@ -3589,11 +3674,11 @@ msgstr ""
 "\n"
 "«{}»\n"
 
-#: videomass/vdms_panels/sequence_to_video.py:622
+#: videomass/vdms_panels/sequence_to_video.py:621
 msgid "Images need to be resized, please use Resize function."
 msgstr "Размер изображений необходимо изменить, воспользуйтесь функцией изменения размера."
 
-#: videomass/vdms_panels/sequence_to_video.py:681
+#: videomass/vdms_panels/sequence_to_video.py:680
 msgid ""
 "Items to concatenate\n"
 "Output filename\n"
@@ -3653,19 +3738,19 @@ msgstr "Столбцы:"
 msgid "Other unofficial resources:"
 msgstr "Другие неофициальные ресурсы:"
 
-#: videomass/vdms_panels/video_to_sequence.py:226
+#: videomass/vdms_panels/video_to_sequence.py:222
 msgid "Set FPS control from 0.1 to 30.0 fps. The higher this value, the more images will be extracted."
 msgstr "Установить контроль FPS от 0,1 до 30,0 кадров в секунду. Чем выше это значение, тем больше изображений будет извлечено."
 
-#: videomass/vdms_panels/video_to_sequence.py:228
+#: videomass/vdms_panels/video_to_sequence.py:224
 msgid "Spaces around the mosaic tiles. From 0 to 32 pixels"
 msgstr "Пространства вокруг плиток мозаики. От 0 до 32 пикселей"
 
-#: videomass/vdms_panels/video_to_sequence.py:229
+#: videomass/vdms_panels/video_to_sequence.py:225
 msgid "Spaces around the mosaic borders. From 0 to 32 pixels"
 msgstr "Пространства вокруг границ мозаики. От 0 до 32 пикселей"
 
-#: videomass/vdms_panels/video_to_sequence.py:255
+#: videomass/vdms_panels/video_to_sequence.py:251
 msgid ""
 "1. Select an imported video file or an animated image.\n"
 "\n"
@@ -3687,7 +3772,7 @@ msgstr ""
 "\n"
 "Созданные изображения будут сохранены в папке с именем «Movie_to_Pictures» с последовательной нумерацией по указанному вами пути."
 
-#: videomass/vdms_panels/video_to_sequence.py:561
+#: videomass/vdms_panels/video_to_sequence.py:557
 msgid ""
 "Selected File\n"
 "Output Format\n"
@@ -3719,39 +3804,39 @@ msgstr ""
 msgid "Audio encoder settings, mapping and filters"
 msgstr "Настройки кодировщика аудио, сопоставление и фильтры"
 
-#: videomass/vdms_panels/audio_encoders/acodecs.py:115
+#: videomass/vdms_panels/audio_encoders/acodecs.py:114
 msgid "Audio Encoder"
 msgstr "Кодировщик аудио"
 
-#: videomass/vdms_panels/audio_encoders/acodecs.py:139 videomass/vdms_panels/miscellaneous/miscell.py:158
+#: videomass/vdms_panels/audio_encoders/acodecs.py:138 videomass/vdms_panels/miscellaneous/miscell.py:159
 msgid "Index Selection:"
 msgstr "Выбор индекса:"
 
-#: videomass/vdms_panels/audio_encoders/acodecs.py:152
+#: videomass/vdms_panels/audio_encoders/acodecs.py:151
 msgid "Map:"
 msgstr "Сопоставление:"
 
-#: videomass/vdms_panels/audio_encoders/acodecs.py:191
+#: videomass/vdms_panels/audio_encoders/acodecs.py:190
 msgid "Normalization"
 msgstr "Нормализация"
 
-#: videomass/vdms_panels/audio_encoders/acodecs.py:201
+#: videomass/vdms_panels/audio_encoders/acodecs.py:200
 msgid "Volume Statistics"
 msgstr "Статистика громкости"
 
-#: videomass/vdms_panels/audio_encoders/acodecs.py:205
+#: videomass/vdms_panels/audio_encoders/acodecs.py:204
 msgid "Target level:"
 msgstr "Целевой уровень:"
 
-#: videomass/vdms_panels/audio_encoders/acodecs.py:297
+#: videomass/vdms_panels/audio_encoders/acodecs.py:293
 msgid "View statistics for maximum volume (peak level) or average volume (RMS level) in dBFS."
 msgstr "Просмотр статистики по максимальной громкости (пиковый уровень) или средней громкости (уровень RMS) в dBFS."
 
-#: videomass/vdms_panels/audio_encoders/acodecs.py:301
+#: videomass/vdms_panels/audio_encoders/acodecs.py:297
 msgid "Limiter for the maximum peak level or the mean level (when switch to RMS) in dBFS. From -99.0 to +0.0; default for PEAK level is -1.0; default for RMS is -20.0"
 msgstr "Ограничитель максимального пикового уровня или среднего уровня (при переключении на RMS) в dBFS. От -99,0 до +0,0; по умолчанию для уровня PEAK -1,0; по умолчанию для RMS -20,0"
 
-#: videomass/vdms_panels/audio_encoders/acodecs.py:308
+#: videomass/vdms_panels/audio_encoders/acodecs.py:304
 msgid ""
 "\"Auto\" lets FFmpeg/FFplay select the audio stream to play or process (usually the first audio stream). If the source file(s) contain only an audio track, it is recommended to always set this control to \"Auto\".\n"
 "\n"
@@ -3761,7 +3846,7 @@ msgstr ""
 "\n"
 "«1-16» — если видеофайл содержит более одного аудиопотока, вы можете выбрать определённый из них (например, «1» для первого доступного аудиопотока, «2» для второго аудиопотока и так далее)."
 
-#: videomass/vdms_panels/audio_encoders/acodecs.py:320
+#: videomass/vdms_panels/audio_encoders/acodecs.py:316
 msgid ""
 "\"Auto\" keeps all audio streams and processes only the one selected by the \"Index Selection\" control.\n"
 "\n"
@@ -3775,19 +3860,19 @@ msgstr ""
 "\n"
 "«Только индекс» обрабатывает только тот аудиопоток, который выбран с помощью элемента управления «Выбор индекса», и удаляет все остальные аудиопотоки из выходного видео."
 
-#: videomass/vdms_panels/audio_encoders/acodecs.py:330
+#: videomass/vdms_panels/audio_encoders/acodecs.py:326
 msgid "Integrated Loudness Target in LUFS. From -70.0 to -5.0, default is -16.0"
 msgstr "Интегрированная цель громкости в LUFS (ед. громкости относительно полной шкалы). От -70,0 до -5,0, по умолчанию — -16,0"
 
-#: videomass/vdms_panels/audio_encoders/acodecs.py:331
+#: videomass/vdms_panels/audio_encoders/acodecs.py:327
 msgid "Maximum True Peak in dBTP. From -1.5 to +0.0, default is -2.0"
 msgstr "Максимальный истинный пик в dBTP (дБ относительно истинного пика). От -1,5 до +0,0, по умолчанию -2,0"
 
-#: videomass/vdms_panels/audio_encoders/acodecs.py:332
+#: videomass/vdms_panels/audio_encoders/acodecs.py:328
 msgid "Loudness Range Target in LUFS. From +1.0 to +20.0, default is +11.0"
 msgstr "Цель диапазона громкости в LUFS (ед. громкости относительно полной шкалы). От +1,0 до +20,0, по умолчанию +11,0"
 
-#: videomass/vdms_panels/audio_encoders/acodecs.py:532
+#: videomass/vdms_panels/audio_encoders/acodecs.py:528
 #, python-brace-format
 msgid ""
 "Audio index ({0}) does not exist in the selected source file:\n"
@@ -3796,7 +3881,7 @@ msgstr ""
 "Индекс аудио ({0}) не существует в выбранном исходном файле:\n"
 "«{1}»"
 
-#: videomass/vdms_panels/audio_encoders/acodecs.py:543
+#: videomass/vdms_panels/audio_encoders/acodecs.py:539
 #, python-brace-format
 msgid ""
 "The source file does not contain any audio stream:\n"
@@ -3805,15 +3890,15 @@ msgstr ""
 "Исходный файл не содержит ни одного аудиопотока:\n"
 "«{}»"
 
-#: videomass/vdms_panels/audio_encoders/acodecs.py:735
+#: videomass/vdms_panels/audio_encoders/acodecs.py:731
 msgid "PEAK level normalization, which will produce a maximum peak level equal to the set target level."
 msgstr "Нормализация уровня PEAK, которая обеспечивает максимальный пиковый уровень, равный установленному целевому уровню."
 
-#: videomass/vdms_panels/audio_encoders/acodecs.py:737
+#: videomass/vdms_panels/audio_encoders/acodecs.py:733
 msgid "RMS-based normalization, which according to mean volume calculates the amount of gain to reach same average power signal."
 msgstr "Нормализация на основе среднеквадратичного значения (RMS), которая в соответствии со средней громкостью вычисляет величину усиления, необходимую для достижения сигнала той же средней мощности."
 
-#: videomass/vdms_panels/audio_encoders/acodecs.py:741
+#: videomass/vdms_panels/audio_encoders/acodecs.py:737
 msgid ""
 "Loudnorm normalization. Normalizes the perceived loudness using the \"loudnorm\" filter, which implements the EBU R128 algorithm.\n"
 "Ideal for live normalization. It produces worse results than the High-quality two-pass Loudnorm normalization, but is faster."
@@ -3821,7 +3906,7 @@ msgstr ""
 "Нормализация Loudnorm. Нормализует воспринимаемую громкость с помощью фильтра «loudnorm», реализующего алгоритм EBU R128.\n"
 "Идеально подходит для нормализации в реальном времени. Даёт худшие результаты, чем высококачественная двухпроходная нормализация Loudnorm, но работает быстрее."
 
-#: videomass/vdms_panels/audio_encoders/acodecs.py:748
+#: videomass/vdms_panels/audio_encoders/acodecs.py:744
 msgid ""
 "High-quality two-pass Loudnorm normalization. Normalizes the perceived loudness using the \"loudnorm\" filter, which implements\n"
 "the EBU R128 algorithm. Ideal for postprocessing."
@@ -3830,7 +3915,7 @@ msgstr ""
 "громкость с помощью фильтра «loudnorm», реализующего алгоритм EBU R128.\n"
 "Идеально подходит для постобработки."
 
-#: videomass/vdms_panels/audio_encoders/acodecs.py:851
+#: videomass/vdms_panels/audio_encoders/acodecs.py:847
 msgid ""
 "Listen to how each audio normalization filter sounds by clicking the Play/Stop button in the Timeline (CTRL+T).\n"
 "\n"
@@ -3844,11 +3929,11 @@ msgstr ""
 "\n"
 "Вы также можете заранее проверить нормализацию звука на отдельных аудиофайлах из вашей коллекции до запуска преобразования."
 
-#: videomass/vdms_panels/miscellaneous/miscell.py:133
+#: videomass/vdms_panels/miscellaneous/miscell.py:134
 msgid "Subtitle Properties"
 msgstr "Свойства субтитров"
 
-#: videomass/vdms_panels/miscellaneous/miscell.py:137
+#: videomass/vdms_panels/miscellaneous/miscell.py:138
 msgid "Subtitle Encoder"
 msgstr "Кодировщик субтитров"
 
@@ -3882,71 +3967,71 @@ msgstr "Скопировать маркеры глав как есть из ис
 msgid "Copy all incoming metadata from source file, such as audio/video tags, titles, unique marks, and so on."
 msgstr "Скопировать все входящие метаданные из исходного файла, такие как теги аудио/видео, заголовки, уникальные метки и т. д."
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:144 videomass/vdms_panels/video_encoders/av1_svt.py:245 videomass/vdms_panels/video_encoders/avc_x264.py:171 videomass/vdms_panels/video_encoders/hevc_x265.py:186 videomass/vdms_panels/video_encoders/mpeg4.py:102 videomass/vdms_panels/video_encoders/vp9_webm.py:260
+#: videomass/vdms_panels/video_encoders/av1_aom.py:143 videomass/vdms_panels/video_encoders/av1_svt.py:244 videomass/vdms_panels/video_encoders/avc_x264.py:170 videomass/vdms_panels/video_encoders/hevc_x265.py:185 videomass/vdms_panels/video_encoders/mpeg4.py:101 videomass/vdms_panels/video_encoders/vp9_webm.py:259
 msgid "Reload"
 msgstr "Перезагрузить"
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:158 videomass/vdms_panels/video_encoders/av1_svt.py:256 videomass/vdms_panels/video_encoders/avc_x264.py:184 videomass/vdms_panels/video_encoders/hevc_x265.py:199 videomass/vdms_panels/video_encoders/mpeg4.py:118 videomass/vdms_panels/video_encoders/video_encodercopy.py:147 videomass/vdms_panels/video_encoders/vp9_webm.py:272
+#: videomass/vdms_panels/video_encoders/av1_aom.py:157 videomass/vdms_panels/video_encoders/av1_svt.py:255 videomass/vdms_panels/video_encoders/avc_x264.py:183 videomass/vdms_panels/video_encoders/hevc_x265.py:198 videomass/vdms_panels/video_encoders/mpeg4.py:117 videomass/vdms_panels/video_encoders/video_encodercopy.py:146 videomass/vdms_panels/video_encoders/vp9_webm.py:271
 msgid "Optimize for Web"
 msgstr "Оптимизировать для Web"
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:340 videomass/vdms_panels/video_encoders/av1_svt.py:477 videomass/vdms_panels/video_encoders/avc_x264.py:365 videomass/vdms_panels/video_encoders/hevc_x265.py:380 videomass/vdms_panels/video_encoders/mpeg4.py:267 videomass/vdms_panels/video_encoders/vp9_webm.py:472
+#: videomass/vdms_panels/video_encoders/av1_aom.py:339 videomass/vdms_panels/video_encoders/av1_svt.py:476 videomass/vdms_panels/video_encoders/avc_x264.py:364 videomass/vdms_panels/video_encoders/hevc_x265.py:379 videomass/vdms_panels/video_encoders/mpeg4.py:266 videomass/vdms_panels/video_encoders/vp9_webm.py:471
 msgid "Reloads the selected video encoder settings. Changes will be discarded."
 msgstr "Перезагружает выбранные настройки кодировщика видео. Изменения будут отменены."
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:343 videomass/vdms_panels/video_encoders/avc_x264.py:400 videomass/vdms_panels/video_encoders/hevc_x265.py:409 videomass/vdms_panels/video_encoders/vp9_webm.py:475
+#: videomass/vdms_panels/video_encoders/av1_aom.py:342 videomass/vdms_panels/video_encoders/avc_x264.py:399 videomass/vdms_panels/video_encoders/hevc_x265.py:408 videomass/vdms_panels/video_encoders/vp9_webm.py:474
 msgid "Constant rate factor. Lower values correspond to higher quality and greater file size. Set to -1 to disable this control."
 msgstr "Коэффициент постоянной скорости. Более низкие значения соответствуют более высокому качеству и большему размеру файла. Установите значение -1, чтобы отключить этот элемент управления."
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:348 videomass/vdms_panels/video_encoders/av1_svt.py:530 videomass/vdms_panels/video_encoders/vp9_webm.py:480
+#: videomass/vdms_panels/video_encoders/av1_aom.py:347 videomass/vdms_panels/video_encoders/av1_svt.py:529 videomass/vdms_panels/video_encoders/vp9_webm.py:479
 msgid "Number of tile rows to use, default changes per resolution"
 msgstr "Количество используемых рядов плиток, значение по умолчанию меняется в зависимости от разрешения"
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:350 videomass/vdms_panels/video_encoders/av1_svt.py:532 videomass/vdms_panels/video_encoders/vp9_webm.py:482
+#: videomass/vdms_panels/video_encoders/av1_aom.py:349 videomass/vdms_panels/video_encoders/av1_svt.py:531 videomass/vdms_panels/video_encoders/vp9_webm.py:481
 msgid "Number of tile columns to use, default changes per resolution"
 msgstr "Количество используемых столбцов плиток, значение по умолчанию меняется в зависимости от разрешения"
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:352 videomass/vdms_panels/video_encoders/av1_svt.py:540 videomass/vdms_panels/video_encoders/avc_x264.py:375 videomass/vdms_panels/video_encoders/hevc_x265.py:390 videomass/vdms_panels/video_encoders/mpeg4.py:269 videomass/vdms_panels/video_encoders/vp9_webm.py:484
+#: videomass/vdms_panels/video_encoders/av1_aom.py:351 videomass/vdms_panels/video_encoders/av1_svt.py:539 videomass/vdms_panels/video_encoders/avc_x264.py:374 videomass/vdms_panels/video_encoders/hevc_x265.py:389 videomass/vdms_panels/video_encoders/mpeg4.py:268 videomass/vdms_panels/video_encoders/vp9_webm.py:483
 msgid "Set the Group Of Picture (GOP). Set to -1 to disable this control."
 msgstr "Установить группу изображений (GOP). Установите значение -1, чтобы отключить этот элемент управления."
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:354 videomass/vdms_panels/video_encoders/av1_svt.py:542 videomass/vdms_panels/video_encoders/avc_x264.py:377 videomass/vdms_panels/video_encoders/hevc_x265.py:392 videomass/vdms_panels/video_encoders/mpeg4.py:271 videomass/vdms_panels/video_encoders/vp9_webm.py:486
+#: videomass/vdms_panels/video_encoders/av1_aom.py:353 videomass/vdms_panels/video_encoders/av1_svt.py:541 videomass/vdms_panels/video_encoders/avc_x264.py:376 videomass/vdms_panels/video_encoders/hevc_x265.py:391 videomass/vdms_panels/video_encoders/mpeg4.py:270 videomass/vdms_panels/video_encoders/vp9_webm.py:485
 msgid "It can reduce the file size, but takes longer."
 msgstr "Это может уменьшить размер файла, но занимает больше времени."
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:357 videomass/vdms_panels/video_encoders/av1_svt.py:545 videomass/vdms_panels/video_encoders/avc_x264.py:380 videomass/vdms_panels/video_encoders/hevc_x265.py:395 videomass/vdms_panels/video_encoders/mpeg4.py:274 videomass/vdms_panels/video_encoders/vp9_webm.py:489
+#: videomass/vdms_panels/video_encoders/av1_aom.py:356 videomass/vdms_panels/video_encoders/av1_svt.py:544 videomass/vdms_panels/video_encoders/avc_x264.py:379 videomass/vdms_panels/video_encoders/hevc_x265.py:394 videomass/vdms_panels/video_encoders/mpeg4.py:273 videomass/vdms_panels/video_encoders/vp9_webm.py:488
 msgid "Set minimum bitrate tolerance. Most useful in setting up a CBR encode. It is of little use otherwise. Set to -1 to disable this control."
 msgstr "Установить минимальный допустимый битрейт. Полезнее всего при настройке кодирования CBR. В ином случае от него мало пользы. Установите значение -1, чтобы отключить этот элемент управления."
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:362 videomass/vdms_panels/video_encoders/av1_svt.py:550 videomass/vdms_panels/video_encoders/avc_x264.py:385 videomass/vdms_panels/video_encoders/hevc_x265.py:400 videomass/vdms_panels/video_encoders/mpeg4.py:279 videomass/vdms_panels/video_encoders/vp9_webm.py:494
+#: videomass/vdms_panels/video_encoders/av1_aom.py:361 videomass/vdms_panels/video_encoders/av1_svt.py:549 videomass/vdms_panels/video_encoders/avc_x264.py:384 videomass/vdms_panels/video_encoders/hevc_x265.py:399 videomass/vdms_panels/video_encoders/mpeg4.py:278 videomass/vdms_panels/video_encoders/vp9_webm.py:493
 msgid "Specifies a maximum tolerance. Requires bufsize to be set. Set to -1 to disable this control."
 msgstr "Определяет максимальный допуск. Требуется установить bufsize (размер буфера). Установите значение -1, чтобы отключить этот элемент управления."
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:365 videomass/vdms_panels/video_encoders/av1_svt.py:553 videomass/vdms_panels/video_encoders/avc_x264.py:388 videomass/vdms_panels/video_encoders/hevc_x265.py:403 videomass/vdms_panels/video_encoders/mpeg4.py:282 videomass/vdms_panels/video_encoders/vp9_webm.py:497
+#: videomass/vdms_panels/video_encoders/av1_aom.py:364 videomass/vdms_panels/video_encoders/av1_svt.py:552 videomass/vdms_panels/video_encoders/avc_x264.py:387 videomass/vdms_panels/video_encoders/hevc_x265.py:402 videomass/vdms_panels/video_encoders/mpeg4.py:281 videomass/vdms_panels/video_encoders/vp9_webm.py:496
 msgid "Set ratecontrol buffer size, which determines the variability of the output bitrate. Set to -1 to disable this control."
 msgstr "Установить размер буфера управления скоростью, который определяет изменчивость выходного битрейта. Установите значение -1, чтобы отключить этот элемент управления."
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:371 videomass/vdms_panels/video_encoders/av1_svt.py:559 videomass/vdms_panels/video_encoders/avc_x264.py:406 videomass/vdms_panels/video_encoders/hevc_x265.py:415 videomass/vdms_panels/video_encoders/mpeg4.py:308 videomass/vdms_panels/video_encoders/vp9_webm.py:503
+#: videomass/vdms_panels/video_encoders/av1_aom.py:370 videomass/vdms_panels/video_encoders/av1_svt.py:558 videomass/vdms_panels/video_encoders/avc_x264.py:393 videomass/vdms_panels/video_encoders/avc_x264.py:405 videomass/vdms_panels/video_encoders/hevc_x265.py:414 videomass/vdms_panels/video_encoders/mpeg4.py:307 videomass/vdms_panels/video_encoders/vp9_webm.py:502
 msgid "Specifies the target (average) bit rate for the encoder to use. Higher value = higher quality. Set -1 to disable this control."
 msgstr "Определяет целевой (средний) битрейт, который будет использовать кодировщик. Более высокое значение = более высокое качество. Установите значение -1, чтобы отключить этот элемент управления."
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:376 videomass/vdms_panels/video_encoders/av1_svt.py:564 videomass/vdms_panels/video_encoders/avc_x264.py:411 videomass/vdms_panels/video_encoders/hevc_x265.py:420 videomass/vdms_panels/video_encoders/mpeg4.py:313 videomass/vdms_panels/video_encoders/video_encodercopy.py:188 videomass/vdms_panels/video_encoders/vp9_webm.py:508
+#: videomass/vdms_panels/video_encoders/av1_aom.py:375 videomass/vdms_panels/video_encoders/av1_svt.py:563 videomass/vdms_panels/video_encoders/avc_x264.py:410 videomass/vdms_panels/video_encoders/hevc_x265.py:419 videomass/vdms_panels/video_encoders/mpeg4.py:312 videomass/vdms_panels/video_encoders/video_encodercopy.py:187 videomass/vdms_panels/video_encoders/vp9_webm.py:507
 msgid "Video width and video height ratio."
 msgstr "Соотношение ширины и высоты видео."
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:379 videomass/vdms_panels/video_encoders/av1_svt.py:567 videomass/vdms_panels/video_encoders/avc_x264.py:414 videomass/vdms_panels/video_encoders/hevc_x265.py:423 videomass/vdms_panels/video_encoders/mpeg4.py:316 videomass/vdms_panels/video_encoders/vp9_webm.py:511
+#: videomass/vdms_panels/video_encoders/av1_aom.py:378 videomass/vdms_panels/video_encoders/av1_svt.py:566 videomass/vdms_panels/video_encoders/avc_x264.py:413 videomass/vdms_panels/video_encoders/hevc_x265.py:422 videomass/vdms_panels/video_encoders/mpeg4.py:315 videomass/vdms_panels/video_encoders/vp9_webm.py:510
 msgid "Frame rate (frames per second). Frames repeat a given number of times per second. In some countries this is 30 for NTSC, other countries (like Italy) use 25 for PAL"
 msgstr "Частота кадров (кадров в секунду). Кадры повторяются заданное количество раз в секунду. В некоторых странах это 30 для NTSC, другие страны (например, Италия) используют 25 для PAL"
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:385
+#: videomass/vdms_panels/video_encoders/av1_aom.py:384
 msgid "Quality/Speed ratio modifier. CPU Used sets how efficient the compression will be. Lower values mean slower encoding with better quality, and vice-versa. Valid values are from 0 to 8 inclusive."
 msgstr "Модификатор соотношения качество/скорость. Параметр «CPU Used» («Использование ЦП») определяет, насколько эффективным будет сжатие. Более низкие значения означают более медленное кодирование с лучшим качеством и наоборот. Допустимые значения от 0 до 8 включительно."
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:392
+#: videomass/vdms_panels/video_encoders/av1_aom.py:391
 msgid "Quality and compression efficiency vs speed trade-off. \"good\" is the default and recommended for most applications; \"realtime\" is recommended for live/fast encoding (live streaming, video conferencing, etc); \"allintra\" for All Intra encoding."
 msgstr "Качество и эффективность сжатия в сравнении со скоростью. «good» — значение по умолчанию и рекомендуется для большинства приложений; «realtime» — рекомендуется для кодирования в реальном времени/быстрого кодирования (потоковое вещание, видеоконференции и т. д.); «allintra» — для кодирования All Intra."
 
-#: videomass/vdms_panels/video_encoders/av1_aom.py:401
+#: videomass/vdms_panels/video_encoders/av1_aom.py:400
 msgid ""
 "Row Multi-Threading enables row-based multi-threading which maximizes CPU usage.\n"
 "\n"
@@ -3960,7 +4045,7 @@ msgstr ""
 "\n"
 "Включение многопоточности рядов ускоряет обработку только в том случае, если количество потоков процессора превышает количество закодированных плиток."
 
-#: videomass/vdms_panels/video_encoders/av1_svt.py:480
+#: videomass/vdms_panels/video_encoders/av1_svt.py:479
 msgid ""
 "presets 1-3 represent extremely high efficiency, for use when encode time is not important and quality/size of the resulting video file is critical.\n"
 "\n"
@@ -3970,15 +4055,15 @@ msgid ""
 "\n"
 "Preset 13 is even faster but not intended for direct human consumption--it can be used, for example, as a per-scene quality metric in VOD applications. One should use the lowest preset that is tolerable."
 msgstr ""
-"Пресеты 1–3 обеспечивают чрезвычайно высокую эффективность и подходят для использования, когда время кодирования не имеет значения, а качество/размер результирующего видеофайла имеет решающее значение.\n"
+"Пресеты 1-3 обеспечивают чрезвычайно высокую эффективность для использования в тех случаях, когда время кодирования не имеет значения, а качество/размер результирующего видеофайла имеет решающее значение.\n"
 "\n"
-"Пресеты 4–6 обычно используются домашними энтузиастами, поскольку предоставляют баланс эффективности и разумного времени вычислений.\n"
+"Пресеты 4-6 обычно используются домашними энтузиастами, поскольку они обеспечивают баланс эффективности и разумного времени вычислений.\n"
 "\n"
-"Пресеты от 7 до 12 используются для быстрого кодирования в реальном времени.\n"
+"Пресеты от 7 до 12 используются для быстрого кодирования в режиме реального времени.\n"
 "\n"
-"Пресет 13 ещё быстрее, но не предназначен для непосредственного использования человеком — его можно использовать, например, в качестве показателя качества каждой сцены в приложениях VOD. Следует использовать наименьшую допустимую настройку."
+"Пресет 13 работает еще быстрее, но не предназначен для непосредственного использования человеком - его можно использовать, например, в качестве показателя качества для каждой сцены в VOD приложения. Следует использовать самую низкую предустановку, которая является допустимой."
 
-#: videomass/vdms_panels/video_encoders/av1_svt.py:493
+#: videomass/vdms_panels/video_encoders/av1_svt.py:492
 msgid ""
 "Constant rate factor. This parameter governs the quality/size trade-off.\n"
 "\n"
@@ -3996,7 +4081,7 @@ msgstr ""
 "\n"
 "Установите значение -1, чтобы отключить этот элемент управления."
 
-#: videomass/vdms_panels/video_encoders/av1_svt.py:502
+#: videomass/vdms_panels/video_encoders/av1_svt.py:501
 msgid ""
 "The \"Film Grain\" parameter allows SVT-AV1 to detect and delete film grain from the source video, and replace it with synthetic grain of the same character, resulting in significant bitrate savings.\n"
 "\n"
@@ -4018,7 +4103,7 @@ msgstr ""
 "\n"
 "Если исходное видео не имеет естественного зерна, для этого параметра можно установить значение -1, чтобы отключить его, или, по крайней мере, 0."
 
-#: videomass/vdms_panels/video_encoders/av1_svt.py:516
+#: videomass/vdms_panels/video_encoders/av1_svt.py:515
 msgid ""
 "If enabled, the \"Film Grain Denoiser\" option can mitigate the detail removal caused by high \"Film Grain\" values required to preserve the look of very grainy films\n"
 "\n"
@@ -4028,48 +4113,43 @@ msgstr ""
 "\n"
 "По умолчанию кадры с шумоподавлением передаются для кодирования в качестве окончательных изображений. Включение этой функции приведёт к использованию исходных кадров вместо них. "
 
-#: videomass/vdms_panels/video_encoders/av1_svt.py:525
+#: videomass/vdms_panels/video_encoders/av1_svt.py:524
 msgid "Enables encoder optimization to produce faster (less CPU intensive) bit streams to decode, similar to the fastdecode tuning in x264 and x265."
 msgstr "Включает оптимизацию кодировщика для создания более быстрых (менее ресурсоёмких) битовых потоков для декодирования, аналогично настройке fastdecode в x264 и x265."
 
-#: videomass/vdms_panels/video_encoders/av1_svt.py:534 videomass/vdms_panels/video_encoders/avc_x264.py:369 videomass/vdms_panels/video_encoders/hevc_x265.py:384
+#: videomass/vdms_panels/video_encoders/av1_svt.py:533 videomass/vdms_panels/video_encoders/avc_x264.py:368 videomass/vdms_panels/video_encoders/hevc_x265.py:383
 msgid "Set profile restrictions"
 msgstr "Установить ограничения профиля"
 
-#: videomass/vdms_panels/video_encoders/av1_svt.py:536 videomass/vdms_panels/video_encoders/avc_x264.py:371 videomass/vdms_panels/video_encoders/hevc_x265.py:386
+#: videomass/vdms_panels/video_encoders/av1_svt.py:535 videomass/vdms_panels/video_encoders/avc_x264.py:370 videomass/vdms_panels/video_encoders/hevc_x265.py:385
 msgid "Specify level for a selected profile"
 msgstr "Указать уровень для выбранного профиля"
 
-#: videomass/vdms_panels/video_encoders/av1_svt.py:538 videomass/vdms_panels/video_encoders/avc_x264.py:373 videomass/vdms_panels/video_encoders/hevc_x265.py:388
+#: videomass/vdms_panels/video_encoders/av1_svt.py:537 videomass/vdms_panels/video_encoders/avc_x264.py:372 videomass/vdms_panels/video_encoders/hevc_x265.py:387
 msgid "Tune the encoding params"
 msgstr "Настроить параметры кодирования"
 
-#: videomass/vdms_panels/video_encoders/avc_x264.py:367 videomass/vdms_panels/video_encoders/hevc_x265.py:382
+#: videomass/vdms_panels/video_encoders/avc_x264.py:366 videomass/vdms_panels/video_encoders/hevc_x265.py:381
 msgid "Set the encoding preset (default \"medium\")"
 msgstr "Установить пресет кодирования (по умолчанию «medium»)"
 
-# Should start with a capital letter (checked the source file)
-#: videomass/vdms_panels/video_encoders/avc_x264.py:394
-msgid "specifies the target (average) bit rate for the encoder to use. Higher value = higher quality. Set -1 to disable this control."
-msgstr "Определяет целевой (средний) битрейт, который будет использовать кодировщик. Более высокое значение = более высокое качество. Установите значение -1, чтобы отключить этот элемент управления."
-
-#: videomass/vdms_panels/video_encoders/mpeg4.py:288
+#: videomass/vdms_panels/video_encoders/mpeg4.py:287
 msgid "Variable Bit Rate. From 0-30, with 1 being highest quality/largest filesize and 30 being the lowest quality/smallest filesize. Set to -1 to disable this control."
 msgstr "Переменный битрейт. От 0 до 30, где 1 — самое высокое качество/самый большой размер файла, а 30 — самое низкое качество/наименьший размер файла. Установите значение -1, чтобы отключить этот элемент управления."
 
-#: videomass/vdms_panels/video_encoders/mpeg4.py:295 videomass/vdms_panels/video_encoders/video_encodercopy.py:191
+#: videomass/vdms_panels/video_encoders/mpeg4.py:294 videomass/vdms_panels/video_encoders/video_encodercopy.py:190
 msgid "Frames repeat a given number of times per second. In some countries this is 30 for NTSC, other countries (like Italy) use 25 for PAL"
 msgstr "Кадры повторяются заданное количество раз в секунду. В некоторых странах это 30 для NTSC, другие страны (например, Италия) используют 25 для PAL"
 
-#: videomass/vdms_panels/video_encoders/mpeg4.py:301
+#: videomass/vdms_panels/video_encoders/mpeg4.py:300
 msgid "The default FourCC stored in an MPEG-4-coded file will be FMP4. If you want a different FourCC, set this option to xvid to force the FourCC xvid to be stored as the video FourCC rather than the default."
 msgstr "По умолчанию четырёхсимвольной меткой FourCC, хранящейся в файле с кодировкой MPEG-4, будет FMP4. Если вам нужна другая FourCC, установите для этого параметра значение xvid, чтобы сохранить в качестве метки видео xvid, а не метку по умолчанию."
 
-#: videomass/vdms_panels/video_encoders/video_encodercopy.py:224
+#: videomass/vdms_panels/video_encoders/video_encodercopy.py:223
 msgid "Copy Video Codec"
 msgstr "Копировать видеокодек"
 
-#: videomass/vdms_panels/video_encoders/video_encodercopy.py:227
+#: videomass/vdms_panels/video_encoders/video_encodercopy.py:226
 msgid ""
 "This will just copy the video track as is, without any video re-encoding.\n"
 "You will only be able to change output format, select other audio encoders and\n"
@@ -4079,11 +4159,11 @@ msgstr ""
 "Вы сможете только изменить выходной формат, выбрать другие кодировщики аудио \n"
 "и несколько других опций."
 
-#: videomass/vdms_panels/video_encoders/video_no_enc.py:79
+#: videomass/vdms_panels/video_encoders/video_no_enc.py:78
 msgid "Video export disabled"
 msgstr "Экспорт видео отключён"
 
-#: videomass/vdms_panels/video_encoders/video_no_enc.py:81
+#: videomass/vdms_panels/video_encoders/video_no_enc.py:80
 msgid ""
 "The Media target you just selected will only allow you to export files as audio tracks.\n"
 "You can then process audio source files only or extract indexed audio streams on\n"
@@ -4094,7 +4174,7 @@ msgstr ""
 "Затем вы сможете обрабатывать только исходные аудиофайлы или извлекать \n"
 "индексированные аудиопотоки из видеофайлов."
 
-#: videomass/vdms_panels/video_encoders/vp9_webm.py:517
+#: videomass/vdms_panels/video_encoders/vp9_webm.py:516
 msgid ""
 "Speed sets how efficient the compression will be.\n"
 "\n"
@@ -4116,7 +4196,7 @@ msgstr ""
 "\n"
 "Если для параметра «Качество» установлено значение «realtime» («в реальном времени»), для параметра «Скорость» доступны значения в диапазоне от 0 до 8."
 
-#: videomass/vdms_panels/video_encoders/vp9_webm.py:528
+#: videomass/vdms_panels/video_encoders/vp9_webm.py:527
 msgid ""
 "Time to spend encoding.\n"
 "\n"
@@ -4134,7 +4214,7 @@ msgstr ""
 "\n"
 "«realtime» рекомендуется для кодирования в реальном времени/быстрого кодирования."
 
-#: videomass/vdms_panels/video_encoders/vp9_webm.py:536
+#: videomass/vdms_panels/video_encoders/vp9_webm.py:535
 msgid ""
 "If enabled, adds support for row based multithreading which greatly enhances the number of threads the encoder can utilise. This improves encoding speed significantly on systems that are otherwise underutilised when encoding VP9. Since the amount of additional threads depends on the number of \"tiles\", which itself depends on the video resolution, encoding higher resolution videos will see a "
 "larger performance improvement."
@@ -4146,20 +4226,20 @@ msgstr ""
 msgid "Unknown"
 msgstr "Неизвестно"
 
-#: videomass/vdms_utils/presets_manager_utils.py:48
+#: videomass/vdms_utils/presets_manager_utils.py:49
 #, python-brace-format
 msgid "Supports ({0}) formats only, not ({1})"
 msgstr "Поддерживаются только форматы ({0}), но не ({1})"
 
-#: videomass/vdms_utils/presets_manager_utils.py:50
+#: videomass/vdms_utils/presets_manager_utils.py:51
 msgid "File formats not supported by the selected profile"
 msgstr "Форматы файлов, не поддерживаемые выбранным профилем"
 
-#: videomass/vdms_utils/presets_manager_utils.py:54
+#: videomass/vdms_utils/presets_manager_utils.py:55
 msgid "Warning"
 msgstr "Предупреждение"
 
-#: videomass/vdms_utils/presets_manager_utils.py:99
+#: videomass/vdms_utils/presets_manager_utils.py:101
 msgid ""
 "No presets found.\n"
 "\n"
@@ -4209,4 +4289,3 @@ msgstr "Добавить в очередь только недостающие �
 #: videomass/vdms_utils/queue_utils.py:152
 msgid "Remove the current queue and replace it with the imported one."
 msgstr "Удалить текущую очередь и заменить её импортированной."
-

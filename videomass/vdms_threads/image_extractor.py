@@ -4,7 +4,7 @@ Name: pictures_exporting.py
 Purpose: FFmpeg long processing task on save as pictures
 Compatibility: Python >= 3.11, wxPython4 Phoenix (OS Unix-like only)
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Nov.21.2026
 Code checker: flake8, pylint, ruff

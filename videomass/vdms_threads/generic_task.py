@@ -4,7 +4,7 @@ Name: generic_task.py
 Purpose: Execute a generic task with FFmpeg
 Compatibility: Python >= 3.11 (Unix, win32)
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Oct.31.2026
 Code checker: flake8, pylint, ruff

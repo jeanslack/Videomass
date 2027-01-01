@@ -1,13 +1,13 @@
 # -*- coding: UTF-8 -*-
 """
 Name: widget_utils.py
-Purpose: Features a set of useful wx widgets to use dynamically
+Purpose: Features a set of useful wx widgets to use dynamically.
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Nov.13.2026
-Code checker: flake8, pylint, ruff
+Rev: Dec.30.2026
+Code checker: ruff
 
 This file is part of Videomass.
 
@@ -25,63 +25,76 @@ This file is part of Videomass.
    along with Videomass.  If not, see <http://www.gnu.org/licenses/>.
 """
 
+import platform
+
 import wx
 import wx.adv
 from pubsub import pub
 
 
-class NormalTransientPopup(wx.PopupTransientWindow):
+def set_widget_font(
+    widget: wx.Window,
+    monospace: bool = False,
+    bold: bool = False,
+    italic: bool = False,
+    size_mono: tuple[int, int] = (12, 10),
+    size_prop: tuple[int, int] = (11, 9),
+    fg_color: str | wx.Colour | None = None,
+) -> wx.Font:
     """
-    Adds a bit of text and mouse movement to the wx.PopupWindow.
-    The purpose of this popup is to display a box with helpful
-    explanations that users can immediately consult without
-    cluttering the main GUI with too much text.
+    Configure a consistent cross-platform font for any wx widget.
+
+    Args:
+        widget: The wxPython widget (e.g., TextCtrl, ListCtrl, StaticText).
+        monospace: If True, uses wx.FONTFAMILY_MODERN (for code, logs, CLI).
+                   If False, preserves the native system font.
+        bold: If True, applies wx.FONTWEIGHT_BOLD.
+        size_mono: Point sizes as (macOS, other_OS) for monospace fonts.
+        size_prop: Point sizes as (macOS, other_OS) for proportional fonts.
+        fg_color: Optional foreground color as hex string (e.g. "#808080")
+                  or wx.Colour object.
+
+    Examples:
+        set_widget_font(my_list_ctrl)
+        set_widget_font(my_text_ctrl, monospace=True)
+
+        # un box di log più compatto (11 su Mac, 9 su Linux/Win)
+        set_widget_font(my_log_ctrl, monospace=True, size_mono=(11, 9))
+
+        # un'intestazione più grande e in grassetto
+        set_widget_font(label_title, bold=True, size_prop=(14, 12))
+
+        # using Videomass colorscheme (also you can use wx.COLOR constant
+        # or a wx.Colour object already Instantiated)
+        set_widget_font(descripts, size_prop=(11, 9),
+                        fg_color=colorscheme["TXT1"])
+
+    Returns:
+        The configured wx.Font object (useful if needed for wx.TextAttr).
     """
+    idx = 0 if platform.system() == "Darwin" else 1
+    weight = wx.FONTWEIGHT_BOLD if bold else wx.FONTWEIGHT_NORMAL
+    style = wx.FONTSTYLE_ITALIC if italic else wx.FONTSTYLE_NORMAL
 
-    def __init__(
-        self,
-        parent,
-        style,
-        message,
-        backgrdcol=None,
-        foregrdcol=None,
-        wrap=-1,
-    ):
-        """
-        Some word on these parameters:
-        - message: the text you want showing in the popup.
-        - backgrdcol: the background colour code (RGB or html), e.g. "#646D6F"
-        - foregrdcol: The text colour code, e.g "#80C058"
-        - wrap = width in pixels specified as an integer argument
-          for the text displayed in the popup.
-        """
-        # get = wx.GetApp()
-        # colorscheme = get.appset["colorscheme"]
-        # backgrd = colorscheme["BACKGRD"] if not backgrdcol else backgrdcol
-        # foregrd = colorscheme["INFO"] if not foregrdcol else foregrdcol
+    if monospace:
+        font = wx.Font(
+            size_mono[idx],
+            wx.FONTFAMILY_MODERN,
+            style,
+            weight,
+        )
+    else:
+        font = widget.GetFont()
+        font.SetPointSize(size_prop[idx])
+        font.SetWeight(weight)
+        font.SetStyle(style)
 
-        backgrd = backgrdcol if backgrdcol else wx.NullColour
-        foregrd = foregrdcol if foregrdcol else wx.NullColour
+    widget.SetFont(font)
 
-        wx.PopupTransientWindow.__init__(self, parent, style)
-        panel = wx.Panel(self, style=wx.BORDER_SIMPLE)
-        panel.SetBackgroundColour(backgrd)
-        st = wx.StaticText(panel, -1, message)
+    if fg_color is not None:
+        widget.SetForegroundColour(wx.Colour(fg_color))
 
-        if wrap > -1:
-            st.Wrap(wrap)
-        st.SetForegroundColour(wx.Colour(foregrd))
-
-        sizer = wx.BoxSizer(wx.VERTICAL)
-        sizer.Add(st, 0, wx.ALL, 5)
-        panel.SetSizer(sizer)
-
-        popup_sizer = wx.BoxSizer(wx.VERTICAL)
-        popup_sizer.Add(panel, 1, wx.EXPAND | wx.ALL, 1)
-
-        self.SetSizer(popup_sizer)
-        popup_sizer.Fit(self)
-        self.Layout()
+    return font
 
 
 def notification_area(title, message, flag, timeout=5):
@@ -97,6 +110,48 @@ def notification_area(title, message, flag, timeout=5):
     notify = wx.adv.NotificationMessage(title=title, message=message, parent=None, flags=flag)
     notify.Show(timeout=timeout)  # 1 for short timeout, 100 for long timeout
     # notify.Close()       # Hides the notification.
+
+
+class NormalTransientPopup(wx.PopupTransientWindow):
+    """
+    Adds a bit of text and mouse movement to the wx.PopupWindow.
+    ...
+    """
+
+    def __init__(
+        self,
+        parent,
+        style,
+        message,
+        backgrdcol=None,
+        foregrdcol=None,
+        wrap=-1,
+    ):
+        super().__init__(parent, style)
+        panel = wx.Panel(self, style=wx.BORDER_SIMPLE)
+        if backgrdcol:
+            panel.SetBackgroundColour(wx.Colour(backgrdcol))
+
+        st = wx.StaticText(panel, wx.ID_ANY, message)
+        if wrap > -1:
+            st.Wrap(wrap)
+
+        set_widget_font(st, size_prop=(11, 9), fg_color=foregrdcol)
+
+        sizer = wx.BoxSizer(wx.VERTICAL)
+        sizer.Add(st, 0, wx.ALL, 8)
+        panel.SetSizer(sizer)
+
+        popup_sizer = wx.BoxSizer(wx.VERTICAL)
+        popup_sizer.Add(panel, 1, wx.EXPAND | wx.ALL, 1)
+
+        self.SetSizer(popup_sizer)
+        popup_sizer.Fit(self)
+        self.Layout()
+
+        # Chiude il popup anche se l'utente clicca sul testo o sul pannello
+        panel.Bind(wx.EVT_LEFT_DOWN, lambda evt: self.Dismiss())
+        st.Bind(wx.EVT_LEFT_DOWN, lambda evt: self.Dismiss())
 
 
 class PopupDialog(wx.Dialog):
@@ -122,38 +177,39 @@ class PopupDialog(wx.Dialog):
         msg="Wait, I'm completing a task...",
         thread=None,
     ):
-        # Create a dialog
-        wx.Dialog.__init__(self, parent, -1, caption, size=(350, 150), style=wx.CAPTION)
-        # Add sizers
+        super().__init__(
+            parent,
+            wx.ID_ANY,
+            title=caption,
+            style=wx.CAPTION,
+        )
         self.thread = thread
+
         boxv = wx.BoxSizer(wx.VERTICAL)
         boxh = wx.BoxSizer(wx.HORIZONTAL)
 
         if hasattr(wx, "ActivityIndicator"):  # wxPython => 4.1
-            # activity add indicator
             ai = wx.ActivityIndicator(self)
             ai.Start()
-            boxh.Add(ai, 0, wx.LEFT | wx.ALIGN_CENTER_VERTICAL | wx.ALL, 10)
-        # Add the message
-        message = wx.StaticText(self, -1, msg, style=wx.ALIGN_CENTRE_VERTICAL)
-        boxh.Add(message, 0, wx.EXPAND | wx.ALL, 10)
-        boxv.Add(boxh, 0, wx.EXPAND)
-        # Add an Info graphic
-        bitmap = wx.Bitmap(48, 48)
+            boxh.Add(ai, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 10)
+
+        message = wx.StaticText(self, wx.ID_ANY, msg)
+        boxh.Add(message, 1, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 10)
+
         bitmap = wx.ArtProvider.GetBitmap(wx.ART_INFORMATION, wx.ART_MESSAGE_BOX, (48, 48))
-        graphic = wx.StaticBitmap(self, -1, bitmap)
-        boxh.Add(graphic, 0, wx.TOP | wx.ALL, 10)
+        graphic = wx.StaticBitmap(self, wx.ID_ANY, bitmap)
+        boxh.Add(graphic, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 10)
+
+        boxv.Add(boxh, 1, wx.EXPAND)
 
         if self.thread:
-            # show button stop
             gridbtn = wx.GridSizer(1, 1, 0, 0)
-            boxv.Add(gridbtn, flag=wx.ALIGN_RIGHT | wx.RIGHT, border=0)
             self.button_stop = wx.Button(self, wx.ID_ANY, _("Stop"))
-            gridbtn.Add(self.button_stop, 1, wx.ALL, 5)
+            gridbtn.Add(self.button_stop, 0, wx.ALL, 5)
+            boxv.Add(gridbtn, 0, wx.ALIGN_RIGHT)
             self.Bind(wx.EVT_BUTTON, self.on_stop, self.button_stop)
 
-        # Handle layout
-        self.SetAutoLayout(True)
+        self.SetMinSize((350, 120))
         self.SetSizer(boxv)
         self.Fit()
         self.Layout()
@@ -213,8 +269,6 @@ class CountDownDlg(wx.Dialog):
             ...other code here
     """
 
-    get = wx.GetApp()  # get data from bootstrap
-    APPICON = get.iconset["videomass"]
     TIMER_INTERVAL = 1000  # milliseconds
 
     def __init__(self, parent, timeout, message, caption):
@@ -224,7 +278,15 @@ class CountDownDlg(wx.Dialog):
         message: a message including the format {0} (str)
         caption: title for caption (str)
         """
-        wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE)
+        super().__init__(
+            parent,
+            wx.ID_ANY,
+            title=caption,
+            style=wx.DEFAULT_DIALOG_STYLE,
+        )
+
+        get = wx.GetApp()  # get data from bootstrap
+        APPICON = get.iconset["videomass"]
 
         self.timeout = timeout
         self.message = message
@@ -248,9 +310,9 @@ class CountDownDlg(wx.Dialog):
         sizbase.Add(sizbott, 0, wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT, border=5)
         # ------ Properties
         icon = wx.Icon()
-        icon.CopyFromBitmap(wx.Bitmap(CountDownDlg.APPICON, wx.BITMAP_TYPE_ANY))
+        # icon.CopyFromBitmap(wx.Bitmap(CountDownDlg.APPICON, wx.BITMAP_TYPE_ANY))
+        icon.CopyFromBitmap(wx.Bitmap(APPICON, wx.BITMAP_TYPE_ANY))
         self.SetIcon(icon)
-        self.SetTitle(caption)
         self.SetMinSize((400, 150))
         self.SetSizer(sizbase)
         sizbase.Fit(self)

@@ -4,9 +4,9 @@ Name: main_frame.py
 Purpose: top window main frame
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Dec.10.2026
+Rev: Dec.27.2026
 Code checker: flake8, pylint, ruff
 
 This file is part of Videomass.
@@ -491,7 +491,7 @@ class MainFrame(wx.Frame):
             "FFmpegFormats",
             event,
             io_tools.test_formats,
-            lambda data: FFmpegFormats(data, self.appdata["ostype"]),
+            lambda data: FFmpegFormats(data),
         )
 
     def get_ffmpeg_codecs(self, event):
@@ -503,7 +503,7 @@ class MainFrame(wx.Frame):
             "FFmpegCodecs",
             event,
             partial(io_tools.test_codecs, "-encoders"),
-            lambda data: FFmpegCodecs(data, self.appdata["ostype"], "-encoders"),
+            lambda data: FFmpegCodecs(data, "-encoders"),
         )
 
     def get_ffmpeg_decoders(self, event):
@@ -515,7 +515,7 @@ class MainFrame(wx.Frame):
             "FFmpegDecoders",
             event,
             partial(io_tools.test_codecs, "-decoders"),
-            lambda data: FFmpegCodecs(data, self.appdata["ostype"], "-decoders"),
+            lambda data: FFmpegCodecs(data, "-decoders"),
         )
 
     def durinPlayng(self, event):
@@ -715,7 +715,9 @@ class MainFrame(wx.Frame):
 
     def on_Back(self, event):
         """Go back (switch to...)"""
-        if self.ProcessPanel.IsShown():
+        if self.AudioCueSplitter.IsShown():
+            self.startPanel(None)
+        elif self.ProcessPanel.IsShown():
             self.panelShown(self.ProcessPanel.previous)
         elif self.fileDnDTarget.IsShown():
             self.startPanel(None)

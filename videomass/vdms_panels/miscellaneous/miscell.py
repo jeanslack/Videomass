@@ -4,7 +4,7 @@ FileName: miscell.py
 Purpose: Contains various functionalities for A/V Conversions
 Compatibility: Python >= 3.11, wxPython4 Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Oct.31.2026
 Code checker: flake8, pylint, ruff
@@ -28,6 +28,8 @@ This file is part of Videomass.
 from typing import Any, ClassVar
 
 import wx
+
+from videomass.vdms_utils.widget_utils import set_widget_font
 
 
 class Miscellaneous(wx.Panel):
@@ -116,20 +118,18 @@ class Miscellaneous(wx.Panel):
         self.parent = parent  # parent is the `nb_misc` here.
         self.opt = opt
 
-        wx.Panel.__init__(
-            self,
+        super().__init__(
             parent,
-            -1,
+            wx.ID_ANY,
             style=wx.TAB_TRAVERSAL | wx.BORDER_NONE,
             name="Miscellaneous panel",
         )
         sizerbase = wx.BoxSizer(wx.VERTICAL)
         labsub = wx.StaticText(self, wx.ID_ANY, label="", style=wx.ALIGN_CENTRE_HORIZONTAL)
         sizerbase.Add(labsub, 0, wx.EXPAND | wx.ALL, 2)
-        if self.appdata["ostype"] == "Darwin":
-            labsub.SetFont(wx.Font(14, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-        else:
-            labsub.SetFont(wx.Font(11, wx.DEFAULT, wx.NORMAL, wx.BOLD))
+
+        set_widget_font(labsub, bold=True, size_prop=(14, 12))
+
         labsub.SetLabel(_("Subtitle Properties"))
         self.rdb_s = wx.RadioBox(
             self,
@@ -196,10 +196,9 @@ class Miscellaneous(wx.Panel):
         sizerbase.Add((0, 25), 0)
         labdata = wx.StaticText(self, wx.ID_ANY, label="", style=wx.ALIGN_CENTRE_HORIZONTAL)
         sizerbase.Add(labdata, 0, wx.EXPAND | wx.ALL, 2)
-        if self.appdata["ostype"] == "Darwin":
-            labdata.SetFont(wx.Font(14, wx.DEFAULT, wx.NORMAL, wx.BOLD))
-        else:
-            labdata.SetFont(wx.Font(11, wx.DEFAULT, wx.NORMAL, wx.BOLD))
+
+        set_widget_font(labdata, bold=True, size_prop=(14, 12))
+
         labdata.SetLabel(_("Chapters and Metadata"))
         boxmetad = wx.BoxSizer(wx.HORIZONTAL)
         sizerbase.Add(boxmetad, 0, wx.ALL | wx.CENTRE, 5)

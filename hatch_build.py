@@ -5,7 +5,7 @@ Purpose: Defines code that will be executed at various stages
          of the build process, see [tool.hatch.build.hooks.custom] on
          pyproject.toml file.
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Oct.12.2026
 Code checker: flake8, pylint, ruff
@@ -56,7 +56,7 @@ class VideomassLanguageBuildHook(BuildHookInterface):
         for po_path in localedir.rglob("*.po"):
             mo_path = po_path.with_suffix(".mo")
 
-            with open(po_path, "r", encoding="utf-8") as po_file:
+            with open(po_path, encoding="utf-8") as po_file:
                 catalog = read_po(po_file)
 
             with open(mo_path, "wb") as mo_file:
