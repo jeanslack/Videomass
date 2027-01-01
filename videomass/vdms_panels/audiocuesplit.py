@@ -396,6 +396,7 @@ class CueSplitterGui(wx.Panel):
                 warnings,
                 caption=_("Warning list"),
                 header=_("Skipped tracks or warnings"),
+                color_header=self.appdata["colorscheme"]["ERR0"],
                 buttons="OK",
             ) as dlg:
                 dlg.ShowModal()

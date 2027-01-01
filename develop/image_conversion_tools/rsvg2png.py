@@ -5,7 +5,7 @@ Name: rsvg2png
 Purpose: Wrapper interface to perform batch conversion using the rsvg library
 Compatibility: Python3
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: 11 Feb 2023
 

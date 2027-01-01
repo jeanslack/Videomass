@@ -4,7 +4,7 @@ Name: filedrop.py
 Purpose: files drag n drop interface
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Dec.09.2026
 Code checker: flake8, pylint, ruff
@@ -283,6 +283,7 @@ class MyListCtrl(wx.ListCtrl):
                 self.errors,
                 caption=_("Error list"),
                 header=_("Rejected files"),
+                color_header=self.appdata["colorscheme"]["ERR0"],
                 buttons="OK",
             ) as log:
                 log.ShowModal()

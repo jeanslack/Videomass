@@ -5,7 +5,7 @@ Name: presets_manager.py
 Purpose: ffmpeg's presets manager panel
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Dec.11.2026
 Code checker: flake8, pylint, ruff
@@ -265,9 +265,9 @@ class PrstPan(wx.Panel):
         if not os.path.isfile(conftext) or not os.path.isfile(srctext):
             return
 
-        with open(conftext, "r", encoding="utf-8") as vers:
+        with open(conftext, encoding="utf-8") as vers:
             confversion = vers.read().strip()
-        with open(srctext, "r", encoding="utf-8") as vers:
+        with open(srctext, encoding="utf-8") as vers:
             srcversion = vers.read().strip()
 
         old = sum(int(x) for x in confversion.split("."))

@@ -5,7 +5,7 @@ Name: set_timestamp.py
 Purpose: timestamp setting on FFplay
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Oct.12.2026
 Code checker: flake8, pylint, ruff
@@ -74,7 +74,12 @@ class Set_Timestamp(wx.Dialog):
             if "shadowcolor" in i:
                 self.shadowcolor = i.split("=")[1]
 
-        wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE)
+        super().__init__(
+            parent,
+            wx.ID_ANY,
+            title=_("Timestamp settings"),
+            style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
+        )
 
         sizer_base = wx.BoxSizer(wx.VERTICAL)
         sbox = wx.StaticBox(self, wx.ID_ANY, (""))
@@ -139,7 +144,6 @@ class Set_Timestamp(wx.Dialog):
         sizer_base.Add(gridexit, 0, wx.ALL | wx.EXPAND, 5)
 
         # final settings:
-        self.SetTitle(_("Timestamp settings"))
         self.SetSizer(sizer_base)
         sizer_base.Fit(self)
         self.Layout()

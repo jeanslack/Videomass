@@ -4,7 +4,7 @@ FileName: acodecs.py
 Purpose: Contains audio functionality for A/V Conversions
 Compatibility: Python >= 3.11, wxPython4 Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Dec.10.2026
 Code checker: flake8, pylint, ruff
@@ -83,7 +83,7 @@ class AudioEncoders(scrolled.ScrolledPanel):
         """
         super().__init__(
             parent,
-            -1,
+            wx.ID_ANY,
             size=(1024, 1024),
             style=wx.TAB_TRAVERSAL | wx.BORDER_NONE,
             name="Audio Codecs scrolledpanel",

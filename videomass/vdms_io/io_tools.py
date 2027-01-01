@@ -4,7 +4,7 @@ Name: io_tools.py
 Purpose: intermediate input/output redirects.
 Compatibility: Python >= 3.11, wxPython4 Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Dec.03.2026
 Code checker: pylint, ruff

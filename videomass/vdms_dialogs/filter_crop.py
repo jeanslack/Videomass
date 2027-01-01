@@ -4,7 +4,7 @@ Name: filter_crop.py
 Purpose: A dialog to get video crop values based on FFmpeg syntax
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Nov.13.2026
 Code checker: flake8, pylint, ruff
@@ -198,11 +198,6 @@ class Crop(wx.Dialog):
     for how to use this class.
     """
 
-    get = wx.GetApp()
-    OS = get.appset["ostype"]
-    TMPROOT = os.path.join(get.appset["cachedir"], "tmp", "Crop")
-    TMPSRC = os.path.join(TMPROOT, "tmpsrc")
-    os.makedirs(TMPSRC, mode=0o777, exist_ok=True)
     BACKGROUND = "#1b0413"
 
     def __init__(self, parent, *args, **kwa):
@@ -219,6 +214,12 @@ class Crop(wx.Dialog):
             self.h_scaled   height ratio
             self.w_scaled   width ratio
         """
+        get = wx.GetApp()
+        self.appdata = get.appset
+        tmproot = os.path.join(self.appdata["cachedir"], "tmp", "Crop")
+        tmpsrc = os.path.join(tmproot, "tmpsrc")
+        os.makedirs(tmpsrc, mode=0o777, exist_ok=True)
+
         # pen/brush color, default RED color
         self.pencolor = (255, 0, 0, 255)
         # cropping values for monitor preview
@@ -235,17 +236,24 @@ class Crop(wx.Dialog):
         self.w_scaled = round((self.width / self.height) * self.h_scaled)
         self.filename = kwa["filename"]  # selected filename on file list
         name = os.path.splitext(os.path.basename(self.filename))[0]
-        self.frame = os.path.join(f"{Crop.TMPSRC}", f"{name}.png")  # image
-        self.fileclock = os.path.join(Crop.TMPROOT, f"{name}.clock")
+        self.frame = os.path.join(f"{tmpsrc}", f"{name}.png")  # image
+        self.fileclock = os.path.join(tmproot, f"{name}.clock")
         tcheck = clockset(kwa["duration"], self.fileclock)
         self.clock = tcheck["duration"]
         self.mills = tcheck["millis"]
-        wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE)
+
+        super().__init__(
+            parent,
+            wx.ID_ANY,
+            title=_("Crop Tool"),
+            style=wx.DEFAULT_DIALOG_STYLE,
+        )
         sizerBase = wx.BoxSizer(wx.VERTICAL)
         self.panelrect = wx.Panel(self, wx.ID_ANY, size=(self.w_scaled, self.h_scaled))
-        sizerBase.Add(self.panelrect, 0, wx.ALL | wx.CENTER, 5)
+        sizerBase.Add(self.panelrect, 0, wx.ALL | wx.ALIGN_CENTER_HORIZONTAL, 5)
+
         sizersize = wx.BoxSizer(wx.VERTICAL)
-        sizerBase.Add(sizersize, 0, wx.ALL | wx.CENTER, 5)
+        sizerBase.Add(sizersize, 0, wx.ALL | wx.ALIGN_CENTER_HORIZONTAL, 5)
         msg = _("Source size: {0} x {1} pixels").format(self.width, self.height)
         self.label1 = wx.StaticText(
             self,
@@ -253,13 +261,14 @@ class Crop(wx.Dialog):
             label=msg,
             style=wx.ST_NO_AUTORESIZE | wx.ALIGN_CENTRE_HORIZONTAL,
         )
-        sizersize.Add(self.label1, 0, wx.CENTER | wx.EXPAND)
-        self.btn_color = csel.ColourSelect(self, -1, _("Crop color"), self.pencolor)
-        sizersize.Add(self.btn_color, 0, wx.CENTER | wx.ALL, 5)
-        msg = _("Search for a specific frame")
-        sbox0 = wx.StaticBox(self, wx.ID_ANY, (msg))
+        sizersize.Add(self.label1, 0, wx.EXPAND)
+        self.btn_color = csel.ColourSelect(self, wx.ID_ANY, _("Crop color"), self.pencolor)
+        sizersize.Add(self.btn_color, 0, wx.ALL | wx.ALIGN_CENTER_HORIZONTAL, 5)
+
+        sbox0 = wx.StaticBox(self, wx.ID_ANY, _("Search for a specific frame"))
         sizer_load = wx.StaticBoxSizer(sbox0, wx.HORIZONTAL)
-        sizerBase.Add(sizer_load, 0, wx.ALL | wx.CENTER, 5)
+        sizerBase.Add(sizer_load, 0, wx.ALL | wx.ALIGN_CENTER_HORIZONTAL, 5)
+
         self.sld_time = wx.Slider(
             sbox0,
             wx.ID_ANY,
@@ -269,32 +278,36 @@ class Crop(wx.Dialog):
             size=(250, -1),
             style=wx.SL_HORIZONTAL,
         )
-        sizer_load.Add(self.sld_time, 0, wx.ALL | wx.CENTER, 5)
+        sizer_load.Add(self.sld_time, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
         self.txttime = wx.StaticText(sbox0, wx.ID_ANY, self.clock)
-        sizer_load.Add(self.txttime, 0, wx.ALL | wx.CENTER, 10)
+        sizer_load.Add(self.txttime, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 10)
         self.btn_load = wx.Button(sbox0, wx.ID_ANY, _("Load"))
         self.btn_load.Disable()
-        sizer_load.Add(self.btn_load, 0, wx.ALL | wx.CENTER, 5)
-        sbox1 = wx.StaticBox(self, wx.ID_ANY, (_("Cropping area selection ")))
+        sizer_load.Add(self.btn_load, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
+
+        sbox1 = wx.StaticBox(self, wx.ID_ANY, _("Cropping area selection "))
         sizerLabel = wx.StaticBoxSizer(sbox1, wx.VERTICAL)
         sizerBase.Add(sizerLabel, 0, wx.ALL | wx.EXPAND, 5)
+
         boxctrl = wx.BoxSizer(wx.VERTICAL)
-        sizerLabel.Add(boxctrl, 0, wx.CENTRE)
-        label_height = wx.StaticText(sbox1, wx.ID_ANY, (_("Height")))
-        boxctrl.Add(label_height, 0, wx.ALL | wx.CENTRE, 0)
+        sizerLabel.Add(boxctrl, 0, wx.ALIGN_CENTER_HORIZONTAL)
+
+        label_height = wx.StaticText(sbox1, wx.ID_ANY, _("Height"))
+        boxctrl.Add(label_height, 0, wx.ALIGN_CENTER_HORIZONTAL)
         self.spin_h = wx.SpinCtrl(
             sbox1,
             wx.ID_ANY,
             "0",
             min=0,
             max=self.height,
-            size=(-1, -1),
             style=wx.TE_PROCESS_ENTER | wx.SP_ARROW_KEYS,
         )
-        boxctrl.Add(self.spin_h, 0, wx.CENTRE)
+        boxctrl.Add(self.spin_h, 0, wx.ALIGN_CENTER_HORIZONTAL)
+
         grid_sizerBase = wx.FlexGridSizer(1, 5, 0, 0)
-        boxctrl.Add(grid_sizerBase, 0, wx.CENTRE, 0)
-        label_X = wx.StaticText(sbox1, wx.ID_ANY, ("X"))
+        boxctrl.Add(grid_sizerBase, 0, wx.ALIGN_CENTER_HORIZONTAL)
+
+        label_X = wx.StaticText(sbox1, wx.ID_ANY, "X")
         grid_sizerBase.Add(label_X, 0, wx.LEFT | wx.ALIGN_CENTER_VERTICAL, 5)
 
         self.spin_x = wx.SpinCtrl(
@@ -303,45 +316,43 @@ class Crop(wx.Dialog):
             "0",
             min=-1,
             max=self.width,
-            size=(-1, -1),
             style=wx.TE_PROCESS_ENTER | wx.SP_ARROW_KEYS,
         )
-        grid_sizerBase.Add(self.spin_x, 0, wx.ALL | wx.CENTRE, 5)
+        grid_sizerBase.Add(self.spin_x, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
 
         self.btn_centre = wx.Button(sbox1, wx.ID_ANY, _("Center"))
         grid_sizerBase.Add(self.btn_centre, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
+
         self.spin_w = wx.SpinCtrl(
             sbox1,
             wx.ID_ANY,
             "0",
             min=0,
             max=self.width,
-            size=(-1, -1),
             style=wx.TE_PROCESS_ENTER | wx.SP_ARROW_KEYS,
         )
-        grid_sizerBase.Add(self.spin_w, 0, wx.ALL | wx.CENTRE, 5)
+        grid_sizerBase.Add(self.spin_w, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
 
-        label_width = wx.StaticText(sbox1, wx.ID_ANY, (_("Width")))
+        label_width = wx.StaticText(sbox1, wx.ID_ANY, _("Width"))
         grid_sizerBase.Add(label_width, 0, wx.RIGHT | wx.ALIGN_CENTER_VERTICAL, 5)
+
         self.spin_y = wx.SpinCtrl(
             sbox1,
             wx.ID_ANY,
             "0",
             min=-1,
             max=self.height,
-            size=(-1, -1),
             style=wx.TE_PROCESS_ENTER | wx.SP_ARROW_KEYS,
         )
-        boxctrl.Add(self.spin_y, 0, wx.CENTRE)
-        label_Y = wx.StaticText(sbox1, wx.ID_ANY, ("Y"))
-        boxctrl.Add(label_Y, 0, wx.BOTTOM | wx.CENTRE, 5)
+        boxctrl.Add(self.spin_y, 0, wx.ALIGN_CENTER_HORIZONTAL)
+        label_Y = wx.StaticText(sbox1, wx.ID_ANY, "Y")
+        boxctrl.Add(label_Y, 0, wx.BOTTOM | wx.ALIGN_CENTER_HORIZONTAL, 5)
 
         # ----- confirm buttons section
         gridbtns = wx.GridSizer(1, 2, 0, 0)
-        gridhelp = wx.GridSizer(1, 1, 0, 0)
         btn_help = wx.Button(self, wx.ID_HELP, "")
-        gridhelp.Add(btn_help, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
-        gridbtns.Add(gridhelp)
+        gridbtns.Add(btn_help, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
+
         boxaff = wx.BoxSizer(wx.HORIZONTAL)
         btn_cancel = wx.Button(self, wx.ID_CANCEL, "")
         boxaff.Add(btn_cancel, 0)
@@ -350,27 +361,29 @@ class Crop(wx.Dialog):
         self.btn_reset = wx.Button(self, wx.ID_ANY, _("Reset"))
         self.btn_reset.SetBitmap(args[2], wx.LEFT)
         boxaff.Add(self.btn_reset, 0, wx.LEFT, 5)
-        gridbtns.Add(boxaff, 0, wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT, border=5)
+        gridbtns.Add(boxaff, 0, wx.ALL | wx.ALIGN_RIGHT, 5)
         sizerBase.Add(gridbtns, 0, wx.EXPAND)
 
         # Disabilita i controlli finché l'anteprima non è pronta
         self._set_controls_enabled(False)
 
         # instance to Actor widget
-        if os.path.exists(self.frame):
-            bmp = make_bitmap(self.w_scaled, self.h_scaled, self.frame)
-            self.bob = Actor(self.panelrect, bmp, 1, "")
+        has_frame = os.path.exists(self.frame)
+        bmp = (
+            make_bitmap(self.w_scaled, self.h_scaled, self.frame)
+            if has_frame
+            else wx.Bitmap(self.w_scaled, self.h_scaled)
+        )
+        self.bob = Actor(self.panelrect, bmp, 1, "")
+        if has_frame:
             self._set_controls_enabled(True)
-        else:  # make a temporary empty bitmap
-            bmp = wx.Bitmap(self.w_scaled, self.h_scaled)
-            self.bob = Actor(self.panelrect, bmp, 1, "")
+        else:
             self.make_frame_from_file(None)
 
         # ----------------------Properties-----------------------#
         self.panelrect.SetBackgroundColour(wx.Colour(Crop.BACKGROUND))
-        set_widget_font(self.label1, size_prop=(11, 8))
+        set_widget_font(self.label1, size_prop=(10, 8))
 
-        self.SetTitle(_("Crop Tool"))
         self.btn_color.SetToolTip(_("Choose the color to draw the cropping area"))
         self.spin_w.SetToolTip(_("Crop to width"))
         self.spin_y.SetToolTip(_("Move vertically (set to -1 to center the vertical axis)"))
@@ -459,7 +472,6 @@ class Crop(wx.Dialog):
         greater than the max time nor less than the min time
         (see the `seek` callback above)
         """
-        appdata = Crop.get.appset
         if not self.mills:
             sseg = ""
         else:
@@ -468,9 +480,9 @@ class Crop(wx.Dialog):
             sseg = f"-ss {self.clock}"
 
         args = [
-            appdata["ffmpeg_cmd"],
-            *split_args(appdata["ffmpeg-default-args"]),
-            *split_args(appdata["ffmpeg_loglev"]),
+            self.appdata["ffmpeg_cmd"],
+            *split_args(self.appdata["ffmpeg-default-args"]),
+            *split_args(self.appdata["ffmpeg_loglev"]),
             *split_args(sseg),
             "-i",
             self.filename,

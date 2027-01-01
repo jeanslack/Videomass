@@ -4,10 +4,10 @@ Name: list_warning.py
 Purpose: A custom multipurpose dialog for listing alert messages and confirms
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: July.17.2023
-Code checker: flake8, pylint, ruff
+Rev: Dec.30.2026
+Code checker: ruff
 
 This file is part of Videomass.
 
@@ -27,132 +27,96 @@ This file is part of Videomass.
 
 import wx
 
+from videomass.vdms_utils.widget_utils import set_widget_font
+
 
 class ListWarning(wx.Dialog):
     """
-    This class represents a modal dialog that shows a
-    text control for list items associated to a warning
-    message, with a choice of wx.OK or wx.Cancel/wx.YES_NO
-    buttons.
+    Modal dialog that shows a list of items associated with a warning
+    message, with a choice of wx.OK or wx.YES / wx.NO / wx.CANCEL buttons
+    arranged according to the native OS layout.
 
     Usage examples:
-            with ListWarning(None,
-                             dict.fromkeys(list, 'message string'),
-                             caption='Non-existing file list',
-                             header='Source files are missing ...',
-                             buttons='OK',
-                             ) as log:
-                log.ShowModal()
+        with ListWarning(
+            None,
+            dict.fromkeys(file_list, "message string"),
+            caption="Non-existing file list",
+            header="Source files are missing ...",
+            color_header=wx.RED
+            buttons="OK",
+        ) as log:
+            log.ShowModal()
 
-            with ListWarning(Self,
-                             dict.fromkeys(list, 'message string'),
-                             caption='Please confirm',
-                             header='Files that will be overwritten ...',
-                             buttons='CONFIRM',
-                             ) as log:
-                if log.ShowModal() == wx.ID_YES:
-                    print('you are clicked Yes button')
+        with ListWarning(
+            self,
+            dict.fromkeys(file_list, "message string"),
+            caption="Please confirm",
+            header="Files that will be overwritten ...",
+            buttons="CONFIRM",
+        ) as log:
+            if log.ShowModal() == wx.ID_YES:
+                print("You clicked Yes button")
     """
 
-    def __init__(self, parent, items, **kwargs):
-        """
-        parent: None or parent.
-        items: (dict) a dict object with `item: message, ...`
-        caption: (str) specified title for window.
-        header: (str) An explanatory message that should appear
-                      before the list.
-        buttons: (str) 'OK', show only a wx.ID_OK button.
-                 (str) 'CONFIRM' show wx.ID_CANCEL/wx.YES_NO buttons.
-        """
-        get = wx.GetApp()  # get data from bootstrap
+    def __init__(
+        self,
+        parent,
+        items: dict,
+        caption: str = "Warning List",
+        header: str = "",
+        color_header: str | wx.Colour | None = None,
+        buttons: str = "OK",
+    ):
+        get = wx.GetApp()
         colorscheme = get.appset["colorscheme"]
-        # Use 'parent, -1' param. to make parent, use 'None' otherwise
-        wx.Dialog.__init__(
-            self,
+
+        super().__init__(
             parent,
-            -1,
+            wx.ID_ANY,
+            title=caption,
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
         )
-        sizer = wx.BoxSizer(wx.VERTICAL)
-        sizer.Add(10, 10)
-        labheader = wx.StaticText(self, wx.ID_ANY, kwargs["header"])
-        sizer.Add(labheader, 0, wx.ALL | wx.EXPAND, 5)
+
+        main_sizer = wx.BoxSizer(wx.VERTICAL)
+
+        # Make bold and native the header text
+        if header:
+            lab_header = wx.StaticText(self, wx.ID_ANY, label=header)
+            set_widget_font(lab_header, bold=True, size_prop=(12, 10), fg_color=color_header)
+            lab_header.Wrap(650)
+            main_sizer.Add(lab_header, 0, wx.ALL | wx.EXPAND, 10)
+
+        # list text area
         textlist = wx.TextCtrl(
             self,
             wx.ID_ANY,
-            "",
+            value="",
             style=wx.TE_MULTILINE | wx.TE_READONLY | wx.TE_RICH2 | wx.HSCROLL,
         )
-        textlist.SetMinSize((700, 300))
-        sizer.Add(textlist, 1, wx.ALL | wx.EXPAND, 5)
-
-        # confirm buttons
-        if kwargs["buttons"] == "CONFIRM":
-            btngrid = wx.GridSizer(1, 2, 0, 0)
-            gridcanc = wx.GridSizer(1, 1, 0, 0)
-            btn_canc = wx.Button(self, wx.ID_CANCEL, "")
-            gridcanc.Add(btn_canc, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
-            btngrid.Add(gridcanc)
-            gridconfirm = wx.BoxSizer(wx.HORIZONTAL)
-            btn_no = wx.Button(self, wx.ID_NO, "", name="NO")
-            self.Bind(wx.EVT_BUTTON, self.on_confirm, btn_no)
-            gridconfirm.Add(btn_no, 0, wx.ALIGN_CENTER_VERTICAL)
-            btn_yes = wx.Button(self, wx.ID_YES, "", name="YES")
-            self.Bind(wx.EVT_BUTTON, self.on_confirm, btn_yes)
-            gridconfirm.Add(btn_yes, 0, wx.LEFT | wx.ALIGN_CENTER_VERTICAL, 5)
-            btngrid.Add(
-                gridconfirm,
-                0,
-                flag=wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT,
-                border=5,
-            )
-            sizer.Add(btngrid, 0, wx.EXPAND)
-        else:
-            btn_ok = wx.Button(self, wx.ID_OK, "")
-            btngrid = wx.FlexGridSizer(1, 1, 0, 0)
-            btngrid.Add(btn_ok, 0)
-            sizer.Add(btngrid, 0, flag=wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT, border=5)
-            self.Bind(wx.EVT_BUTTON, self.on_ok, btn_ok)
-
+        textlist.SetMinSize((680, 280))
         textlist.SetBackgroundColour(colorscheme["BACKGRD"])
+        main_sizer.Add(textlist, 1, wx.LEFT | wx.RIGHT | wx.EXPAND, 10)
 
-        # ------ Properties
-        self.SetTitle(kwargs["caption"])
-        index = 1
-        for fname, msg in items.items():
-            textlist.SetDefaultStyle(wx.TextAttr(colorscheme["TXT3"]))
+        # Populates the elements
+        attr_item = wx.TextAttr(colorscheme["TXT3"])
+        attr_msg = wx.TextAttr(colorscheme["ERR0"])
+
+        for index, (fname, msg) in enumerate(items.items(), start=1):
+            textlist.SetDefaultStyle(attr_item)
             textlist.AppendText(f"{index}   {fname}   ")
-            textlist.SetDefaultStyle(wx.TextAttr(colorscheme["ERR0"]))
+            textlist.SetDefaultStyle(attr_msg)
             textlist.AppendText(f"{msg}\n")
-            index += 1
-        textlist.SetInsertionPoint(0)  # set cursor to initial point
 
-        self.SetSizer(sizer)
-        sizer.Fit(self)
-        self.Layout()
-        self.SetMinSize((550, 300))
+        textlist.SetInsertionPoint(0)
 
-    # ----------------------------------------------------------------------#
+        # native operative sistem buttons layout
+        if buttons == "CONFIRM":
+            btn_sizer = self.CreateStdDialogButtonSizer(wx.YES | wx.NO | wx.CANCEL)
+            self.Bind(wx.EVT_BUTTON, lambda evt: self.EndModal(wx.ID_NO), id=wx.ID_NO)
+        else:
+            btn_sizer = self.CreateStdDialogButtonSizer(wx.OK)
 
-    def on_ok(self, event):
-        """
-        On OK event, this dialog box is auto-destroyed only
-        """
-        event.Skip()
+        main_sizer.Add(btn_sizer, 0, wx.ALL | wx.EXPAND, 10)
 
-    # ----------------------------------------------------------------------#
-
-    def on_confirm(self, event):
-        """
-        Event on yes/no confirm ID buttons.
-        Note:
-            wx.ID_YES button int(5103)
-            wx.ID_NO button int(5104)
-            wx.ID_CANCEL button int(5101)
-
-        Other Get examples:
-            btn = event.GetEventObject()
-            btn.GetId(), btn.GetName(), btn.GetLabel()
-        """
-        btnid = event.GetEventObject().GetId()
-        self.EndModal(btnid)
+        self.SetSizerAndFit(main_sizer)
+        self.SetMinSize(self.GetSize())

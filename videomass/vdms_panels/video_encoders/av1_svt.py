@@ -4,7 +4,7 @@ FileName: av1_svt.py
 Purpose: Contains SVT-AV1 functionalities for A/V Conversions
 Compatibility: Python >= 3.11, wxPython4 Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Oct.31.2026
 Code checker: flake8, pylint, ruff
@@ -227,10 +227,9 @@ class AV1_Svt(scrolled.ScrolledPanel):
         self.appdata = get.appset
         self.parent = parent  # parent is the `nb_Video` here.
         self.opt = opt
-        scrolled.ScrolledPanel.__init__(
-            self,
+        super().__init__(
             parent,
-            -1,
+            wx.ID_ANY,
             size=(1024, 1024),
             style=wx.TAB_TRAVERSAL | wx.BORDER_NONE,
             name="AVC x264 scrolledpanel",

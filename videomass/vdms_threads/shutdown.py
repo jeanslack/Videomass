@@ -4,7 +4,7 @@ Name: shutdown.py
 Purpose: Execute shutdown system using subprocess
 Compatibility: Python >= 3.11 (Unix, Windows)
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Oct.29.2026
 Code checker: flake8, pylint, ruff

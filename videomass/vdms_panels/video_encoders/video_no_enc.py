@@ -4,7 +4,7 @@ FileName: video_no_enc.py
 Purpose: Contains text messages for A/V Conversions
 Compatibility: Python >= 3.11, wxPython4 Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Mar.05.2024
 Code checker: flake8, pylint, ruff
@@ -44,10 +44,9 @@ class Video_No_Enc(scrolled.ScrolledPanel):
         get = wx.GetApp()
         self.appdata = get.appset
         self.parent = parent  # parent is the `nb_Video` here.
-        scrolled.ScrolledPanel.__init__(
-            self,
+        super().__init__(
             parent,
-            -1,
+            wx.ID_ANY,
             size=(1024, 1024),
             style=wx.TAB_TRAVERSAL | wx.BORDER_NONE,
             name="Text messages scrolledpanel",

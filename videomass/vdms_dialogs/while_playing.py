@@ -4,7 +4,7 @@ Name: while_playing.py
 Purpose: Show box with shortcuts keyboard when playback with FFplay
 Compatibility: Python >= 3.11, wxPython4
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Feb.13.2023
 Code checker: flake8, pylint, ruff
@@ -73,8 +73,12 @@ class WhilePlaying(wx.Dialog):
         get = wx.GetApp()  # get data from bootstrap
         colorscheme = get.appset["colorscheme"]
         vidicon = get.iconset["videomass"]
-
-        wx.Dialog.__init__(self, None, style=wx.DEFAULT_DIALOG_STYLE | wx.DIALOG_NO_PARENT)
+        super().__init__(
+            None,
+            wx.ID_ANY,
+            title=_("Shortcut keys while playing with FFplay"),
+            style=wx.DEFAULT_DIALOG_STYLE | wx.DIALOG_NO_PARENT,
+        )
         # -------------------- widget --------------------------#
         panel_base = wx.Panel(
             self,
@@ -90,9 +94,8 @@ class WhilePlaying(wx.Dialog):
         label1 = wx.StaticText(panel, wx.ID_ANY, WhilePlaying.KEYS)
         label2 = wx.StaticText(panel, wx.ID_ANY, WhilePlaying.EXPLAN)
         button_close = wx.Button(panel_base, wx.ID_CLOSE, "")
-        # ----------------------Properties----------------------#
-        self.SetTitle(_("Shortcut keys while playing with FFplay"))
 
+        # ----------------------Properties----------------------#
         panel.SetBackgroundColour(wx.Colour(colorscheme["BACKGRD"]))
         label2.SetForegroundColour(wx.Colour(colorscheme["INFO"]))
         label1.SetForegroundColour(wx.Colour(colorscheme["TXT0"]))
@@ -103,11 +106,7 @@ class WhilePlaying(wx.Dialog):
         btngrid = wx.FlexGridSizer(1, 1, 0, 0)
         btngrid.Add(button_close, 0, wx.ALL, 0)
         panel.SetSizer(gr_s1)
-        sizer_base.Add(
-            btngrid,
-            flag=wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT,
-            border=5,
-        )
+        sizer_base.Add(btngrid, 0, wx.ALL | wx.ALIGN_RIGHT, 5)
         icon = wx.Icon()
         icon.CopyFromBitmap(wx.Bitmap(vidicon, wx.BITMAP_TYPE_ANY))
         self.SetIcon(icon)

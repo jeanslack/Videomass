@@ -7,7 +7,7 @@ License: GPL3
 Change Log:
 
 +------------------------------------+
-Wed, 30 December 2026 v6.1.41
+Fri, 01 Jan 2026 v6.1.50
 
   * Removed any arbitrary strings marked as "fuzzy" in all `*.po` files #472
   * Fixed the `update_po-files_babel.sh` file to optionally remove lines

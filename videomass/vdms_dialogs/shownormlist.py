@@ -4,7 +4,7 @@ Name: shownormlist.py
 Purpose: Show audio volume data list (PEAK/RMS only)
 Compatibility: Python >= 3.11, wxPython4
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Nov.01.2026
 Code checker: flake8, pylint, ruff
@@ -38,38 +38,27 @@ class AudioVolNormal(wx.Dialog):
     command.
     """
 
-    get = wx.GetApp()
-    if get.appset["IS_DARK_THEME"] is True:
-        RED = "#600E0D"
-        YELLOW = "#66640A"
-        BLUE = "#174573"
-        FOREGRD = "#FFFFFF"
-    elif get.appset["IS_DARK_THEME"] is False:
-        RED = "#FF3348"
-        YELLOW = "#E6D039"
-        BLUE = "#3BBBE6"
-        FOREGRD = "#050505"
-    else:
-        RED = "ORANGE"
-        YELLOW = "YELLOW GREEN"
-        BLUE = "LIGHT STEEL BLUE"
-        FOREGRD = "BLACK"
-
     def __init__(self, parent, title, data, OS):
         """
         data contains volume list per-track.
         """
         get = wx.GetApp()  # get data from bootstrap
         vidicon = get.iconset["videomass"]
-        self.red = AudioVolNormal.RED
-        self.yellow = AudioVolNormal.YELLOW
-        self.blue = AudioVolNormal.BLUE
-        self.fgrd = AudioVolNormal.FOREGRD
+        if get.appset["IS_DARK_THEME"] is True:
+            self.red = "#600E0D"
+            self.yellow = "#66640A"
+            self.blue = "#174573"
+            self.foregroundcolor = "#FFFFFF"
+        elif get.appset["IS_DARK_THEME"] is False:
+            self.red = "#FF3348"
+            self.yellow = "#E6D039"
+            self.blue = "#3BBBE6"
+            self.foregroundcolor = "#050505"
 
-        wx.Dialog.__init__(
-            self,
+        super().__init__(
             parent,
-            -1,
+            wx.ID_ANY,
+            title=title,
             style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER,
         )
         self.panel = wx.Panel(
@@ -90,50 +79,32 @@ class AudioVolNormal(wx.Dialog):
         normlist.InsertColumn(4, _("Result dBFS"), width=120)
         sizer = wx.BoxSizer(wx.VERTICAL)
         sizer.Add(normlist, 1, wx.EXPAND | wx.ALL, 5)
-        descript = wx.StaticText(self.panel, wx.ID_ANY, (_("Post-normalization references:")))
+        descript = wx.StaticText(self.panel, wx.ID_ANY, _("Post-normalization references:"))
         sizer.Add(descript, 0, wx.ALL, 10)
         grid_list = wx.FlexGridSizer(1, 6, 0, 0)
         sizer.Add(grid_list, 0, wx.ALL, 5)
 
-        btn_red = wx.Button(self.panel, wx.ID_ANY, _("?"), size=(40, -1))
-        font = btn_red.GetFont()
-        font.SetWeight(wx.FONTWEIGHT_BOLD)
-        btn_red.SetFont(font)
-        btn_red.SetBackgroundColour(wx.Colour(self.red))
-        grid_list.Add(btn_red, 1, wx.ALL, 5)
-        txtred = wx.StaticText(self.panel, wx.ID_ANY, _("=  Clipped peaks"))
-        grid_list.Add(
-            txtred,
-            1,
-            wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.ALIGN_CENTER_HORIZONTAL,
-            5,
-        )
-        btn_blue = wx.Button(self.panel, wx.ID_ANY, _("?"), size=(40, -1))
-        font = btn_blue.GetFont()
-        font.SetWeight(wx.FONTWEIGHT_BOLD)
-        btn_blue.SetFont(font)
-        btn_blue.SetBackgroundColour(wx.Colour(self.blue))
-        grid_list.Add(btn_blue, 1, wx.ALL, 5)
-        txtgrey = wx.StaticText(self.panel, wx.ID_ANY, _("=  No changes"))
-        grid_list.Add(
-            txtgrey,
-            1,
-            wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.ALIGN_CENTER_HORIZONTAL,
-            5,
-        )
-        btn_yell = wx.Button(self.panel, wx.ID_ANY, _("?"), size=(40, -1))
-        font = btn_yell.GetFont()
-        font.SetWeight(wx.FONTWEIGHT_BOLD)
-        btn_yell.SetFont(font)
-        btn_yell.SetBackgroundColour(wx.Colour(self.yellow))
-        grid_list.Add(btn_yell, 1, wx.ALL, 5)
-        txtyell = wx.StaticText(self.panel, wx.ID_ANY, _("=  Below max peak"))
-        grid_list.Add(
-            txtyell,
-            1,
-            wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.ALIGN_CENTER_HORIZONTAL,
-            5,
-        )
+        # Configurazione: (name, colore_sfondo, testo_etichetta)
+        legend_items = [
+            ("RED", self.red, _("=  Clipped peaks")),
+            ("BLUE", self.blue, _("=  No changes")),
+            ("YELLOW", self.yellow, _("=  Below max peak")),
+        ]
+        for name, bg_color, label_text in legend_items:
+            btn = wx.Button(self.panel, wx.ID_ANY, _("?"), size=(40, -1), name=name)
+            btn.SetBackgroundColour(wx.Colour(bg_color))
+            set_widget_font(btn, bold=True, fg_color=self.foregroundcolor)
+            btn.Bind(wx.EVT_BUTTON, self.on_btn_colours)
+            grid_list.Add(btn, 1, wx.ALL, 5)
+
+            txt = wx.StaticText(self.panel, wx.ID_ANY, label_text)
+            set_widget_font(txt, size_prop=(10, 8))
+            grid_list.Add(
+                txt,
+                1,
+                wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.ALIGN_CENTER_HORIZONTAL,
+                5,
+            )
         # bottm btns
         gridbtn = wx.GridSizer(1, 1, 0, 0)
         sizer.Add(gridbtn, flag=wx.ALIGN_RIGHT | wx.RIGHT, border=0)
@@ -144,154 +115,85 @@ class AudioVolNormal(wx.Dialog):
         icon = wx.Icon()
         icon.CopyFromBitmap(wx.Bitmap(vidicon, wx.BITMAP_TYPE_ANY))
         self.SetIcon(icon)
-        self.SetTitle(title)
         self.SetMinSize((850, 400))
         self.panel.SetSizer(sizer)
         sizer.Fit(self)
         self.Layout()
 
         set_widget_font(normlist, monospace=True, size_mono=(12, 10))
-        for xfont in (descript, txtred, txtgrey, txtyell):
-            set_widget_font(xfont, size_prop=(10, 8))
-
-        btn_red.SetForegroundColour(wx.Colour(self.fgrd))
-        btn_blue.SetForegroundColour(wx.Colour(self.fgrd))
-        btn_yell.SetForegroundColour(wx.Colour(self.fgrd))
+        set_widget_font(descript, bold=True, size_prop=(14, 12))
 
         # ----------------------Binding (EVT)------------------------#
-        self.Bind(wx.EVT_BUTTON, self.on_red, btn_red)
-        self.Bind(wx.EVT_BUTTON, self.on_blue, btn_blue)
-        self.Bind(wx.EVT_BUTTON, self.on_yellow, btn_yell)
         self.Bind(wx.EVT_BUTTON, self.on_ok, btn_ok)
         self.Bind(wx.EVT_CLOSE, self.on_ok)  # controlla la chiusura (x)
 
-        index = 0
-        if title == _("RMS-based volume statistics"):
-            for items in data:  # populate dmx listctrl:
-                normlist.InsertItem(index, items[0])
-                normlist.SetItem(index, 1, items[1])
-                normlist.SetItem(index, 2, items[2])
+        for index, items in enumerate(data):
+            normlist.InsertItem(index, items[0])
+            normlist.SetItem(index, 1, items[1])
+            normlist.SetItem(index, 2, items[2])
+            normlist.SetItem(index, 3, items[3])
+            normlist.SetItem(index, 4, items[4])
 
-                if float(items[3]) == 0.0:  # not changes
-                    normlist.SetItemBackgroundColour(index, self.blue)
-                    normlist.SetItem(index, 3, items[3])
-                else:
-                    normlist.SetItem(index, 3, items[3])
+            max_vol = float(items[1])
+            offset = float(items[3])
+            result = float(items[4])
 
-                if float(items[4]) > 0.0:  # is clipped red
+            if title == _("RMS-based volume statistics"):
+                if result > 0.0:  # clipped
                     normlist.SetItemBackgroundColour(index, self.red)
-                    normlist.SetItem(index, 4, items[4])
-                else:
-                    normlist.SetItem(index, 4, items[4])
-
-                if float(items[4]) < float(items[1]):  # target
+                    normlist.SetItemTextColour(index, self.foregroundcolor)
+                elif result < max_vol:  # target below max peak
                     normlist.SetItemBackgroundColour(index, self.yellow)
-                    normlist.SetItem(index, 4, items[4])
-                else:
-                    normlist.SetItem(index, 4, items[4])
-                index += 1
-
-        if title == _("PEAK-based volume statistics"):
-            for items in data:  # populate dmx listctrl:
-                normlist.InsertItem(index, items[0])
-                normlist.SetItem(index, 1, items[1])
-                normlist.SetItem(index, 2, items[2])
-                normlist.SetItem(index, 3, items[3])
-
-                if float(items[4]) == float(items[1]):  # not changes
+                    normlist.SetItemTextColour(index, self.foregroundcolor)
+                elif offset == 0.0:  # no changes
                     normlist.SetItemBackgroundColour(index, self.blue)
-                    normlist.SetItem(index, 4, items[4])
-                else:
-                    normlist.SetItem(index, 4, items[4])
-                if float(items[4]) < float(items[1]):  # target
+                    normlist.SetItemTextColour(index, self.foregroundcolor)
+
+            elif title == _("PEAK-based volume statistics"):
+                if result == max_vol:  # no changes
+                    normlist.SetItemBackgroundColour(index, self.blue)
+                    normlist.SetItemTextColour(index, self.foregroundcolor)
+                elif result < max_vol:  # target below max peak
                     normlist.SetItemBackgroundColour(index, self.yellow)
+                    normlist.SetItemTextColour(index, self.foregroundcolor)
 
-                    normlist.SetItem(index, 4, items[4])
-                else:
-                    normlist.SetItem(index, 4, items[4])
-                index += 1
+    def on_btn_colours(self, event):
+        """Button Events"""
+        obj = event.GetEventObject()
+        info_map = {
+            "RED": (
+                _(
+                    "...It means the resulting audio will be clipped,\n"
+                    "because its volume is higher than the maximum 0 db\n"
+                    "level. This results in data loss and the audio may\n"
+                    "sound distorted."
+                ),
+                self.red,
+            ),
+            "BLUE": (
+                _("...It means the resulting audio will not change,\nbecause it's equal to the source."),
+                self.blue,
+            ),
+            "YELLOW": (
+                _("...It means an audio signal will be produced with\na lower volume than the source."),
+                self.yellow,
+            ),
+        }
 
-    # --------------------------------------------------------------#
-
-    def on_red(self, event):
-        """
-        event on button red
-        """
-        msg = _(
-            "...It means the resulting audio will be clipped,\n"
-            "because its volume is higher than the maximum 0 db\n"
-            "level. This results in data loss and the audio may\n"
-            "sound distorted."
-        )
-
+        msg, bcolor = info_map[obj.GetName()]
         win = NormalTransientPopup(
             self,
             wx.SIMPLE_BORDER,
             msg,
-            (self.red),
-            (self.fgrd),
+            bcolor,
+            self.foregroundcolor,
         )
-
         # Show the popup right below or above the button
         # depending on available screen space...
-        btn = event.GetEventObject()
-        pos = btn.ClientToScreen((0, 0))
-        sz = btn.GetSize()
+        pos = obj.ClientToScreen((0, 0))
+        sz = obj.GetSize()
         win.Position(pos, (0, sz[1]))
-
         win.Popup()
-
-    # --------------------------------------------------------------#
-
-    def on_blue(self, event):
-        """
-        event on button blue
-        """
-        msg = _("...It means the resulting audio will not change,\nbecause it's equal to the source.")
-
-        win = NormalTransientPopup(
-            self,
-            wx.SIMPLE_BORDER,
-            msg,
-            (self.blue),
-            (self.fgrd),
-        )
-
-        # Show the popup right below or above the button
-        # depending on available screen space...
-        btn = event.GetEventObject()
-        pos = btn.ClientToScreen((0, 0))
-        sz = btn.GetSize()
-        win.Position(pos, (0, sz[1]))
-
-        win.Popup()
-
-    # --------------------------------------------------------------#
-
-    def on_yellow(self, event):
-        """
-        event on button yellow
-        """
-        msg = _("...It means an audio signal will be produced with\na lower volume than the source.")
-
-        win = NormalTransientPopup(
-            self,
-            wx.SIMPLE_BORDER,
-            msg,
-            (self.yellow),
-            (self.fgrd),
-        )
-
-        # Show the popup right below or above the button
-        # depending on available screen space...
-        btn = event.GetEventObject()
-        pos = btn.ClientToScreen((0, 0))
-        sz = btn.GetSize()
-        win.Position(pos, (0, sz[1]))
-
-        win.Popup()
-
-    # --------------------------------------------------------------#
 
     def on_ok(self, event):
         """

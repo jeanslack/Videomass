@@ -4,7 +4,7 @@ Name: settings_manager.py
 Purpose: Read and write the configuration file
 Compatibility: Python >= 3.11
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Nov.26.2026
 Code checker: flake8, pylint, ruff
@@ -250,7 +250,7 @@ class ConfigManager:
         Returns: current options, `None` otherwise.
         Raise: json.JSONDecodeError
         """
-        with open(self.filename, "r", encoding="utf-8") as settings_file:
+        with open(self.filename, encoding="utf-8") as settings_file:
             try:
                 options = json.load(settings_file)
             except json.JSONDecodeError:

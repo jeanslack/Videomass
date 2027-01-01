@@ -4,7 +4,7 @@ Name: services_ctrl.py
 Purpose: External services, system utilities, and persistence helpers for MainFrame.
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Dec.09.2026
 Code checker: flake8, pylint, ruff
@@ -142,7 +142,7 @@ def check_presets_version(parent: wx.Frame, appdata: dict) -> None:
             os.path.dirname(presetsrecovery),
             os.path.dirname(os.path.dirname(presetsdir)),
         )
-    with open(presetsdir, "r", encoding="utf-8") as vers:
+    with open(presetsdir, encoding="utf-8") as vers:
         fread = vers.read().strip()
 
     msg = _("Please wait, retrieving information...")

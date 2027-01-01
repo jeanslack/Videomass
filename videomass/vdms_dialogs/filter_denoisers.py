@@ -4,7 +4,7 @@ Name: filter_denoiser.py
 Purpose: Show dialog to get denoiser data based on FFmpeg syntax
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Nov.01.2026
 Code checker: flake8, pylint, ruff
@@ -34,11 +34,7 @@ class Denoisers(wx.Dialog):
     """
     A dialog tool to get video denoiser values
     based on FFmpeg syntax.
-
     """
-
-    get = wx.GetApp()
-    appdata = get.appset
 
     def __init__(self, parent, denoiser, iconreset):
         """
@@ -47,79 +43,66 @@ class Denoisers(wx.Dialog):
         a deinterlace filter
         <https://askubuntu.com/questions/866186/how-to-get-good-quality-when-
         converting-digital-video>
-
         """
-        if denoiser:
-            self.denoiser = denoiser
-        else:
-            self.denoiser = ""
+        self.denoiser = denoiser or ""
 
-        wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE)
+        super().__init__(
+            parent,
+            wx.ID_ANY,
+            title=_("Denoiser Tool"),
+            style=wx.DEFAULT_DIALOG_STYLE,
+        )
+
         sizer_base = wx.BoxSizer(wx.VERTICAL)
-        sbox = wx.StaticBox(self, wx.ID_ANY, (_("Denoiser Filters")))
+        sbox = wx.StaticBox(self, wx.ID_ANY, _("Denoiser Filters"))
         zone = wx.StaticBoxSizer(sbox, wx.VERTICAL)
         sizer_base.Add(zone, 1, wx.ALL | wx.EXPAND, 5)
-        self.ckbx_nlmeans = wx.CheckBox(sbox, wx.ID_ANY, (_("Enable nlmeans denoiser")))
+
         grid_den = wx.FlexGridSizer(2, 2, 0, 0)
-        zone.Add(grid_den)
-        grid_den.Add(
-            self.ckbx_nlmeans,
-            0,
-            wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.ALIGN_CENTER_HORIZONTAL,
-            5,
-        )
+        zone.Add(grid_den, 0, wx.EXPAND)
+
+        self.ckbx_nlmeans = wx.CheckBox(sbox, wx.ID_ANY, _("Enable nlmeans denoiser"))
+        grid_den.Add(self.ckbx_nlmeans, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
+
         nlmeans = [
-            ("Default"),
-            ("Old VHS tapes - good starting point restoration"),
-            ("Heavy - really noisy inputs"),
-            ("Light - good quality inputs"),
+            "Default",
+            "Old VHS tapes - good starting point restoration",
+            "Heavy - really noisy inputs",
+            "Light - good quality inputs",
         ]
         self.rdb_nlmeans = wx.RadioBox(
             sbox,
             wx.ID_ANY,
-            (_("nlmeans options")),
+            _("nlmeans options"),
             choices=nlmeans,
             majorDimension=0,
             style=wx.RA_SPECIFY_ROWS,
         )
-        grid_den.Add(
-            self.rdb_nlmeans,
-            0,
-            wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.ALIGN_CENTER_HORIZONTAL,
-            5,
-        )
-        self.ckbx_hqdn3d = wx.CheckBox(sbox, wx.ID_ANY, (_("Enable hqdn3d denoiser")))
-        grid_den.Add(
-            self.ckbx_hqdn3d,
-            0,
-            wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.ALIGN_CENTER_HORIZONTAL,
-            5,
-        )
+        grid_den.Add(self.rdb_nlmeans, 0, wx.ALL | wx.EXPAND, 5)
+
+        self.ckbx_hqdn3d = wx.CheckBox(sbox, wx.ID_ANY, _("Enable hqdn3d denoiser"))
+        grid_den.Add(self.ckbx_hqdn3d, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
+
         hqdn3d = [
-            ("Default"),
-            ("Conservative [4.0:4.0:3.0:3.0]"),
-            ("Old VHS tapes restoration [9.0:5.0:3.0:3.0]"),
+            "Default",
+            "Conservative [4.0:4.0:3.0:3.0]",
+            "Old VHS tapes restoration [9.0:5.0:3.0:3.0]",
         ]
         self.rdb_hqdn3d = wx.RadioBox(
             sbox,
             wx.ID_ANY,
-            (_("hqdn3d options")),
+            _("hqdn3d options"),
             choices=hqdn3d,
             majorDimension=0,
             style=wx.RA_SPECIFY_ROWS,
         )
-        grid_den.Add(
-            self.rdb_hqdn3d,
-            0,
-            wx.ALL | wx.ALIGN_CENTER_VERTICAL | wx.ALIGN_CENTER_HORIZONTAL,
-            5,
-        )
+        grid_den.Add(self.rdb_hqdn3d, 0, wx.ALL | wx.EXPAND, 5)
+
         # ----- confirm buttons section
         gridbtns = wx.GridSizer(1, 2, 0, 0)
-        gridhelp = wx.GridSizer(1, 1, 0, 0)
         btn_help = wx.Button(self, wx.ID_HELP, "")
-        gridhelp.Add(btn_help, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
-        gridbtns.Add(gridhelp)
+        gridbtns.Add(btn_help, 0, wx.ALL | wx.ALIGN_CENTER_VERTICAL, 5)
+
         boxaff = wx.BoxSizer(wx.HORIZONTAL)
         btn_cancel = wx.Button(self, wx.ID_CANCEL, "")
         boxaff.Add(btn_cancel, 0)
@@ -128,24 +111,27 @@ class Denoisers(wx.Dialog):
         btn_reset = wx.Button(self, wx.ID_ANY, _("Reset"))
         btn_reset.SetBitmap(iconreset, wx.LEFT)
         boxaff.Add(btn_reset, 0, wx.LEFT, 5)
-        gridbtns.Add(boxaff, 0, wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT, border=5)
+        gridbtns.Add(boxaff, 0, wx.ALL | wx.ALIGN_RIGHT, 5)
         sizer_base.Add(gridbtns, 0, wx.EXPAND)
+
         # ----- Set properties
-        self.SetTitle(_("Denoiser Tool"))
-        tool = _(
-            "nlmeans:\nDenoise frames using Non-Local Means algorithm "
-            "is capable of restoring video sequences, even with strong "
-            "noise. It is ideal for enhancing the quality of old VHS "
-            "tapes."
+        self.ckbx_nlmeans.SetToolTip(
+            _(
+                "nlmeans:\nDenoise frames using Non-Local Means algorithm "
+                "is capable of restoring video sequences, even with strong "
+                "noise. It is ideal for enhancing the quality of old VHS "
+                "tapes."
+            )
         )
-        self.ckbx_nlmeans.SetToolTip(tool)
-        tool = _(
-            "hqdn3d:\nThis is a high precision/quality 3d denoise "
-            "filter. It aims to reduce image noise, producing smooth "
-            "images and making still images really still. It should "
-            "enhance compressibility."
+        self.ckbx_hqdn3d.SetToolTip(
+            _(
+                "hqdn3d:\nThis is a high precision/quality 3d denoise "
+                "filter. It aims to reduce image noise, producing smooth "
+                "images and making still images really still. It should "
+                "enhance compressibility."
+            )
         )
-        self.ckbx_hqdn3d.SetToolTip(tool)
+
         # ----- Set layout
         self.SetSizer(sizer_base)
         sizer_base.Fit(self)

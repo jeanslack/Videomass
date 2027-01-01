@@ -4,7 +4,7 @@ Name: pyinstaller_setup.py
 Purpose: Provide build options to bundle the Videomass application.
 Platform: Gnu-Linux, MacOs, MS-Windows
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Dec.16.2026
 
@@ -81,7 +81,7 @@ def build_language_catalog():
                 mf = os.path.splitext(pf)[0] + ".mo"
                 print(f'Compiling "{pf.replace(localedir, "")}" to "{mf.replace(localedir, "")}"...')
 
-                with open(pf, "r", encoding="utf-8") as po_file:
+                with open(pf, encoding="utf-8") as po_file:
                     catalog = read_po(po_file)
 
                 with open(mf, "wb") as mo_file:
@@ -280,7 +280,7 @@ def genspec(options, specfile=SPECFILE, addplist=None, script=SCRIPT):
         sys.exit(f"\nERROR: {err}\n")
 
     if platform.system() == "Darwin" and addplist is not None:
-        with open(specfile, "r", encoding="utf-8") as specf:
+        with open(specfile, encoding="utf-8") as specf:
             arr = specf.readlines()
 
         idx = arr.index("             bundle_identifier='com.jeanslack.videomass')\n")
@@ -381,7 +381,7 @@ def make_portable():
     )
 
     filename = os.path.join("videomass", "gui_app.py")
-    with open(filename, "r", encoding="utf-8") as gui_app:
+    with open(filename, encoding="utf-8") as gui_app:
         data = gui_app.readlines()
 
         for i, line in enumerate(data):
@@ -419,7 +419,7 @@ def backup_sources():
     """
     data = None
     filename = os.path.join("videomass", "gui_app.py")
-    with open(filename, "r", encoding="utf-8") as gui_app:
+    with open(filename, encoding="utf-8") as gui_app:
         data = gui_app.readlines()
     return data
 

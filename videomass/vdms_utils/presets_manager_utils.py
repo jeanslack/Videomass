@@ -4,7 +4,7 @@ File Name: presets_manager_utils.py
 Purpose: management of properties of the preset manager panel
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
 Rev: Apr.11.2024
 Code checker: flake8, pylint, ruff
@@ -38,6 +38,7 @@ def supported_formats(supp, file_sources):
     check for supported formats from selected profile in the
     presets manager panel
     """
+    appdata = wx.GetApp().appset
     items = "".join(supp.split()).split(",")
     errors = {}
 
@@ -53,6 +54,7 @@ def supported_formats(supp, file_sources):
                 errors,
                 caption=_("Warning"),
                 header=msg,
+                color_header=appdata["colorscheme"]["WARN"],
                 buttons="OK",
             ) as log:
                 log.ShowModal()
@@ -83,7 +85,7 @@ def json_data(filename):
 
     """
     try:
-        with open(filename, "r", encoding="utf-8") as fln:
+        with open(filename, encoding="utf-8") as fln:
             data = json.load(fln)
     except json.decoder.JSONDecodeError as err:
         wx.MessageBox(
@@ -118,7 +120,7 @@ def delete_profiles(filename, profilename):
     """
     Profile deletion from Presets manager panel
     """
-    with open(filename, "r", encoding="utf-8") as fln:
+    with open(filename, encoding="utf-8") as fln:
         data = json.load(fln)
 
     new_data = [obj for obj in data if obj["Name"] != profilename]
@@ -136,13 +138,13 @@ def update_oudated_profiles(new, old):
     name as new profiles but Keep all others.
     """
     if new and old:
-        with open(new, "r", encoding="utf-8") as newf:
+        with open(new, encoding="utf-8") as newf:
             try:
                 incoming = json.load(newf)
             except json.decoder.JSONDecodeError as err:
                 return f"ERROR: {err}.\nInvalid file: «{new}»"
 
-        with open(old, "r", encoding="utf-8") as oldf:
+        with open(old, encoding="utf-8") as oldf:
             try:
                 outcoming = json.load(oldf)
             except json.decoder.JSONDecodeError as err:
@@ -168,7 +170,7 @@ def write_new_profile(filename, **kwargs):
     """
     Write a new profile using json data
     """
-    with open(filename, "r", encoding="utf-8") as infile:
+    with open(filename, encoding="utf-8") as infile:
         try:
             stored_data = json.load(infile)
         except json.decoder.JSONDecodeError as err:
@@ -210,7 +212,7 @@ def edit_existing_profile(filename, selected_profile, **kwargs):
     Edit an exixting profile using json data
 
     """
-    with open(filename, "r", encoding="utf-8") as infile:
+    with open(filename, encoding="utf-8") as infile:
         stored_data = json.load(infile)
 
     names = [x["Name"] for x in stored_data]

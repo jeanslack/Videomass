@@ -4,9 +4,9 @@ Name: videomass_check_version.py
 Purpose: shows informative messages on version in use and new releases
 Compatibility: Python >= 3.11, wxPython Phoenix
 Author: Gianluca Pernigotto <jeanlucperni@gmail.com>
-Copyleft - 2026 Gianluca Pernigotto <jeanlucperni@gmail.com>
+Copyleft - 2027 Gianluca Pernigotto <jeanlucperni@gmail.com>
 license: GPL3
-Rev: Nov.01.2026
+Rev: Dec.31.2026
 Code checker: flake8, pylint, ruff
 
 This file is part of Videomass.
@@ -36,23 +36,25 @@ class CheckNewVersion(wx.Dialog):
 
     """
 
-    get = wx.GetApp()  # get data from bootstrap
-    OS = get.appset["ostype"]
-    APPTYPE = get.appset["app"]
-    COLOR = get.appset["colorscheme"]
-
     def __init__(self, parent, msg, newvers, this):
         """
-        NOTE Use 'parent, -1' param. to make parent, use 'None' otherwise
-
+        msg: message to displays
+        newvers: contents the new version in upstream
+        this: contents the current used version of the program
         """
+        get = wx.GetApp()  # get data from bootstrap
+        self.ostype = get.appset["ostype"]
+        self.apptype = get.appset["app"]
         self.msg = msg
         self.newvers = newvers
         self.curvers = this
-        self.color = CheckNewVersion.COLOR
-
-        wx.Dialog.__init__(self, parent, -1, style=wx.DEFAULT_DIALOG_STYLE)
-
+        self.color = get.appset["colorscheme"]
+        super().__init__(
+            parent,
+            wx.ID_ANY,
+            title=_("Checking for newer version"),
+            style=wx.DEFAULT_DIALOG_STYLE,
+        )
         # ------ Add widget controls
 
         self.tctrl = wx.TextCtrl(
@@ -65,7 +67,6 @@ class CheckNewVersion(wx.Dialog):
         btn_ok = wx.Button(self, wx.ID_OK, "")
 
         # ------ Properties
-        self.SetTitle(_("Checking for newer version"))
         self.SetMinSize((450, 200))
         self.tctrl.SetMinSize((450, 200))
 
@@ -76,7 +77,7 @@ class CheckNewVersion(wx.Dialog):
         btngrid = wx.FlexGridSizer(1, 2, 0, 0)
         btngrid.Add(btn_get, 0)
         btngrid.Add(btn_ok, 0, wx.LEFT, 5)
-        sizer.Add(btngrid, flag=wx.ALL | wx.ALIGN_RIGHT | wx.RIGHT, border=5)
+        sizer.Add(btngrid, 0, wx.ALL | wx.ALIGN_RIGHT, 5)
         self.SetSizer(sizer)
         sizer.Fit(self)
         self.Layout()
@@ -96,7 +97,7 @@ class CheckNewVersion(wx.Dialog):
         defmsg1 = _("\n\nNew releases fix bugs and offer new features.")
         defmsg2 = _("\n\nThis is Videomass v.{0}\n\n").format(self.curvers)
 
-        if CheckNewVersion.OS == "Darwin":
+        if self.ostype == "Darwin":
             self.tctrl.SetFont(wx.Font(13, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD))
         else:
             self.tctrl.SetFont(wx.Font(10, wx.FONTFAMILY_DEFAULT, wx.FONTSTYLE_NORMAL, wx.FONTWEIGHT_BOLD))
@@ -115,20 +116,20 @@ class CheckNewVersion(wx.Dialog):
         """
         Go to the specific download page for your platform
         """
-        if CheckNewVersion.OS == "Linux":
-            if CheckNewVersion.APPTYPE == "appimage":
+        if self.ostype == "Linux":
+            if self.apptype == "appimage":
                 page = "https://jeanslack.github.io/Videomass/Pages/Packages/Linux.html#appimage"
             else:
                 page = "https://github.com/jeanslack/Videomass/releases/latest/"
 
-        elif CheckNewVersion.OS == "Darwin":
-            if CheckNewVersion.APPTYPE == "pyinstaller":
+        elif self.ostype == "Darwin":
+            if self.apptype == "pyinstaller":
                 page = "https://jeanslack.github.io/Videomass/Pages/Packages/MacOS.html"
             else:
                 page = "https://github.com/jeanslack/Videomass/releases/latest/"
 
-        elif CheckNewVersion.OS == "Windows":
-            if CheckNewVersion.APPTYPE == "pyinstaller":
+        elif self.ostype == "Windows":
+            if self.apptype == "pyinstaller":
                 page = "https://jeanslack.github.io/Videomass/Pages/Packages/Windows.html"
             else:
                 page = "https://github.com/jeanslack/Videomass/releases/latest/"
